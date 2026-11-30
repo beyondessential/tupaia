@@ -1,3 +1,4 @@
+import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import type { TestableServer } from '@tupaia/server-boilerplate';
 import { grantAccessToCountries, revokeCountryAccess, setupTestApp } from '../testUtilities';
 import { getEntitiesWithFields, COUNTRIES } from './fixtures';
@@ -20,8 +21,8 @@ describe('relatives', () => {
         query: { fields: 'code,name,type' },
       });
 
-      expect(entities).toBeArray();
-      expect(entities).toIncludeSameMembers(
+      expect(entities).toBeInstanceOf(Array);
+      expect(entities).to.have.deep.members(
         getEntitiesWithFields(['KANTO', 'LAVENDER', 'PKMN_TOWER'], ['code', 'name', 'type']),
       );
     });
@@ -31,8 +32,8 @@ describe('relatives', () => {
         query: { fields: 'code,name,type' },
       });
 
-      expect(entities).toBeArray();
-      expect(entities).toIncludeSameMembers(
+      expect(entities).toBeInstanceOf(Array);
+      expect(entities).to.have.deep.members(
         getEntitiesWithFields(
           ['KANTO', 'LAVENDER', 'LAVENDER_RADIO_TOWER'],
           ['code', 'name', 'type'],
@@ -48,8 +49,8 @@ describe('relatives', () => {
         body: { entities: ['CINNABAR', 'CELADON', 'LAVENDER'] },
       });
 
-      expect(entities).toBeArray();
-      expect(entities).toIncludeSameMembers(
+      expect(entities).toBeInstanceOf(Array);
+      expect(entities).to.have.deep.members(
         getEntitiesWithFields(
           [
             'KANTO',
@@ -71,7 +72,7 @@ describe('relatives', () => {
         body: { entities: [] },
       });
 
-      expect(entities).toBeArray();
+      expect(entities).toBeInstanceOf(Array);
       expect(entities.length).toBe(0);
     });
 
@@ -81,8 +82,8 @@ describe('relatives', () => {
         body: { entities: ['CINNABAR', 'CELADON', 'LAVENDER', 'ECRUTEAK'] },
       });
 
-      expect(entities).toBeArray();
-      expect(entities).toIncludeSameMembers(
+      expect(entities).toBeInstanceOf(Array);
+      expect(entities).to.have.deep.members(
         getEntitiesWithFields(
           [
             'KANTO',

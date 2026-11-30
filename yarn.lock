@@ -6366,13 +6366,11 @@ __metadata:
     "@tupaia/tsutils": "workspace:*"
     "@tupaia/types": "workspace:*"
     "@tupaia/utils": "workspace:*"
-    "@types/jest": "npm:^29.5.14"
     express: "npm:^4.22.3"
-    jest: "npm:^29.7.0"
     knex: "npm:^3.1.0"
-    mockdate: "npm:^3.0.5"
     rimraf: "npm:^6.1.4"
     typescript: "npm:~6.0.3"
+    vitest: "npm:^5.1.1"
     winston: "npm:^3.17.0"
   languageName: unknown
   linkType: soft
@@ -6558,14 +6556,12 @@ __metadata:
     "@tupaia/tsutils": "workspace:*"
     "@tupaia/types": "workspace:*"
     "@tupaia/utils": "workspace:*"
-    "@types/jest": "npm:^29.5.14"
     es-toolkit: "npm:^1.46.0"
     express: "npm:^4.22.3"
-    jest: "npm:^29.7.0"
-    jest-extended: "npm:^0.11.5"
     knex: "npm:^3.1.0"
     rimraf: "npm:^6.1.4"
     typescript: "npm:~6.0.3"
+    vitest: "npm:^5.1.1"
     winston: "npm:^3.17.0"
   languageName: unknown
   linkType: soft
@@ -7003,17 +6999,16 @@ __metadata:
   dependencies:
     "@tupaia/types": "workspace:*"
     "@tupaia/utils": "workspace:*"
-    "@types/jest": "npm:^29.5.14"
     ajv: "npm:^8.20.0"
     ajv-formats: "npm:v3.0.0-rc.0"
     better-ajv-errors: "npm:^2.0.4"
     camelcase-keys: "npm:^6.2.2"
     es-toolkit: "npm:^1.46.0"
-    jest: "npm:^29.7.0"
     moment: "npm:^2.24.0"
     moment-timezone: "npm:^0.5.45"
     rimraf: "npm:^6.1.4"
     typescript: "npm:~6.0.3"
+    vitest: "npm:^5.1.1"
     yup: "npm:^0.32.9"
   languageName: unknown
   linkType: soft

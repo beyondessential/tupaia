@@ -1,4 +1,4 @@
-import MockDate from 'mockdate';
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { AccessPolicy } from '@tupaia/access-policy';
 import { MockEntityApi, MockTupaiaApiClient } from '@tupaia/api-client';
 import { DataTableServiceBuilder } from '../../../dataTableService';
@@ -34,14 +34,18 @@ const fetchFakeAnalytics = (
   };
 };
 
-jest.mock('@tupaia/aggregator', () => ({
-  Aggregator: jest.fn().mockImplementation(() => ({
-    fetchAnalytics: fetchFakeAnalytics,
-  })),
+vi.mock('@tupaia/aggregator', () => ({
+  Aggregator: vi.fn().mockImplementation(function () {
+    return {
+      fetchAnalytics: fetchFakeAnalytics,
+    };
+  }),
 }));
 
-jest.mock('@tupaia/data-broker', () => ({
-  DataBroker: jest.fn().mockImplementation(() => ({})),
+vi.mock('@tupaia/data-broker', () => ({
+  DataBroker: vi.fn().mockImplementation(function () {
+    return {};
+  }),
 }));
 
 const accessPolicy = new AccessPolicy({ DL: ['Public'] });
@@ -55,11 +59,11 @@ const analyticsDataTableService = new DataTableServiceBuilder()
 
 describe('AnalyticsDataTableService', () => {
   beforeEach(() => {
-    MockDate.set(CURRENT_DATE_STUB);
+    vi.setSystemTime(CURRENT_DATE_STUB);
   });
 
   afterEach(() => {
-    MockDate.reset();
+    vi.useRealTimers();
   });
 
   describe('parameter validation', () => {

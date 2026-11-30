@@ -1,3 +1,4 @@
+import { describe, it, expect } from 'vitest';
 import { createModelsStub } from '@tupaia/database';
 import { DataTableServiceBuilder } from '../../../dataTableService';
 import { ENTITIES } from './fixtures';
