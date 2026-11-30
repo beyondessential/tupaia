@@ -11,7 +11,7 @@ export const filterLatest = (analytics, aggregationConfig) => {
   const { orgUnitMap } = aggregationConfig;
   const filteredAnalytics = [];
   // Hold on to a cache of the latest analytics found for each data element/organisation unit combo
-  const latestAnalyticsCache = {};
+  const latestAnalyticsCache = Object.create(null);
   analytics.forEach(responseElement => {
     const { dataElement, organisationUnit, period } = responseElement;
     const organisationUnitCode = orgUnitMap?.[organisationUnit]?.code || organisationUnit;

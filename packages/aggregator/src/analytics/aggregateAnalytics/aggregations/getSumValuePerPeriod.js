@@ -1,7 +1,7 @@
 import { convertToPeriod } from '@tupaia/utils';
 
 export const getSumValuePerPeriod = (analytics, aggregationConfig, aggregationPeriod) => {
-  const summedAnalyticsByPeriodDataElmOrgUnit = {};
+  const summedAnalyticsByPeriodDataElmOrgUnit = Object.create(null);
   analytics.forEach(analytic => {
     const { dataElement, organisationUnit, period, value } = analytic;
     const convertedPeriod = convertToPeriod(period, aggregationPeriod);
