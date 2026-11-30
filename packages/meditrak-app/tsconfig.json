@@ -1,3 +1,7 @@
 {
-  "extends": "@tsconfig/react-native/tsconfig.json"
+  "extends": "@tsconfig/react-native/tsconfig.json",
+  "compilerOptions": {
+    // The base config’s "node" is deprecated in TypeScript 6
+    "moduleResolution": "bundler"
+  }
 }

@@ -121,7 +121,9 @@ const buildEntityFilter = (params: GetEntityDescendantsParams) => {
     ...restOfFilter,
   };
 
-  return omitBy(snakeKeys(entityFilter), isNullish);
+  // Wrapped (not passed directly) so the value type is inferred from the object, not from
+  // isNullish’s `unknown` parameter
+  return omitBy(snakeKeys(entityFilter), value => isNullish(value));
 };
 
 export const getEntityDescendants = async ({
