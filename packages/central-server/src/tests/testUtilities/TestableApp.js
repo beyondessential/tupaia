@@ -1,4 +1,4 @@
-import supertest from 'supertest';
+import { TestRequest } from '@tupaia/server-boilerplate';
 import autobind from 'react-autobind';
 import sinon from 'sinon';
 
@@ -70,17 +70,17 @@ export class TestableApp {
 
   get(endpoint, options, apiVersion = DEFAULT_API_VERSION) {
     const versionedEndpoint = getVersionedEndpoint(endpoint, apiVersion);
-    return this.addOptionsToRequest(supertest(this.app).get(versionedEndpoint), options);
+    return this.addOptionsToRequest(new TestRequest(this.app, 'GET', versionedEndpoint), options);
   }
 
   post(endpoint, options, apiVersion = DEFAULT_API_VERSION) {
     const versionedEndpoint = getVersionedEndpoint(endpoint, apiVersion);
-    return this.addOptionsToRequest(supertest(this.app).post(versionedEndpoint), options);
+    return this.addOptionsToRequest(new TestRequest(this.app, 'POST', versionedEndpoint), options);
   }
 
   put(endpoint, options, apiVersion = DEFAULT_API_VERSION) {
     const versionedEndpoint = getVersionedEndpoint(endpoint, apiVersion);
-    return this.addOptionsToRequest(supertest(this.app).put(versionedEndpoint), options);
+    return this.addOptionsToRequest(new TestRequest(this.app, 'PUT', versionedEndpoint), options);
   }
 
   multipartPost({ endpoint, filesByMultipartKey, payload, headers, query, apiVersion }) {
@@ -124,12 +124,7 @@ export class TestableApp {
     apiVersion = DEFAULT_API_VERSION,
   }) {
     const versionedEndpoint = getVersionedEndpoint(endpoint, apiVersion);
-    let req = supertest(this.app);
-    if (method === 'put') {
-      req = req.put(versionedEndpoint);
-    } else if (method === 'post') {
-      req = req.post(versionedEndpoint);
-    }
+    let req = new TestRequest(this.app, method.toUpperCase(), versionedEndpoint);
     req = req.field('payload', JSON.stringify(payload));
     for (const [fieldname, file] of Object.entries(filesByMultipartKey)) {
       req = req.attach(fieldname, file);
@@ -139,7 +134,10 @@ export class TestableApp {
 
   delete(endpoint, options, apiVersion = DEFAULT_API_VERSION) {
     const versionedEndpoint = getVersionedEndpoint(endpoint, apiVersion);
-    return this.addOptionsToRequest(supertest(this.app).delete(versionedEndpoint), options);
+    return this.addOptionsToRequest(
+      new TestRequest(this.app, 'DELETE', versionedEndpoint),
+      options,
+    );
   }
 
   addOptionsToRequest(request, { headers, query, body } = {}) {

@@ -6288,7 +6288,6 @@ __metadata:
     sinon-chai: "npm:^3.3.0"
     sinon-test: "npm:^3.0.0"
     string-similarity: "npm:^1.2.2"
-    supertest: "npm:^3.1.0"
     typescript: "npm:~6.0.3"
     winston: "npm:^3.17.0"
     xlsx: "file:../../vendor/xlsx-0.20.3.tgz"
@@ -6848,7 +6847,6 @@ __metadata:
     mockdate: "npm:^3.0.5"
     moment: "npm:^2.24.0"
     rimraf: "npm:^6.1.4"
-    supertest: "npm:^3.1.0"
     typescript: "npm:~6.0.3"
     winston: "npm:^3.17.0"
   languageName: unknown
@@ -6872,7 +6870,6 @@ __metadata:
     "@types/client-sessions": "npm:^0.8.0"
     "@types/cors": "npm:^2.8.8"
     "@types/jest": "npm:^29.5.14"
-    "@types/supertest": "npm:^2.0.11"
     api-error-handler: "npm:^1.0.0"
     body-parser: "npm:^1.20.8"
     client-sessions: "npm:^0.8.0"
@@ -6885,7 +6882,6 @@ __metadata:
     morgan: "npm:^1.12.1"
     public-ip: "npm:4.0.4"
     rimraf: "npm:^6.1.4"
-    supertest: "npm:^3.1.0"
     typescript: "npm:~6.0.3"
     winston: "npm:^3.17.0"
   languageName: unknown
@@ -7438,13 +7434,6 @@ __metadata:
   version: 0.4.1
   resolution: "@types/cookie@npm:0.4.1"
   checksum: 10c0/f96afe12bd51be1ec61410b0641243d93fa3a494702407c787a4c872b5c8bcd39b224471452055e44a9ce42af1a636e87d161994226eaf4c2be9c30f60418409
-  languageName: node
-  linkType: hard
-
-"@types/cookiejar@npm:*":
-  version: 2.1.2
-  resolution: "@types/cookiejar@npm:2.1.2"
-  checksum: 10c0/f663f2476ad0aed8ccab03056bbc18b62ed059642077eaec7ab497f56c78149558bfbc0f34345a85872e019352dc28f3c12872af971dc455da3c598ff3966cda
   languageName: node
   linkType: hard
 
@@ -8172,25 +8161,6 @@ __metadata:
   dependencies:
     "@types/react": "npm:*"
   checksum: 10c0/e4a9906b574c7fdb38054f20d5828b5b296e8e617fa2c680dc9e1a1db267bbfe56cc0b745c6658db880a1376ae1ae9c6790523e8f190ff012598c510f78e588a
-  languageName: node
-  linkType: hard
-
-"@types/superagent@npm:*":
-  version: 4.1.13
-  resolution: "@types/superagent@npm:4.1.13"
-  dependencies:
-    "@types/cookiejar": "npm:*"
-    "@types/node": "npm:*"
-  checksum: 10c0/5ec3083c16d17500e060604a334191512235bcc66de2aa95a4e881224a66af94242070e6282a1b8800fa4138b83922ddac30386c6dfd7f13fb03e85af62ce8b5
-  languageName: node
-  linkType: hard
-
-"@types/supertest@npm:^2.0.11":
-  version: 2.0.11
-  resolution: "@types/supertest@npm:2.0.11"
-  dependencies:
-    "@types/superagent": "npm:*"
-  checksum: 10c0/77f1adc76a22ce266d5f8a601017eb9e0c0670000693dd52a52be86bb6bcda2536673798f3f0dc9fa990799ff96e68fa0ba0e5f712d19dafe375829f87d1a7d9
   languageName: node
   linkType: hard
 
@@ -11155,7 +11125,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"component-emitter@npm:^1.2.0, component-emitter@npm:^1.2.1":
+"component-emitter@npm:^1.2.1":
   version: 1.3.0
   resolution: "component-emitter@npm:1.3.0"
   checksum: 10c0/68774a0a3754fb6c0ba53c2e88886dfbd0c773931066abb1d7fd1b0c893b2a838d8f088ab4dca1f18cc1a4fc2e6932019eba3ded2d931b5ba2241ce40e93a24f
@@ -11373,13 +11343,6 @@ __metadata:
   version: 1.1.1
   resolution: "cookie@npm:1.1.1"
   checksum: 10c0/79c4ddc0fcad9c4f045f826f42edf54bcc921a29586a4558b0898277fa89fb47be95bc384c2253f493af7b29500c830da28341274527328f18eba9f58afa112c
-  languageName: node
-  linkType: hard
-
-"cookiejar@npm:^2.1.0":
-  version: 2.1.4
-  resolution: "cookiejar@npm:2.1.4"
-  checksum: 10c0/2dae55611c6e1678f34d93984cbd4bda58f4fe3e5247cc4993f4a305cd19c913bbaf325086ed952e892108115073a747596453d3dc1c34947f47f731818b8ad1
   languageName: node
   linkType: hard
 
@@ -14017,7 +13980,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"extend@npm:^3.0.0, extend@npm:~3.0.2":
+"extend@npm:~3.0.2":
   version: 3.0.2
   resolution: "extend@npm:3.0.2"
   checksum: 10c0/73bf6e27406e80aa3e85b0d1c4fd987261e628064e170ca781125c0b635a3dabad5e05adbf07595ea0cf1e6c5396cacb214af933da7cbaf24fe75ff14818e8f9
@@ -14498,20 +14461,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"form-data@npm:^2.3.1":
-  version: 2.5.6
-  resolution: "form-data@npm:2.5.6"
-  dependencies:
-    asynckit: "npm:^0.4.0"
-    combined-stream: "npm:^1.0.8"
-    es-set-tostringtag: "npm:^2.1.0"
-    hasown: "npm:^2.0.4"
-    mime-types: "npm:^2.1.35"
-    safe-buffer: "npm:^5.2.1"
-  checksum: 10c0/de6b085a2b0d013299ccc888b677dbdb3d2a54ef8d74982bda9ad7d928f57440abae1bc736a5b85ea01077cfb6c72e9a7752dc786304271c03bd0013ef8f08cb
-  languageName: node
-  linkType: hard
-
 "form-data@npm:~2.3.2":
   version: 2.3.3
   resolution: "form-data@npm:2.3.3"
@@ -14527,13 +14476,6 @@ __metadata:
   version: 2.1.0
   resolution: "format-link-header@npm:2.1.0"
   checksum: 10c0/4a3bd969232a627742eeb53d2d6d841091d4c33f3f9a64ae3eae50804f928c49233d495b92b8fb5ff9b5326901ce2d3c4e9ec1697d25c22fbdff9b0b77155058
-  languageName: node
-  linkType: hard
-
-"formidable@npm:^1.2.0":
-  version: 1.2.1
-  resolution: "formidable@npm:1.2.1"
-  checksum: 10c0/ea0e53492150f16da80401c6aeaca534e37246eabf9a181215e3fb79a126e3631810fc045fe297797156a032ce0fbd5abd17971c3d585f30bf29f62d19bcfe51
   languageName: node
   linkType: hard
 
@@ -19094,7 +19036,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"methods@npm:^1.1.1, methods@npm:^1.1.2, methods@npm:~1.1.2":
+"methods@npm:~1.1.2":
   version: 1.1.2
   resolution: "methods@npm:1.1.2"
   checksum: 10c0/bdf7cc72ff0a33e3eede03708c08983c4d7a173f91348b4b1e4f47d4cdbf734433ad971e7d1e8c77247d9e5cd8adb81ea4c67b0a2db526b758b2233d7814b8b2
@@ -19490,7 +19432,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"mime@npm:1.6.0, mime@npm:^1.4.1":
+"mime@npm:1.6.0":
   version: 1.6.0
   resolution: "mime@npm:1.6.0"
   bin:
@@ -22140,7 +22082,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"qs@npm:^6.12.0, qs@npm:^6.12.3, qs@npm:^6.5.1, qs@npm:^6.5.2, qs@npm:~6.16.0":
+"qs@npm:^6.12.0, qs@npm:^6.12.3, qs@npm:^6.5.2, qs@npm:~6.16.0":
   version: 6.16.0
   resolution: "qs@npm:6.16.0"
   dependencies:
@@ -23267,7 +23209,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"readable-stream@npm:2, readable-stream@npm:^2.3.5, readable-stream@npm:^2.3.8, readable-stream@npm:~2.3.6":
+"readable-stream@npm:2, readable-stream@npm:^2.3.8, readable-stream@npm:~2.3.6":
   version: 2.3.8
   resolution: "readable-stream@npm:2.3.8"
   dependencies:
@@ -25605,40 +25547,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"superagent@npm:^3.8.3":
-  version: 3.8.3
-  resolution: "superagent@npm:3.8.3"
-  dependencies:
-    component-emitter: "npm:^1.2.0"
-    cookiejar: "npm:^2.1.0"
-    debug: "npm:^3.1.0"
-    extend: "npm:^3.0.0"
-    form-data: "npm:^2.3.1"
-    formidable: "npm:^1.2.0"
-    methods: "npm:^1.1.1"
-    mime: "npm:^1.4.1"
-    qs: "npm:^6.5.1"
-    readable-stream: "npm:^2.3.5"
-  checksum: 10c0/e467c39aee7aa57dc2e45b5c7c76d70a7ad4fff8d3d2b57a2da0edfaca0e598562fc9f8f74a1383661744f68b3dfd2cca388a3000b41d6c2d8e0e5d031d152fe
-  languageName: node
-  linkType: hard
-
 "superjson@npm:^1.10.0":
   version: 1.13.3
   resolution: "superjson@npm:1.13.3"
   dependencies:
     copy-anything: "npm:^3.0.2"
   checksum: 10c0/389a0a0c86884dd0558361af5d6d7f37102b71dda9595a665fe8b39d1ba0e57c859e39a9bd79b6f1fde6f4dcceac49a1c205f248d292744b2a340ee52846efdb
-  languageName: node
-  linkType: hard
-
-"supertest@npm:^3.1.0":
-  version: 3.4.2
-  resolution: "supertest@npm:3.4.2"
-  dependencies:
-    methods: "npm:^1.1.2"
-    superagent: "npm:^3.8.3"
-  checksum: 10c0/51e76d09574ccb69c5769b843de6329207d1e8498e81f28ec1b66db0d31e8d22ae5509f783bdbc001443044eee52e8bf4cfd7fd339e9198b1b8180cdbab554a0
   languageName: node
   linkType: hard
 
