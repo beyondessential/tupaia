@@ -13,9 +13,6 @@ import { createApp } from '../../app';
 import { ENTITIES, ENTITY_RELATIONS, PROJECTS } from './fixtures';
 import { TestModelRegistry } from './testModelRegistry';
 
-// Don't generate the proxy middlewares while we're testing
-jest.mock('http-proxy-middleware');
-
 const models = getTestModels() as TestModelRegistry;
 const hierarchyCacher = new EntityHierarchyCacher(models);
 hierarchyCacher.setDebounceTime(50); // short debounce time so tests run more quickly
