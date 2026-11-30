@@ -1,4 +1,4 @@
-import type { TestableServer } from '@tupaia/server-boilerplate';
+// import type { TestableServer } from '@tupaia/server-boilerplate';
 import { PermissionsError } from '@tupaia/utils';
 
 jest.mock('@tupaia/api-client', () => {
@@ -17,8 +17,8 @@ jest.mock('@tupaia/api-client', () => {
 });
 
 describe.skip('Error responses', () => {
-  let app: TestableServer;
-
+  // let app: TestableServer;
+  //
   // beforeAll(async () => {
   //   app = await setupTestApp();
   // });
