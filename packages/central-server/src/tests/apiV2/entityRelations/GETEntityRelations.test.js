@@ -1,12 +1,10 @@
-import chai from 'chai';
+import { describe, it, beforeAll, afterEach, expect } from 'vitest';
 
 import { findOrCreateDummyRecord } from '@tupaia/database';
 
 import { BES_ADMIN_PERMISSION_GROUP } from '../../../permissions';
-import { TestableApp } from '../../testUtilities';
+import { sortArraysDeep, TestableApp } from '../../testUtilities';
 import { stripUpdatedAtSyncTickFromArray, stripUpdatedAtSyncTickFromObject } from '@tupaia/utils';
-
-const { expect } = chai;
 
 describe('GET entity relations', () => {
   const FIJI_POLICY = {
@@ -39,7 +37,7 @@ describe('GET entity relations', () => {
     };
   };
 
-  before(async () => {
+  beforeAll(async () => {
     exploreHierarchy = await findOrCreateDummyRecord(models.entityHierarchy, {
       name: 'explore',
     });
@@ -152,7 +150,9 @@ describe('GET entity relations', () => {
           entity_hierarchy_id: exploreHierarchy.id,
         },
       ];
-      expect(stripUpdatedAtSyncTickFromArray(result)).to.deep.equalInAnyOrder(expected);
+      expect(sortArraysDeep(stripUpdatedAtSyncTickFromArray(result))).to.deep.equal(
+        sortArraysDeep(expected),
+      );
     });
 
     it('Returns an empty list if user has no permissions to the requested relations', async () => {
@@ -189,7 +189,9 @@ describe('GET entity relations', () => {
           entity_hierarchy_id: exploreHierarchy.id,
         },
       ];
-      expect(stripUpdatedAtSyncTickFromArray(result)).to.deep.equalInAnyOrder(expected);
+      expect(sortArraysDeep(stripUpdatedAtSyncTickFromArray(result))).to.deep.equal(
+        sortArraysDeep(expected),
+      );
     });
   });
 });

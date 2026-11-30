@@ -1,4 +1,4 @@
-import chai from 'chai';
+import { describe, it, beforeEach, afterEach, expect } from 'vitest';
 
 import { generateId } from '@tupaia/database';
 import {
@@ -11,8 +11,6 @@ import {
   upsertSurveyResponse,
   upsertSurveyResponseComment,
 } from '../testUtilities';
-
-const { expect } = chai;
 
 const createSurveyResponse = async () => {
   const SURVEY_CODE = 'BASIC_SURVEY';

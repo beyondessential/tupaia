@@ -1,12 +1,10 @@
-import chai from 'chai';
+import { describe, it, beforeAll, afterEach, expect } from 'vitest';
 import { findOrCreateDummyRecord, findOrCreateDummyCountryEntity } from '@tupaia/database';
 import {
   TUPAIA_ADMIN_PANEL_PERMISSION_GROUP,
   BES_ADMIN_PERMISSION_GROUP,
 } from '../../../permissions';
 import { TestableApp } from '../../testUtilities';
-
-const { expect } = chai;
 
 describe('Permissions checker for DeleteUserEntityPermissions', async () => {
   const DEFAULT_POLICY = {
@@ -28,7 +26,7 @@ describe('Permissions checker for DeleteUserEntityPermissions', async () => {
   let vanuatuCatPermission;
   let laosPublicPermission;
 
-  before(async () => {
+  beforeAll(async () => {
     const publicPermissionGroup = await findOrCreateDummyRecord(models.permissionGroup, {
       name: 'Public',
     });

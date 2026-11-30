@@ -1,14 +1,11 @@
+import { describe, it, beforeAll, afterAll, beforeEach, afterEach, expect, vi } from 'vitest';
 import { findOrCreateDummyRecord } from '@tupaia/database';
-import chai from 'chai';
-import sinon from 'sinon';
 import {
   BES_ADMIN_PERMISSION_GROUP,
   TUPAIA_ADMIN_PANEL_PERMISSION_GROUP,
 } from '../../../permissions';
 import { TestableApp } from '../../testUtilities';
 import * as UploadImage from '../../../apiV2/utilities/uploadImage';
-
-const { expect } = chai;
 
 describe('Creating a landing page', async () => {
   let uploadImageStub;
@@ -41,8 +38,10 @@ describe('Creating a landing page', async () => {
   const app = new TestableApp();
   const { models } = app;
 
-  before(() => {
-    uploadImageStub = sinon.stub(UploadImage, 'uploadImage').resolves(EXAMPLE_UPLOADED_IMAGE_URL);
+  beforeAll(() => {
+    uploadImageStub = vi
+      .spyOn(UploadImage, 'uploadImage')
+      .mockResolvedValue(EXAMPLE_UPLOADED_IMAGE_URL);
   });
 
   beforeEach(async () => {
@@ -55,8 +54,8 @@ describe('Creating a landing page', async () => {
     app.revokeAccess();
   });
 
-  after(async () => {
-    uploadImageStub.restore();
+  afterAll(async () => {
+    uploadImageStub.mockRestore();
   });
 
   describe('POST /landingPages', async () => {

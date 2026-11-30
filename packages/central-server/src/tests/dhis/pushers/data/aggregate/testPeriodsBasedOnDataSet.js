@@ -1,6 +1,5 @@
+import { it, expect, vi } from 'vitest';
 import moment from 'moment';
-import sinon from 'sinon';
-import chai from 'chai';
 import { AggregateDataPusher } from '../../../../../dhis/pushers/data/aggregate/AggregateDataPusher';
 import {
   ANSWER_CHANGE,
@@ -12,12 +11,10 @@ import {
   YEARLY_DATA_SET,
 } from './AggregateDataPusher.fixtures';
 
-const { expect } = chai;
-
 export const testPeriodsBasedOnDataSet = (dhisApi, models, dataBroker) => {
   const testPeriodType = async (dataSet, format) => {
     try {
-      dhisApi.getDataSetByCode = sinon.stub().returns(dataSet); // change to return valid data set
+      dhisApi.getDataSetByCode = vi.fn().mockReturnValue(dataSet); // change to return valid data set
       const change = await models.dhisSyncQueue.findById(ANSWER_CHANGE.id);
       const pusher = new AggregateDataPusher(models, change, dhisApi, dataBroker);
 
@@ -30,7 +27,7 @@ export const testPeriodsBasedOnDataSet = (dhisApi, models, dataBroker) => {
       );
       expect(dataBroker.delete).not.to.have.been.called;
     } finally {
-      dhisApi.getDataSetByCode = sinon.stub().returns(null); // switch back to returning null
+      dhisApi.getDataSetByCode = vi.fn().mockReturnValue(null); // switch back to returning null
     }
   };
 

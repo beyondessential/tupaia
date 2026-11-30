@@ -1,6 +1,5 @@
-import chai from 'chai';
+import { describe, it, beforeAll, afterEach, expect, vi } from 'vitest';
 import Chance from 'chance';
-import sinon from 'sinon';
 
 import {
   encryptPassword,
@@ -15,8 +14,6 @@ import { ConsecutiveFailsRateLimiter } from '../../../apiV2/authenticate/Consecu
 import { configureEnv } from '../../../configureEnv';
 import { TestableApp, resetTestData } from '../../testUtilities';
 
-const { expect } = chai;
-
 /**
  * Standard Argon2 hash prefix
  * @see https://github.com/P-H-C/phc-string-format/blob/master/phc-sf-spec.md
@@ -30,8 +27,6 @@ const hashPrefix = '$argon2id$';
 const legacyHashPrefix = '$sha256+argon2id$';
 
 configureEnv();
-const sandbox = sinon.createSandbox();
-
 const chance = new Chance();
 
 const randomSalt = () =>
@@ -61,7 +56,7 @@ function expectRateLimitError(request) {
 }
 
 describe('Authenticate', function () {
-  before(async () => {
+  beforeAll(async () => {
     await resetTestData();
 
     const publicPermissionGroup = await findOrCreateDummyRecord(models.permissionGroup, {
@@ -120,8 +115,7 @@ describe('Authenticate', function () {
   });
 
   afterEach(async () => {
-    // completely restore all fakes created through the sandbox
-    sandbox.restore();
+    vi.restoreAllMocks();
     const db = models.database;
     const [row] = await db.executeSql(`SELECT current_database();`);
     const { current_database } = row;
@@ -250,7 +244,7 @@ describe('Authenticate', function () {
 
   it('limit consecutive fails by username', async () => {
     const times = 4;
-    sandbox.stub(ConsecutiveFailsRateLimiter.prototype, 'getMaxAttempts').returns(times);
+    vi.spyOn(ConsecutiveFailsRateLimiter.prototype, 'getMaxAttempts').mockReturnValue(times);
 
     const makeRequest = () => {
       return app.post('auth?grantType=password', {
@@ -280,7 +274,7 @@ describe('Authenticate', function () {
 
   it('limit fails by ip address ', async () => {
     const times = 3;
-    sandbox.stub(BruteForceRateLimiter.prototype, 'getMaxAttempts').returns(times);
+    vi.spyOn(BruteForceRateLimiter.prototype, 'getMaxAttempts').mockReturnValue(times);
 
     const makeRequest = emailAddress => {
       return app.post('auth?grantType=password', {
@@ -310,9 +304,9 @@ describe('Authenticate', function () {
 
   it('limit refresh token fails ', async () => {
     const times = 3;
-    sandbox.stub(BruteForceRateLimiter.prototype, 'getMaxAttempts').returns(times);
+    vi.spyOn(BruteForceRateLimiter.prototype, 'getMaxAttempts').mockReturnValue(times);
     // Make sure that it doesn't rate limit based on email address
-    sandbox.stub(ConsecutiveFailsRateLimiter.prototype, 'getMaxAttempts').returns(times - 1);
+    vi.spyOn(ConsecutiveFailsRateLimiter.prototype, 'getMaxAttempts').mockReturnValue(times - 1);
 
     const makeRequest = () => {
       return app.post('auth?grantType=refresh_token', {
@@ -340,7 +334,7 @@ describe('Authenticate', function () {
 
   it('limit one time login fails ', async () => {
     const times = 3;
-    sandbox.stub(BruteForceRateLimiter.prototype, 'getMaxAttempts').returns(times);
+    vi.spyOn(BruteForceRateLimiter.prototype, 'getMaxAttempts').mockReturnValue(times);
 
     const makeRequest = () => {
       return app.post('auth?grantType=one_time_login', {

@@ -1,9 +1,7 @@
 /* eslint-disable no-return-assign */
 
-import chai from 'chai';
+import { describe, it, expect } from 'vitest';
 import { CallbackQueue } from '../../utilities/CallbackQueue';
-
-const { expect } = chai;
 
 describe('Callback queue', () => {
   it('Should queue one callback', async () => {

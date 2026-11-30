@@ -21,8 +21,8 @@
     "start-dev": "yarn package:start:backend-start-dev 9999 -i",
     "start-verbose": "LOG_LEVEL=debug yarn start-dev",
     "setup-test": "yarn workspace @tupaia/database setup-test-database",
-    "test": "yarn workspace @tupaia/database check-test-database-exists && NODE_ENV=test mocha",
-    "test:coverage": "cross-env NODE_ENV=test c8 mocha",
+    "test": "yarn package:vitest:withdb",
+    "test:coverage": "yarn test --coverage",
     "create-meditrak-sync-view": "node dist/createMeditrakSyncView.js"
   },
   "dependencies": {
@@ -61,18 +61,10 @@
     "xlsx": "file:../../vendor/xlsx-0.20.3.tgz"
   },
   "devDependencies": {
-    "c8": "^12.0.0",
-    "chai": "^4.1.2",
-    "chai-as-promised": "^7.1.1",
-    "chai-subset": "^1.6.0",
+    "@tupaia/test-utilities": "workspace:*",
     "chance": "^1.1.13",
-    "cross-env": "^7.0.2",
-    "deep-equal-in-any-order": "^1.0.21",
-    "mocha": "^12.0.3",
     "rimraf": "^6.1.4",
-    "sinon": "^9.0.2",
-    "sinon-chai": "^3.3.0",
-    "sinon-test": "^3.0.0",
-    "typescript": "~6.0.3"
+    "typescript": "~6.0.3",
+    "vitest": "^5.1.1"
   }
 }

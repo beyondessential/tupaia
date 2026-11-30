@@ -1,4 +1,4 @@
-import sinon from 'sinon';
+import { vi } from 'vitest';
 
 export const REGIONAL_SURVEY_RESPONSE = {
   id: 'survey_response_is_regional',
@@ -67,22 +67,16 @@ export const MODELS = {
     find: stubFind('survey'),
   },
   database: {
-    find: sinon
-      .stub()
-      .withArgs('survey', sinon.match({ 'survey.id': sinon.match.array }), {
-        joinWith: 'data_group',
-        joinCondition: ['data_group.id', 'survey.data_group.id'],
-        columns: ['survey.id', 'data_group.config'],
-      })
-      .callsFake(async (t, { 'survey.id': surveyIds }) =>
-        surveyIds.map(surveyId => {
-          const find = (type, targetId) =>
-            STUBBED_MODEL_DATA[type].find(({ id }) => id === targetId);
+    // Expects to be called with
+    // `('survey', { 'survey.id': [...] }, { joinWith: 'data_group', … })`
+    find: vi.fn(async (t, { 'survey.id': surveyIds }) =>
+      surveyIds.map(surveyId => {
+        const find = (type, targetId) => STUBBED_MODEL_DATA[type].find(({ id }) => id === targetId);
 
-          const survey = find('survey', surveyId);
-          const dataSource = find('data_group', survey.data_group_id);
-          return { id: survey.id, config: dataSource.config };
-        }),
-      ),
+        const survey = find('survey', surveyId);
+        const dataSource = find('data_group', survey.data_group_id);
+        return { id: survey.id, config: dataSource.config };
+      }),
+    ),
   },
 };

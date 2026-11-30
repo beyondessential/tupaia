@@ -59,6 +59,15 @@ describe('when', () => {
     expect(mock('a')).toBe('new');
   });
 
+  it('adds to the same cases when called again for a mock', () => {
+    const mock = vi.fn();
+    when(mock).calledWith('a').mockReturnValue('first');
+    when(mock).calledWith('b').mockReturnValue('second');
+
+    expect(mock('a')).toBe('first');
+    expect(mock('b')).toBe('second');
+  });
+
   it('records calls on the mock', () => {
     const mock = vi.fn();
     when(mock).calledWith('a').mockReturnValue('matched');

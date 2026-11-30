@@ -1,12 +1,10 @@
+import { describe, it, beforeAll, afterAll, afterEach, expect } from 'vitest';
 import { findOrCreateDummyRecord } from '@tupaia/database';
-import chai from 'chai';
 import {
   BES_ADMIN_PERMISSION_GROUP,
   TUPAIA_ADMIN_PANEL_PERMISSION_GROUP,
 } from '../../../permissions';
 import { TestableApp, resetTestData } from '../../testUtilities';
-
-const { expect } = chai;
 
 const DL_ADMIN_PERMISSION_GROUP = 'DL_Test_Admin';
 
@@ -44,7 +42,7 @@ describe('Create permission group', async () => {
 
   let permissionGroups = {};
 
-  before(async () => {
+  beforeAll(async () => {
     permissionGroups = await createPermissionsGroups(models);
   });
 
@@ -52,7 +50,7 @@ describe('Create permission group', async () => {
     await app.revokeAccess();
   });
 
-  after(async () => {
+  afterAll(async () => {
     await resetTestData();
   });
 

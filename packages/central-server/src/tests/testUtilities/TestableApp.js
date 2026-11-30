@@ -1,6 +1,6 @@
+import { vi } from 'vitest';
 import { TestRequest } from '@tupaia/server-boilerplate';
 import autobind from 'react-autobind';
-import sinon from 'sinon';
 
 import { Authenticator } from '@tupaia/auth';
 import { generateId } from '@tupaia/database';
@@ -45,12 +45,12 @@ export class TestableApp {
   }
 
   async grantAccess(policy) {
-    sinon.stub(Authenticator.prototype, 'getAccessPolicyForUser').resolves(policy);
+    vi.spyOn(Authenticator.prototype, 'getAccessPolicyForUser').mockResolvedValue(policy);
     return this.authenticate();
   }
 
   revokeAccess() {
-    Authenticator.prototype.getAccessPolicyForUser.restore();
+    Authenticator.prototype.getAccessPolicyForUser.mockRestore();
   }
 
   async authenticate() {

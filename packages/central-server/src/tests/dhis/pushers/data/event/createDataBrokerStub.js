@@ -1,4 +1,4 @@
-import sinon from 'sinon';
+import { createStubInstance } from '../../../../testUtilities/createStubInstance';
 
 import { DataBroker } from '@tupaia/data-broker';
 import { SERVER_NAME, DATA_SOURCE_TYPE } from './EventPusher.fixtures';
@@ -15,8 +15,8 @@ const STUBBED_METHODS = {
 };
 
 export const resetDataBrokerStubHistory = dhisApiStub =>
-  Object.keys(STUBBED_METHODS).forEach(methodName => dhisApiStub[methodName].resetHistory());
+  Object.keys(STUBBED_METHODS).forEach(methodName => dhisApiStub[methodName].mockClear());
 
 export const createDataBrokerStub = () => {
-  return sinon.createStubInstance(DataBroker, STUBBED_METHODS);
+  return createStubInstance(DataBroker, STUBBED_METHODS);
 };

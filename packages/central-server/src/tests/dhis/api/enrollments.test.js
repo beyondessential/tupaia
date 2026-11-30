@@ -1,5 +1,6 @@
-import chai from 'chai';
-import sinon from 'sinon';
+import { describe, it, beforeEach, expect, vi } from 'vitest';
+import { when } from '@tupaia/test-utilities';
+import { createStubInstance } from '../../testUtilities/createStubInstance';
 
 import { DhisApi } from '@tupaia/dhis-api';
 import {
@@ -9,8 +10,6 @@ import {
   checkIsTrackedEntityEnrolledToProgram,
 } from '../../../dhis/api/enrollments';
 
-const { expect } = chai;
-
 const ORG_UNIT_ID = 'testOrgUnitId';
 const PROGRAM_ID = 'testProgramId';
 const TRACKED_ENTITY_ID = 'testTrackedEntityId';
@@ -18,10 +17,10 @@ const TRACKED_ENTITY_ID = 'testTrackedEntityId';
 const enrollments = [{ program: PROGRAM_ID }];
 
 const getDhisApi = () => {
-  const getRecordsStub = sinon.stub();
-  getRecordsStub.returns([]);
-  getRecordsStub
-    .withArgs({
+  const getRecordsStub = vi.fn();
+  when(getRecordsStub)
+    .mockReturnValue([])
+    .calledWith({
       type: 'enrollments',
       filter: {
         ou: ORG_UNIT_ID,
@@ -29,9 +28,9 @@ const getDhisApi = () => {
         program: PROGRAM_ID,
       },
     })
-    .returns(enrollments);
+    .mockReturnValue(enrollments);
 
-  return sinon.createStubInstance(DhisApi, {
+  return createStubInstance(DhisApi, {
     getRecords: getRecordsStub,
     post: args => args,
   });
@@ -41,7 +40,7 @@ const assertCorrectInvocationOfEnrollmentCreationApi = (
   api,
   { trackedEntityId, programId, orgUnitId },
 ) => {
-  expect(api.post).to.have.been.calledOnceWithExactly('enrollments', {
+  expect(api.post).to.have.been.calledOnceWith('enrollments', {
     trackedEntityInstance: trackedEntityId,
     program: programId,
     orgUnit: orgUnitId,

@@ -1,5 +1,4 @@
-import chai from 'chai';
-import sinon from 'sinon';
+import { it, expect, vi } from 'vitest';
 import { generateId, populateTestData } from '@tupaia/database';
 import { AggregateDataPusher } from '../../../../../dhis/pushers/data/aggregate/AggregateDataPusher';
 import { setupDummySyncQueue } from '../../../../testUtilities';
@@ -14,8 +13,6 @@ import {
   SURVEY,
   SERVER_NAME,
 } from './AggregateDataPusher.fixtures';
-
-const { expect } = chai;
 
 export const testDeleteSurveyResponse = (dhisApi, models, dataBroker) => {
   it('should mark as successful if the survey response never attempted to sync', async () => {
@@ -61,7 +58,7 @@ export const testDeleteSurveyResponse = (dhisApi, models, dataBroker) => {
   });
   it('should delete the data set complete registration if one exists', async () => {
     try {
-      dhisApi.getDataSetByCode = sinon.stub().returns(DATA_SET); // change to return valid data set
+      dhisApi.getDataSetByCode = vi.fn().mockReturnValue(DATA_SET); // change to return valid data set
       const change = await models.dhisSyncQueue.findById(SURVEY_RESPONSE_CHANGE.id);
       change.type = 'delete';
       await populateTestData(models, { dhisSyncLog: [getSyncLog(change)] });
@@ -75,7 +72,7 @@ export const testDeleteSurveyResponse = (dhisApi, models, dataBroker) => {
         DATA_SET_COMPLETION_DIMENSIONS,
       );
     } finally {
-      dhisApi.getDataSetByCode = sinon.stub().returns(null); // switch back to returning null
+      dhisApi.getDataSetByCode = vi.fn().mockReturnValue(null); // switch back to returning null
     }
   });
   it('should not delete the data set complete registration if no data set matches', async () => {

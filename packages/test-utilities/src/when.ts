@@ -62,9 +62,11 @@ class WhenMock {
   }
 }
 
+const whenMocks = new WeakMap<Mock, WhenMock>();
+
 /**
  * Gives a mock different behaviour depending on its arguments. A replacement for the subset of
- * `jest-when` our tests use.
+ * `jest-when` our tests use. Calling it again for the same mock adds to its existing cases.
  *
  * @example
  * const fetch = vi.fn();
@@ -73,4 +75,11 @@ class WhenMock {
  *   .calledWith('programs', expect.objectContaining({ code: 'P1' }))
  *   .mockResolvedValue([{ id: 'p1' }]);
  */
-export const when = (mock: Mock) => new WhenMock(mock);
+export const when = (mock: Mock) => {
+  let whenMock = whenMocks.get(mock);
+  if (!whenMock) {
+    whenMock = new WhenMock(mock);
+    whenMocks.set(mock, whenMock);
+  }
+  return whenMock;
+};

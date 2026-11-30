@@ -1,6 +1,5 @@
 /* eslint-env node */
 module.exports = {
-  // Don't extend standard eslint-js because we use mocha not jest
   extends: '@beyondessential/js',
   // No Babel in this package. ESLint 7’s default parser can’t parse class fields
   parser: '@typescript-eslint/parser',
@@ -13,10 +12,7 @@ module.exports = {
   },
   overrides: [
     {
-      files: ['src/tests/**/*.js'],
-      env: {
-        mocha: true,
-      },
+      files: ['src/tests/**/*.js', 'vitest.globalSetup.js'],
       rules: {
         'import/no-extraneous-dependencies': [
           'error',
@@ -24,7 +20,7 @@ module.exports = {
             devDependencies: true, // allow importing from devDependencies for tests
           },
         ],
-        'no-unused-expressions': 'off', // not chai friendly
+        'no-unused-expressions': 'off', // Chai-style assertions, e.g. `expect(x).to.be.true`
       },
     },
   ],

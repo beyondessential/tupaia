@@ -1,6 +1,5 @@
+import { describe, it, beforeAll, afterAll, beforeEach, afterEach, expect, vi } from 'vitest';
 import { generateId, findOrCreateDummyRecord } from '@tupaia/database';
-import chai from 'chai';
-import sinon from 'sinon';
 import {
   BES_ADMIN_PERMISSION_GROUP,
   TUPAIA_ADMIN_PANEL_PERMISSION_GROUP,
@@ -8,8 +7,6 @@ import {
 import { TestableApp, resetTestData } from '../../testUtilities';
 import * as UploadImage from '../../../apiV2/utilities/uploadImage';
 import { setupProject } from './utils';
-
-const { expect } = chai;
 
 describe('Editing a landing page', async () => {
   let uploadImageStub;
@@ -36,8 +33,10 @@ describe('Editing a landing page', async () => {
   const app = new TestableApp();
   const { models } = app;
 
-  before(async () => {
-    uploadImageStub = sinon.stub(UploadImage, 'uploadImage').resolves(EXAMPLE_UPLOADED_IMAGE_URL);
+  beforeAll(async () => {
+    uploadImageStub = vi
+      .spyOn(UploadImage, 'uploadImage')
+      .mockResolvedValue(EXAMPLE_UPLOADED_IMAGE_URL);
     await setupProject(models);
   });
   beforeEach(async () => {
@@ -53,8 +52,8 @@ describe('Editing a landing page', async () => {
     app.revokeAccess();
   });
 
-  after(async () => {
-    uploadImageStub.restore();
+  afterAll(async () => {
+    uploadImageStub.mockRestore();
     await resetTestData();
   });
 

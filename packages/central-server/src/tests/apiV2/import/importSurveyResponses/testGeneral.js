@@ -1,14 +1,12 @@
+import { describe, it, beforeAll, afterAll, afterEach, expect } from 'vitest';
 import {
   buildAndInsertSurveys,
   findOrCreateDummyCountryEntity,
   findOrCreateRecords,
 } from '@tupaia/database';
-import chai from 'chai';
 import { expectError, TestableApp } from '../../../testUtilities';
 import { importFile } from './helpers';
 import { BASIC_SURVEY_A, BASIC_SURVEY_B } from './importSurveyResponses.fixtures';
-
-const { expect } = chai;
 
 const expectNumResponses = async (models, surveyId, expectedNumResponses) => {
   const surveyResponses = await models.surveyResponse.find({ survey_id: surveyId });
@@ -22,7 +20,7 @@ export const testGeneral = async () => {
   let basicSurveyA;
   let basicSurveyB;
 
-  before(async () => {
+  beforeAll(async () => {
     await app.grantFullAccess();
 
     await findOrCreateDummyCountryEntity(models, { code: 'DL', name: 'Demo Land' });
@@ -46,7 +44,7 @@ export const testGeneral = async () => {
     await models.surveyResponse.delete({ survey_id: [basicSurveyA.id, basicSurveyB.id] });
   });
 
-  after(async () => {
+  afterAll(async () => {
     await app.revokeAccess();
   });
 
