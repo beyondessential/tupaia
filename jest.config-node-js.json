@@ -6,7 +6,7 @@
   "setupFilesAfterEnv": ["../../jest.setup.js"],
   "transformIgnorePatterns": ["/node_modules/"],
   "moduleNameMapper": {
-    "^http-proxy-middleware$": "<rootDir>/../../jestMocks/httpProxyMiddleware.js"
+    "^http-proxy-middleware$": "<rootDir>/../../jestMocks/httpProxyMiddleware.mock.js"
   },
   "transform": {
     "^.+\\.jsx?$": ["ts-jest", { "tsconfig": "<rootDir>/tsconfig.json" }]
