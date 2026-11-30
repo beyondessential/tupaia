@@ -1,3 +1,4 @@
+import { afterAll } from 'vitest';
 import { getTestDatabase, clearTestData } from '@tupaia/database';
 
 afterAll(async () => {

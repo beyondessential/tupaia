@@ -1,7 +1,10 @@
-import { when } from 'jest-when';
+import { expect, vi } from 'vitest';
+import { createMockInstance } from '@tupaia/test-utilities';
+import { Aggregator } from '@tupaia/aggregator';
+import { DhisApi } from '@tupaia/dhis-api';
+import { when } from '@tupaia/test-utilities';
 import { pickBy } from 'es-toolkit/compat';
 
-import { createJestMockInstance } from '@tupaia/utils';
 import { DATA_ELEMENTS, ORG_UNITS } from './tableOfDataValues.fixtures';
 
 const query = { organisationUnitCode: 'TO' };
@@ -13,7 +16,7 @@ const period = {
 };
 
 const createAggregatorStub = dataValues => {
-  const fetchAnalytics = jest.fn();
+  const fetchAnalytics = vi.fn();
   when(fetchAnalytics)
     .calledWith(
       expect.anything(),
@@ -28,7 +31,7 @@ const createAggregatorStub = dataValues => {
       period,
     }));
 
-  const fetchDataElements = jest.fn();
+  const fetchDataElements = vi.fn();
   when(fetchDataElements)
     .calledWith(
       expect.anything(),
@@ -40,7 +43,7 @@ const createAggregatorStub = dataValues => {
     )
     .mockImplementation(codes => pickBy(DATA_ELEMENTS, ({ code }) => codes.includes(code)));
 
-  return createJestMockInstance('@tupaia/aggregator', 'Aggregator', {
+  return createMockInstance(Aggregator, {
     aggregationTypes: {
       SUM_MOST_RECENT_PER_FACILITY: 'SUM_MOST_RECENT_PER_FACILITY',
     },
@@ -49,7 +52,7 @@ const createAggregatorStub = dataValues => {
   });
 };
 
-const dhisApi = createJestMockInstance('@tupaia/dhis-api', 'DhisApi');
+const dhisApi = createMockInstance(DhisApi);
 
 const models = {
   entity: {
@@ -72,8 +75,8 @@ export const createAssertErrorIsThrown = (table, availableDataValues) => {
 
   return async (tableConfig, expectedError) => {
     const dataBuilderConfig = { ...tableConfig, dataServices };
-    return expect(
-      table({ models, dataBuilderConfig, query }, aggregator, dhisApi),
-    ).toBeRejectedWith(expectedError);
+    return expect(table({ models, dataBuilderConfig, query }, aggregator, dhisApi)).rejects.toThrow(
+      expectedError,
+    );
   };
 };

@@ -1,6 +1,9 @@
-import { when } from 'jest-when';
+import { describe, it, expect, vi } from 'vitest';
+import { createMockInstance } from '@tupaia/test-utilities';
+import { Aggregator } from '@tupaia/aggregator';
+import { DhisApi } from '@tupaia/dhis-api';
+import { when } from '@tupaia/test-utilities';
 
-import { createJestMockInstance } from '@tupaia/utils';
 import { SumBuilder } from '../../../../../apiV1/dataBuilders/generic/sum/sum';
 
 const AGGREGATE_ANALYTICS = [
@@ -21,7 +24,7 @@ const aggregationType = 'FINAL_EACH_MONTH';
 const aggregationConfig = {};
 const filter = {};
 
-const fetchAnalytics = jest.fn();
+const fetchAnalytics = vi.fn();
 when(fetchAnalytics)
   .calledWith(expect.anything(), expect.objectContaining({ dataServices }), query, {
     aggregations: undefined,
@@ -42,8 +45,8 @@ when(fetchAnalytics)
     return { results };
   });
 
-const aggregator = createJestMockInstance('@tupaia/aggregator', 'Aggregator', { fetchAnalytics });
-const dhisApi = createJestMockInstance('@tupaia/dhis-api', 'DhisApi');
+const aggregator = createMockInstance(Aggregator, { fetchAnalytics });
+const dhisApi = createMockInstance(DhisApi);
 
 describe('SumBuilder', () => {
   const getBuilder = ({ config }) =>

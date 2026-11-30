@@ -1,17 +1,21 @@
-import { when } from 'jest-when';
+import { describe, it, expect, vi } from 'vitest';
+import { createMockInstance } from '@tupaia/test-utilities';
+import { ModelRegistry } from '@tupaia/database';
+import { Aggregator } from '@tupaia/aggregator';
+import { DhisApi } from '@tupaia/dhis-api';
+import { when } from '@tupaia/test-utilities';
 
-import { createJestMockInstance } from '@tupaia/utils';
 import { composePercentagePerOrgUnit } from '../../../apiV1/measureBuilders/composePercentagePerOrgUnit';
 import * as FetchComposedData from '../../../apiV1/measureBuilders/helpers';
 
-const models = createJestMockInstance('@tupaia/database', 'ModelRegistry');
-const aggregator = createJestMockInstance('@tupaia/aggregator', 'Aggregator');
-const dhisApi = createJestMockInstance('@tupaia/dhis-api', 'DhisApi');
+const models = createMockInstance(ModelRegistry);
+const aggregator = createMockInstance(Aggregator);
+const dhisApi = createMockInstance(DhisApi);
 const config = { dataBuilderConfig: {} };
 const query = { dataElementCode: 'value' };
 
 const stubFetchComposedData = expectedResults => {
-  const fetchComposedData = jest.spyOn(FetchComposedData, 'fetchComposedData');
+  const fetchComposedData = vi.spyOn(FetchComposedData, 'fetchComposedData');
   when(fetchComposedData)
     .calledWith(models, aggregator, dhisApi, query, config, undefined)
     .mockResolvedValue(expectedResults);

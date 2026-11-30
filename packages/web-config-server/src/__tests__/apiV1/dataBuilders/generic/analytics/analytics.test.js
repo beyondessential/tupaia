@@ -1,4 +1,6 @@
-import { createJestMockInstance } from '@tupaia/utils';
+import { describe, it, expect, vi } from 'vitest';
+import { createMockInstance } from '@tupaia/test-utilities';
+import { Aggregator } from '@tupaia/aggregator';
 import { analytics } from '../../../../../apiV1/dataBuilders/generic/analytics/analytics';
 
 describe('analytics', () => {
@@ -7,14 +9,14 @@ describe('analytics', () => {
     { dataElement: 'TEST02', orgUnit: 'PG', period: '20200101', value: 2 },
   ];
 
-  const aggregator = createJestMockInstance('@tupaia/aggregator', 'Aggregator', {
-    fetchAnalytics: jest.fn().mockResolvedValue({ results: ANALYTICS }),
+  const aggregator = createMockInstance(Aggregator, {
+    fetchAnalytics: vi.fn().mockResolvedValue({ results: ANALYTICS }),
   });
 
   it('fetches analytics using the `dataElementCodes` specified in the config', async () => {
     const dataElementCodes = ['TEST01', 'TEST02'];
     await analytics({ dataBuilderConfig: { dataElementCodes } }, aggregator);
-    expect(aggregator.fetchAnalytics).toHaveBeenCalledOnceWith(
+    expect(aggregator.fetchAnalytics).toHaveBeenCalledExactlyOnceWith(
       dataElementCodes,
       expect.anything(),
       undefined,
@@ -25,7 +27,7 @@ describe('analytics', () => {
   it('uses an `aggregationType` if specified in the config', async () => {
     const aggregationType = 'SUM';
     await analytics({ dataBuilderConfig: { dataElementCodes: [], aggregationType } }, aggregator);
-    expect(aggregator.fetchAnalytics).toHaveBeenCalledOnceWith(
+    expect(aggregator.fetchAnalytics).toHaveBeenCalledExactlyOnceWith(
       expect.anything(),
       expect.anything(),
       undefined,

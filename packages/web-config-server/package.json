@@ -18,7 +18,7 @@
     "start-dev": "yarn package:start:backend-start-dev 9997",
     "start-verbose": "LOG_LEVEL=debug yarn start-dev",
     "setup-test": "yarn workspace @tupaia/database setup-test-database",
-    "test": "yarn package:test:withdb",
+    "test": "yarn package:vitest:withdb",
     "test:coverage": "yarn test --coverage"
   },
   "dependencies": {
@@ -47,9 +47,9 @@
     "xlsx": "file:../../vendor/xlsx-0.20.3.tgz"
   },
   "devDependencies": {
-    "jest": "^29.7.0",
-    "jest-when": "^3.6.0",
+    "@tupaia/test-utilities": "workspace:*",
     "rimraf": "^6.1.4",
-    "typescript": "~6.0.3"
+    "typescript": "~6.0.3",
+    "vitest": "^5.1.1"
   }
 }

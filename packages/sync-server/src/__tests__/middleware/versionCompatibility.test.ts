@@ -1,7 +1,12 @@
+import { describe, it, expect, beforeEach, vi, type MockedFunction } from 'vitest';
 import type { NextFunction, Request, Response } from 'express';
 import { versionCompatibility } from '../../middleware/versionCompatibility';
 
-const mockReadFileSync = jest.fn(() => JSON.stringify({ version: '0.0.0' }));
+const { mockReadFileSync } = vi.hoisted(() => ({
+  mockReadFileSync: vi.fn(() => JSON.stringify({ version: '0.0.0' })),
+}));
+
+vi.mock('node:fs', () => ({ readFileSync: mockReadFileSync }));
 
 const mockRequest = (headers: Record<string, string> = {}) =>
   ({
@@ -10,18 +15,16 @@ const mockRequest = (headers: Record<string, string> = {}) =>
 
 const mockResponse = () =>
   ({
-    json: jest.fn().mockReturnThis(),
-    status: jest.fn().mockReturnThis(),
+    json: vi.fn().mockReturnThis(),
+    status: vi.fn().mockReturnThis(),
   }) as Partial<Response> as Response;
 
-const mockNextFunction = jest.fn() as jest.MockedFunction<NextFunction>;
+const mockNextFunction = vi.fn() as MockedFunction<NextFunction>;
 
 describe('versionCompatibility', () => {
-  jest.mock('node:fs', () => ({ readFileSync: mockReadFileSync }));
-
   beforeEach(() => {
-    jest.resetModules();
-    jest.resetAllMocks();
+    vi.resetModules();
+    vi.resetAllMocks();
   });
 
   describe('malformed request header', () => {
@@ -62,9 +65,9 @@ describe('versionCompatibility', () => {
       ['client major version is newer', '1.0.0', '0.0.0'],
       ['client minor version is newer', '0.1.0', '0.0.0'],
       ['client patch version is newer', '0.0.1', '0.0.0'],
-    ])('should respond with 400 if %s', (_description, clientVersion, serverVersion) => {
+    ])('should respond with 400 if %s', async (_description, clientVersion, serverVersion) => {
       mockReadFileSync.mockReturnValue(JSON.stringify({ version: serverVersion }));
-      const { versionCompatibility } = require('../../middleware/versionCompatibility');
+      const { versionCompatibility } = await import('../../middleware/versionCompatibility.js');
 
       const req = mockRequest({ 'X-Client-Version': clientVersion });
       const res = mockResponse();
@@ -79,10 +82,10 @@ describe('versionCompatibility', () => {
     });
   });
 
-  it('should not error if the versions match', () => {
+  it('should not error if the versions match', async () => {
     const version = '10.10.10';
     mockReadFileSync.mockReturnValue(JSON.stringify({ version }));
-    const { versionCompatibility } = require('../../middleware/versionCompatibility');
+    const { versionCompatibility } = await import('../../middleware/versionCompatibility.js');
 
     const req = mockRequest({ 'X-Client-Version': version });
     const res = mockResponse();

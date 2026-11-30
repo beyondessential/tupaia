@@ -1,5 +1,5 @@
 // eslint-disable-next-line import/no-extraneous-dependencies
-import MockDate from 'mockdate';
+import { describe, it, expect, beforeAll, afterAll, vi } from 'vitest';
 import { constructAccessToken } from '@tupaia/auth';
 import {
   findOrCreateDummyRecord,
@@ -39,7 +39,7 @@ describe('socialFeed', () => {
   let authHeader: string;
 
   beforeAll(async () => {
-    MockDate.set(CURRENT_DATE_STUB);
+    vi.setSystemTime(CURRENT_DATE_STUB);
     const models = getTestModels() as TestModelRegistry;
 
     const insertedCountries = await Promise.all(
@@ -85,7 +85,7 @@ describe('socialFeed', () => {
   });
 
   afterAll(async () => {
-    MockDate.reset();
+    vi.useRealTimers();
     revokeAccess();
     await clearTestData(getTestDatabase());
   });

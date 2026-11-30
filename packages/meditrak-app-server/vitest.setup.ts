@@ -1,3 +1,4 @@
+import { beforeAll, afterAll } from 'vitest';
 import { getTestDatabase, clearTestData } from '@tupaia/database';
 import { configureEnv } from './src/configureEnv';
 

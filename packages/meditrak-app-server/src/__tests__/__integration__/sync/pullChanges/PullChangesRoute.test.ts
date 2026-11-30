@@ -1,5 +1,6 @@
 /* eslint jest/expect-expect: ["warn", { "assertFunctionNames": ["expect", "expectMatchingChangeRecords"] }] */
 
+import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import { constructAccessToken } from '@tupaia/auth';
 import {
   clearTestData,

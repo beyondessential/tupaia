@@ -1,3 +1,4 @@
+import { describe, it, expect } from 'vitest';
 import { exportSurveyResponsesQuerySchema } from '../../../routes/export/exportSurveyResponsesQuerySchema';
 
 describe('exportSurveyResponsesQuerySchema', () => {

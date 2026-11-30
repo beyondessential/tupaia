@@ -1,3 +1,4 @@
+import { describe, it, expect } from 'vitest';
 import express, { type Request, type Response } from 'express';
 import { readFileSync } from 'node:fs';
 import { TestRequest } from '../../testUtilities';

@@ -1,6 +1,9 @@
-import { when } from 'jest-when';
+import { describe, it, expect, vi } from 'vitest';
+import { createMockInstance } from '@tupaia/test-utilities';
+import { Aggregator } from '@tupaia/aggregator';
+import { DhisApi } from '@tupaia/dhis-api';
+import { when } from '@tupaia/test-utilities';
 
-import { createJestMockInstance } from '@tupaia/utils';
 import { simpleTableOfEvents } from '../../../../../apiV1/dataBuilders/generic/table/simpleTableOfEvents';
 
 const dataServices = [{ isDataRegional: true }];
@@ -38,7 +41,7 @@ const ANALYTICS = {
   },
 };
 
-const fetchAnalytics = jest.fn();
+const fetchAnalytics = vi.fn();
 when(fetchAnalytics)
   .calledWith(
     ['WHOSPAR'],
@@ -58,11 +61,11 @@ when(fetchAnalytics)
   )
   .mockResolvedValue(ANALYTICS);
 
-const aggregator = createJestMockInstance('@tupaia/aggregator', 'Aggregator', {
+const aggregator = createMockInstance(Aggregator, {
   fetchAnalytics,
   aggregationTypes: { FINAL_EACH_YEAR: 'FINAL_EACH_YEAR' },
 });
-const dhisApi = createJestMockInstance('@tupaia/dhis-api', 'DhisApi');
+const dhisApi = createMockInstance(DhisApi);
 
 describe('simpleTableOfEvents', () => {
   it('should return expected data', async () => {

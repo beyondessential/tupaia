@@ -1,17 +1,18 @@
 // import type { TestableServer } from '@tupaia/server-boilerplate';
+import { describe, it, vi } from 'vitest';
 import { PermissionsError } from '@tupaia/utils';
 
-jest.mock('@tupaia/api-client', () => {
-  const { MockTupaiaApiClient } = jest.requireActual('@tupaia/api-client');
+vi.mock('@tupaia/api-client', async importOriginal => {
+  const { MockTupaiaApiClient } = await importOriginal<typeof import('@tupaia/api-client')>();
   return {
-    TupaiaApiClient: jest.fn().mockImplementation(() => {
+    TupaiaApiClient: vi.fn().mockImplementation(function () {
       return new MockTupaiaApiClient({
         entity: {
-          getEntity: jest.fn(() => {
+          getEntity: vi.fn(() => {
             throw new PermissionsError('Permission denied');
           }),
         },
-      });
+      } as unknown as ConstructorParameters<typeof MockTupaiaApiClient>[0]);
     }),
   };
 });

@@ -1,4 +1,7 @@
-import { createJestMockInstance } from '@tupaia/utils';
+import { describe, it, expect, vi } from 'vitest';
+import { createMockInstance } from '@tupaia/test-utilities';
+import { Aggregator } from '@tupaia/aggregator';
+import { DhisApi } from '@tupaia/dhis-api';
 import { CountEventsPerPeriodByDataValueBuilder } from '../../../../../apiV1/dataBuilders/generic/count/countEventsPerPeriodByDataValue';
 
 const EVENTS = [
@@ -29,9 +32,9 @@ const models = {};
 const entity = {};
 const query = { organisationUnitCode: 'PG' };
 
-const fetchEvents = jest.fn().mockResolvedValue(EVENTS);
-const aggregator = createJestMockInstance('@tupaia/aggregator', 'Aggregator', { fetchEvents });
-const dhisApi = createJestMockInstance('@tupaia/dhis-api', 'DhisApi');
+const fetchEvents = vi.fn().mockResolvedValue(EVENTS);
+const aggregator = createMockInstance(Aggregator, { fetchEvents });
+const dhisApi = createMockInstance(DhisApi);
 
 describe('CountEventsPerPeriodByDataValueBuilder', () => {
   it('should return number of events by type for an existing dataElement', async () => {

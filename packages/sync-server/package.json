@@ -23,7 +23,7 @@
     "start-dev": "LOG_LEVEL=debug yarn run package:start:backend-start-dev 9998 -ts",
     "start-verbose": "LOG_LEVEL=debug yarn run start-dev",
     "setup-test": "yarn workspace @tupaia/database run setup-test-database",
-    "test": "yarn run package:test --runInBand"
+    "test": "yarn package:vitest"
   },
   "dependencies": {
     "@tupaia/access-policy": "workspace:*",
@@ -47,6 +47,7 @@
     "es-toolkit": "^1.46.0",
     "knex": "^3.1.0",
     "rimraf": "^6.1.4",
-    "typescript": "~6.0.3"
+    "typescript": "~6.0.3",
+    "vitest": "^5.1.1"
   }
 }

@@ -1,7 +1,8 @@
+import { describe, it, expect, vi } from 'vitest';
 import type { NextFunction } from 'express';
 import { TasksRoute } from '../routes';
 
-const mockFunc = jest.fn(() => []);
+const mockFunc = vi.fn(() => []);
 
 const makeMockRequest = (overwrites: any) => {
   return {
@@ -14,8 +15,8 @@ const makeMockRequest = (overwrites: any) => {
       task: {
         customColumnSelectors: {},
         DatabaseRecordClass: { joins: null },
-        countTasksForAccessPolicy: jest.fn().mockResolvedValue(null),
-        formatTasksWithComments: jest.fn().mockResolvedValue([]),
+        countTasksForAccessPolicy: vi.fn().mockResolvedValue(null),
+        formatTasksWithComments: vi.fn().mockResolvedValue([]),
       },
     },
     ctx: {
@@ -31,11 +32,11 @@ const makeMockRequest = (overwrites: any) => {
 };
 
 const mockResponse: any = {
-  json: jest.fn(),
-  status: jest.fn(),
+  json: vi.fn(),
+  status: vi.fn(),
 };
 
-const mockNext: NextFunction = jest.fn();
+const mockNext: NextFunction = vi.fn();
 
 class TestableTaskRoute extends TasksRoute {
   public constructor(params: any) {

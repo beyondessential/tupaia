@@ -1,4 +1,4 @@
-import MockDate from 'mockdate';
+import { describe, it, expect, beforeAll, afterAll, vi } from 'vitest';
 import { EARLIEST_DATA_DATE_STRING } from '@tupaia/utils';
 import { buildTestTransform } from '../../testUtils';
 import { TransformTable } from '../../../../reportBuilder/transform';
@@ -11,11 +11,11 @@ describe('fetchData', () => {
   const defaultEndDate = CURRENT_DATE_STUB;
 
   beforeAll(() => {
-    MockDate.set(CURRENT_DATE_STUB);
+    vi.setSystemTime(CURRENT_DATE_STUB);
   });
 
   afterAll(() => {
-    MockDate.reset();
+    vi.useRealTimers();
   });
 
   it('can fetch from the analytics data-table', async () => {
@@ -171,20 +171,18 @@ describe('fetchData', () => {
         },
       ];
 
-      const resultTable = existingTable
-        .flatMap(row => {
-          const matchingAnalytics = fetchedAnalytics.filter(
-            analytic =>
-              analytic.dataElement === row.question_code &&
-              analytic.organisationUnit === row.entity,
-          );
+      const resultTable = existingTable.flatMap(row => {
+        const matchingAnalytics = fetchedAnalytics.filter(
+          analytic =>
+            analytic.dataElement === row.question_code && analytic.organisationUnit === row.entity,
+        );
 
-          if (!matchingAnalytics) {
-            return row;
-          }
+        if (!matchingAnalytics) {
+          return row;
+        }
 
-          return matchingAnalytics.map(analytic => ({ ...row, ...analytic }));
-        });
+        return matchingAnalytics.map(analytic => ({ ...row, ...analytic }));
+      });
 
       const received = await transform(TransformTable.fromRows(existingTable));
       expect(received).toStrictEqual(TransformTable.fromRows(resultTable));

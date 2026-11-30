@@ -1,3 +1,4 @@
+import { describe, it, expect, vi } from 'vitest';
 import { MockCentralApi, MockReportApi, MockTupaiaApiClient } from '@tupaia/api-client';
 import { healthCheck } from '../healthCheck';
 
@@ -18,7 +19,7 @@ const UNHEALTHY_REPORT = {
 };
 
 // Mock out progress bar
-jest.mock('cli-progress', () => ({
+vi.mock('cli-progress', () => ({
   SingleBar: class {
     public start() {}
     public stop() {}

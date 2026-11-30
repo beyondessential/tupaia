@@ -1,3 +1,4 @@
+import { describe, it, expect, beforeAll, afterAll, vi } from 'vitest';
 import momentTimezone from 'moment-timezone';
 import { constructAccessToken } from '@tupaia/auth';
 import {
@@ -68,11 +69,11 @@ const S3ClientMock = {
   },
 };
 
-jest.mock('@tupaia/server-utils', () => {
-  const original = jest.requireActual('@tupaia/server-utils');
+vi.mock('@tupaia/server-utils', async importOriginal => {
+  const original = await importOriginal<typeof import('@tupaia/server-utils')>();
   return {
     ...original,
-    S3Client: jest.fn().mockImplementation(() => {
+    S3Client: vi.fn().mockImplementation(function () {
       return S3ClientMock;
     }),
   };
@@ -209,7 +210,7 @@ describe('changes (POST)', () => {
         const response = await submitSurveyResponse(surveyResponseObject);
 
         expect(response.statusCode).toBe(200);
-        const [forwardedSurveyResponse] = upsertSurveyResponsesMock.mock.lastCall[0];
+        const [forwardedSurveyResponse] = upsertSurveyResponsesMock.mock.lastCall![0];
         expect(forwardedSurveyResponse).toHaveProperty('id', surveyResponseObject.id);
         expect(forwardedSurveyResponse).toHaveProperty('entity_code', 'TEST_ENTITY');
         expect(forwardedSurveyResponse).not.toHaveProperty('entity_id');

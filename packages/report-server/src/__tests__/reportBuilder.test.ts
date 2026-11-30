@@ -1,3 +1,4 @@
+import { describe, it, expect } from 'vitest';
 import { Aggregator } from '@tupaia/aggregator';
 import { AccessPolicy } from '@tupaia/access-policy';
 import { MockTupaiaApiClient, MockEntityApi } from '@tupaia/api-client';
