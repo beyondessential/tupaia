@@ -6101,6 +6101,7 @@ __metadata:
     eslint: "npm:^7.32.0"
     npm-run-all: "npm:^4.1.5"
     rimraf: "npm:^6.1.4"
+    typescript: "npm:~5.3.3"
   languageName: unknown
   linkType: soft
 
@@ -6127,6 +6128,7 @@ __metadata:
     langchain: "npm:^1.6.6"
     multer: "npm:^2.5.0"
     rimraf: "npm:^6.1.4"
+    typescript: "npm:~5.3.3"
     winston: "npm:^3.17.0"
     xlsx: "file:../../vendor/xlsx-0.20.3.tgz"
   languageName: unknown
@@ -6197,6 +6199,7 @@ __metadata:
     jest-extended: "npm:^0.11.5"
     mockdate: "npm:^3.0.5"
     rimraf: "npm:^6.1.4"
+    typescript: "npm:~5.3.3"
   languageName: unknown
   linkType: soft
 
@@ -6214,6 +6217,7 @@ __metadata:
     jest: "npm:^29.7.0"
     qs: "npm:^6.12.0"
     rimraf: "npm:^6.1.4"
+    typescript: "npm:~5.3.3"
   languageName: unknown
   linkType: soft
 
@@ -6233,6 +6237,7 @@ __metadata:
     rimraf: "npm:^6.1.4"
     semver-compare: "npm:^1.0.0"
     sha256: "npm:^0.2.0"
+    typescript: "npm:~5.3.3"
   languageName: unknown
   linkType: soft
 
@@ -6284,6 +6289,7 @@ __metadata:
     sinon-test: "npm:^3.0.0"
     string-similarity: "npm:^1.2.2"
     supertest: "npm:^3.1.0"
+    typescript: "npm:~5.3.3"
     winston: "npm:^3.17.0"
     xlsx: "file:../../vendor/xlsx-0.20.3.tgz"
   languageName: unknown
@@ -6296,7 +6302,7 @@ __metadata:
     "@types/node": "npm:^26.1.2"
     rimraf: "npm:^6.1.4"
     ts-node: "npm:^10.9.1"
-    typescript: "npm:5.2.2"
+    typescript: "npm:~5.3.3"
   languageName: unknown
   linkType: soft
 
@@ -6316,7 +6322,7 @@ __metadata:
     moment: "npm:^2.24.0"
     rimraf: "npm:^6.1.4"
     ts-node: "npm:^10.9.2"
-    typescript: "npm:^5.2.2"
+    typescript: "npm:~5.3.3"
   languageName: unknown
   linkType: soft
 
@@ -6342,6 +6348,7 @@ __metadata:
     mockdate: "npm:^3.0.5"
     moment: "npm:^2.24.0"
     rimraf: "npm:^6.1.4"
+    typescript: "npm:~5.3.3"
   languageName: unknown
   linkType: soft
 
@@ -6365,6 +6372,7 @@ __metadata:
     knex: "npm:^3.1.0"
     mockdate: "npm:^3.0.5"
     rimraf: "npm:^6.1.4"
+    typescript: "npm:~5.3.3"
     winston: "npm:^3.17.0"
   languageName: unknown
   linkType: soft
@@ -6404,6 +6412,7 @@ __metadata:
     pluralize: "npm:^8.0.0"
     react-autobind: "npm:1.0.6"
     rimraf: "npm:^6.1.4"
+    typescript: "npm:~5.3.3"
     winston: "npm:^3.17.0"
   languageName: unknown
   linkType: soft
@@ -6429,6 +6438,7 @@ __metadata:
     jest: "npm:^29.7.0"
     knex: "npm:^3.1.0"
     rimraf: "npm:^6.1.4"
+    typescript: "npm:~5.3.3"
     winston: "npm:^3.17.0"
   languageName: unknown
   linkType: soft
@@ -6498,6 +6508,7 @@ __metadata:
     rrule: "npm:^2.8.1"
     storybook: "npm:^10.6.7"
     styled-components: "npm:^5.1.0"
+    typescript: "npm:~5.3.3"
     vite: "npm:^8.3.8"
     vite-plugin-commonjs: "npm:^0.10.4"
     vite-plugin-node-polyfills: "npm:^0.28.0"
@@ -6528,6 +6539,7 @@ __metadata:
     jest-when: "npm:^3.6.0"
     rimraf: "npm:^6.1.4"
     simple-oauth2: "npm:^1.6.0"
+    typescript: "npm:~5.3.3"
     urlencode: "npm:^1.1.0"
     winston: "npm:^3.17.0"
   languageName: unknown
@@ -6553,6 +6565,7 @@ __metadata:
     jest-extended: "npm:^0.11.5"
     knex: "npm:^3.1.0"
     rimraf: "npm:^6.1.4"
+    typescript: "npm:~5.3.3"
     winston: "npm:^3.17.0"
   languageName: unknown
   linkType: soft
@@ -6572,6 +6585,7 @@ __metadata:
     mockdate: "npm:^3.0.5"
     npm-run-all: "npm:^4.1.5"
     rimraf: "npm:^6.1.4"
+    typescript: "npm:~5.3.3"
   languageName: unknown
   linkType: soft
 
@@ -6589,6 +6603,7 @@ __metadata:
     jest: "npm:^29.7.0"
     jest-extended: "npm:^0.11.5"
     rimraf: "npm:^6.1.4"
+    typescript: "npm:~5.3.3"
   languageName: unknown
   linkType: soft
 
@@ -6607,6 +6622,7 @@ __metadata:
     express: "npm:^4.22.3"
     jest: "npm:^29.7.0"
     rimraf: "npm:^6.1.4"
+    typescript: "npm:~5.3.3"
     winston: "npm:^3.17.0"
   languageName: unknown
   linkType: soft
@@ -6672,6 +6688,7 @@ __metadata:
     moment-timezone: "npm:^0.5.45"
     rimraf: "npm:^6.1.4"
     semver-compare: "npm:^1.0.0"
+    typescript: "npm:~5.3.3"
     winston: "npm:^3.17.0"
   languageName: unknown
   linkType: soft
@@ -6742,7 +6759,7 @@ __metadata:
     set-manipulator: "npm:^0.3.1"
     sha256: "npm:^0.2.0"
     sussol-utilities: "npm:^0.5.1"
-    typescript: "npm:4.8.4"
+    typescript: "npm:~5.3.3"
     url: "npm:^0.11.3"
   languageName: unknown
   linkType: soft
@@ -6763,6 +6780,7 @@ __metadata:
     express: "npm:^4.22.3"
     jest: "npm:^29.7.0"
     rimraf: "npm:^6.1.4"
+    typescript: "npm:~5.3.3"
     winston: "npm:^3.17.0"
   languageName: unknown
   linkType: soft
@@ -6835,6 +6853,7 @@ __metadata:
     moment: "npm:^2.24.0"
     rimraf: "npm:^6.1.4"
     supertest: "npm:^3.1.0"
+    typescript: "npm:~5.3.3"
     winston: "npm:^3.17.0"
   languageName: unknown
   linkType: soft
@@ -6871,6 +6890,7 @@ __metadata:
     public-ip: "npm:4.0.4"
     rimraf: "npm:^6.1.4"
     supertest: "npm:^3.1.0"
+    typescript: "npm:~5.3.3"
     winston: "npm:^3.17.0"
   languageName: unknown
   linkType: soft
@@ -6905,6 +6925,7 @@ __metadata:
     rimraf: "npm:^6.1.4"
     sha256: "npm:^0.2.0"
     sharp: "npm:~0.35.5"
+    typescript: "npm:~5.3.3"
   languageName: unknown
   linkType: soft
 
@@ -6930,6 +6951,7 @@ __metadata:
     knex: "npm:^3.1.0"
     rimraf: "npm:^6.1.4"
     semver: "npm:^7.7.4"
+    typescript: "npm:~5.3.3"
     winston: "npm:^3.17.0"
   languageName: unknown
   linkType: soft
@@ -6945,6 +6967,7 @@ __metadata:
     es-toolkit: "npm:^1.43.0"
     knex: "npm:^3.1.0"
     rimraf: "npm:^6.1.4"
+    typescript: "npm:~5.3.3"
   languageName: unknown
   linkType: soft
 
@@ -6959,7 +6982,7 @@ __metadata:
     knex: "npm:^3.1.0"
     rimraf: "npm:^6.1.4"
     ts-node: "npm:^10.9.1"
-    typescript: "npm:5.2.2"
+    typescript: "npm:~5.3.3"
   languageName: unknown
   linkType: soft
 
@@ -6979,6 +7002,7 @@ __metadata:
     moment: "npm:^2.24.0"
     moment-timezone: "npm:^0.5.45"
     rimraf: "npm:^6.1.4"
+    typescript: "npm:~5.3.3"
     yup: "npm:^0.32.9"
   languageName: unknown
   linkType: soft
@@ -7002,6 +7026,7 @@ __metadata:
     jest: "npm:^29.7.0"
     knex: "npm:^3.1.0"
     rimraf: "npm:^6.1.4"
+    typescript: "npm:~5.3.3"
     winston: "npm:^3.17.0"
     zod: "npm:^4.6.7"
   languageName: unknown
@@ -7050,6 +7075,7 @@ __metadata:
     slick-carousel: "npm:^1.8.1"
     storybook: "npm:^10.6.7"
     styled-components: "npm:^5.1.0"
+    typescript: "npm:~5.3.3"
     vite: "npm:^8.3.8"
   languageName: unknown
   linkType: soft
@@ -7066,7 +7092,7 @@ __metadata:
     knex: "npm:^3.1.0"
     rimraf: "npm:^6.1.4"
     ts-node: "npm:^10.9.2"
-    typescript: "npm:^5.2.2"
+    typescript: "npm:~5.3.3"
     typescript-json-schema: "npm:^0.55.0"
   languageName: unknown
   linkType: soft
@@ -7088,6 +7114,7 @@ __metadata:
     react-is: "npm:^16.13.1"
     recharts: "npm:^2.15.4"
     styled-components: "npm:^5.0.1"
+    typescript: "npm:~5.3.3"
   languageName: unknown
   linkType: soft
 
@@ -7137,6 +7164,7 @@ __metadata:
     react-router-dom-v6: "npm:react-router-dom@6.3.0"
     react-table: "npm:^7.7.0"
     styled-components: "npm:^5.0.1"
+    typescript: "npm:~5.3.3"
     xlsx: "file:../../vendor/xlsx-0.20.3.tgz"
   languageName: unknown
   linkType: soft
@@ -7163,6 +7191,7 @@ __metadata:
     react-is: "npm:^16.13.1"
     react-leaflet: "npm:^3.2.5"
     styled-components: "npm:^5.0.1"
+    typescript: "npm:~5.3.3"
   languageName: unknown
   linkType: soft
 
@@ -7193,6 +7222,7 @@ __metadata:
     rrule: "npm:^2.8.1"
     sanitize-filename: "npm:^1.6.4"
     sinon: "npm:^9.0.2"
+    typescript: "npm:~5.3.3"
     validator: "npm:^13.11.0"
     winston: "npm:^3.17.0"
     xlsx: "file:../../vendor/xlsx-0.20.3.tgz"
@@ -7218,7 +7248,7 @@ __metadata:
     jest: "npm:^29.7.0"
     rimraf: "npm:^6.1.4"
     ts-node: "npm:^10.9.2"
-    typescript: "npm:^5.2.2"
+    typescript: "npm:~5.3.3"
   languageName: unknown
   linkType: soft
 
@@ -7230,6 +7260,7 @@ __metadata:
     "@types/jest": "npm:^29.5.14"
     jest: "npm:^29.7.0"
     rimraf: "npm:^6.1.4"
+    typescript: "npm:~5.3.3"
   languageName: unknown
   linkType: soft
 
@@ -7261,6 +7292,7 @@ __metadata:
     moment-timezone: "npm:^0.5.45"
     morgan: "npm:^1.12.1"
     rimraf: "npm:^6.1.4"
+    typescript: "npm:~5.3.3"
     winston: "npm:^3.17.0"
     xlsx: "file:../../vendor/xlsx-0.20.3.tgz"
   languageName: unknown
@@ -26271,7 +26303,7 @@ __metadata:
     storybook: "npm:^10.6.7"
     ts-jest: "npm:^29.1.2"
     ts-node: "npm:^10.9.2"
-    typescript: "npm:^5.2.2"
+    typescript: "npm:~5.3.3"
     vite: "npm:^8.3.8"
     vite-plugin-compression: "npm:^0.5.1"
     vite-plugin-ejs: "npm:^2.0.0"
@@ -26504,7 +26536,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"typescript@npm:4.8.4, typescript@npm:~4.8.2":
+"typescript@npm:~4.8.2":
   version: 4.8.4
   resolution: "typescript@npm:4.8.4"
   bin:
@@ -26514,27 +26546,17 @@ __metadata:
   languageName: node
   linkType: hard
 
-"typescript@npm:5.2.2":
-  version: 5.2.2
-  resolution: "typescript@npm:5.2.2"
+"typescript@npm:~5.3.3":
+  version: 5.3.3
+  resolution: "typescript@npm:5.3.3"
   bin:
     tsc: bin/tsc
     tsserver: bin/tsserver
-  checksum: 10c0/91ae3e6193d0ddb8656d4c418a033f0f75dec5e077ebbc2bd6d76439b93f35683936ee1bdc0e9cf94ec76863aa49f27159b5788219b50e1cd0cd6d110aa34b07
+  checksum: 10c0/e33cef99d82573624fc0f854a2980322714986bc35b9cb4d1ce736ed182aeab78e2cb32b385efa493b2a976ef52c53e20d6c6918312353a91850e2b76f1ea44f
   languageName: node
   linkType: hard
 
-"typescript@npm:^5.2.2":
-  version: 5.3.2
-  resolution: "typescript@npm:5.3.2"
-  bin:
-    tsc: bin/tsc
-    tsserver: bin/tsserver
-  checksum: 10c0/d7dbe1fbe19039e36a65468ea64b5d338c976550394ba576b7af9c68ed40c0bc5d12ecce390e4b94b287a09a71bd3229f19c2d5680611f35b7c53a3898791159
-  languageName: node
-  linkType: hard
-
-"typescript@patch:typescript@npm%3A4.8.4#optional!builtin<compat/typescript>, typescript@patch:typescript@npm%3A~4.8.2#optional!builtin<compat/typescript>":
+"typescript@patch:typescript@npm%3A~4.8.2#optional!builtin<compat/typescript>":
   version: 4.8.4
   resolution: "typescript@patch:typescript@npm%3A4.8.4#optional!builtin<compat/typescript>::version=4.8.4&hash=1a91c8"
   bin:
@@ -26544,23 +26566,13 @@ __metadata:
   languageName: node
   linkType: hard
 
-"typescript@patch:typescript@npm%3A5.2.2#optional!builtin<compat/typescript>":
-  version: 5.2.2
-  resolution: "typescript@patch:typescript@npm%3A5.2.2#optional!builtin<compat/typescript>::version=5.2.2&hash=f3b441"
+"typescript@patch:typescript@npm%3A~5.3.3#optional!builtin<compat/typescript>":
+  version: 5.3.3
+  resolution: "typescript@patch:typescript@npm%3A5.3.3#optional!builtin<compat/typescript>::version=5.3.3&hash=e012d7"
   bin:
     tsc: bin/tsc
     tsserver: bin/tsserver
-  checksum: 10c0/062c1cee1990e6b9419ce8a55162b8dc917eb87f807e4de0327dbc1c2fa4e5f61bc0dd4e034d38ff541d1ed0479b53bcee8e4de3a4075c51a1724eb6216cb6f5
-  languageName: node
-  linkType: hard
-
-"typescript@patch:typescript@npm%3A^5.2.2#optional!builtin<compat/typescript>":
-  version: 5.3.2
-  resolution: "typescript@patch:typescript@npm%3A5.3.2#optional!builtin<compat/typescript>::version=5.3.2&hash=e012d7"
-  bin:
-    tsc: bin/tsc
-    tsserver: bin/tsserver
-  checksum: 10c0/73c8bad74e732d93211c9d77f28b03307e2f5fc6a0afc73f4b783261ab567686a16d6ae958bdaef383a00be1b0b8c8b6741dd6ca3d13af4963fa7e47456d49c7
+  checksum: 10c0/1d0a5f4ce496c42caa9a30e659c467c5686eae15d54b027ee7866744952547f1be1262f2d40de911618c242b510029d51d43ff605dba8fb740ec85ca2d3f9500
   languageName: node
   linkType: hard
 
