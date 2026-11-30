@@ -1,8 +1,13 @@
 {
+  "$schema": "https://www.schemastore.org/tsconfig",
   "compilerOptions": {
     "esModuleInterop": true,
     "resolveJsonModule": true,
     "skipLibCheck": true,
-    "types": ["*"]
+    "types": ["*"],
+
+    /* Linting */
+    "noUnusedLocals": true,
+    "noUnusedParameters": true
   }
 }

@@ -1,16 +1,18 @@
 {
+  "$schema": "https://www.schemastore.org/tsconfig",
   "extends": "./tsconfig.base.json",
   "compilerOptions": {
+    "lib": ["es2025", "ESNext.Collection", "ESNext.Temporal"],
+    "module": "nodenext",
+    "target": "es2025",
+    "types": ["node"],
+
     "allowJs": true,
     "declaration": true,
     "declarationMap": true,
     "isolatedModules": true,
-    "lib": ["es2023"],
-    "sourceMap": true,
-    "module": "nodenext",
     "rootDir": "${configDir}/src",
-    "strict": false,
-    "target": "esnext",
-    "types": ["node"]
+    "sourceMap": true,
+    "strict": false
   }
 }
