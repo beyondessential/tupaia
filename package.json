@@ -43,6 +43,8 @@
     "package:lint": "cd \"$INIT_CWD\" && eslint .",
     "package:test": "cd \"$INIT_CWD\" && jest",
     "package:test:withdb": "cd \"$INIT_CWD\" && yarn workspace @tupaia/database check-test-database-exists && jest --runInBand",
+    "package:vitest": "cd \"$INIT_CWD\" && vitest run",
+    "package:vitest:withdb": "cd \"$INIT_CWD\" && yarn workspace @tupaia/database check-test-database-exists && vitest run",
     "package:start:backend-start-dev": "cd \"$INIT_CWD\" && LOG_LEVEL=debug ../../scripts/bash/backendStartDev.sh",
     "package:start:vite": "cd \"$INIT_CWD\" && vite --config ../../vite.config.js",
     "package:start-stack": "scripts/bash/pm2startInline.sh",
@@ -86,6 +88,7 @@
     "@storybook/react-vite": "^10.6.0",
     "@types/node": "^26.1.2",
     "@vitejs/plugin-react": "^6.1.1",
+    "@vitest/coverage-v8": "^5.1.1",
     "babel-jest": "^29.7.0",
     "babel-preset-react-app": "^10.0.0",
     "dotenv": "16.4.5",
@@ -106,7 +109,8 @@
     "typescript": "~6.0.3",
     "vite": "^8.3.8",
     "vite-plugin-compression": "^0.5.1",
-    "vite-plugin-ejs": "^2.0.0"
+    "vite-plugin-ejs": "^2.0.0",
+    "vitest": "^5.1.1"
   },
   "engines": {
     "node": "26.13.1"

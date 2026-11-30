@@ -1,0 +1,40 @@
+import { type Mocked, vi } from 'vitest';
+
+type Constructor<T> = abstract new (...args: never[]) => T;
+
+/**
+ * Creates an instance of `Class` without calling its constructor, with every method (including
+ * inherited ones) replaced by a `vi.fn()` that returns `undefined`. Properties that the constructor
+ * would set are absent.
+ *
+ * @param overrides Members to set on the instance after mocking, e.g. method implementations.
+ *
+ * @example
+ * const dhisApi = createMockInstance(DhisApi, { getServerName: () => 'test' });
+ */
+export const createMockInstance = <T extends object>(
+  Class: Constructor<T>,
+  overrides: Partial<Record<keyof T, unknown>> = {},
+): Mocked<T> => {
+  const instance = Object.create(Class.prototype);
+
+  const mockedKeys = new Set<string>();
+  for (
+    let prototype = Class.prototype;
+    prototype && prototype !== Object.prototype;
+    prototype = Object.getPrototypeOf(prototype)
+  ) {
+    for (const key of Object.getOwnPropertyNames(prototype)) {
+      if (key === 'constructor' || mockedKeys.has(key)) continue;
+
+      // Skip accessors: reading `value` doesn’t invoke them
+      const { value } = Object.getOwnPropertyDescriptor(prototype, key) ?? {};
+      if (typeof value !== 'function') continue;
+
+      instance[key] = vi.fn();
+      mockedKeys.add(key);
+    }
+  }
+
+  return Object.assign(instance, overrides);
+};
