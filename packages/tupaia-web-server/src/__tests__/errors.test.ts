@@ -16,7 +16,10 @@ jest.mock('@tupaia/api-client', () => {
   };
 });
 
-describe.skip('Error responses', () => {
+describe('Error responses', () => {
+  // Placeholder until below is revived. (Jest fails suites with 0 tests.)
+  it.todo('Returns the original error from the backing server');
+
   // let app: TestableServer;
   //
   // beforeAll(async () => {
