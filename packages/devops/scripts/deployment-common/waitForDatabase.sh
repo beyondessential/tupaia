@@ -75,8 +75,9 @@ record_is_published() {
 	return 1
 }
 
-# Sets `failure` (and `failure_detail`, if there is any) to the first check that doesn’t pass
-database_is_ready() {
+# The checks below set `failure` (and `failure_detail`, if there is any) when they don’t pass
+
+accepting_connections() {
 	failure_detail=
 
 	if ! record_is_published; then
@@ -95,20 +96,20 @@ database_is_ready() {
 		failure='Database not yet accepting connections'
 		return 1
 	fi
+}
 
-	# Production’s master password is the one in the snapshot, so there’s no reset to wait for
-	if [[ $deployment_name != production ]]; then
-		local reason
-		status=0
-		reason=$("$tupaia_dir"/packages/devops/scripts/deployment-aws/rdsMasterPasswordIsSet.sh "$deployment_name") ||
-			status=$?
-		if ((status == 1)); then
-			failure='Master password not yet reset'
-			failure_detail=$reason
-			return 1
-		elif ((status != 0)); then
-			exit 1 # Couldn’t find out (e.g. access denied), so waiting won’t help
-		fi
+master_password_is_reset() {
+	failure_detail=
+
+	local reason status=0
+	reason=$("$tupaia_dir"/packages/devops/scripts/deployment-aws/rdsMasterPasswordIsSet.sh "$deployment_name") ||
+		status=$?
+	if ((status == 1)); then
+		failure='Master password not yet reset'
+		failure_detail=$reason
+		return 1
+	elif ((status != 0)); then
+		exit 1 # Couldn’t find out (e.g. access denied), so waiting won’t help
 	fi
 }
 
@@ -122,23 +123,35 @@ min() {
 	echo $(($1 < $2 ? $1 : $2))
 }
 
+# Polls the given check until it passes. Every call counts towards the same timeout, measured from
+# `start_time`.
+wait_until() {
+	local check=$1
+	local -i elapsed
+	until "$check"; do
+		elapsed=$((SECONDS - start_time))
+		if ((elapsed >= DB_WAIT_TIMEOUT_SECONDS)); then
+			echo -en "${BOLD}${RED}Database not ready after $(format_duration "$elapsed").${RESET} " >&2
+			echo "Last check: $failure" >&2
+			if [[ -n $failure_detail ]]; then
+				echo "$failure_detail" >&2
+			fi
+			exit 1
+		fi
+
+		echo "Waiting… ($(format_duration "$elapsed")): $failure${failure_detail:+ (${failure_detail%%$'\n'*})}"
+		sleep "$(min "$DB_WAIT_INTERVAL_SECONDS" $((DB_WAIT_TIMEOUT_SECONDS - elapsed)))"
+	done
+}
+
 echo -e "${BLUE}==>️${RESET} ${BOLD}Waiting for database at $DB_URL${RESET}"
 
 declare -i start_time=$SECONDS
-until database_is_ready; do
-	declare -i elapsed=$((SECONDS - start_time))
-	if ((elapsed >= DB_WAIT_TIMEOUT_SECONDS)); then
-		echo -en "${BOLD}${RED}Database not ready after $(format_duration "$elapsed").${RESET} " >&2
-		echo "Last check: $failure" >&2
-		if [[ -n $failure_detail ]]; then
-			echo "$failure_detail" >&2
-		fi
-		exit 1
-	fi
-
-	echo "Waiting… ($(format_duration "$elapsed")): $failure${failure_detail:+ (${failure_detail%%$'\n'*})}"
-	sleep "$(min "$DB_WAIT_INTERVAL_SECONDS" $((DB_WAIT_TIMEOUT_SECONDS - elapsed)))"
-done
+wait_until accepting_connections
+# production’s master password is the one in the snapshot, so there’s no reset to wait for
+if [[ $deployment_name != production ]]; then
+	wait_until master_password_is_reset
+fi
 
 duration=$(format_duration $((SECONDS - start_time)))
 echo "Database ready (waited $duration)"
