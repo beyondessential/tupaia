@@ -1,3 +1,4 @@
+import { describe, it, expect } from 'vitest';
 import { getTestDatabase } from '@tupaia/database';
 
 import { TupaiaDataApi } from '../TupaiaDataApi';
@@ -75,7 +76,7 @@ describe('fetchEvents()', () => {
     ];
 
     for (const [options, expectedRegexp] of testData) {
-      await expect(api.fetchEvents(options)).toBeRejectedWith(expectedRegexp);
+      await expect(api.fetchEvents(options)).rejects.toThrow(expectedRegexp);
     }
   });
 

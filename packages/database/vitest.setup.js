@@ -1,3 +1,4 @@
+import { afterAll } from 'vitest';
 import { configureEnv } from './src/server/configureEnv';
 import { clearTestData, getTestDatabase } from './src/server/testUtilities';
 

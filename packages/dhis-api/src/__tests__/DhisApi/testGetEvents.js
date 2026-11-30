@@ -1,10 +1,11 @@
-import { when } from 'jest-when';
+import { it, expect, vi } from 'vitest';
+import { when } from '@tupaia/test-utilities';
 
 import { createDhisApi } from './helpers';
 import { DATA_ELEMENTS, PROGRAM } from './testGetEventAnalytics.fixtures';
 
 const createFetchStub = () => {
-  const fetchStub = jest.fn();
+  const fetchStub = vi.fn();
   when(fetchStub)
     .calledWith(
       'programs',
@@ -81,7 +82,7 @@ export const testGetEvents = () => {
       organisationUnitId: 'to_dhisId',
       eventId: 'dhis_event_id1',
     });
-    return expect(dhisApi.fetcher.fetch).toHaveBeenCalledOnceWith(
+    return expect(dhisApi.fetcher.fetch).toHaveBeenCalledExactlyOnceWith(
       'events/dhis_event_id1',
       {
         program: PROGRAM.id,

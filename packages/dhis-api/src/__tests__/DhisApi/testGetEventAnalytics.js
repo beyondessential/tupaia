@@ -1,4 +1,5 @@
-import { when } from 'jest-when';
+import { describe, it, expect, beforeAll, vi } from 'vitest';
+import { when } from '@tupaia/test-utilities';
 
 import * as BuildAnalyticsQuery from '../../buildAnalyticsQuery';
 import { createDhisApi } from './helpers';
@@ -11,7 +12,7 @@ import {
 } from './testGetEventAnalytics.fixtures';
 
 const createFetchStub = () => {
-  const fetchStub = jest.fn();
+  const fetchStub = vi.fn();
   when(fetchStub)
     .calledWith(
       'programs',
@@ -61,12 +62,12 @@ const dhisApi = createDhisApi({
 
 export const testGetEventAnalytics = () => {
   beforeAll(() => {
-    jest.spyOn(BuildAnalyticsQuery, 'buildEventAnalyticsQueries').mockResolvedValue([QUERY.fetch]);
+    vi.spyOn(BuildAnalyticsQuery, 'buildEventAnalyticsQueries').mockResolvedValue([QUERY.fetch]);
   });
 
   it('translates codes to ids in the provided query', async () => {
     await dhisApi.getEventAnalytics(QUERY.originalInput);
-    return expect(BuildAnalyticsQuery.buildEventAnalyticsQueries).toHaveBeenCalledOnceWith(
+    return expect(BuildAnalyticsQuery.buildEventAnalyticsQueries).toHaveBeenCalledExactlyOnceWith(
       QUERY.idsReplacedWithCodes,
     );
   });
@@ -85,7 +86,7 @@ export const testGetEventAnalytics = () => {
       },
     });
     // fetcher being called once means fetch(dataElements), fetch(orgUnits) has not been called
-    return expect(dhisApi.fetcher.fetch).toHaveBeenCalledOnceWith(
+    return expect(dhisApi.fetcher.fetch).toHaveBeenCalledExactlyOnceWith(
       'analytics/events/query/program_dhisId',
       QUERY.fetch,
       undefined,

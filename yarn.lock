@@ -6102,6 +6102,7 @@ __metadata:
     npm-run-all: "npm:^4.1.5"
     rimraf: "npm:^6.1.4"
     typescript: "npm:~6.0.3"
+    vitest: "npm:^5.1.1"
   languageName: unknown
   linkType: soft
 
@@ -6193,13 +6194,10 @@ __metadata:
     "@babel/eslint-parser": "npm:^7.27.5"
     "@tupaia/tsutils": "workspace:*"
     "@tupaia/utils": "workspace:*"
-    "@types/jest": "npm:^29.5.14"
     es-toolkit: "npm:^1.46.0"
-    jest: "npm:^29.7.0"
-    jest-extended: "npm:^0.11.5"
-    mockdate: "npm:^3.0.5"
     rimraf: "npm:^6.1.4"
     typescript: "npm:~6.0.3"
+    vitest: "npm:^5.1.1"
   languageName: unknown
   linkType: soft
 
@@ -6211,13 +6209,12 @@ __metadata:
     "@tupaia/tsutils": "workspace:*"
     "@tupaia/types": "workspace:*"
     "@tupaia/utils": "workspace:*"
-    "@types/jest": "npm:^29.5.14"
     es-toolkit: "npm:^1.46.0"
     express: "npm:^4.22.3"
-    jest: "npm:^29.7.0"
     qs: "npm:^6.12.0"
     rimraf: "npm:^6.1.4"
     typescript: "npm:~6.0.3"
+    vitest: "npm:^5.1.1"
   languageName: unknown
   linkType: soft
 
@@ -6238,6 +6235,7 @@ __metadata:
     semver-compare: "npm:^1.0.0"
     sha256: "npm:^0.2.0"
     typescript: "npm:~6.0.3"
+    vitest: "npm:^5.1.1"
   languageName: unknown
   linkType: soft
 
@@ -6313,15 +6311,14 @@ __metadata:
     "@tupaia/server-utils": "workspace:*"
     "@tupaia/tsutils": "workspace:*"
     "@tupaia/utils": "workspace:*"
-    "@types/jest": "npm:^29.5.14"
     "@types/node": "npm:^26.1.2"
     db-migrate: "npm:^0.11.5"
     es-toolkit: "npm:^1.46.0"
-    jest: "npm:^29.7.0"
     moment: "npm:^2.24.0"
     rimraf: "npm:^6.1.4"
     ts-node: "npm:^10.9.2"
     typescript: "npm:~6.0.3"
+    vitest: "npm:^5.1.1"
   languageName: unknown
   linkType: soft
 
@@ -6334,20 +6331,18 @@ __metadata:
     "@tupaia/database": "workspace:*"
     "@tupaia/dhis-api": "workspace:*"
     "@tupaia/indicators": "workspace:*"
+    "@tupaia/test-utilities": "workspace:*"
     "@tupaia/tsutils": "workspace:*"
     "@tupaia/types": "workspace:*"
     "@tupaia/utils": "workspace:*"
     "@tupaia/weather-api": "workspace:*"
-    "@types/jest": "npm:^29.5.14"
     case: "npm:^1.6.3"
     date-fns: "npm:^2.30.0"
     es-toolkit: "npm:^1.46.0"
-    jest: "npm:^29.7.0"
-    jest-extended: "npm:^0.11.5"
-    mockdate: "npm:^3.0.5"
     moment: "npm:^2.24.0"
     rimraf: "npm:^6.1.4"
     typescript: "npm:~6.0.3"
+    vitest: "npm:^5.1.1"
   languageName: unknown
   linkType: soft
 
@@ -6410,6 +6405,7 @@ __metadata:
     react-autobind: "npm:1.0.6"
     rimraf: "npm:^6.1.4"
     typescript: "npm:~6.0.3"
+    vitest: "npm:^5.1.1"
     winston: "npm:^3.17.0"
   languageName: unknown
   linkType: soft
@@ -6529,15 +6525,15 @@ __metadata:
   dependencies:
     "@babel/eslint-parser": "npm:^7.27.5"
     "@tupaia/aggregator": "workspace:*"
+    "@tupaia/test-utilities": "workspace:*"
     "@tupaia/tsutils": "workspace:*"
     "@tupaia/utils": "workspace:*"
     es-toolkit: "npm:^1.46.0"
-    jest: "npm:^29.7.0"
-    jest-when: "npm:^3.6.0"
     rimraf: "npm:^6.1.4"
     simple-oauth2: "npm:^1.6.0"
     typescript: "npm:~6.0.3"
     urlencode: "npm:^1.1.0"
+    vitest: "npm:^5.1.1"
     winston: "npm:^3.17.0"
   languageName: unknown
   linkType: soft
@@ -6572,15 +6568,13 @@ __metadata:
     "@babel/core": "npm:^7.26.10"
     "@babel/eslint-parser": "npm:^7.27.5"
     "@tupaia/utils": "workspace:*"
-    "@types/jest": "npm:^29.5.14"
     date-fns: "npm:^2.30.0"
-    jest: "npm:^29.7.0"
     lodash.startcase: "npm:^4.4.0"
     mathjs: "npm:^11.11.0"
-    mockdate: "npm:^3.0.5"
     npm-run-all: "npm:^4.1.5"
     rimraf: "npm:^6.1.4"
     typescript: "npm:~6.0.3"
+    vitest: "npm:^5.1.1"
   languageName: unknown
   linkType: soft
 
@@ -6591,14 +6585,13 @@ __metadata:
     "@tupaia/aggregator": "workspace:*"
     "@tupaia/database": "workspace:*"
     "@tupaia/expression-parser": "workspace:*"
+    "@tupaia/test-utilities": "workspace:*"
     "@tupaia/tsutils": "workspace:*"
     "@tupaia/utils": "workspace:*"
-    "@types/jest": "npm:^29.5.14"
     es-toolkit: "npm:^1.46.0"
-    jest: "npm:^29.7.0"
-    jest-extended: "npm:^0.11.5"
     rimraf: "npm:^6.1.4"
     typescript: "npm:~6.0.3"
+    vitest: "npm:^5.1.1"
   languageName: unknown
   linkType: soft
 
@@ -6898,7 +6891,6 @@ __metadata:
     "@tupaia/utils": "workspace:*"
     "@types/express": "npm:^4.17.25"
     "@types/fs-extra": "npm:^11.0.4"
-    "@types/jest": "npm:^29.5.14"
     "@types/multer": "npm:^2.3.0"
     "@types/node-schedule": "npm:^2.1.7"
     "@types/sha256": "npm:^0.2.2"
@@ -6908,7 +6900,6 @@ __metadata:
     express: "npm:^4.22.3"
     fs-extra: "npm:^11.3.0"
     handlebars: "npm:^4.7.10"
-    jest: "npm:^29.7.0"
     knex: "npm:^3.1.0"
     multer: "npm:^2.5.0"
     node-schedule: "npm:^2.1.1"
@@ -6918,6 +6909,7 @@ __metadata:
     sha256: "npm:^0.2.0"
     sharp: "npm:~0.35.5"
     typescript: "npm:~6.0.3"
+    vitest: "npm:^5.1.1"
   languageName: unknown
   linkType: soft
 
@@ -6960,13 +6952,15 @@ __metadata:
     knex: "npm:^3.1.0"
     rimraf: "npm:^6.1.4"
     typescript: "npm:~6.0.3"
+    vitest: "npm:^5.1.1"
   languageName: unknown
   linkType: soft
 
-"@tupaia/test-utilities@workspace:packages/test-utilities":
+"@tupaia/test-utilities@workspace:*, @tupaia/test-utilities@workspace:packages/test-utilities":
   version: 0.0.0-use.local
   resolution: "@tupaia/test-utilities@workspace:packages/test-utilities"
   dependencies:
+    "@vitest/expect": "npm:^5.1.1"
     typescript: "npm:~6.0.3"
     vitest: "npm:^5.1.1"
   peerDependencies:
@@ -7211,9 +7205,7 @@ __metadata:
     date-fns-tz: "npm:^2.0.1"
     es-toolkit: "npm:^1.46.0"
     fast-memoize: "npm:^2.5.2"
-    jest: "npm:^29.7.0"
     jsonwebtoken: "npm:^9.0.3"
-    mockdate: "npm:^3.0.5"
     moment: "npm:^2.24.0"
     moment-timezone: "npm:^0.5.45"
     npm-run-all: "npm:^4.1.5"
@@ -7223,9 +7215,9 @@ __metadata:
     rimraf: "npm:^6.1.4"
     rrule: "npm:^2.8.1"
     sanitize-filename: "npm:^1.6.4"
-    sinon: "npm:^9.0.2"
     typescript: "npm:~6.0.3"
     validator: "npm:^13.11.0"
+    vitest: "npm:^5.1.1"
     winston: "npm:^3.17.0"
     xlsx: "file:../../vendor/xlsx-0.20.3.tgz"
     yargs: "npm:15.4.1"
@@ -7259,10 +7251,9 @@ __metadata:
   resolution: "@tupaia/weather-api@workspace:packages/weather-api"
   dependencies:
     "@tupaia/utils": "workspace:*"
-    "@types/jest": "npm:^29.5.14"
-    jest: "npm:^29.7.0"
     rimraf: "npm:^6.1.4"
     typescript: "npm:~6.0.3"
+    vitest: "npm:^5.1.1"
   languageName: unknown
   linkType: soft
 
@@ -8474,6 +8465,20 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@vitest/expect@npm:^5.1.1":
+  version: 5.1.1
+  resolution: "@vitest/expect@npm:5.1.1"
+  dependencies:
+    "@standard-schema/spec": "npm:^1.1.0"
+    "@types/chai": "npm:^5.2.2"
+    "@vitest/spy": "npm:5.1.1"
+    "@vitest/utils": "npm:5.1.1"
+    chai: "npm:^6.3.0"
+    tinyrainbow: "npm:^3.2.0"
+  checksum: 10c0/b61df554ceb100fc538d3429f090a78d2725fee9d335183180a0374044002c5b7e36fd76fb67b9759bb1d12673cde80e37306c76bb57c44f3c6cc96c1ed4dd5d
+  languageName: node
+  linkType: hard
+
 "@vitest/istanbul-lib-coverage@npm:2.1.1, @vitest/istanbul-lib-coverage@npm:^2.1.0":
   version: 2.1.1
   resolution: "@vitest/istanbul-lib-coverage@npm:2.1.1"
@@ -8519,6 +8524,15 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@vitest/pretty-format@npm:5.1.1":
+  version: 5.1.1
+  resolution: "@vitest/pretty-format@npm:5.1.1"
+  dependencies:
+    tinyrainbow: "npm:^3.2.0"
+  checksum: 10c0/e94aca85700dbfe0bcb223c19ad5a2ad31009aa7ec7ff2980012e8eff8f124e62892908ca3a04c54de2a040bb9de5758c6b1c7ea1b9771539a548253d5034a06
+  languageName: node
+  linkType: hard
+
 "@vitest/spy@npm:3.2.4":
   version: 3.2.4
   resolution: "@vitest/spy@npm:3.2.4"
@@ -8543,6 +8557,17 @@ __metadata:
     loupe: "npm:^3.1.4"
     tinyrainbow: "npm:^2.0.0"
   checksum: 10c0/024a9b8c8bcc12cf40183c246c244b52ecff861c6deb3477cbf487ac8781ad44c68a9c5fd69f8c1361878e55b97c10d99d511f2597f1f7244b5e5101d028ba64
+  languageName: node
+  linkType: hard
+
+"@vitest/utils@npm:5.1.1":
+  version: 5.1.1
+  resolution: "@vitest/utils@npm:5.1.1"
+  dependencies:
+    "@vitest/pretty-format": "npm:5.1.1"
+    convert-source-map: "npm:^2.0.0"
+    tinyrainbow: "npm:^3.2.0"
+  checksum: 10c0/2325f9cf2f74e211b6e9921b7a2fb3a161b4137a5d7bdbe0f8fb9f8f7bbd03ca4b02c7f508bd0c1632f33c308ad2b9017f4d3dfc18aca8563413796e8b5467b8
   languageName: node
   linkType: hard
 

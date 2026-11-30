@@ -1,9 +1,10 @@
-import { when } from 'jest-when';
+import { it, expect, vi } from 'vitest';
+import { when } from '@tupaia/test-utilities';
 import { createDhisApi } from './helpers';
 
 const PROGRAM = { code: 'PROGRAM_CODE', id: 'program_dhisId' };
 
-const fetchStub = jest.fn();
+const fetchStub = vi.fn();
 when(fetchStub)
   .mockResolvedValue({ programs: [] })
   .calledWith(
@@ -20,7 +21,7 @@ const dhisApi = createDhisApi({ fetch: fetchStub });
 
 export const testProgramCodeToId = () => {
   it('non existing program', () =>
-    expect(dhisApi.programCodeToId('NON_EXISTING_CODE')).toBeRejectedWith('Program not found'));
+    expect(dhisApi.programCodeToId('NON_EXISTING_CODE')).rejects.toThrow('Program not found'));
 
   it('existing program', () =>
     expect(dhisApi.programCodeToId(PROGRAM.code)).resolves.toStrictEqual(PROGRAM.id));

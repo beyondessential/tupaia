@@ -1,3 +1,4 @@
+import { describe, it, expect } from 'vitest';
 import { buildDataValueAnalyticsQueries, buildEventAnalyticsQuery } from '../buildAnalyticsQuery';
 import { assertDhisDimensionHasMembers } from './helpers';
 
@@ -48,7 +49,7 @@ describe('buildAnalyticsQuery', () => {
       });
 
       expect(results).toHaveProperty('dimension');
-      expect(results.dimension).toIncludeAllMembers(['pop01_dhisId']);
+      expect(results.dimension).toEqual(expect.arrayContaining(['pop01_dhisId']));
     });
 
     it('multiple data elements', () => {
@@ -58,7 +59,7 @@ describe('buildAnalyticsQuery', () => {
       });
 
       expect(results).toHaveProperty('dimension');
-      expect(results.dimension).toIncludeAllMembers(['pop01_dhisId', 'pop02_dhisId']);
+      expect(results.dimension).toEqual(expect.arrayContaining(['pop01_dhisId', 'pop02_dhisId']));
     });
 
     it('single organisation unit', () => {
@@ -67,7 +68,7 @@ describe('buildAnalyticsQuery', () => {
       });
 
       expect(results).toHaveProperty('dimension');
-      expect(results.dimension).toIncludeAllMembers(['ou:to_dhisId']);
+      expect(results.dimension).toEqual(expect.arrayContaining(['ou:to_dhisId']));
     });
 
     it('multiple organisation units', () => {
@@ -102,11 +103,9 @@ describe('buildAnalyticsQuery', () => {
 
       expect(results).toHaveProperty('dimension');
       expect(results.dimension).toHaveLength(4);
-      expect(results.dimension).toIncludeAllMembers([
-        'pop01_dhisId',
-        'pop02_dhisId',
-        'pe:20200422',
-      ]);
+      expect(results.dimension).toEqual(
+        expect.arrayContaining(['pop01_dhisId', 'pop02_dhisId', 'pe:20200422']),
+      );
       assertArrayHasDimensionWithMembers(results.dimension, 'ou', ['pg_dhisId', 'to_dhisId']);
     });
   });
@@ -123,7 +122,7 @@ describe('buildAnalyticsQuery', () => {
       const [query] = queries;
 
       expect(query).toHaveProperty('dimension');
-      expect(query.dimension).toIncludeAllMembers(['dx:POP01', 'ou:TO']);
+      expect(query.dimension).toEqual(expect.arrayContaining(['dx:POP01', 'ou:TO']));
     });
 
     it('works with ids', () => {
@@ -137,7 +136,9 @@ describe('buildAnalyticsQuery', () => {
       const [query] = queries;
 
       expect(query).toHaveProperty('dimension');
-      expect(query.dimension).toIncludeAllMembers(['dx:pop01_dhisId', 'ou:tonga_dhisId']);
+      expect(query.dimension).toEqual(
+        expect.arrayContaining(['dx:pop01_dhisId', 'ou:tonga_dhisId']),
+      );
     });
   });
 });

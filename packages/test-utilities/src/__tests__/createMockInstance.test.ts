@@ -47,10 +47,17 @@ describe('createMockInstance', () => {
     expect(instance.accessor).toBe('accessor');
   });
 
-  it('applies overrides', () => {
+  it('uses function overrides as mock implementations', () => {
     const instance = createMockInstance(Example, { method: () => 'override' });
 
     expect(instance.method()).toBe('override');
+    expect(instance.method).toHaveBeenCalledOnce();
+  });
+
+  it('sets other overrides as they are', () => {
+    const instance = createMockInstance(Example, { field: 'override' });
+
+    expect(instance.field).toBe('override');
   });
 
   it('gives each instance its own mocks', () => {

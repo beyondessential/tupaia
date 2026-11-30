@@ -1,3 +1,4 @@
+import { it, expect } from 'vitest';
 import { Authenticator } from '../../Authenticator';
 import { models, AccessPolicyBuilderStub } from './Authenticator.stubs';
 import { verifiedUser, refreshToken, accessPolicy } from './Authenticator.fixtures';
@@ -5,10 +6,10 @@ import { verifiedUser, refreshToken, accessPolicy } from './Authenticator.fixtur
 export const testAuthenticateOneTimeLogin = () => {
   const authenticator = new Authenticator(models, AccessPolicyBuilderStub);
   it('throws an error with invalid arguments', async () => {
-    await expect(authenticator.authenticateOneTimeLogin()).toReject();
+    await expect(authenticator.authenticateOneTimeLogin()).rejects.toThrow();
 
     const assertThrowsWithArg = async arg => {
-      return expect(authenticator.authenticateOneTimeLogin(arg)).toBeRejectedWith(
+      return expect(authenticator.authenticateOneTimeLogin(arg)).rejects.toThrow(
         'token not provided',
       );
     };
@@ -27,7 +28,7 @@ export const testAuthenticateOneTimeLogin = () => {
       accessPolicy,
     });
 
-    expect(models.refreshToken.updateOrCreate).toHaveBeenCalledOnceWith(
+    expect(models.refreshToken.updateOrCreate).toHaveBeenCalledExactlyOnceWith(
       { device: 'validDevice', user_id: verifiedUser.id },
       { token: refreshToken, meditrak_device_id: null },
     );

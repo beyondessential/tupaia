@@ -7,10 +7,13 @@ type Constructor<T> = abstract new (...args: never[]) => T;
  * inherited ones) replaced by a `vi.fn()` that returns `undefined`. Properties that the constructor
  * would set are absent.
  *
- * @param overrides Members to set on the instance after mocking, e.g. method implementations.
+ * @param overrides Members to set on the instance after mocking. Functions become the
+ * implementations of mocks, so calls to them are still recorded.
  *
  * @example
  * const dhisApi = createMockInstance(DhisApi, { getServerName: () => 'test' });
+ * dhisApi.getServerName(); // 'test'
+ * expect(dhisApi.getServerName).toHaveBeenCalledOnce();
  */
 export const createMockInstance = <T extends object>(
   Class: Constructor<T>,
@@ -36,5 +39,10 @@ export const createMockInstance = <T extends object>(
     }
   }
 
-  return Object.assign(instance, overrides);
+  for (const [key, value] of Object.entries(overrides)) {
+    instance[key] =
+      typeof value === 'function' ? vi.fn(value as (...args: unknown[]) => unknown) : value;
+  }
+
+  return instance;
 };

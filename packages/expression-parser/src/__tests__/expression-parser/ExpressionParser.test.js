@@ -1,4 +1,4 @@
-import MockDate from 'mockdate';
+import { describe, it, expect, beforeAll, afterAll, vi } from 'vitest';
 
 import { ExpressionParser } from '../../expression-parser';
 
@@ -7,11 +7,11 @@ describe('ExpressionParser', () => {
     const CURRENT_DATE_STUB = '2020-12-15T00:00:00Z';
 
     beforeAll(() => {
-      MockDate.set(CURRENT_DATE_STUB);
+      vi.setSystemTime(CURRENT_DATE_STUB);
     });
 
     afterAll(() => {
-      MockDate.reset();
+      vi.useRealTimers();
     });
 
     const testData = [

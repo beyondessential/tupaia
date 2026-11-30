@@ -1,4 +1,5 @@
-import { when } from 'jest-when';
+import { it, expect, vi } from 'vitest';
+import { when } from '@tupaia/test-utilities';
 import { createDhisApi } from './helpers';
 
 const DATA_ELEMENTS = [
@@ -18,7 +19,7 @@ export const testCodesToIds = () => {
   it('should translate codes to ids', async () => {
     const codes = DATA_ELEMENTS.map(({ code }) => code);
     const ids = DATA_ELEMENTS.map(({ id }) => id);
-    const fetchStub = jest.fn();
+    const fetchStub = vi.fn();
     when(fetchStub)
       .calledWith(
         'dataElements',

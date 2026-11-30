@@ -1,3 +1,4 @@
+import { describe, it, expect, beforeAll, afterAll, vi } from 'vitest';
 import xlsx from 'xlsx';
 
 import { WorkBookParser } from '../WorkBookParser';
@@ -18,7 +19,7 @@ const WORK_BOOK = {
 
 describe('WorkBookParser', () => {
   beforeAll(() => {
-    xlsx.utils.sheet_to_json = jest.fn().mockImplementation(sheet => sheet);
+    xlsx.utils.sheet_to_json = vi.fn().mockImplementation(sheet => sheet);
   });
 
   afterAll(() => {

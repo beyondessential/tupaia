@@ -1,3 +1,4 @@
+import { describe, it, expect, beforeAll, afterAll, vi } from 'vitest';
 import { QuestionType } from '@tupaia/types';
 import { getUniqueSurveyQuestionFileName, randomString } from '@tupaia/utils';
 import { SurveyResponseModel } from '../../../core/modelClasses/SurveyResponse';
@@ -21,22 +22,22 @@ const mockModels = {
   },
 };
 
-jest.mock('@tupaia/database', () => ({
-  generateId: jest.fn(() => 'theEntityId'),
+vi.mock('@tupaia/database', () => ({
+  generateId: vi.fn(() => 'theEntityId'),
 }));
 
-jest.mock('@tupaia/utils', () => ({
-  ...jest.requireActual('@tupaia/utils'),
-  getUniqueSurveyQuestionFileName: jest.fn(() => 'theUniqueId'),
+vi.mock('@tupaia/utils', async importOriginal => ({
+  ...(await importOriginal<typeof import('@tupaia/utils')>()),
+  getUniqueSurveyQuestionFileName: vi.fn(() => 'theUniqueId'),
 }));
 
 describe('processSurveyResponse', () => {
   beforeAll(() => {
-    jest.useFakeTimers().setSystemTime(new Date(2020, 3, 1));
+    vi.useFakeTimers().setSystemTime(new Date(2020, 3, 1));
   });
 
   afterAll(() => {
-    jest.useRealTimers();
+    vi.useRealTimers();
   });
   const date = new Date(2020, 3, 1);
   const timestamp = date.toISOString();

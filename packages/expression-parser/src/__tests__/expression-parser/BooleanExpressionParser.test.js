@@ -1,3 +1,4 @@
+import { describe, it, expect } from 'vitest';
 import { BooleanExpressionParser } from '../../expression-parser';
 
 describe('BooleanExpressionParser', () => {

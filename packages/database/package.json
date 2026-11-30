@@ -31,7 +31,7 @@
     "migrate-down": "babel-node ./src/server/migrate.js  down -v --config-file ../../babel.config.json",
     "refresh-database": "node ./scripts/refreshDatabase.js",
     "setup-test": "yarn setup-test-database",
-    "test": "yarn package:test:withdb",
+    "test": "yarn package:vitest:withdb",
     "test:coverage": "yarn test --coverage",
     "update-schema": "./scripts/updateSchema.sh",
     "setup-test-database": "DB_NAME=tupaia_test ./scripts/setupNewDatabase.sh OK",
@@ -74,6 +74,7 @@
     "npm-run-all": "^4.1.5",
     "pluralize": "^8.0.0",
     "rimraf": "^6.1.4",
-    "typescript": "~6.0.3"
+    "typescript": "~6.0.3",
+    "vitest": "^5.1.1"
   }
 }

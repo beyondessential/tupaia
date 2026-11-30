@@ -1,3 +1,4 @@
+import { afterAll } from 'vitest';
 import path from 'path';
 import { getTestDatabase, clearTestData } from '@tupaia/database';
 import { configureDotEnv } from '@tupaia/server-utils';

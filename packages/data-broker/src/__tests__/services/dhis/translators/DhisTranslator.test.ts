@@ -1,15 +1,17 @@
-import { createJestMockInstance } from '@tupaia/utils';
+import { describe, it, expect, vi } from 'vitest';
+import { createMockInstance } from '@tupaia/test-utilities';
+import { ModelRegistry } from '@tupaia/database';
 import { DhisTranslator } from '../../../../services/dhis/translators/DhisTranslator';
 import { DATA_ELEMENT_DESCRIPTORS } from './DhisTranslator.fixtures';
 import * as ParseValueFromDhis from '../../../../services/dhis/translators/parseValueForDhis';
-import type { DataElement } from '../../../../types';
+import type { DataBrokerModelRegistry, DataElement } from '../../../../types';
 
 describe('DhisTranslator', () => {
-  const mockModels = createJestMockInstance('@tupaia/database', 'ModelRegistry');
+  const mockModels = createMockInstance(ModelRegistry) as unknown as DataBrokerModelRegistry;
   const translator = new DhisTranslator(mockModels);
 
   describe('getOutboundValue', () => {
-    const parseValueForDhisSpy = jest.spyOn(ParseValueFromDhis, 'parseValueForDhis');
+    const parseValueForDhisSpy = vi.spyOn(ParseValueFromDhis, 'parseValueForDhis');
 
     it('returns undefined if value is undefined', () =>
       expect(translator.getOutboundValue(DATA_ELEMENT_DESCRIPTORS.DE_1, undefined)).toEqual(

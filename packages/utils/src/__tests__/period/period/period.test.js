@@ -1,4 +1,4 @@
-import MockDate from 'mockdate';
+import { describe, it, expect, beforeAll, beforeEach, afterAll, afterEach, vi } from 'vitest';
 import moment from 'moment';
 
 import {
@@ -71,11 +71,11 @@ describe('period utilities', () => {
     const currentDateStub = '2020-12-31';
 
     beforeEach(() => {
-      MockDate.set(currentDateStub);
+      vi.setSystemTime(currentDateStub);
     });
 
     afterEach(() => {
-      MockDate.reset();
+      vi.useRealTimers();
     });
 
     const testData = [
@@ -92,7 +92,7 @@ describe('period utilities', () => {
 
     it('present - week period type', () => {
       // We need to match the last day of a week
-      MockDate.set('2020-12-27');
+      vi.setSystemTime('2020-12-27');
       expect(isFuturePeriod('2020W52')).toBe(false);
     });
   });
@@ -210,11 +210,11 @@ describe('period utilities', () => {
     const currentDateStub = '2020-12-27';
 
     beforeAll(() => {
-      MockDate.set(currentDateStub);
+      vi.setSystemTime(currentDateStub);
     });
 
     afterAll(() => {
-      MockDate.reset();
+      vi.useRealTimers();
     });
 
     const testData = [

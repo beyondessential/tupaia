@@ -1,9 +1,10 @@
+import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { AccessPolicyBuilder } from '../AccessPolicyBuilder';
 import { buildAccessPolicy } from '../buildAccessPolicy';
 import { buildLegacyAccessPolicy } from '../buildLegacyAccessPolicy';
 
-jest.mock('../buildAccessPolicy');
-jest.mock('../buildLegacyAccessPolicy');
+vi.mock('../buildAccessPolicy');
+vi.mock('../buildLegacyAccessPolicy');
 
 describe('AccessPolicyBuilder', () => {
   let notifyPermissionsChange;
@@ -56,7 +57,7 @@ describe('AccessPolicyBuilder', () => {
       async (_, [useLegacyFormat, [policyToBeCalled, policyNotToBeCalled]]) => {
         const builder = new AccessPolicyBuilder(models);
         await builder.getPolicyForUser(userId, useLegacyFormat);
-        expect(policyToBeCalled).toHaveBeenCalledOnceWith(models, userId);
+        expect(policyToBeCalled).toHaveBeenCalledExactlyOnceWith(models, userId);
         expect(policyNotToBeCalled).not.toHaveBeenCalled();
       },
     );
