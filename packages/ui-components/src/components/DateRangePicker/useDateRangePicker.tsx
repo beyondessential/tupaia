@@ -34,17 +34,19 @@ export const getDatesAsString = (
 
   const displayGranularity = dateOffset?.unit ?? granularity;
 
-  const { rangeFormat, modifier, momentUnit } = (
-    isWeek && weekDisplayFormat
-      ? WEEK_DISPLAY_CONFIG[weekDisplayFormat]
-      : GRANULARITY_CONFIG[displayGranularity as keyof typeof GRANULARITY_CONFIG]
-  ) as {
-    // casting here because TS is inferring the types as different to the Moment types. This will probably be fixed once we use TS in the utils package
+  // casting here because TS is inferring the types as different to the Moment types. This will probably be fixed once we use TS in the utils package
+  const granularityConfig = GRANULARITY_CONFIG[
+    displayGranularity as keyof typeof GRANULARITY_CONFIG
+  ] as {
     rangeFormat: string;
     modifier?: ModifierType;
-    // Absent from WEEK_DISPLAY_CONFIG entries
-    momentUnit?: moment.unitOfTime.StartOf;
+    momentUnit: moment.unitOfTime.StartOf;
   };
+  const { rangeFormat, modifier } = (
+    isWeek && weekDisplayFormat ? WEEK_DISPLAY_CONFIG[weekDisplayFormat] : granularityConfig
+  ) as { rangeFormat: string; modifier?: ModifierType };
+  // Always from the granularity: WEEK_DISPLAY_CONFIG entries only define how a week is formatted
+  const { momentUnit } = granularityConfig;
 
   // if the start and end dates are the same day, we only need to display one date
   const displayAsRange = !startDate.clone().isSame(endDate.clone(), momentUnit);

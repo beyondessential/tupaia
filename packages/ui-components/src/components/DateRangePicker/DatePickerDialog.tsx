@@ -248,16 +248,6 @@ export const DatePickerDialog = ({
     }
   }, [momentStartDate?.format('DD/MM/YYYY'), momentEndDate?.format('DD/MM/YYYY')]);
 
-  useEffect(() => {
-    if (!isSingleDate) return;
-
-    // FIXME: Subtracts 1 ms. This used to read `momentUnit` off `granularity`, which is a string, so
-    // the unit was always undefined. Behaviour kept as is; `GRANULARITY_CONFIG[granularity]` was
-    // probably intended.
-    const newStartDate = selectedEndDate.clone().subtract(1);
-    setSelectedStartDate(newStartDate);
-  }, [selectedEndDate?.format('DD/MM/YYYY')]);
-
   return (
     <Dialog
       open={isOpen}
