@@ -1,4 +1,4 @@
-import oauth2 from 'simple-oauth2';
+import { ResourceOwnerPassword } from 'simple-oauth2';
 
 export const authenticateWithDhis = async (serverName, serverUrl) => {
   const getServerVariable = variableName =>
@@ -11,7 +11,7 @@ export const authenticateWithDhis = async (serverName, serverUrl) => {
   const tokenHost = getServerVariable('DHIS_AUTH_TOKEN_HOST') || serverUrl;
   const tokenPath = getServerVariable('DHIS_AUTH_TOKEN_PATH') || '/uaa/oauth/token';
 
-  const oauth2Settings = {
+  const client = new ResourceOwnerPassword({
     client: {
       id: clientId,
       secret: clientSecret,
@@ -20,10 +20,7 @@ export const authenticateWithDhis = async (serverName, serverUrl) => {
       tokenHost,
       tokenPath,
     },
-  };
-  const oauth2Dhis = oauth2.create(oauth2Settings);
+  });
 
-  const result = await oauth2Dhis.ownerPassword.getToken({ username, password });
-
-  return oauth2Dhis.accessToken.create(result);
+  return await client.getToken({ username, password });
 };
