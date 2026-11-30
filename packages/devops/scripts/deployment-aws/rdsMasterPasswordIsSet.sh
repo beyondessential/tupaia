@@ -115,7 +115,7 @@ events=$(
 if [[ $events = *'Unable to reset your password'* ]]; then
 	{
 		echo -e "${BOLD}${RED}RDS couldn’t reset the master password of $db_id.${RESET}"
-		echo "See the instance’s events in the RDS console."
+		echo 'See the instance’s events in the RDS console.'
 	} >&2
 	exit 2
 fi
