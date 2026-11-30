@@ -7804,7 +7804,7 @@ __metadata:
     knex: "npm:^3.1.0"
     multer: "npm:^2.5.0"
     node-schedule: "npm:^2.1.1"
-    nodemailer: "npm:^10.0.10"
+    nodemailer: "npm:^10.6.1"
     puppeteer: "npm:^25.18.1"
     rimraf: "npm:^6.1.4"
     sha256: "npm:^0.2.0"
@@ -20991,10 +20991,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"nodemailer@npm:^10.0.10":
-  version: 10.0.10
-  resolution: "nodemailer@npm:10.0.10"
-  checksum: 10c0/062bf0861e4986eca150b8d78b8289c55f33ad689e9596aa71b4abd4ab4358b9c4881cec8acca3251643814d84d26ca6b1082153f47d35d65639d4ce858cfd67
+"nodemailer@npm:^10.6.1":
+  version: 10.6.1
+  resolution: "nodemailer@npm:10.6.1"
+  checksum: 10c0/a050116bf03e84cfd1d391ae010f8f5067c8caaab9e908bbf7e3b2de49e7d6471fa739c8a126c3ea57fa927c962c7533848d22df0641f3b7c64ec2c5f888ae92
   languageName: node
   linkType: hard
 
