@@ -151,6 +151,7 @@ wait_until accepting_connections
 # production’s master password is the one in the snapshot, so there’s no reset to wait for
 if [[ $deployment_name != production ]]; then
 	wait_until master_password_is_reset
+	echo 'Master password has been reset'
 fi
 
 duration=$(format_duration $((SECONDS - start_time)))
