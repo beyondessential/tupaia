@@ -3,14 +3,13 @@
   "extends": "./tsconfig.base.json",
   "compilerOptions": {
     "lib": ["es2025", "ESNext.Collection", "ESNext.Temporal"],
-    "module": "CommonJS",
+    "module": "nodenext",
     "target": "es2025",
     // "types": ["node"],
 
     "allowJs": false,
     "allowUnreachableCode": false,
     "forceConsistentCasingInFileNames": true,
-    "moduleResolution": "bundler",
     "sourceMap": true,
     "strict": true
   }
