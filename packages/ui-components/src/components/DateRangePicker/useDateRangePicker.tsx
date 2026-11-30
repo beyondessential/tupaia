@@ -42,7 +42,8 @@ export const getDatesAsString = (
     // casting here because TS is inferring the types as different to the Moment types. This will probably be fixed once we use TS in the utils package
     rangeFormat: string;
     modifier?: ModifierType;
-    momentUnit: moment.unitOfTime.StartOf;
+    // Absent from WEEK_DISPLAY_CONFIG entries
+    momentUnit?: moment.unitOfTime.StartOf;
   };
 
   // if the start and end dates are the same day, we only need to display one date
