@@ -6,6 +6,9 @@
     "skipLibCheck": true,
     "types": ["*"],
 
+    // Uncomment when we can wholesale enforce use of `import type`
+    // "verbatimModuleSyntax": true,
+
     /* Linting */
     "noUnusedLocals": true,
     "noUnusedParameters": true
