@@ -15,9 +15,9 @@
     "hoistingLimits": "workspaces"
   },
   "scripts": {
-    "build": "rimraf dist && yarn run package:build:ts",
+    "build": "rimraf dist && tsc --project tsconfig.build.json",
     "build-dev": "yarn run build",
-    "build-watch": "rimraf dist && yarn run package:build:ts-watch",
+    "build-watch": "rimraf dist && tsc --project tsconfig.build.json --watch",
     "lint": "yarn package:lint",
     "lint:fix": "yarn lint --fix",
     "test": "echo \"No tests specified\" && exit 0",
@@ -35,7 +35,7 @@
     "knex": "^3.1.0",
     "rimraf": "^6.1.4",
     "ts-node": "^10.9.2",
-    "typescript": "^5.2.2",
+    "typescript": "~5.3.3",
     "typescript-json-schema": "^0.55.0"
   }
 }

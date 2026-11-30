@@ -11,7 +11,7 @@
   "author": "BES International Limited <admin@tupaia.org> (https://bes.au)",
   "main": "dist/index.js",
   "scripts": {
-    "build": "rimraf dist && yarn run package:build:node-js",
+    "build": "rimraf dist && tsc",
     "lint": "yarn package:lint",
     "lint:fix": "yarn lint --fix",
     "start": "node dist",
@@ -49,6 +49,7 @@
   "devDependencies": {
     "jest": "^29.7.0",
     "jest-when": "^3.6.0",
-    "rimraf": "^6.1.4"
+    "rimraf": "^6.1.4",
+    "typescript": "~5.3.3"
   }
 }
