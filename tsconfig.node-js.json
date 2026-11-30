@@ -4,6 +4,7 @@
     "allowJs": true,
     "declaration": true,
     "declarationMap": true,
+    "isolatedModules": true,
     "lib": ["es2023"],
     "sourceMap": true,
     "module": "nodenext",

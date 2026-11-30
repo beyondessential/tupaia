@@ -55,6 +55,6 @@
     "knex": "^3.1.0",
     "rimraf": "^6.1.4",
     "supertest": "^3.1.0",
-    "typescript": "~5.9.3"
+    "typescript": "~6.0.3"
   }
 }

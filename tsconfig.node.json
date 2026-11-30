@@ -4,6 +4,7 @@
     "allowUnreachableCode": false,
     "forceConsistentCasingInFileNames": true,
     "module": "CommonJS",
+    "moduleResolution": "bundler",
     "strict": true,
     "target": "ES2022",
     "sourceMap": true,
