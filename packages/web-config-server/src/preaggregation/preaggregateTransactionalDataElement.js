@@ -1,4 +1,5 @@
 import winston from 'winston';
+import { getSortByKey } from '@tupaia/utils';
 
 const fetchMonthlyValuesByEntityCode = async (aggregator, code, analyticsQuery) => {
   const { results } = await aggregator.fetchAnalytics(code, analyticsQuery, {
@@ -15,6 +16,10 @@ const fetchMonthlyValuesByEntityCode = async (aggregator, code, analyticsQuery) 
       value,
     });
   });
+  // The running total calculation walks these in chronological order
+  for (const values of Object.values(valuesByEntityCode)) {
+    values.sort(getSortByKey('period'));
+  }
   return valuesByEntityCode;
 };
 

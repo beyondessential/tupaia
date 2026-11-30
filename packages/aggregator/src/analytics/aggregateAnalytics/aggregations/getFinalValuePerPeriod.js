@@ -1,6 +1,6 @@
 import { PERIOD_TYPES, periodToType } from '@tupaia/tsutils';
 import { convertToPeriod } from '@tupaia/utils';
-import { getPreferredPeriod, getContinuousPeriodsForAnalytics } from './utils';
+import { getContinuousPeriodsForAnalytics, getPreferredPeriod } from './utils';
 
 /**
  * Cache of analytics per dataElement, organisationUnit and period
