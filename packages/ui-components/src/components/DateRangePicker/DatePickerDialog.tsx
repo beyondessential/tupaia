@@ -8,7 +8,6 @@ import {
   GRANULARITIES,
   GRANULARITIES_WITH_ONE_DATE,
   GRANULARITY_CONFIG,
-  GRANULARITY_SHAPE,
   roundStartDate,
 } from '@tupaia/utils';
 import { Dialog, DialogHeader, DialogContent, DialogFooter } from '../Dialog';
@@ -18,7 +17,12 @@ import { YearPicker } from './YearPicker';
 import { WeekPicker } from './WeekPicker';
 import { QuarterPicker } from './QuarterPicker';
 import { Button, OutlinedButton } from '../Button';
-import { BaseDatePickerProps, WeekPickerProps, YearPickerProps } from '../../types';
+import {
+  BaseDatePickerProps,
+  GranularityType,
+  WeekPickerProps,
+  YearPickerProps,
+} from '../../types';
 
 const { DAY, WEEK, SINGLE_WEEK, MONTH, SINGLE_MONTH, QUARTER, SINGLE_QUARTER, YEAR, SINGLE_YEAR } =
   GRANULARITIES;
@@ -72,7 +76,7 @@ const RowLegend = styled(Typography).attrs({
 `;
 
 type DateRowProps = (BaseDatePickerProps | YearPickerProps | WeekPickerProps) & {
-  granularity: typeof GRANULARITY_SHAPE;
+  granularity: GranularityType;
   title?: string;
 };
 
@@ -157,7 +161,7 @@ const StyledDialogContent = styled(DialogContent)`
 type DatePickerDialogProps = {
   isOpen: boolean;
   onClose: () => void;
-  granularity: typeof GRANULARITY_SHAPE;
+  granularity: GranularityType;
   startDate: string;
   endDate: string;
   minDate?: string;
@@ -247,8 +251,10 @@ export const DatePickerDialog = ({
   useEffect(() => {
     if (!isSingleDate) return;
 
-    const { momentUnit } = granularity;
-    const newStartDate = selectedEndDate.clone().subtract(1, momentUnit);
+    // FIXME: Subtracts 1 ms. This used to read `momentUnit` off `granularity`, which is a string, so
+    // the unit was always undefined. Behaviour kept as is; `GRANULARITY_CONFIG[granularity]` was
+    // probably intended.
+    const newStartDate = selectedEndDate.clone().subtract(1);
     setSelectedStartDate(newStartDate);
   }, [selectedEndDate?.format('DD/MM/YYYY')]);
 

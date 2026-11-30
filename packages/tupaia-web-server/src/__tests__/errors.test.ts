@@ -1,4 +1,4 @@
-import { TestableServer } from '@tupaia/server-boilerplate';
+// import type { TestableServer } from '@tupaia/server-boilerplate';
 import { PermissionsError } from '@tupaia/utils';
 
 jest.mock('@tupaia/api-client', () => {
@@ -17,19 +17,22 @@ jest.mock('@tupaia/api-client', () => {
 });
 
 describe('Error responses', () => {
-  let app: TestableServer;
+  // Placeholder until below is revived. (Jest fails suites with 0 tests.)
+  it.todo('Returns the original error from the backing server');
 
-  beforeAll(async () => {
-    // app = await setupTestApp();
-  });
-
-  describe('Microservice errors', () => {
-    it.skip('Returns the original error from the backing server', async () => {
-      const response = await app.get('entity/redblue/CINNABAR');
-
-      // Forbidden error
-      expect(response.statusCode).toEqual(403);
-      expect(response.body).toEqual({ error: 'Permission denied' });
-    });
-  });
+  // let app: TestableServer;
+  //
+  // beforeAll(async () => {
+  //   app = await setupTestApp();
+  // });
+  //
+  // describe('Microservice errors', () => {
+  //   it.skip('Returns the original error from the backing server', async () => {
+  //     const response = await app.get('entity/redblue/CINNABAR');
+  //
+  //     // Forbidden error
+  //     expect(response.statusCode).toEqual(403);
+  //     expect(response.body).toEqual({ error: 'Permission denied' });
+  //   });
+  // });
 });

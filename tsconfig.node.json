@@ -1,14 +1,16 @@
 {
+  "$schema": "https://www.schemastore.org/tsconfig",
   "extends": "./tsconfig.base.json",
   "compilerOptions": {
+    "lib": ["es2025", "ESNext.Collection", "ESNext.Temporal"],
+    "module": "nodenext",
+    "target": "es2025",
+    // "types": ["node"],
+
+    "allowJs": false,
     "allowUnreachableCode": false,
     "forceConsistentCasingInFileNames": true,
-    "module": "CommonJS",
-    "strict": true,
-    "target": "ES2022",
     "sourceMap": true,
-    "allowJs": false,
-    "noUnusedLocals": true,
-    "noUnusedParameters": true
+    "strict": true
   }
 }

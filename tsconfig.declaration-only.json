@@ -5,8 +5,9 @@
     "declaration": true,
     "declarationMap": true,
     "emitDeclarationOnly": true,
-    // Deliberately off: enabling it changes the declarations emitted for default imports of
-    // CommonJS modules (e.g. `any` becomes `string`), which downstream packages then type-check against
-    "esModuleInterop": false
+    "module": "nodenext",
+    "rootDir": "${configDir}/src",
+    "strict": false,
+    "target": "esnext"
   }
 }

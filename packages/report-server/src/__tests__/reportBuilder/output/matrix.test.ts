@@ -1,3 +1,4 @@
+import { Aggregator } from '@tupaia/aggregator';
 import { ReportServerAggregator } from '../../../aggregator';
 import { buildOutput } from '../../../reportBuilder/output';
 import { TransformTable } from '../../../reportBuilder/transform';
@@ -8,7 +9,8 @@ import {
 } from './output.fixtures';
 
 describe('matrix', () => {
-  let reportServerAggregator: ReportServerAggregator; // matrix doesn't need aggregator to generate data
+  // matrix output doesn't use the aggregator, but buildOutput requires one
+  const reportServerAggregator = new ReportServerAggregator(new Aggregator({ context: {} }));
 
   describe('columns', () => {
     it("throw error when columns is not '*' or string array", async () => {
