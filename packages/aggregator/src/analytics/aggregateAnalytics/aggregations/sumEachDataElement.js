@@ -7,12 +7,12 @@
  */
 export const sumEachDataElement = analytics => {
   const sumsPerDataElement = Object.create(null);
-  analytics.forEach(({ dataElement, value }) => {
+  for (const { dataElement, value } of analytics) {
     if (!sumsPerDataElement[dataElement]) {
       sumsPerDataElement[dataElement] = value; // we set to value rather than 0 as sometimes it is a text value
     } else {
       sumsPerDataElement[dataElement] += value;
     }
-  });
+  }
   return Object.entries(sumsPerDataElement).map(([dataElement, value]) => ({ dataElement, value }));
 };

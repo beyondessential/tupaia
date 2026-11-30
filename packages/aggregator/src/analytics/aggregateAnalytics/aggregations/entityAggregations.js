@@ -13,7 +13,7 @@ const valuePerOrgGroup = (analytics, aggregationConfig, valueMapper, keyMapper) 
   const filterValueMapper = condition ? createFilterValueMapper(condition) : () => true;
 
   const analyticsByKey = Object.create(null);
-  analytics.forEach(analytic => {
+  for (const analytic of analytics) {
     const organisationUnit =
       (orgUnitMap[analytic.organisationUnit] && orgUnitMap[analytic.organisationUnit].code) ||
       analytic.organisationUnit;
@@ -26,7 +26,7 @@ const valuePerOrgGroup = (analytics, aggregationConfig, valueMapper, keyMapper) 
     } else {
       analyticsByKey[key].value += value;
     }
-  });
+  }
 
   return Object.values(analyticsByKey);
 };
