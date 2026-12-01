@@ -1,7 +1,7 @@
 import { format, differenceInYears, addDays, isDate } from 'date-fns';
 import { keyBy } from 'es-toolkit/compat';
-import { Event } from '../../types';
-import { ReqContext } from '../context';
+import type { Event } from '../../types';
+import type { ReqContext } from '../context';
 import SURVEYS from './data/tongaCovidRawData.json';
 
 interface RelationshipsOptions {

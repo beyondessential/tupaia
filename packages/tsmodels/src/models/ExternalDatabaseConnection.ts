@@ -1,9 +1,9 @@
-import {
+import type {
   ExternalDatabaseConnectionModel as BaseExternalDatabaseConnectionModel,
   ExternalDatabaseConnectionRecord as BaseExternalDatabaseConnectionRecord,
 } from '@tupaia/database';
-import { ExternalDatabaseConnection } from '@tupaia/types';
-import { Model } from './types';
+import type { ExternalDatabaseConnection } from '@tupaia/types';
+import type { Model } from './types';
 
 export interface ExternalDatabaseConnectionRecord
   extends ExternalDatabaseConnection,

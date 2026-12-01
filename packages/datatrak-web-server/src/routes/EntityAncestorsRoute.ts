@@ -1,7 +1,7 @@
-import { Request } from 'express';
+import type { Request } from 'express';
 
 import { Route } from '@tupaia/server-boilerplate';
-import { TupaiaWebEntitiesRequest, Entity } from '@tupaia/types';
+import type { TupaiaWebEntitiesRequest, Entity } from '@tupaia/types';
 import { camelcaseKeys } from '@tupaia/tsutils';
 import { ENTITY_ANCESTORS_DEFAULT_FIELDS } from '@tupaia/constants';
 

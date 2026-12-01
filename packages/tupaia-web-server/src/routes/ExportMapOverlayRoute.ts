@@ -1,6 +1,6 @@
-import { Request } from 'express';
+import type { Request } from 'express';
 import { Route } from '@tupaia/server-boilerplate';
-import { TupaiaWebExportMapOverlayRequest } from '@tupaia/types';
+import type { TupaiaWebExportMapOverlayRequest } from '@tupaia/types';
 import { stringifyQuery } from '@tupaia/utils';
 import { downloadPageAsPdf, downloadPageAsImage } from '@tupaia/server-utils';
 

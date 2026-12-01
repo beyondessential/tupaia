@@ -2,10 +2,10 @@ import React from 'react';
 import styled from 'styled-components';
 import { useParams } from 'react-router';
 import { useSearchParams } from 'react-router-dom';
-import { TupaiaWebExportDashboardRequest } from '@tupaia/types';
+import type { TupaiaWebExportDashboardRequest } from '@tupaia/types';
 import { useEntity } from '../api/queries';
 import { PDFExportDashboardItem, useDashboardContext, useExportSettings } from '../features';
-import { DashboardItem } from '../types';
+import type { DashboardItem } from '../types';
 
 const A4_RATIO = 1 / 1.41;
 const Parent = styled.div<{ $isPreview?: boolean }>`

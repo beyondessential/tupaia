@@ -1,7 +1,7 @@
-import { type Knex } from 'knex';
+import type { Knex } from 'knex';
 
-import { PublicSchemaRecordName, TupaiaDatabase } from '@tupaia/database';
-import { SyncSessionDirectionValues } from '../types';
+import type { PublicSchemaRecordName, TupaiaDatabase } from '@tupaia/database';
+import type { SyncSessionDirectionValues } from '../types';
 import { getSnapshotTableName } from './manageSnapshotTable';
 
 export const countSyncSnapshotRecords = async (

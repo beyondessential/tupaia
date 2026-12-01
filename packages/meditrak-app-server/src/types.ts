@@ -1,8 +1,8 @@
-import { Knex } from 'knex';
+import type { Knex } from 'knex';
 
-import { TupaiaApiClient } from '@tupaia/api-client';
-import { ModelRegistry, TupaiaDatabase } from '@tupaia/database';
-import {
+import type { TupaiaApiClient } from '@tupaia/api-client';
+import type { ModelRegistry, TupaiaDatabase } from '@tupaia/database';
+import type {
   AnswerModel,
   CountryModel,
   DataElementModel,

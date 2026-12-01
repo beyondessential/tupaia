@@ -7,7 +7,7 @@ import {
   eventCheckConditionsFixtures,
   indicatorApiFixtures,
 } from './fixtures';
-import { Analytic, DataBrokerModelRegistry } from '../../../types';
+import type { Analytic, DataBrokerModelRegistry } from '../../../types';
 import { DataBroker } from '../../../DataBroker';
 
 interface TestCase {

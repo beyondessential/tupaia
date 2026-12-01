@@ -1,6 +1,6 @@
 import type { Response as ExpressResponse } from 'express';
-import { createServer, IncomingMessage, Server, ServerResponse } from 'node:http';
-import { AddressInfo } from 'node:net';
+import { createServer, type IncomingMessage, type Server, type ServerResponse } from 'node:http';
+import type { AddressInfo } from 'node:net';
 import { PassThrough } from 'node:stream';
 
 import { ApiConnection } from '../../connections/ApiConnection';

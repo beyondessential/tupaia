@@ -1,6 +1,6 @@
-import { AccessPolicyObject } from '../types';
+import type { AccessPolicyObject } from '../types';
 import { BaseApi } from './BaseApi';
-import { PublicInterface } from './types';
+import type { PublicInterface } from './types';
 
 type ServerAuthResponse = {
   accessToken?: string;

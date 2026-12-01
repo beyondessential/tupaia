@@ -3,13 +3,13 @@ import React, { useEffect, useState } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import styled from 'styled-components';
 
-import { MatrixConfig } from '@tupaia/types';
+import type { MatrixConfig } from '@tupaia/types';
 import { ErrorBoundary, SpinningLoader } from '@tupaia/ui-components';
 
 import { useEditUser } from '../../api/mutations';
 import { useDashboards, useEntity, useProject, useUser } from '../../api/queries';
 import { MOBILE_BREAKPOINT } from '../../constants';
-import { DashboardItem as DashboardItemType, ProjectCode } from '../../types';
+import type { DashboardItem as DashboardItemType, ProjectCode } from '../../types';
 import { gaEvent, useDefaultDashboardName } from '../../utils';
 import { DashboardItem } from '../DashboardItem';
 import { EnlargedDashboardItem } from '../EnlargedDashboardItem';

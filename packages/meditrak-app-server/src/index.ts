@@ -5,7 +5,7 @@ import { ModelRegistry, TupaiaDatabase } from '@tupaia/database';
 import { configureWinston } from '@tupaia/server-boilerplate';
 import { isFeatureEnabled } from '@tupaia/utils';
 import { createApp } from './app';
-import { MeditrakAppServerModelRegistry } from './types';
+import type { MeditrakAppServerModelRegistry } from './types';
 import { SyncableChangeEnqueuer } from './sync';
 import { configureEnv } from './configureEnv';
 

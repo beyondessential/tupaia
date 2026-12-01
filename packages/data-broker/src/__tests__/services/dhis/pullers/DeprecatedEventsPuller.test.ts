@@ -2,7 +2,7 @@ import { createMockDhisApi, createModelsStub } from '../DhisService.stubs';
 import { DATA_GROUPS } from '../DhisService.fixtures';
 import {
   DeprecatedEventsPuller,
-  DeprecatedPullEventsOptions,
+  type DeprecatedPullEventsOptions,
 } from '../../../../services/dhis/pullers';
 import { DhisTranslator } from '../../../../services/dhis/translators/DhisTranslator';
 import { DataServiceMapping } from '../../../../services/DataServiceMapping';

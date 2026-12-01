@@ -1,6 +1,6 @@
 import { Route } from '@tupaia/server-boilerplate';
 import { formatEntitiesForResponse } from './format';
-import { MultiEntityRequest } from './types';
+import type { MultiEntityRequest } from './types';
 
 export class MultiEntityRoute extends Route<MultiEntityRequest> {
   public async buildResponse() {

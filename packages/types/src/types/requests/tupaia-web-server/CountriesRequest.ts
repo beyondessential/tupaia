@@ -1,4 +1,4 @@
-import { Entity } from '../../models';
+import type { Entity } from '../../models';
 
 export interface CountriesResponseItem extends Pick<Entity, 'code' | 'name'> {}
 

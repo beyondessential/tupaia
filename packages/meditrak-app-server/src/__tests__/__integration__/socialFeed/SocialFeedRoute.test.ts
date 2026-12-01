@@ -8,9 +8,9 @@ import {
   clearTestData,
   getTestDatabase,
 } from '@tupaia/database';
-import { TestableServer } from '@tupaia/server-boilerplate';
+import type { TestableServer } from '@tupaia/server-boilerplate';
 import { createBearerHeader } from '@tupaia/utils';
-import { TestModelRegistry } from '../../types';
+import type { TestModelRegistry } from '../../types';
 import { grantUserAccess, revokeAccess, setupTestApp, setupTestUser } from '../../utilities';
 import {
   addLeaderboardAsThirdItem,

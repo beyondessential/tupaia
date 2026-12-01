@@ -1,4 +1,4 @@
-import { TestableServer } from '@tupaia/server-boilerplate';
+import type { TestableServer } from '@tupaia/server-boilerplate';
 import { grantAccess, revokeCountryAccess, setupTestApp } from '../testUtilities';
 import { getEntitiesWithFields, getHierarchiesWithFields } from './fixtures';
 

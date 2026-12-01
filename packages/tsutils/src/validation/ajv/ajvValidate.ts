@@ -1,4 +1,4 @@
-import { Schema } from 'ajv';
+import type { Schema } from 'ajv';
 import betterAjvErrors from 'better-ajv-errors';
 import { getAjv } from './getAjv';
 

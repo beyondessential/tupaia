@@ -1,6 +1,6 @@
-import { CssColor } from '../../../css';
-import { DashboardItemType } from '../../common';
-import { BaseConfig, ExportPresentationOptions, ValueType } from '../common';
+import type { CssColor } from '../../../css';
+import type { DashboardItemType } from '../../common';
+import type { BaseConfig, ExportPresentationOptions, ValueType } from '../common';
 
 /**
  * These are the common chart config options that are shared between several chart types

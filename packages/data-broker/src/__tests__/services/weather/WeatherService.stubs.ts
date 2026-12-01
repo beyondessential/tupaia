@@ -1,10 +1,10 @@
 import { EntityModel } from '@tupaia/database';
 import { createJestMockInstance } from '@tupaia/utils';
-import { WeatherResult } from '@tupaia/weather-api';
+import type { WeatherResult } from '@tupaia/weather-api';
 import { DataServiceMapping } from '../../../services/DataServiceMapping';
-import { PullOptions } from '../../../services/weather/WeatherService';
-import { DataElement } from '../../../services/weather/types';
-import { DataBrokerModelRegistry, DataGroup, Entity } from '../../../types';
+import type { PullOptions } from '../../../services/weather/WeatherService';
+import type { DataElement } from '../../../services/weather/types';
+import type { DataBrokerModelRegistry, DataGroup, Entity } from '../../../types';
 
 interface MockModelResponseMap {
   entity?: {

@@ -1,7 +1,7 @@
-import { Aggregator } from '@tupaia/aggregator';
+import type { Aggregator } from '@tupaia/aggregator';
 import { yup } from '@tupaia/utils';
 
-import { Aggregation, Event, PeriodParams, EventMetaData } from '../types';
+import type { Aggregation, Event, PeriodParams, EventMetaData } from '../types';
 
 const aggregationToAggregationConfig = (aggregation: Aggregation) =>
   typeof aggregation === 'string'

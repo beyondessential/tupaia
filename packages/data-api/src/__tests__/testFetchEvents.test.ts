@@ -2,7 +2,7 @@ import { getTestDatabase } from '@tupaia/database';
 
 import { TupaiaDataApi } from '../TupaiaDataApi';
 import {
-  SurveyResponse,
+  type SurveyResponse,
   BCD_RESPONSE_AUCKLAND,
   BCD_RESPONSE_WELLINGTON,
   CROP_RESPONSE_AUCKLAND_2019,

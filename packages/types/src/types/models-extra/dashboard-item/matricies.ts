@@ -1,5 +1,5 @@
-import { CssColor } from '../../css';
-import { DashboardItemType } from '../common';
+import type { CssColor } from '../../css';
+import type { DashboardItemType } from '../common';
 import type { BaseConfig, ValueType } from './common';
 
 /**

@@ -1,4 +1,4 @@
-import { AvatarProps, Box, Fab, FormHelperText, FormLabel } from '@material-ui/core';
+import { type AvatarProps, Box, Fab, FormHelperText, FormLabel } from '@material-ui/core';
 import { Trash2 as DeleteIcon } from 'lucide-react';
 import React, { useRef, useState } from 'react';
 import styled from 'styled-components';

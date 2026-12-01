@@ -1,6 +1,6 @@
-import { QueryParameters } from '../types';
+import type { QueryParameters } from '../types';
 import { BaseApi } from './BaseApi';
-import { PublicInterface } from './types';
+import type { PublicInterface } from './types';
 
 export class WebConfigApi extends BaseApi {
   public async fetchReport(reportCode: string, query?: QueryParameters | null) {

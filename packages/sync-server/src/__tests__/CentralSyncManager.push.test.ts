@@ -1,5 +1,5 @@
 import { clearTestData, getTestModels, findOrCreateDummyRecord } from '@tupaia/database';
-import { SYNC_SESSION_DIRECTION, SyncSnapshotAttributes } from '@tupaia/sync';
+import { SYNC_SESSION_DIRECTION, type SyncSnapshotAttributes } from '@tupaia/sync';
 import { SyncFact } from '@tupaia/constants';
 
 import { CentralSyncManager } from '../sync';

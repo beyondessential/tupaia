@@ -1,6 +1,6 @@
 import { createJestMockInstance } from '@tupaia/utils';
 import { AnalyticArithmeticBuilder } from '../../../Builder/AnalyticArithmeticBuilder/AnalyticArithmeticBuilder';
-import { DbRecord } from '../../../types';
+import type { DbRecord } from '../../../types';
 
 export const testConfigValidation = () => {
   const mockApi = createJestMockInstance('@tupaia/indicators', 'IndicatorApi');

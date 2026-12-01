@@ -3,7 +3,7 @@ import MuiMenuItem from '@material-ui/core/MenuItem';
 import styled from 'styled-components';
 import { SelectField } from './Select';
 import { Checkbox } from './Checkbox';
-import { TextFieldProps, SelectProps } from '@material-ui/core';
+import type { TextFieldProps, SelectProps } from '@material-ui/core';
 
 const StyledCheckbox = styled(Checkbox)`
   margin: 0;

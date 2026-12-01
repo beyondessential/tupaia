@@ -1,11 +1,11 @@
-import { RequestHandler } from 'express';
+import type { RequestHandler } from 'express';
 
 import { AccessPolicy } from '@tupaia/access-policy';
-import { Authenticator, getJwtToken, getUserAndPassFromBasicAuth } from '@tupaia/auth';
-import { UserRecord } from '@tupaia/tsmodels';
+import { type Authenticator, getJwtToken, getUserAndPassFromBasicAuth } from '@tupaia/auth';
+import type { UserRecord } from '@tupaia/tsmodels';
 import { UnauthenticatedError } from '@tupaia/utils';
 
-import { AccessPolicyObject, ServerBoilerplateModelRegistry } from '../../types';
+import type { AccessPolicyObject, ServerBoilerplateModelRegistry } from '../../types';
 
 const getBearerAccessPolicy = async (authenticator: Authenticator, authHeader: string) => {
   // Use the user account provided in the auth header if present

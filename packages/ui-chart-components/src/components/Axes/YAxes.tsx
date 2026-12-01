@@ -2,10 +2,10 @@ import { uniq } from 'es-toolkit';
 import React from 'react';
 
 import { VALUE_TYPES, formatDataValueByType } from '@tupaia/utils';
-import { CartesianChartConfig, ChartReport, ValueType } from '@tupaia/types';
-import { YAxis as YAxisComponent, YAxisProps } from 'recharts';
+import type { CartesianChartConfig, ChartReport, ValueType } from '@tupaia/types';
+import { YAxis as YAxisComponent, type YAxisProps } from 'recharts';
 import { DARK_BLUE } from '../../constants';
-import { LooseObject } from '../../types';
+import type { LooseObject } from '../../types';
 import { getContrastTextColor } from '../../utils';
 
 interface AxisDomainProps {

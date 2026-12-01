@@ -9,9 +9,9 @@ import {
   buildAndInsertSurveys,
   findOrCreateDummyCountryEntity,
 } from '@tupaia/database';
-import { TestableServer } from '@tupaia/server-boilerplate';
+import type { TestableServer } from '@tupaia/server-boilerplate';
 import { createBearerHeader, stripTimezoneFromDate } from '@tupaia/utils';
-import { TestModelRegistry } from '../../types';
+import type { TestModelRegistry } from '../../types';
 import {
   setupDummySyncQueue,
   setupTestApp,
@@ -29,7 +29,7 @@ import {
   insertEntityAndFacility,
 } from '../../utilities/database';
 import { upsertSurveyResponsesMock } from '../../utilities/CentralApiMock';
-import { RawSurveyResponseObject } from '../../../routes/sync/PushChangesRoute';
+import type { RawSurveyResponseObject } from '../../../routes/sync/PushChangesRoute';
 
 const clinicId = generateId();
 const entityId = generateId();

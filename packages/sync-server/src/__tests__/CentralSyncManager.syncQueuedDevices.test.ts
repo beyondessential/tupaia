@@ -4,7 +4,7 @@ import { clearTestData, getTestModels } from '@tupaia/database';
 import { SyncFact } from '@tupaia/constants';
 
 import { CentralSyncManager } from '../sync/CentralSyncManager';
-import { SyncServerModelRegistry } from '../types';
+import type { SyncServerModelRegistry } from '../types';
 
 describe('CentralSyncManager.queueDeviceForSync', () => {
   let centralSyncManager: CentralSyncManager;

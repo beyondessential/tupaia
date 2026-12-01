@@ -1,4 +1,4 @@
-import { Aggregation, Indicator } from '../../../types';
+import type { Aggregation, Indicator } from '../../../types';
 
 /**
  * A single aggregation

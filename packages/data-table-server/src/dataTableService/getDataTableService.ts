@@ -1,5 +1,5 @@
-import { Request } from 'express';
-import { DataTable } from '@tupaia/types';
+import type { Request } from 'express';
+import type { DataTable } from '@tupaia/types';
 import { DataTableServiceBuilder, getDataTableServiceType } from './DataTableServiceBuilder';
 
 export const getDataTableService = (dataTable: DataTable, req: Request<any, any, any, any>) => {

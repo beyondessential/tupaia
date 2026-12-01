@@ -1,8 +1,8 @@
-import { Request } from 'express';
+import type { Request } from 'express';
 import { getHighestPossibleIdForGivenTime, SqlQuery } from '@tupaia/database';
 import { ValidationError } from '@tupaia/utils';
 import { getSupportedDatabaseRecords } from '../../../sync';
-import { MeditrakSyncQueryModifiers } from './types';
+import type { MeditrakSyncQueryModifiers } from './types';
 
 export const recordTypeFilter = (req: Request) => {
   const { appVersion, recordTypes = null } = req.query;

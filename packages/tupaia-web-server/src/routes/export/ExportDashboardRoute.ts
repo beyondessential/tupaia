@@ -1,6 +1,6 @@
-import { Request } from 'express';
+import type { Request } from 'express';
 import { Route } from '@tupaia/server-boilerplate';
-import { Dashboard, TupaiaWebExportDashboardRequest } from '@tupaia/types';
+import type { Dashboard, TupaiaWebExportDashboardRequest } from '@tupaia/types';
 import { downloadDashboardAsPdf } from '../../utils';
 
 export type ExportDashboardRequest = Request<

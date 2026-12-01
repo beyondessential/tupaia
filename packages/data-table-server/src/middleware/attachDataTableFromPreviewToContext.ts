@@ -1,4 +1,4 @@
-import { NextFunction, Request, Response } from 'express';
+import type { NextFunction, Request, Response } from 'express';
 import { ajvValidate } from '@tupaia/tsutils';
 import { DataTablePreviewRequestSchema } from '@tupaia/types';
 import type { DataTablePreviewRequest } from '@tupaia/types';

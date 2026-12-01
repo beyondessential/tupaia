@@ -1,4 +1,4 @@
-import { AuthHandler } from '../types';
+import type { AuthHandler } from '../types';
 
 export class TokenAuthHandler implements AuthHandler {
   private readonly authHeader: string;

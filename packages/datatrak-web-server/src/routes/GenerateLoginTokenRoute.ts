@@ -1,6 +1,6 @@
-import { Request } from 'express';
+import type { Request } from 'express';
 import { Route } from '@tupaia/server-boilerplate';
-import { DatatrakWebGenerateLoginTokenRequest as RequestT } from '@tupaia/types';
+import type { DatatrakWebGenerateLoginTokenRequest as RequestT } from '@tupaia/types';
 
 export type GenerateLoginTokenRequest = Request<
   RequestT.Params,

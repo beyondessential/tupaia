@@ -1,4 +1,4 @@
-import { MeditrakAppServerModelRegistry } from '../../../types';
+import type { MeditrakAppServerModelRegistry } from '../../../types';
 
 // Required for backwards compatibility for meditrak instances
 // that use clinic_id against SurveyResponse

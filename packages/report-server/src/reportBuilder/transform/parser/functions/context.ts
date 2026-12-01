@@ -1,6 +1,6 @@
 import { reduceToDictionary } from '@tupaia/utils';
 
-import { Context, ContextDependency } from '../../../context';
+import type { Context, ContextDependency } from '../../../context';
 
 /**
  * Config for functions that use `context`

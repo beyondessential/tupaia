@@ -1,5 +1,5 @@
 import { translateElementKeysInEventAnalytics } from '@tupaia/dhis-api';
-import { DhisEventAnalytics } from '../../../../services/dhis/types';
+import type { DhisEventAnalytics } from '../../../../services/dhis/types';
 import { createApiProxyStub, createApiStub } from './DhisCodeToIdTranslator.stubs';
 
 jest.mock('@tupaia/dhis-api');

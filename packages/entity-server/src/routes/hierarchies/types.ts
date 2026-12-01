@@ -1,4 +1,4 @@
-import { Flattable, Flattened } from '../../types';
+import type { Flattable, Flattened } from '../../types';
 
 export type HierarchyFields = Readonly<{
   id: string;

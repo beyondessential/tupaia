@@ -2,12 +2,12 @@ import { yup } from '@tupaia/utils';
 import { yupTsUtils } from '@tupaia/tsutils';
 
 import { mergeStrategies } from './mergeStrategies';
-import { FieldValue, Row } from '../../../types';
+import type { FieldValue, Row } from '../../../types';
 import { buildCreateGroupKey } from './createGroupKey';
 import { buildGetMergeStrategy } from './getMergeStrategy';
 import { starSingleOrMultipleColumnsValidator } from '../utils';
 import { TransformTable } from '../../table';
-import { TransformBuilder } from '..';
+import type { TransformBuilder } from '..';
 
 type MergeRowsParams = {
   createGroupKey: (row: Row) => string;

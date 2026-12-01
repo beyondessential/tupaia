@@ -1,5 +1,5 @@
-import { Entity } from '../../models';
-import { KeysToCamelCase } from '../../../utils/casing';
+import type { Entity } from '../../models';
+import type { KeysToCamelCase } from '../../../utils/casing';
 
 // Default entities types used for multiple entity fetch routes
 export interface Params {

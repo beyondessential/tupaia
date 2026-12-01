@@ -1,5 +1,5 @@
 import { PROJECT_ACCESS_TYPES } from '../constants';
-import { SingleProject } from '../types';
+import type { SingleProject } from '../types';
 
 export const getProjectAccessType = (project: SingleProject) => {
   if (!project) return null;

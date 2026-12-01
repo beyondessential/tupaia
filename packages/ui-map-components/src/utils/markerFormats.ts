@@ -1,8 +1,8 @@
 import { formatDataValueByType } from '@tupaia/utils';
-import { IconMapOverlayConfig } from '@tupaia/types';
+import type { IconMapOverlayConfig } from '@tupaia/types';
 import { YES_COLOR, NO_COLOR, BREWER_AUTO, UNKNOWN_COLOR, MAP_COLORS } from '../constants';
 import { SPECTRUM_ICON, DEFAULT_ICON, UNKNOWN_ICON } from '../components/Markers/markerIcons';
-import {
+import type {
   SeriesValue,
   LegendProps,
   MeasureData,

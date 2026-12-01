@@ -1,5 +1,5 @@
 import { yup } from '@tupaia/utils';
-import { DataTableParameter } from './types';
+import type { DataTableParameter } from './types';
 import { dataTableParamsToYupSchema, yupSchemaToDataTableParams } from './utils';
 
 export type ServiceContext<Type> = Type extends DataTableService<infer Context> ? Context : never;

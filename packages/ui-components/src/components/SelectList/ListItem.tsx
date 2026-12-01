@@ -1,15 +1,15 @@
 import {
   Collapse,
   ListItem as MuiListItem,
-  ListItemProps as MuiListItemProps,
+  type ListItemProps as MuiListItemProps,
 } from '@material-ui/core';
 import { Check, KeyboardArrowRight } from '@material-ui/icons';
 import { Skeleton } from '@material-ui/lab';
-import React, { ReactElement, ReactNode, useState } from 'react';
+import React, { type ReactElement, type ReactNode, useState } from 'react';
 import styled, { css } from 'styled-components';
 
 import { Tooltip } from '../Tooltip';
-import { ListItemType } from './types';
+import type { ListItemType } from './types';
 
 // explicitly set the types so that the overrides are applied, for the `button` prop
 export const ListItemRoot = styled(MuiListItem)<MuiListItemProps>`

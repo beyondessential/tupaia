@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 import { pick } from 'es-toolkit/compat';
 import { isDefined } from '@tupaia/tsutils';
-import { EntityApiInterface } from '..';
+import type { EntityApiInterface } from '..';
 
 export class MockEntityApi implements EntityApiInterface {
   private readonly entitiesByHierarchy: Record<string, Record<string, any>[]>;

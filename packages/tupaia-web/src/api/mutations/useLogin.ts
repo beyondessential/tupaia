@@ -1,5 +1,5 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { Location, useLocation, useNavigate } from 'react-router';
+import { type Location, useLocation, useNavigate } from 'react-router';
 import { getBrowserTimeZone } from '@tupaia/utils';
 import { gaEvent, useModal } from '../../utils';
 import { post } from '../api';

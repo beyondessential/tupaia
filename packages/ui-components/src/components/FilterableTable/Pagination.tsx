@@ -3,7 +3,7 @@ import styled from 'styled-components';
 import {
   PaginationRoot,
   Pagination as UIPagination,
-  PaginationProps as UIPaginationProps,
+  type PaginationProps as UIPaginationProps,
 } from '../Pagination';
 
 const Wrapper = styled.div`

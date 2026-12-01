@@ -1,4 +1,4 @@
-import { PermissionGroup } from '../models';
+import type { PermissionGroup } from '../models';
 
 type FrontEndExcludedException = {
   permissionGroups: PermissionGroup['name'][];

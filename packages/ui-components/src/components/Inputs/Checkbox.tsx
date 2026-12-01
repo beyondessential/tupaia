@@ -1,7 +1,7 @@
-import MuiCheckbox, { CheckboxProps as MuiCheckboxProps } from '@material-ui/core/Checkbox';
+import MuiCheckbox, { type CheckboxProps as MuiCheckboxProps } from '@material-ui/core/Checkbox';
 import MuiFormControlLabel from '@material-ui/core/FormControlLabel';
 import MuiFormHelperText from '@material-ui/core/FormHelperText';
-import React, { ReactNode } from 'react';
+import React, { type ReactNode } from 'react';
 import styled from 'styled-components';
 
 import { InputLabel } from './InputLabel';

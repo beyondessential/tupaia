@@ -1,5 +1,5 @@
-import { Knex } from 'knex';
-import { Job, scheduleJob } from 'node-schedule';
+import type { Knex } from 'knex';
+import { type Job, scheduleJob } from 'node-schedule';
 import winston from 'winston';
 
 export interface DatabaseInterface {

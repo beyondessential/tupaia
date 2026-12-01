@@ -3,7 +3,7 @@ import styled from 'styled-components';
 import { useParams } from 'react-router';
 import { Typography } from '@material-ui/core';
 import { useEntity } from '../../api/queries';
-import { Entity } from '../../types';
+import type { Entity } from '../../types';
 
 const Text = styled(Typography)`
   font-size: 1rem;

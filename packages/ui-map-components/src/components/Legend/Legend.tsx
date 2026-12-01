@@ -1,7 +1,7 @@
 import React from 'react';
 import styled, { css } from 'styled-components';
 import { MeasureType } from '@tupaia/types';
-import { LegendProps as BaseLegendProps, Series, SpectrumSeries } from '../../types';
+import type { LegendProps as BaseLegendProps, Series, SpectrumSeries } from '../../types';
 import { MarkerLegend } from './MarkerLegend';
 import { SpectrumLegend } from './SpectrumLegend';
 

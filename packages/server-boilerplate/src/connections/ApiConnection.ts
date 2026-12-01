@@ -1,7 +1,7 @@
 import { fetchWithTimeout, verifyResponseStatus, stringifyQuery } from '@tupaia/utils';
 
-import { QueryParameters, RequestBody } from '../types';
-import { AuthHandler } from './types';
+import type { QueryParameters, RequestBody } from '../types';
+import type { AuthHandler } from './types';
 
 type CustomHeaders = {
   'x-forwarded-for'?: string;

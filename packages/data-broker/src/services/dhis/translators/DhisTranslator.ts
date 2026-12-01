@@ -1,13 +1,13 @@
 import { uniq } from 'es-toolkit';
 import { keyBy } from 'es-toolkit/compat';
 
-import { DhisApi, translateElementKeysInEventAnalytics } from '@tupaia/dhis-api';
+import { type DhisApi, translateElementKeysInEventAnalytics } from '@tupaia/dhis-api';
 import { mapKeys, reduceToDictionary } from '@tupaia/utils';
 import { InboundAnalyticsTranslator } from './InboundAnalyticsTranslator';
 import { parseValueForDhis } from './parseValueForDhis';
 import { DATA_SOURCE_TYPES } from '../../../utils';
-import { DataElement, DataSource, DhisAnalytics, DhisEventAnalytics, ValueType } from '../types';
-import {
+import type { DataElement, DataSource, DhisAnalytics, DhisEventAnalytics, ValueType } from '../types';
+import type {
   DataBrokerModelRegistry,
   DataElementMetadata,
   DhisMetadataObject,

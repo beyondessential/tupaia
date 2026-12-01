@@ -1,5 +1,5 @@
-import { BaseChartConfig, CartesianChartConfig, ChartConfigObject, ChartType } from './common';
-import { LineChartChartConfig } from './line';
+import { type BaseChartConfig, type CartesianChartConfig, type ChartConfigObject, ChartType } from './common';
+import type { LineChartChartConfig } from './line';
 
 // composed chart config is a merge of the base chart config, line chart config and cartesian chart config because it contains multiple chart types
 export type ComposedChartConfigObject = ChartConfigObject &

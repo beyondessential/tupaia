@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Button, ListItemProps, CircularProgress, List, ListItem } from '@material-ui/core';
+import { Button, type ListItemProps, CircularProgress, List, ListItem } from '@material-ui/core';
 import styled from 'styled-components';
 import { FlexColumn } from '@tupaia/ui-components';
 import { Link, useParams } from 'react-router-dom';

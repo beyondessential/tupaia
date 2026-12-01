@@ -1,7 +1,7 @@
-import { Request } from 'express';
+import type { Request } from 'express';
 
 import { Route } from '@tupaia/server-boilerplate';
-import { DatatrakWebSyncPushCompleteRequest } from '@tupaia/types';
+import type { DatatrakWebSyncPushCompleteRequest } from '@tupaia/types';
 
 export type SyncPushCompleteRequest = Request<
   DatatrakWebSyncPushCompleteRequest.Params,

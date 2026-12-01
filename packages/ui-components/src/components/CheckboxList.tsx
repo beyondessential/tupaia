@@ -1,4 +1,4 @@
-import React, { Key, ReactElement } from 'react';
+import React, { type Key, type ReactElement } from 'react';
 import {
   FormControl as BaseFormControl,
   FormControlLabel,

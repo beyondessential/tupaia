@@ -1,14 +1,14 @@
 import log from 'winston';
 
 import {
-  DatabaseModel,
-  TupaiaDatabase,
+  type DatabaseModel,
+  type TupaiaDatabase,
   SCHEMA_NAMES,
   QUERY_METHODS,
   WHERE_SUBQUERY_CLAUSES,
   QUERY_CONJUNCTIONS,
 } from '@tupaia/database';
-import { AccessPolicy } from '@tupaia/access-policy';
+import type { AccessPolicy } from '@tupaia/access-policy';
 
 /**
  * Deletes data that user does not have access to from the snapshot table.

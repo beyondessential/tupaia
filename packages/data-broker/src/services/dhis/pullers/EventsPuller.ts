@@ -1,12 +1,12 @@
-import { EntityRecord } from '@tupaia/database';
+import type { EntityRecord } from '@tupaia/database';
 import type { DhisApi } from '@tupaia/dhis-api';
 import { getSortByKey } from '@tupaia/utils';
-import { DataBrokerModelRegistry, Event } from '../../../types';
-import { DataServiceMapping } from '../../DataServiceMapping';
+import type { DataBrokerModelRegistry, Event } from '../../../types';
+import type { DataServiceMapping } from '../../DataServiceMapping';
 import { buildEventsFromDhisEventAnalytics } from '../builders';
-import { DhisTranslator } from '../translators';
-import { DataGroup } from '../types';
-import { Entity } from '@tupaia/types';
+import type { DhisTranslator } from '../translators';
+import type { DataGroup } from '../types';
+import type { Entity } from '@tupaia/types';
 
 export type PullEventsOptions = {
   dataServiceMapping: DataServiceMapping;

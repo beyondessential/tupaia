@@ -2,9 +2,9 @@ import { groupBy } from 'es-toolkit/compat';
 
 import type { DhisApi } from '@tupaia/dhis-api';
 import { isNotNullish } from '@tupaia/tsutils';
-import { DataElementModel } from '../../../types';
-import { DataElement } from '../types';
-import { DhisTranslator } from '../translators';
+import type { DataElementModel } from '../../../types';
+import type { DataElement } from '../types';
+import type { DhisTranslator } from '../translators';
 import type { PullMetadataOptions as BasePullMetadataOptions } from '../../Service';
 
 export type PullDataElementsOptions = BasePullMetadataOptions &

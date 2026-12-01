@@ -1,5 +1,5 @@
 /* eslint-disable no-param-reassign */
-import { FieldValue } from '../../../types';
+import type { FieldValue } from '../../../types';
 
 /**
  * Helper class for determining the expected rows to build based on what columns need filling

@@ -1,8 +1,8 @@
-import { RequestHandler } from 'express';
+import type { RequestHandler } from 'express';
 import { AccessPolicy } from '@tupaia/access-policy';
-import { AccessPolicyBuilder, mergeAccessPolicies } from '@tupaia/auth';
+import { type AccessPolicyBuilder, mergeAccessPolicies } from '@tupaia/auth';
 import { requireEnv } from '@tupaia/utils';
-import { ServerBoilerplateModelRegistry } from '../../types';
+import type { ServerBoilerplateModelRegistry } from '../../types';
 
 const fetchApiClientUserId = async (models: ServerBoilerplateModelRegistry) => {
   const API_CLIENT_NAME = requireEnv('API_CLIENT_NAME');

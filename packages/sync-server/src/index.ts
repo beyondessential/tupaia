@@ -8,7 +8,7 @@ import { createApp } from './app';
 import { configureEnv } from './configureEnv';
 import { initializeScheduledTasks } from './scheduledTasks/initializeScheduledTasks';
 import { CentralSyncManager } from './sync';
-import { SyncServerModelRegistry } from './types';
+import type { SyncServerModelRegistry } from './types';
 
 configureWinston();
 configureEnv();

@@ -1,4 +1,4 @@
-import React, { SVGProps, ReactNode } from 'react';
+import React, { type SVGProps, type ReactNode } from 'react';
 import { ICON_BASE_SIZE } from './constants';
 
 interface IconContainerProps extends SVGProps<SVGSVGElement> {

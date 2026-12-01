@@ -1,5 +1,5 @@
 import { downloadPageAsPdf } from '@tupaia/server-utils';
-import { TupaiaWebExportDashboardRequest } from '@tupaia/types';
+import type { TupaiaWebExportDashboardRequest } from '@tupaia/types';
 import { stringifyQuery } from '@tupaia/utils';
 
 export const downloadDashboardAsPdf = async (

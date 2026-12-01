@@ -1,5 +1,5 @@
-import { WebConfigApiInterface } from '..';
-import { QueryParameters } from '../../types';
+import type { WebConfigApiInterface } from '..';
+import type { QueryParameters } from '../../types';
 
 export class MockWebConfigApi implements WebConfigApiInterface {
   public fetchReport(): Promise<any> {

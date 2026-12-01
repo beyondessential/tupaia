@@ -1,4 +1,4 @@
-import { Analytic, AnalyticCluster } from './types';
+import type { Analytic, AnalyticCluster } from './types';
 
 // TODO: use the one in tsutils
 export type ArrayAnalytic = [string, string, string, string | number];

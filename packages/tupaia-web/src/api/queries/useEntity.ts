@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 import { useLocation } from 'react-router';
-import { EntityCode, ProjectCode, Entity } from '../../types';
+import type { EntityCode, ProjectCode, Entity } from '../../types';
 import { get } from '../api';
 import { DEFAULT_BOUNDS, MODAL_ROUTES, URL_SEARCH_PARAMS } from '../../constants';
 import { useModal } from '../../utils';

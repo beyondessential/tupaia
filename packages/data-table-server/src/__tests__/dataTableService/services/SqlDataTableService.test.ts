@@ -1,4 +1,4 @@
-import { DataTableServerModelRegistry } from '../../../types';
+import type { DataTableServerModelRegistry } from '../../../types';
 import { DataTableServiceBuilder } from '../../../dataTableService';
 
 const externalDatabaseConnection = {

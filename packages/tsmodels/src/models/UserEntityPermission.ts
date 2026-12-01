@@ -1,9 +1,9 @@
-import {
+import type {
   UserEntityPermissionModel as BaseUserEntityPermissionModel,
   UserEntityPermissionRecord as BaseUserEntityPermissionRecord,
 } from '@tupaia/database';
-import { Entity, PermissionGroup, UserEntityPermission } from '@tupaia/types';
-import { Model } from './types';
+import type { Entity, PermissionGroup, UserEntityPermission } from '@tupaia/types';
+import type { Model } from './types';
 
 export interface UserEntityPermissionRecord
   extends UserEntityPermission,

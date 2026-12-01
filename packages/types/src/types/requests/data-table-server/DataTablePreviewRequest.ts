@@ -1,7 +1,7 @@
 /**
  * @format id
  */
-import { DataTable } from '../../models';
+import type { DataTable } from '../../models';
 
 export interface DataTablePreviewRequest extends Omit<DataTable, 'id'> {
   /**

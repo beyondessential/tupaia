@@ -1,9 +1,9 @@
-import {
+import type {
   DataElementModel as BaseDataElementModel,
   DataElementRecord as BaseDataElementRecord,
 } from '@tupaia/database';
-import { DataElement } from '@tupaia/types';
-import { Model } from './types';
+import type { DataElement } from '@tupaia/types';
+import type { Model } from './types';
 
 export interface DataElementRecord extends DataElement, BaseDataElementRecord {}
 

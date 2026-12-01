@@ -1,7 +1,7 @@
 import { removeAt } from '@tupaia/utils';
 import { PSSS_ENTITY, PSSS_HIERARCHY } from '../constants';
-import { TupaiaApiClient } from '@tupaia/api-client';
-import { Entity } from '@tupaia/types';
+import type { TupaiaApiClient } from '@tupaia/api-client';
+import type { Entity } from '@tupaia/types';
 
 /**
  * Wrapper around the EntityApi

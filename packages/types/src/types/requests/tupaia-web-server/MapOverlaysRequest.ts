@@ -1,6 +1,6 @@
-import { MapOverlay } from '../../models';
-import { MapOverlayConfig, ReferenceProps } from '../../models-extra';
-import { KeysToCamelCase } from '../../../utils';
+import type { MapOverlay } from '../../models';
+import type { MapOverlayConfig, ReferenceProps } from '../../models-extra';
+import type { KeysToCamelCase } from '../../../utils';
 
 export interface Params {
   projectCode: string;

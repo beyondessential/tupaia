@@ -11,7 +11,7 @@ import { createBasicHeader, requireEnv } from '@tupaia/utils';
 
 import { createApp } from '../../app';
 import { ENTITIES, ENTITY_RELATIONS, PROJECTS } from './fixtures';
-import { TestModelRegistry } from './testModelRegistry';
+import type { TestModelRegistry } from './testModelRegistry';
 
 const models = getTestModels() as TestModelRegistry;
 const hierarchyCacher = new EntityHierarchyCacher(models);

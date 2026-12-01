@@ -5,8 +5,8 @@ import {
 } from '@tupaia/dhis-api';
 import { runDatabaseFunctionInBatches } from '@tupaia/database';
 import { reduceToDictionary } from '@tupaia/utils';
-import { DataBrokerModelRegistry, DataServiceEntity, RequireKeys } from '../../../types';
-import { DhisAnalytics, DhisEventAnalytics } from '../types';
+import type { DataBrokerModelRegistry, DataServiceEntity, RequireKeys } from '../../../types';
+import type { DhisAnalytics, DhisEventAnalytics } from '../types';
 
 interface Query {
   dataElementCodes: string[];

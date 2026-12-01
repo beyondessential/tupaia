@@ -1,6 +1,6 @@
-import { CssColor } from '../../../css';
-import { ExportPresentationOptions } from '../common';
-import { BaseChartConfig, ChartType } from './common';
+import type { CssColor } from '../../../css';
+import type { ExportPresentationOptions } from '../common';
+import { type BaseChartConfig, ChartType } from './common';
 
 type PieOption = {
   color?: CssColor;

@@ -1,10 +1,10 @@
 import React from 'react';
 import styled from 'styled-components';
-import { LinkProps } from 'react-router-dom';
+import type { LinkProps } from 'react-router-dom';
 import { Tooltip as UITooltip } from '@tupaia/ui-components';
 import { MOBILE_BREAKPOINT, MODAL_ROUTES } from '../../constants';
 import { RouterButton } from '../../components';
-import { User } from '../../types';
+import type { User } from '../../types';
 
 /**
  * UserInfo is a component that displays the user's name if user is logged in, or a register and sign in button if not set

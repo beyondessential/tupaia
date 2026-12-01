@@ -1,5 +1,5 @@
-import { IndicatorApi } from '../IndicatorApi';
-import { Analytic, AnalyticValue, FetchOptions, Indicator } from '../types';
+import type { IndicatorApi } from '../IndicatorApi';
+import type { Analytic, AnalyticValue, FetchOptions, Indicator } from '../types';
 
 export abstract class Builder {
   protected readonly api: IndicatorApi;

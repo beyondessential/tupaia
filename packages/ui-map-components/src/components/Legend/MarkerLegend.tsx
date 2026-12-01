@@ -2,9 +2,9 @@ import React from 'react';
 import styled, { css } from 'styled-components';
 import { useTheme } from '@material-ui/core/styles';
 import MuiBox from '@material-ui/core/Box';
-import { IconKey } from '@tupaia/types';
+import type { IconKey } from '@tupaia/types';
 import { UNKNOWN_COLOR } from '../../constants';
-import { SeriesValue, MarkerLegendProps, MarkerSeries, Value } from '../../types';
+import type { SeriesValue, MarkerLegendProps, MarkerSeries, Value } from '../../types';
 import {
   DEFAULT_ICON,
   HIDDEN_ICON,

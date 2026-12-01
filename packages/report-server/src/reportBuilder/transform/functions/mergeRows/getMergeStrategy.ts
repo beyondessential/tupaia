@@ -1,5 +1,5 @@
 import { getColumnMatcher } from '../helpers';
-import { mergeStrategies } from './mergeStrategies';
+import type { mergeStrategies } from './mergeStrategies';
 
 const buildIsGroupByField = (groupBy: string | string[] | undefined) => {
   if (groupBy === undefined) {

@@ -1,6 +1,6 @@
 import React from 'react';
 import styled from 'styled-components';
-import { SubmitHandler, useForm } from 'react-hook-form';
+import { type SubmitHandler, useForm } from 'react-hook-form';
 import { Typography } from '@material-ui/core';
 import { AuthModalButton, Form, TextField } from '../../components';
 import { useResetPassword } from '../../api/mutations';

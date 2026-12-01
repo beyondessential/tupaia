@@ -1,4 +1,4 @@
-import { Report as BaseReportType, StandardReportConfig } from '@tupaia/types';
+import type { Report as BaseReportType, StandardReportConfig } from '@tupaia/types';
 
 export type VizData = {
   transform: StandardReportConfig['transform'];

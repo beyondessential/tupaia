@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from 'react';
-import moment, { Moment } from 'moment';
+import moment, { type Moment } from 'moment';
 import styled from 'styled-components';
-import { DialogProps, Typography } from '@material-ui/core';
-import { DatePickerOffsetSpec } from '@tupaia/types';
+import { type DialogProps, Typography } from '@material-ui/core';
+import type { DatePickerOffsetSpec } from '@tupaia/types';
 import {
   DEFAULT_MIN_DATE,
   GRANULARITIES,
@@ -17,7 +17,7 @@ import { YearPicker } from './YearPicker';
 import { WeekPicker } from './WeekPicker';
 import { QuarterPicker } from './QuarterPicker';
 import { Button, OutlinedButton } from '../Button';
-import {
+import type {
   BaseDatePickerProps,
   GranularityType,
   WeekPickerProps,

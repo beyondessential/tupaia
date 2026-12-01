@@ -1,5 +1,5 @@
 import { groupBy } from 'es-toolkit/compat';
-import { DataBrokerModelRegistry } from '../types';
+import type { DataBrokerModelRegistry } from '../types';
 
 export const fetchOrgUnitsByCountry = async (
   models: DataBrokerModelRegistry,

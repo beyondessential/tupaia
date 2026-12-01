@@ -1,8 +1,8 @@
 import React from 'react';
-import moment, { Moment } from 'moment';
+import moment, { type Moment } from 'moment';
 import { MenuItem } from '../Inputs';
 import { DatePicker } from './DatePicker';
-import { YearPickerProps } from '../../types';
+import type { YearPickerProps } from '../../types';
 import {
   GRANULARITIES_WITH_ONE_DATE,
   GRANULARITY_CONFIG,

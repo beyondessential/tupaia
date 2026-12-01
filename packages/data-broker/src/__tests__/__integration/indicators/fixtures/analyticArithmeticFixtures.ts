@@ -1,6 +1,6 @@
 import {
-  ArraySurveyResponse,
-  ArrayTestCase,
+  type ArraySurveyResponse,
+  type ArrayTestCase,
   arrayToSurveyResponse,
   arrayToTestCase,
   entriesToArithmeticIndicators,

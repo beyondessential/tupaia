@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
-import moment, { Moment } from 'moment';
-import { DatePickerOffsetSpec } from '@tupaia/types';
+import moment, { type Moment } from 'moment';
+import type { DatePickerOffsetSpec } from '@tupaia/types';
 import {
   DEFAULT_MIN_DATE,
   getDefaultDates,
@@ -14,7 +14,7 @@ import {
   toStandardDateString,
   WEEK_DISPLAY_CONFIG,
 } from '@tupaia/utils';
-import { GranularityType, ModifierType } from '../../types';
+import type { GranularityType, ModifierType } from '../../types';
 
 const DEFAULT_GRANULARITY = GRANULARITIES.DAY;
 

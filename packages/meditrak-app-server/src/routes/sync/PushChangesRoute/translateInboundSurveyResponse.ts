@@ -1,7 +1,7 @@
 import { cloneDeep } from 'es-toolkit/compat';
 import { ValidationError } from '@tupaia/utils';
-import { Entity } from '@tupaia/types';
-import { RawSurveyResponseObject } from './types';
+import type { Entity } from '@tupaia/types';
+import type { RawSurveyResponseObject } from './types';
 
 const SURVEY_RESPONSE_TRANSLATORS = {
   entities_created: async (entities_created: Entity[]) => ({ entities_upserted: entities_created }), // Map legacy key to new key

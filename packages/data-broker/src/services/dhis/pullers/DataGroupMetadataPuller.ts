@@ -1,7 +1,7 @@
-import { DhisApi } from '@tupaia/dhis-api';
-import { DataGroupModel } from '../../../types';
-import { DhisTranslator } from '../translators';
-import { DataGroup } from '../types';
+import type { DhisApi } from '@tupaia/dhis-api';
+import type { DataGroupModel } from '../../../types';
+import type { DhisTranslator } from '../translators';
+import type { DataGroup } from '../types';
 import type { PullMetadataOptions as BasePullMetadataOptions } from '../../Service';
 
 export type PullDataGroupsOptions = BasePullMetadataOptions & {

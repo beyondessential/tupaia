@@ -1,4 +1,4 @@
-import { ResBody as BaseResBody, ReqQuery as BaseReqQuery } from './EntitiesRequest';
+import type { ResBody as BaseResBody, ReqQuery as BaseReqQuery } from './EntitiesRequest';
 
 export interface Params {
   projectCode: string;

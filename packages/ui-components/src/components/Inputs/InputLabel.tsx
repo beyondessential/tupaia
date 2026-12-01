@@ -1,4 +1,4 @@
-import React, { ComponentType } from 'react';
+import React, { type ComponentType } from 'react';
 import { HelpOutline } from '@material-ui/icons';
 import { FormLabel } from '@material-ui/core';
 import styled from 'styled-components';

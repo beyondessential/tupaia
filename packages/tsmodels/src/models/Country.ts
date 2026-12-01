@@ -1,9 +1,9 @@
-import {
+import type {
   CountryModel as BaseCountryModel,
   CountryRecord as BaseCountryRecord,
 } from '@tupaia/database';
-import { Country } from '@tupaia/types';
-import { Model } from './types';
+import type { Country } from '@tupaia/types';
+import type { Model } from './types';
 
 export interface CountryRecord extends Country, BaseCountryRecord {}
 

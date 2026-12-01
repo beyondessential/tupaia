@@ -1,5 +1,5 @@
-import { AccessPolicy } from '@tupaia/access-policy';
-import { TupaiaWebServerModelRegistry } from '../../types';
+import type { AccessPolicy } from '@tupaia/access-policy';
+import type { TupaiaWebServerModelRegistry } from '../../types';
 import { generateFrontendExcludedFilter, getTypesToExclude } from '../../utils';
 
 const PROJECT = {

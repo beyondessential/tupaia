@@ -1,5 +1,5 @@
-import { Project } from '../../models';
-import { KeysToCamelCase } from '../../../utils/casing';
+import type { Project } from '../../models';
+import type { KeysToCamelCase } from '../../../utils/casing';
 
 export interface Params {
   projectCode: string;

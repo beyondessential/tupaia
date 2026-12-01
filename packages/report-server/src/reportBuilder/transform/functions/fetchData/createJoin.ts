@@ -1,5 +1,5 @@
 import { groupBy } from 'es-toolkit/compat';
-import { Row } from '../../../types';
+import type { Row } from '../../../types';
 
 const createKey = (keyFields: string[]) => (object: Record<string, unknown>) =>
   keyFields.map(field => object[field]).join('||');

@@ -1,12 +1,12 @@
 import { groupBy, uniqBy } from 'es-toolkit';
 
 import type { DhisApi } from '@tupaia/dhis-api';
-import { DataBrokerModelRegistry, RawAnalyticResults } from '../../../types';
-import { DataServiceMapping } from '../../DataServiceMapping';
+import type { DataBrokerModelRegistry, RawAnalyticResults } from '../../../types';
+import type { DataServiceMapping } from '../../DataServiceMapping';
 import { buildAnalyticsFromDhisAnalytics, buildAnalyticsFromDhisEventAnalytics } from '../builders';
-import { DhisTranslator } from '../translators';
-import { DataElement, DataType, DhisAnalytics, DhisEventAnalytics } from '../types';
-import { DataElementsMetadataPuller } from './DataElementsMetadataPuller';
+import type { DhisTranslator } from '../translators';
+import type { DataElement, DataType, DhisAnalytics, DhisEventAnalytics } from '../types';
+import type { DataElementsMetadataPuller } from './DataElementsMetadataPuller';
 
 export type PullAnalyticsOptions = {
   dataServiceMapping: DataServiceMapping;

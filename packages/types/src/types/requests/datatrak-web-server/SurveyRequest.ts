@@ -1,4 +1,4 @@
-import {
+import type {
   Question,
   Survey,
   SurveyScreen as BaseSurveyScreen,
@@ -7,9 +7,9 @@ import {
   Country,
   SurveyGroup,
 } from '../../models';
-import { KeysToCamelCase } from '../../../utils/casing';
-import { SurveyScreenComponentConfig } from '../../models-extra';
-import { WebServerProjectRequest } from '../web-server';
+import type { KeysToCamelCase } from '../../../utils/casing';
+import type { SurveyScreenComponentConfig } from '../../models-extra';
+import type { WebServerProjectRequest } from '../web-server';
 
 export type Params = Record<string, never>;
 

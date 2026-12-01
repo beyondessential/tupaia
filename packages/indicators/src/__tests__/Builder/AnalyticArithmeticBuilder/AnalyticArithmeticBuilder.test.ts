@@ -1,4 +1,4 @@
-import { Indicator } from '../../../types';
+import type { Indicator } from '../../../types';
 import { testBuildAnalytics } from './testBuildAnalytics';
 import { testConfigValidation } from './testValidateConfig';
 
