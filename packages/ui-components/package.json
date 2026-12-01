@@ -54,7 +54,7 @@
     "xlsx": "file:../../vendor/xlsx-0.20.3.tgz"
   },
   "devDependencies": {
-    "@tupaia/test-utilities": "workspace:*",
+    "@tupaia/test-utils": "workspace:*",
     "@types/downloadjs": "^1.4.6",
     "@types/qrcode": "^1.5.1",
     "@types/react-dom": "^16.9.18",

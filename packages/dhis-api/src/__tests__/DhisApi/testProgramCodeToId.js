@@ -1,5 +1,5 @@
 import { it, expect, vi } from 'vitest';
-import { when } from '@tupaia/test-utilities';
+import { when } from '@tupaia/test-utils';
 import { createDhisApi } from './helpers';
 
 const PROGRAM = { code: 'PROGRAM_CODE', id: 'program_dhisId' };

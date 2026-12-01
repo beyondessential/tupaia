@@ -1,5 +1,5 @@
 import { vi } from 'vitest';
-import { createMockInstance } from '@tupaia/test-utilities';
+import { createMockInstance } from '@tupaia/test-utils';
 import { DhisFetcher } from '@tupaia/dhis-api/src/DhisFetcher';
 import { DhisApi } from '../../DhisApi';
 

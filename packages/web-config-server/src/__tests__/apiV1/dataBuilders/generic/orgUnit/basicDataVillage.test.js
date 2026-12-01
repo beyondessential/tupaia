@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { createMockInstance } from '@tupaia/test-utilities';
+import { createMockInstance } from '@tupaia/test-utils';
 import { EntityRecord } from '@tupaia/database';
 import { DatabaseModel } from '@tupaia/database';
 import { basicDataVillage } from '../../../../../apiV1/dataBuilders/generic/orgUnit/basicDataVillage';

@@ -1,4 +1,4 @@
-import { createMockInstance } from '@tupaia/test-utilities';
+import { createMockInstance } from '@tupaia/test-utils';
 import { Aggregator } from '@tupaia/aggregator';
 import type { Analytic } from '../../types';
 

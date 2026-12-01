@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeAll, vi } from 'vitest';
-import { createMockInstance } from '@tupaia/test-utilities';
+import { createMockInstance } from '@tupaia/test-utils';
 import { Aggregator } from '@tupaia/aggregator';
 import { DhisApi } from '@tupaia/dhis-api';
 import { fetchComposedData } from '../../../../apiV1/dataBuilders/helpers/fetchComposedData';

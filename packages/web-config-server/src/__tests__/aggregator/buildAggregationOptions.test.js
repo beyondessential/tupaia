@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest';
-import { when } from '@tupaia/test-utilities';
+import { when } from '@tupaia/test-utils';
 
 import { Aggregator } from '@tupaia/aggregator';
 

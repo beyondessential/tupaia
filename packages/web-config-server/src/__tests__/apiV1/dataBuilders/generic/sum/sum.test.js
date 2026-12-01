@@ -1,8 +1,8 @@
 import { describe, it, expect, vi } from 'vitest';
-import { createMockInstance } from '@tupaia/test-utilities';
+import { createMockInstance } from '@tupaia/test-utils';
 import { Aggregator } from '@tupaia/aggregator';
 import { DhisApi } from '@tupaia/dhis-api';
-import { when } from '@tupaia/test-utilities';
+import { when } from '@tupaia/test-utils';
 
 import { SumBuilder } from '../../../../../apiV1/dataBuilders/generic/sum/sum';
 

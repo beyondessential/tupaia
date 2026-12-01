@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { createMockInstance } from '@tupaia/test-utilities';
+import { createMockInstance } from '@tupaia/test-utils';
 import { IndicatorApi } from '../../../IndicatorApi';
 import { AnalyticArithmeticBuilder } from '../../../Builder/AnalyticArithmeticBuilder/AnalyticArithmeticBuilder';
 import type { DbRecord } from '../../../types';

@@ -1,5 +1,5 @@
 import React from 'react';
-import { render } from '@tupaia/test-utilities/browser';
+import { render } from '@tupaia/test-utils/browser';
 import { AppProviders } from '../AppProviders';
 import { store } from '../store/store';
 

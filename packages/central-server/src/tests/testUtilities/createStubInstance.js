@@ -1,5 +1,5 @@
 import { vi } from 'vitest';
-import { createMockInstance } from '@tupaia/test-utilities';
+import { createMockInstance } from '@tupaia/test-utils';
 
 /**
  * Like Sinon’s `createStubInstance`: creates an instance of `Class` whose methods are all mocks

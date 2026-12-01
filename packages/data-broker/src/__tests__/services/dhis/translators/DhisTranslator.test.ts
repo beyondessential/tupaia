@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest';
-import { createMockInstance } from '@tupaia/test-utilities';
+import { createMockInstance } from '@tupaia/test-utils';
 import { ModelRegistry } from '@tupaia/database';
 import { DhisTranslator } from '../../../../services/dhis/translators/DhisTranslator';
 import { DATA_ELEMENT_DESCRIPTORS } from './DhisTranslator.fixtures';

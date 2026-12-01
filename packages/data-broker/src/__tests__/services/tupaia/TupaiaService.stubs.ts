@@ -1,5 +1,5 @@
 import { vi } from 'vitest';
-import { createMockInstance } from '@tupaia/test-utilities';
+import { createMockInstance } from '@tupaia/test-utils';
 import { createModelsStub as baseCreateModelsStub } from '@tupaia/database';
 import { TupaiaDataApi } from '@tupaia/data-api';
 import type { Analytic, Event } from '../../../types';

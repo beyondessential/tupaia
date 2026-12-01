@@ -1,7 +1,7 @@
 import React, { ReactNode } from 'react';
 import { UseMutationResult, QueryClient } from '@tanstack/react-query';
 import { MemoryRouter, Routes as Router } from 'react-router-dom';
-import { render, renderHook } from '@tupaia/test-utilities/browser';
+import { render, renderHook } from '@tupaia/test-utils/browser';
 import { AppProviders } from '../../AppProviders';
 import { Routes, SurveyRoutes } from '../../routes';
 

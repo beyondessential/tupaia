@@ -47,7 +47,7 @@
     "xlsx": "file:../../vendor/xlsx-0.20.3.tgz"
   },
   "devDependencies": {
-    "@tupaia/test-utilities": "workspace:*",
+    "@tupaia/test-utils": "workspace:*",
     "@types/node": "^26.6.6",
     "rimraf": "^6.1.4",
     "typescript": "~6.0.3",

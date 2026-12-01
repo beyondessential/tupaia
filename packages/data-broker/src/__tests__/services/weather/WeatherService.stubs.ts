@@ -1,5 +1,5 @@
 import { vi } from 'vitest';
-import { createMockInstance } from '@tupaia/test-utilities';
+import { createMockInstance } from '@tupaia/test-utils';
 import { WeatherApi } from '@tupaia/weather-api';
 import { EntityModel } from '@tupaia/database';
 import type { WeatherResult } from '@tupaia/weather-api';

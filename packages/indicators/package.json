@@ -29,7 +29,7 @@
     "es-toolkit": "^1.46.0"
   },
   "devDependencies": {
-    "@tupaia/test-utilities": "workspace:*",
+    "@tupaia/test-utils": "workspace:*",
     "rimraf": "^6.1.4",
     "typescript": "~6.0.3",
     "vitest": "^5.1.1"

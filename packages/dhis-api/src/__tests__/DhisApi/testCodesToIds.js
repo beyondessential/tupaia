@@ -1,5 +1,5 @@
 import { it, expect, vi } from 'vitest';
-import { when } from '@tupaia/test-utilities';
+import { when } from '@tupaia/test-utils';
 import { createDhisApi } from './helpers';
 
 const DATA_ELEMENTS = [

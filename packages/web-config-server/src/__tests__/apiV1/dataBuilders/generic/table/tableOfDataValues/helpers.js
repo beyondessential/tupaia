@@ -1,8 +1,8 @@
 import { expect, vi } from 'vitest';
-import { createMockInstance } from '@tupaia/test-utilities';
+import { createMockInstance } from '@tupaia/test-utils';
 import { Aggregator } from '@tupaia/aggregator';
 import { DhisApi } from '@tupaia/dhis-api';
-import { when } from '@tupaia/test-utilities';
+import { when } from '@tupaia/test-utils';
 import { pickBy } from 'es-toolkit/compat';
 
 import { DATA_ELEMENTS, ORG_UNITS } from './tableOfDataValues.fixtures';

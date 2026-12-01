@@ -1,5 +1,5 @@
 import { describe, it, beforeEach, expect, vi } from 'vitest';
-import { when } from '@tupaia/test-utilities';
+import { when } from '@tupaia/test-utils';
 import { createStubInstance } from '../../testUtilities/createStubInstance';
 
 import { DhisApi } from '@tupaia/dhis-api';

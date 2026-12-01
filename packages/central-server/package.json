@@ -61,7 +61,7 @@
     "xlsx": "file:../../vendor/xlsx-0.20.3.tgz"
   },
   "devDependencies": {
-    "@tupaia/test-utilities": "workspace:*",
+    "@tupaia/test-utils": "workspace:*",
     "chance": "^1.1.13",
     "rimraf": "^6.1.4",
     "typescript": "~6.0.3",

@@ -30,7 +30,7 @@
   },
   "devDependencies": {
     "@babel/eslint-parser": "^7.27.5",
-    "@tupaia/test-utilities": "workspace:*",
+    "@tupaia/test-utils": "workspace:*",
     "rimraf": "^6.1.4",
     "typescript": "~6.0.3",
     "vitest": "^5.1.1"

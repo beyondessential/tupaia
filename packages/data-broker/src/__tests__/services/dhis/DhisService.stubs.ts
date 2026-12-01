@@ -1,5 +1,5 @@
 import { vi } from 'vitest';
-import { createMockInstance } from '@tupaia/test-utilities';
+import { createMockInstance } from '@tupaia/test-utils';
 import { createModelsStub as baseCreateModelsStub } from '@tupaia/database';
 import { DhisApi } from '@tupaia/dhis-api';
 import * as GetDhisApi from '../../../services/dhis/getDhisApi';

@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeAll, vi } from 'vitest';
-import { when } from '@tupaia/test-utilities';
+import { when } from '@tupaia/test-utils';
 
 import * as BuildAnalyticsQuery from '../../buildAnalyticsQuery';
 import { createDhisApi } from './helpers';

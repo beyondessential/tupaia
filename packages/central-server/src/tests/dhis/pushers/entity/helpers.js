@@ -1,5 +1,5 @@
 import { expect, vi } from 'vitest';
-import { when } from '@tupaia/test-utilities';
+import { when } from '@tupaia/test-utils';
 import { createStubInstance } from '../../../testUtilities/createStubInstance';
 
 import { DhisApi, DHIS2_RESOURCE_TYPES } from '@tupaia/dhis-api';
