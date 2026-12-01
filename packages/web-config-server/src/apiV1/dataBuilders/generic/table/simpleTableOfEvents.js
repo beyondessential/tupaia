@@ -1,8 +1,9 @@
 import moment from 'moment';
+import { getSortByKey } from '@tupaia/utils';
 import { DataBuilder } from '../../DataBuilder';
 
 const buildResponse = rawData => {
-  return rawData.map(x => ({
+  return rawData.toSorted(getSortByKey('period')).map(x => ({
     ...x,
     name: moment(x.period).format('YYYY'),
   }));
