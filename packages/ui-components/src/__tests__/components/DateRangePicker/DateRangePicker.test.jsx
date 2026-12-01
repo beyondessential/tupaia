@@ -1,6 +1,6 @@
+import { describe, it, expect } from 'vitest';
+import { page, userEvent } from 'vitest/browser';
 import React from 'react';
-import { screen } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
 import moment from 'moment';
 import {
   DEFAULT_MIN_DATE,
@@ -58,42 +58,42 @@ const TEST_END_DATE_STRINGS = {
 };
 
 describe('dateRangePicker', () => {
-  it('Has a DEFAULT_MIN_DATE consistent with tests', () => {
+  it('Has a DEFAULT_MIN_DATE consistent with tests', async () => {
     expect(DEFAULT_MIN_DATE).toBe('20150101');
   });
 
   Object.entries(GRANULARITY_CONFIG).forEach(([key, value]) => {
-    it(`can display with default values for ${key} granularity`, () => {
+    it(`can display with default values for ${key} granularity`, async () => {
       render(<DateRangePicker granularity={key} />);
 
-      const labelText = screen.getByLabelText('active-date');
+      const labelText = page.getByLabelText('active-date', { exact: true });
       const startDate = MIN_MOMENT_STRINGS[key];
       const endDate = momentToDateDisplayString(MAX_MOMENT_DATE, key, value.rangeFormat);
 
       if (GRANULARITIES_WITH_ONE_DATE.includes(key)) {
-        expect(labelText).toHaveTextContent(endDate);
+        await expect.element(labelText).toMatchTextContent(endDate);
       } else {
-        expect(labelText).toHaveTextContent(`${startDate} – ${endDate}`); // En dash
+        await expect.element(labelText).toMatchTextContent(`${startDate} – ${endDate}`); // En dash
       }
     });
   });
 
   Object.keys(GRANULARITY_CONFIG).forEach(key => {
-    it(`can display set start and end dates for ${key} granularity`, () => {
+    it(`can display set start and end dates for ${key} granularity`, async () => {
       render(<DateRangePicker startDate={START_DATE} endDate={END_DATE} granularity={key} />);
 
-      const labelText = screen.getByLabelText('active-date');
+      const labelText = page.getByLabelText('active-date', { exact: true });
       const startDate = TEST_START_DATE_STRINGS[key];
       const endDate = TEST_END_DATE_STRINGS[key];
 
       if (GRANULARITIES_WITH_ONE_DATE.includes(key)) {
-        expect(labelText).toHaveTextContent(endDate);
+        await expect.element(labelText).toMatchTextContent(endDate);
       } else {
-        expect(labelText).toHaveTextContent(`${startDate} – ${endDate}`); // En dash
+        await expect.element(labelText).toMatchTextContent(`${startDate} – ${endDate}`); // En dash
       }
     });
   });
-  it('can display set start and end dates for year granularity when there is an offset', () => {
+  it('can display set start and end dates for year granularity when there is an offset', async () => {
     const initialEndDate = '2019-06-30';
     const initialStartDate = '2017-07-01';
     render(
@@ -108,12 +108,12 @@ describe('dateRangePicker', () => {
       />,
     );
 
-    const labelText = screen.getByLabelText('active-date');
+    const labelText = page.getByLabelText('active-date', { exact: true });
 
-    expect(labelText).toHaveTextContent('Q3 2017 – Q2 2019');
+    await expect.element(labelText).toMatchTextContent('Q3 2017 – Q2 2019');
   });
 
-  it('can display set start and end dates for single year granularity when there is an offset and a date range delimiter', () => {
+  it('can display set start and end dates for single year granularity when there is an offset and a date range delimiter', async () => {
     const initialEndDate = '2018-06-30';
     const initialStartDate = '2017-07-01';
     render(
@@ -129,9 +129,9 @@ describe('dateRangePicker', () => {
       />,
     );
 
-    const labelText = screen.getByLabelText('active-date');
+    const labelText = page.getByLabelText('active-date', { exact: true });
 
-    expect(labelText).toHaveTextContent('Q3 2017/Q2 2018');
+    await expect.element(labelText).toMatchTextContent('Q3 2017/Q2 2018');
   });
 
   it.each([
@@ -188,14 +188,14 @@ const ControlledDateRangePicker = ({
 describe('controlled dateRangePicker', () => {
   Object.entries(GRANULARITY_CONFIG).forEach(([key, value]) => {
     if (GRANULARITIES_WITH_ONE_DATE.includes(key)) {
-      it(`can click to increase and decrease dates for ${key} granularity`, () => {
+      it(`can click to increase and decrease dates for ${key} granularity`, async () => {
         render(<ControlledDateRangePicker granularity={key} />);
 
-        const labelText = screen.getByLabelText('active-date');
-        const prev = screen.getByRole('button', { name: 'prev' });
-        const next = screen.getByRole('button', { name: 'next' });
+        const labelText = page.getByLabelText('active-date', { exact: true });
+        const prev = page.getByRole('button', { name: 'prev', exact: true });
+        const next = page.getByRole('button', { name: 'next', exact: true });
 
-        userEvent.click(prev);
+        await userEvent.click(prev);
 
         const prevEndDate = momentToDateDisplayString(
           moment(END_DATE).add(-1, value.momentShorthand).endOf(value.momentUnit),
@@ -204,21 +204,21 @@ describe('controlled dateRangePicker', () => {
           value.modifier,
         );
 
-        expect(labelText).toHaveTextContent(prevEndDate);
+        await expect.element(labelText).toMatchTextContent(prevEndDate);
 
-        userEvent.click(next);
-        userEvent.click(next);
+        await userEvent.click(next);
+        await userEvent.click(next);
 
         const nextEndDate = moment(END_DATE)
           .add(1, value.momentShorthand)
           .startOf(value.momentUnit)
           .format(value.rangeFormat);
 
-        expect(labelText).toHaveTextContent(nextEndDate);
+        await expect.element(labelText).toMatchTextContent(nextEndDate);
       });
     }
   });
-  it('can click to increase and decrease dates for single year granularity when an offset is applied', () => {
+  it('can click to increase and decrease dates for single year granularity when an offset is applied', async () => {
     const initialEndDate = '2018-06-30';
     const initialStartDate = '2017-07-01';
     render(
@@ -233,17 +233,17 @@ describe('controlled dateRangePicker', () => {
       />,
     );
 
-    const labelText = screen.getByLabelText('active-date');
-    const prev = screen.getByRole('button', { name: 'prev' });
-    const next = screen.getByRole('button', { name: 'next' });
+    const labelText = page.getByLabelText('active-date', { exact: true });
+    const prev = page.getByRole('button', { name: 'prev', exact: true });
+    const next = page.getByRole('button', { name: 'next', exact: true });
 
-    userEvent.click(prev);
+    await userEvent.click(prev);
 
-    expect(labelText).toHaveTextContent('Jul 2016 – Jun 2017');
+    await expect.element(labelText).toMatchTextContent('Jul 2016 – Jun 2017');
 
-    userEvent.click(next);
-    userEvent.click(next);
+    await userEvent.click(next);
+    await userEvent.click(next);
 
-    expect(labelText).toHaveTextContent('Jul 2018 – Jun 2019');
+    await expect.element(labelText).toMatchTextContent('Jul 2018 – Jun 2019');
   });
 });

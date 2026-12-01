@@ -1,5 +1,5 @@
-import { screen, waitFor } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
+import { describe, it, expect } from 'vitest';
+import { page, userEvent } from 'vitest/browser';
 import React from 'react';
 import { render } from '../../../../helpers/testingRenderer';
 import { FakeAPI } from '../../../../stories/story-utils/api';
@@ -31,40 +31,28 @@ function renderAsyncAutocomplete() {
 describe('asyncAutocomplete', () => {
   it('renders', async () => {
     renderAsyncAutocomplete();
-    expect(screen.getByPlaceholderText(/search/i)).toBeInTheDocument();
+    await expect.element(page.getByPlaceholder(/search/i)).toBeInTheDocument();
   });
 
   it('can can suggest search options', async () => {
     renderAsyncAutocomplete();
 
-    const input = screen.getByRole('textbox');
-    userEvent.type(input, exampleName.substring(0, 3));
+    await userEvent.type(page.getByRole('textbox'), exampleName.substring(0, 3));
 
-    await waitFor(
-      () => {
-        expect(screen.queryByText(/loading/i)).not.toBeInTheDocument();
-        expect(screen.getByText(exampleNameRegex)).toBeInTheDocument();
-      },
-      { timeout: 3000 },
-    );
+    await expect.element(page.getByText(/loading/i), { timeout: 3000 }).not.toBeInTheDocument();
+    await expect.element(page.getByText(exampleNameRegex), { timeout: 3000 }).toBeInTheDocument();
   });
 
   it('can select an option', async () => {
     renderAsyncAutocomplete();
 
-    const input = screen.getByRole('textbox');
-    userEvent.type(input, exampleName.substring(0, 3));
+    const input = page.getByRole('textbox');
+    await userEvent.type(input, exampleName.substring(0, 3));
 
-    await waitFor(
-      () => {
-        expect(screen.queryByText(/no options/i)).not.toBeInTheDocument();
-      },
-      { timeout: 3000 },
-    );
+    await expect.element(page.getByText(/no options/i), { timeout: 3000 }).not.toBeInTheDocument();
 
-    const option = screen.getByText(exampleNameRegex);
-    userEvent.click(option);
+    await userEvent.click(page.getByText(exampleNameRegex));
 
-    expect(input.value).toMatch(exampleNameRegex);
+    await expect.element(input).toHaveValue(exampleName);
   });
 });

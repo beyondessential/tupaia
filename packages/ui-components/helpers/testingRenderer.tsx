@@ -1,10 +1,7 @@
-import React, { ReactNode } from 'react';
-import '@testing-library/jest-dom';
-import { render } from '@testing-library/react';
+import { ReactElement } from 'react';
+import { render } from '@tupaia/test-utilities/browser';
 import { AppProviders } from './AppProviders';
 
-const customRender = (ui: ReactNode) => {
-  return render(<AppProviders>{ui}</AppProviders>);
-};
+const customRender = (ui: ReactElement) => render(ui, { wrapper: AppProviders });
 
 export { customRender as render };

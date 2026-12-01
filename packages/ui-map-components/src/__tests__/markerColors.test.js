@@ -1,3 +1,4 @@
+import { describe, it, expect } from 'vitest';
 import { getHeatmapColor, getReverseHeatmapColor } from '../utils';
 
 describe('getHeatmapColorByOrder()', () => {
