@@ -17,7 +17,7 @@
     "lint": "yarn package:lint",
     "lint:fix": "yarn lint --fix",
     "setup-test": "yarn workspace @tupaia/database setup-test-database",
-    "test": "yarn package:vitest:withdb",
+    "test": "yarn package:test:withdb",
     "test:coverage": "yarn test --coverage",
     "test:debug": "yarn test --debug"
   },

@@ -16,7 +16,7 @@
     "build-dev": "yarn build",
     "lint": "yarn package:lint",
     "lint:fix": "yarn lint --fix",
-    "test": "yarn package:vitest --passWithNoTests",
+    "test": "yarn package:test --passWithNoTests",
     "test:coverage": "yarn test --coverage"
   },
   "dependencies": {
