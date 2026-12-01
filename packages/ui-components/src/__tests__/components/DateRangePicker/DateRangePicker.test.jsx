@@ -145,7 +145,7 @@ describe('dateRangePicker', () => {
     ],
   ])(
     'displays %s granularity from %s to %s with a week display format as "%s"',
-    (granularity, startDate, endDate, expected) => {
+    async (granularity, startDate, endDate, expected) => {
       render(
         <DateRangePicker
           startDate={startDate}
@@ -155,7 +155,8 @@ describe('dateRangePicker', () => {
         />,
       );
 
-      expect(screen.getByLabelText('active-date').textContent).toBe(expected);
+      const labelText = page.getByLabelText('active-date', { exact: true });
+      await expect.element(labelText).toHaveTextContent(expected);
     },
   );
 });

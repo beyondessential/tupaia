@@ -46,13 +46,16 @@ describe('Callback queue', () => {
 
     cbq.add(() => (amt += 1), 'add');
     cbq.add(() => (amt += 1), 'add');
-    cbq.add(() => {
-      throw new Error();
-    });
+    const failure = expect(
+      cbq.add(() => {
+        throw new Error('Task failed');
+      }),
+    ).rejects.toThrow('Task failed');
     cbq.add(() => (amt += 1), 'add');
     cbq.add(() => (amt += 1), 'add');
 
     await cbq.waitUntilFinished();
+    await failure;
     expect(amt).to.equal(4);
   });
 

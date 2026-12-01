@@ -1,3 +1,4 @@
+/// <reference lib="dom" />
 /**
  * Rendering React components in Vitest browser mode.
  *

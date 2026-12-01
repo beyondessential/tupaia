@@ -71,6 +71,12 @@ describe('TestRequest', () => {
     });
   });
 
+  it('appends query parameters to a query string in the path', async () => {
+    const response = await new TestRequest(app, 'GET', '/echo?inPath=1').query({ added: 2 });
+
+    expect(response.body.query).toEqual({ inPath: '1', added: '2' });
+  });
+
   it('sends an object as JSON', async () => {
     const response = await new TestRequest(app, 'POST', '/echo').send({ key: 'value' });
 

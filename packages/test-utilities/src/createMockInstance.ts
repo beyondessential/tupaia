@@ -40,8 +40,13 @@ export const createMockInstance = <T extends object>(
   }
 
   for (const [key, value] of Object.entries(overrides)) {
-    instance[key] =
-      typeof value === 'function' ? vi.fn(value as (...args: unknown[]) => unknown) : value;
+    // Define rather than assign, so overrides can shadow accessors (which may lack a setter)
+    Object.defineProperty(instance, key, {
+      configurable: true,
+      enumerable: true,
+      value: typeof value === 'function' ? vi.fn(value as (...args: unknown[]) => unknown) : value,
+      writable: true,
+    });
   }
 
   return instance;

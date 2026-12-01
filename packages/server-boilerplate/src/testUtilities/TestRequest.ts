@@ -152,7 +152,8 @@ export class TestRequest implements PromiseLike<TestResponse> {
     const server = await listen(this.app);
     try {
       const { port } = server.address() as { port: number };
-      const query = this.searchParams.size > 0 ? `?${this.searchParams}` : '';
+      const separator = this.path.includes('?') ? '&' : '?';
+      const query = this.searchParams.size > 0 ? `${separator}${this.searchParams}` : '';
       const response = await fetch(`http://127.0.0.1:${port}${this.path}${query}`, {
         method: this.method,
         headers: this.headers,
