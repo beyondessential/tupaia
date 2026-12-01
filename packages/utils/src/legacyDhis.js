@@ -63,7 +63,7 @@ export const legacy_getDhisConfig = ({
   isDataRegional = true,
 } = {}) => {
   const serverName = legacy_getDhisServerName({
-    serverName,
+    serverName: serverNameInput,
     entityCode,
     entityCodes,
     isDataRegional,
