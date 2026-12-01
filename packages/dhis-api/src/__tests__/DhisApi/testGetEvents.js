@@ -1,12 +1,11 @@
 import { it, expect, vi } from 'vitest';
-import { when } from '@tupaia/test-utils';
 
 import { createDhisApi } from './helpers';
 import { DATA_ELEMENTS, PROGRAM } from './testGetEventAnalytics.fixtures';
 
 const createFetchStub = () => {
   const fetchStub = vi.fn();
-  when(fetchStub)
+  vi.when(fetchStub)
     .calledWith(
       'programs',
       {
@@ -15,7 +14,7 @@ const createFetchStub = () => {
       },
       undefined,
     )
-    .mockResolvedValue({ programs: [{ id: PROGRAM.id }] })
+    .thenResolve({ programs: [{ id: PROGRAM.id }] })
     .calledWith(
       'dataElements',
       {
@@ -30,7 +29,7 @@ const createFetchStub = () => {
       },
       undefined,
     )
-    .mockResolvedValue({ dataElements: DATA_ELEMENTS })
+    .thenResolve({ dataElements: DATA_ELEMENTS })
     .calledWith(
       'organisationUnits',
       {
@@ -41,9 +40,9 @@ const createFetchStub = () => {
       },
       undefined,
     )
-    .mockResolvedValue({ organisationUnits: [{ id: 'to_dhisId' }] })
+    .thenResolve({ organisationUnits: [{ id: 'to_dhisId' }] })
     .calledWith('events/dhis_event_id1', expect.anything(), undefined)
-    .mockResolvedValue({ dataValues: {} });
+    .thenResolve({ dataValues: {} });
 
   return fetchStub;
 };

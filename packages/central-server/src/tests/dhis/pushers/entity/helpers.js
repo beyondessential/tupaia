@@ -1,5 +1,4 @@
 import { expect, vi } from 'vitest';
-import { when } from '@tupaia/test-utils';
 import { createStubInstance } from '../../../testUtilities/createStubInstance';
 
 import { DhisApi, DHIS2_RESOURCE_TYPES } from '@tupaia/dhis-api';
@@ -68,7 +67,7 @@ const stubOrganisationUnit = (stubMethod, organisationUnit) => {
     result = organisationUnit;
   }
 
-  when(stubMethod).calledWith(expect.objectContaining(args)).mockReturnValue(result);
+  vi.when(stubMethod).calledWith(expect.objectContaining(args)).thenReturn(result);
 };
 
 const stubEntityAttributeResponse = (stubMethod, entityAttributes = []) => {
@@ -76,12 +75,12 @@ const stubEntityAttributeResponse = (stubMethod, entityAttributes = []) => {
   if (entityAttributes.length > 0) {
     entityAttributes.forEach(attribute => {
       const { code: attributeCode } = attribute;
-      when(stubMethod)
+      vi.when(stubMethod)
         .calledWith(expect.objectContaining({ ...typeArgs, code: attributeCode }))
-        .mockReturnValue(attribute);
+        .thenReturn(attribute);
     });
   } else {
-    when(stubMethod).calledWith(expect.objectContaining(typeArgs)).mockReturnValue(null);
+    vi.when(stubMethod).calledWith(expect.objectContaining(typeArgs)).thenReturn(null);
   }
 };
 
@@ -93,5 +92,5 @@ const stubEntityTypeResponse = (stubMethod, entityType) => {
     results.push(entityType);
   }
 
-  when(stubMethod).calledWith(expect.objectContaining(args)).mockReturnValue(results);
+  vi.when(stubMethod).calledWith(expect.objectContaining(args)).thenReturn(results);
 };

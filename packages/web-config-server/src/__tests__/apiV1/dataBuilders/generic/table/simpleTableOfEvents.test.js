@@ -2,7 +2,6 @@ import { describe, it, expect, vi } from 'vitest';
 import { createMockInstance } from '@tupaia/test-utils';
 import { Aggregator } from '@tupaia/aggregator';
 import { DhisApi } from '@tupaia/dhis-api';
-import { when } from '@tupaia/test-utils';
 
 import { simpleTableOfEvents } from '../../../../../apiV1/dataBuilders/generic/table/simpleTableOfEvents';
 
@@ -42,7 +41,7 @@ const ANALYTICS = {
 };
 
 const fetchAnalytics = vi.fn();
-when(fetchAnalytics)
+vi.when(fetchAnalytics)
   .calledWith(
     ['WHOSPAR'],
     {
@@ -59,7 +58,7 @@ when(fetchAnalytics)
       filter: {},
     },
   )
-  .mockResolvedValue(ANALYTICS);
+  .thenResolve(ANALYTICS);
 
 const aggregator = createMockInstance(Aggregator, {
   fetchAnalytics,

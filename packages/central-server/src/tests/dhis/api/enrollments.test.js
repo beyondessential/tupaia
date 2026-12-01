@@ -1,5 +1,4 @@
 import { describe, it, beforeEach, expect, vi } from 'vitest';
-import { when } from '@tupaia/test-utils';
 import { createStubInstance } from '../../testUtilities/createStubInstance';
 
 import { DhisApi } from '@tupaia/dhis-api';
@@ -17,9 +16,8 @@ const TRACKED_ENTITY_ID = 'testTrackedEntityId';
 const enrollments = [{ program: PROGRAM_ID }];
 
 const getDhisApi = () => {
-  const getRecordsStub = vi.fn();
-  when(getRecordsStub)
-    .mockReturnValue([])
+  const getRecordsStub = vi.fn(() => []);
+  vi.when(getRecordsStub)
     .calledWith({
       type: 'enrollments',
       filter: {
@@ -28,7 +26,7 @@ const getDhisApi = () => {
         program: PROGRAM_ID,
       },
     })
-    .mockReturnValue(enrollments);
+    .thenReturn(enrollments);
 
   return createStubInstance(DhisApi, {
     getRecords: getRecordsStub,

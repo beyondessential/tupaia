@@ -2,7 +2,6 @@ import { describe, it, expect, vi } from 'vitest';
 import { createMockInstance } from '@tupaia/test-utils';
 import { Aggregator } from '@tupaia/aggregator';
 import { DhisApi } from '@tupaia/dhis-api';
-import { when } from '@tupaia/test-utils';
 
 import { SumBuilder } from '../../../../../apiV1/dataBuilders/generic/sum/sum';
 
@@ -24,26 +23,25 @@ const aggregationType = 'FINAL_EACH_MONTH';
 const aggregationConfig = {};
 const filter = {};
 
-const fetchAnalytics = vi.fn();
-when(fetchAnalytics)
-  .calledWith(expect.anything(), expect.objectContaining({ dataServices }), query, {
-    aggregations: undefined,
-    aggregationConfig,
-    aggregationType,
-    filter,
-  })
-  .mockImplementation((dataElementCodes, { programCodes }) => {
-    const getAnalyticsToUse = () => {
-      if (programCodes) {
-        return programCodes.includes(PROGRAM_CODE) ? EVENT_ANALYTICS : [];
-      }
-      return AGGREGATE_ANALYTICS;
-    };
+const FETCH_ANALYTICS_ARGS = [
+  expect.anything(),
+  expect.objectContaining({ dataServices }),
+  query,
+  { aggregations: undefined, aggregationConfig, aggregationType, filter },
+];
 
-    const analytics = getAnalyticsToUse();
-    const results = analytics.filter(({ dataElement }) => dataElementCodes.includes(dataElement));
-    return { results };
-  });
+const fetchAnalytics = vi.fn((dataElementCodes, { programCodes }) => {
+  const getAnalyticsToUse = () => {
+    if (programCodes) {
+      return programCodes.includes(PROGRAM_CODE) ? EVENT_ANALYTICS : [];
+    }
+    return AGGREGATE_ANALYTICS;
+  };
+
+  const analytics = getAnalyticsToUse();
+  const results = analytics.filter(({ dataElement }) => dataElementCodes.includes(dataElement));
+  return { results };
+});
 
 const aggregator = createMockInstance(Aggregator, { fetchAnalytics });
 const dhisApi = createMockInstance(DhisApi);
@@ -58,6 +56,7 @@ describe('SumBuilder', () => {
 
     const response = await builder.build();
     expect(response).toStrictEqual({ data: [{ name: 'sum', value: 0 }] });
+    expect(fetchAnalytics).toHaveBeenCalledWith(...FETCH_ANALYTICS_ARGS);
   });
 
   it('should sum all the values for aggregate data elements', async () => {
@@ -66,6 +65,7 @@ describe('SumBuilder', () => {
 
     const response = await builder.build();
     expect(response).toStrictEqual({ data: [{ name: 'sum', value: 4 }] });
+    expect(fetchAnalytics).toHaveBeenCalledWith(...FETCH_ANALYTICS_ARGS);
   });
 
   it('should sum all the values for event data elements', async () => {
@@ -78,5 +78,6 @@ describe('SumBuilder', () => {
 
     const response = await builder.build();
     expect(response).toStrictEqual({ data: [{ name: 'sum', value: 13 }] });
+    expect(fetchAnalytics).toHaveBeenCalledWith(...FETCH_ANALYTICS_ARGS);
   });
 });

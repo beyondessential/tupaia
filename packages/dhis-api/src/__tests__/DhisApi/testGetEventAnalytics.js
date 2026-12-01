@@ -1,5 +1,4 @@
 import { describe, it, expect, beforeAll, vi } from 'vitest';
-import { when } from '@tupaia/test-utils';
 
 import * as BuildAnalyticsQuery from '../../buildAnalyticsQuery';
 import { createDhisApi } from './helpers';
@@ -13,7 +12,7 @@ import {
 
 const createFetchStub = () => {
   const fetchStub = vi.fn();
-  when(fetchStub)
+  vi.when(fetchStub)
     .calledWith(
       'programs',
       {
@@ -22,7 +21,7 @@ const createFetchStub = () => {
       },
       undefined,
     )
-    .mockResolvedValue({ programs: [{ id: PROGRAM.id }] })
+    .thenResolve({ programs: [{ id: PROGRAM.id }] })
     .calledWith(
       'dataElements',
       {
@@ -37,7 +36,7 @@ const createFetchStub = () => {
       },
       undefined,
     )
-    .mockResolvedValue({ dataElements: DATA_ELEMENTS })
+    .thenResolve({ dataElements: DATA_ELEMENTS })
     .calledWith(
       'organisationUnits',
       {
@@ -49,9 +48,9 @@ const createFetchStub = () => {
       },
       undefined,
     )
-    .mockResolvedValue({ organisationUnits: ORGANISATION_UNITS.map(({ id }) => ({ id })) })
+    .thenResolve({ organisationUnits: ORGANISATION_UNITS.map(({ id }) => ({ id })) })
     .calledWith(`analytics/events/query/${PROGRAM.id}`, QUERY.fetch, undefined)
-    .mockResolvedValue(ANALYTICS_RESULTS.raw);
+    .thenResolve(ANALYTICS_RESULTS.raw);
 
   return fetchStub;
 };

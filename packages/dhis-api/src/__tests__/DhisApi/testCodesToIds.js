@@ -1,5 +1,4 @@
 import { it, expect, vi } from 'vitest';
-import { when } from '@tupaia/test-utils';
 import { createDhisApi } from './helpers';
 
 const DATA_ELEMENTS = [
@@ -20,7 +19,7 @@ export const testCodesToIds = () => {
     const codes = DATA_ELEMENTS.map(({ code }) => code);
     const ids = DATA_ELEMENTS.map(({ id }) => id);
     const fetchStub = vi.fn();
-    when(fetchStub)
+    vi.when(fetchStub)
       .calledWith(
         'dataElements',
         {
@@ -29,7 +28,7 @@ export const testCodesToIds = () => {
         },
         undefined,
       )
-      .mockResolvedValue({ dataElements: DATA_ELEMENTS.map(({ id, code }) => ({ id, code })) });
+      .thenResolve({ dataElements: DATA_ELEMENTS.map(({ id, code }) => ({ id, code })) });
 
     const dhisApi = createDhisApi({ fetch: fetchStub });
     const results = await dhisApi.codesToIds('dataElements', codes);

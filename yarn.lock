@@ -6521,7 +6521,6 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@tupaia/test-utils@workspace:packages/test-utils"
   dependencies:
-    "@vitest/expect": "npm:^5.1.1"
     typescript: "npm:~6.0.3"
     vitest: "npm:^5.1.1"
   peerDependencies:
@@ -7897,20 +7896,6 @@ __metadata:
     chai: "npm:^5.2.0"
     tinyrainbow: "npm:^2.0.0"
   checksum: 10c0/7586104e3fd31dbe1e6ecaafb9a70131e4197dce2940f727b6a84131eee3decac7b10f9c7c72fa5edbdb68b6f854353bd4c0fa84779e274207fb7379563b10db
-  languageName: node
-  linkType: hard
-
-"@vitest/expect@npm:^5.1.1":
-  version: 5.1.1
-  resolution: "@vitest/expect@npm:5.1.1"
-  dependencies:
-    "@standard-schema/spec": "npm:^1.1.0"
-    "@types/chai": "npm:^5.2.2"
-    "@vitest/spy": "npm:5.1.1"
-    "@vitest/utils": "npm:5.1.1"
-    chai: "npm:^6.3.0"
-    tinyrainbow: "npm:^3.2.0"
-  checksum: 10c0/b61df554ceb100fc538d3429f090a78d2725fee9d335183180a0374044002c5b7e36fd76fb67b9759bb1d12673cde80e37306c76bb57c44f3c6cc96c1ed4dd5d
   languageName: node
   linkType: hard
 

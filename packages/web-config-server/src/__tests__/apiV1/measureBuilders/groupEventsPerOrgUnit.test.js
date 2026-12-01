@@ -1,5 +1,4 @@
 import { describe, it, expect, vi } from 'vitest';
-import { when } from '@tupaia/test-utils';
 
 import { groupEventsPerOrgUnit } from '../../../apiV1/measureBuilders/groupEventsPerOrgUnit';
 
@@ -86,7 +85,7 @@ const events = [
 
 const createAggregator = () => {
   const fetchEvents = vi.fn();
-  when(fetchEvents)
+  vi.when(fetchEvents)
     .calledWith(programCode, {
       dataServices,
       entityAggregation: config.entityAggregation,
@@ -97,7 +96,7 @@ const createAggregator = () => {
       trackedEntityInstance: undefined,
       eventId: undefined,
     })
-    .mockResolvedValue(events);
+    .thenResolve(events);
 
   return {
     fetchEvents,

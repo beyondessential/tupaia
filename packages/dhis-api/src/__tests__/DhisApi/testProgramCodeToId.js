@@ -1,12 +1,10 @@
 import { it, expect, vi } from 'vitest';
-import { when } from '@tupaia/test-utils';
 import { createDhisApi } from './helpers';
 
 const PROGRAM = { code: 'PROGRAM_CODE', id: 'program_dhisId' };
 
-const fetchStub = vi.fn();
-when(fetchStub)
-  .mockResolvedValue({ programs: [] })
+const fetchStub = vi.fn(async () => ({ programs: [] }));
+vi.when(fetchStub)
   .calledWith(
     'programs',
     {
@@ -15,7 +13,7 @@ when(fetchStub)
     },
     undefined,
   )
-  .mockResolvedValue({ programs: [{ id: PROGRAM.id }] });
+  .thenResolve({ programs: [{ id: PROGRAM.id }] });
 
 const dhisApi = createDhisApi({ fetch: fetchStub });
 

@@ -3,7 +3,6 @@ import { createMockInstance } from '@tupaia/test-utils';
 import { ModelRegistry } from '@tupaia/database';
 import { Aggregator } from '@tupaia/aggregator';
 import { DhisApi } from '@tupaia/dhis-api';
-import { when } from '@tupaia/test-utils';
 
 import { composePercentagePerOrgUnit } from '../../../apiV1/measureBuilders/composePercentagePerOrgUnit';
 import * as FetchComposedData from '../../../apiV1/measureBuilders/helpers';
@@ -16,9 +15,9 @@ const query = { dataElementCode: 'value' };
 
 const stubFetchComposedData = expectedResults => {
   const fetchComposedData = vi.spyOn(FetchComposedData, 'fetchComposedData');
-  when(fetchComposedData)
+  vi.when(fetchComposedData)
     .calledWith(models, aggregator, dhisApi, query, config, undefined)
-    .mockResolvedValue(expectedResults);
+    .thenResolve(expectedResults);
 };
 
 describe('composePercentagePerOrgUnit', () => {

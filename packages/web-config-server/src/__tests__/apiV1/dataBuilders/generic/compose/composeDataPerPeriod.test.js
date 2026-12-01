@@ -2,7 +2,6 @@ import { describe, it, expect, vi } from 'vitest';
 import { createMockInstance } from '@tupaia/test-utils';
 import { Aggregator } from '@tupaia/aggregator';
 import { DhisApi } from '@tupaia/dhis-api';
-import { when } from '@tupaia/test-utils';
 
 import { composeDataPerPeriod } from '../../../../../apiV1/dataBuilders/generic/compose/composeDataPerPeriod';
 import * as FetchComposedData from '../../../../../apiV1/dataBuilders/helpers/fetchComposedData';
@@ -13,9 +12,7 @@ const config = { dataBuilderConfig: {} };
 
 const stubFetchComposedData = expectedResults => {
   const fetchComposedData = vi.spyOn(FetchComposedData, 'fetchComposedData');
-  when(fetchComposedData)
-    .calledWith(config, aggregator, dhisApi)
-    .mockResolvedValue(expectedResults);
+  vi.when(fetchComposedData).calledWith(config, aggregator, dhisApi).thenResolve(expectedResults);
 };
 
 describe('composeDataPerPeriod', () => {
