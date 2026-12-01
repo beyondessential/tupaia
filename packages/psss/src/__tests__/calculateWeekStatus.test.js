@@ -1,3 +1,4 @@
+import { describe, it, expect } from 'vitest';
 import { keyBy } from 'es-toolkit/compat';
 import { REPORT_STATUSES } from '../constants';
 import { reportsAreEqual, calculateWeekStatus } from '../utils';
