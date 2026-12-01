@@ -87,7 +87,8 @@
     "start-dev": "yarn run package:start:vite",
     "start-stack": "yarn package:start-stack datatrak",
     "test": "yarn package:test",
-    "storybook": "yarn package:storybook:start"
+    "storybook": "yarn package:storybook:start",
+    "setup-test": "yarn package:test:install-browser"
   },
   "msw": {
     "workerDirectory": "public"

@@ -18,7 +18,8 @@
     "start-stack": "yarn package:start-stack lesmis",
     "test": "yarn package:test",
     "start": "yarn package:start:vite --port 3003",
-    "start-dev": "yarn start"
+    "start-dev": "yarn start",
+    "setup-test": "yarn package:test:install-browser"
   },
   "browserslist": [
     "defaults"

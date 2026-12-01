@@ -43,6 +43,7 @@
     "package:lint": "cd \"$INIT_CWD\" && eslint .",
     "package:test": "cd \"$INIT_CWD\" && vitest run",
     "package:test:withdb": "cd \"$INIT_CWD\" && yarn workspace @tupaia/database check-test-database-exists && vitest run",
+    "package:test:install-browser": "playwright install --with-deps chromium",
     "package:start:backend-start-dev": "cd \"$INIT_CWD\" && LOG_LEVEL=debug ../../scripts/bash/backendStartDev.sh",
     "package:start:vite": "cd \"$INIT_CWD\" && vite --config ../../vite.config.js",
     "package:start-stack": "scripts/bash/pm2startInline.sh",
