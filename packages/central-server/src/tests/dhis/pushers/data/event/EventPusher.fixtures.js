@@ -14,17 +14,17 @@ const ENTITY = {
   code: 'entity_1',
 };
 
+export const QUESTION = {
+  id: generateId(),
+  code: 'question_1',
+  type: ANSWER_TYPES.NUMBER,
+};
+
 export const SURVEY = {
   id: generateId(),
   code: 'ABC',
   can_repeat: true,
   questions: [QUESTION],
-};
-
-export const QUESTION = {
-  id: generateId(),
-  code: 'question_1',
-  type: ANSWER_TYPES.NUMBER,
 };
 
 export const SURVEY_RESPONSE = {

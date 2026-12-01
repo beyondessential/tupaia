@@ -44,7 +44,7 @@ const createComment = async ({ surveyResponseId, userId, text }) => {
   return comment;
 };
 
-xdescribe('Survey Response Comments CRUD', () => {
+describe.skip('Survey Response Comments CRUD', () => {
   const app = new TestableApp();
   const { models } = app;
 
