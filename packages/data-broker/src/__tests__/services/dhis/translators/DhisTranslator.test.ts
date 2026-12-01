@@ -34,15 +34,15 @@ describe('DhisTranslator', () => {
     });
   });
 
-  describe('translateOutboundEventDataValues', () => {});
+  describe.todo('translateOutboundEventDataValues');
 
-  describe('translateOutboundEvent', () => {});
+  describe.todo('translateOutboundEvent');
 
-  describe('translateInboundAnalytics', () => {});
+  describe.todo('translateInboundAnalytics');
 
-  describe('translateInboundEvents', () => {});
+  describe.todo('translateInboundEvents');
 
-  describe('translateInboundEventAnalytics', () => {});
+  describe.todo('translateInboundEventAnalytics');
 
   describe('translateInboundDataElements', () => {
     const baseDhisDataElementMetadata = [
@@ -174,5 +174,5 @@ describe('DhisTranslator', () => {
     });
   });
 
-  describe('translateInboundIndicators', () => {});
+  describe.todo('translateInboundIndicators');
 });
