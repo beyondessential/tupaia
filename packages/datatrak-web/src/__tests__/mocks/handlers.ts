@@ -1,8 +1,4 @@
-import { rest } from 'msw';
+import { http, HttpResponse } from 'msw';
 import survey from './mockData/survey.json';
 
-export const handlers = [
-  rest.get('*/v1/surveys/test', (_, res, ctx) => {
-    return res(ctx.status(200), ctx.json(survey));
-  }),
-];
+export const handlers = [http.get('*/v1/surveys/test', () => HttpResponse.json(survey))];

@@ -1,20 +1,20 @@
+import { describe, it, expect, beforeAll, afterAll, afterEach, vi } from 'vitest';
 import React, { Ref } from 'react';
-import { screen } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
-import { rest } from 'msw';
-import { setupServer } from 'msw/node';
+import { page, userEvent } from 'vitest/browser';
+import { http, HttpResponse } from 'msw';
+import { setupWorker } from 'msw/browser';
 import { renderComponent } from '../../helpers/render';
 import { AutocompleteQuestion } from '../../../features/Questions';
 
-jest.mock('../../../features/Survey/SurveyContext/SurveyContext.tsx', () => ({
+vi.mock('../../../features/Survey/SurveyContext/SurveyContext.tsx', () => ({
   useSurveyForm: () => ({
     getAnswerByQuestionId: () => 'theParentQuestionAnswer',
   }),
 }));
 
-jest.mock('../../../api/queries/useUser', () => {
+vi.mock('../../../api/queries/useUser', () => {
   return {
-    useUser: jest.fn().mockReturnValue({}),
+    useUser: vi.fn().mockReturnValue({}),
   };
 });
 
@@ -37,18 +37,18 @@ const options = [
     },
   },
 ];
-const server = setupServer(
-  rest.get('*/v1/optionSets/theOptionSetId/options', (_, res, ctx) => {
-    return res(ctx.status(200), ctx.json(options));
-  }),
+const worker = setupWorker(
+  http.get('*/v1/optionSets/theOptionSetId/options', () => HttpResponse.json(options)),
 );
 
-beforeAll(() => server.listen());
-afterEach(() => server.resetHandlers());
-afterAll(() => server.close());
+beforeAll(() => worker.start({ quiet: true, onUnhandledRequest: 'bypass' }));
+afterEach(() => worker.resetHandlers());
+afterAll(() => worker.stop());
+
+const getOptions = () => page.getByRole('option').elements();
 
 describe('Autocomplete Question', () => {
-  const onChange = jest.fn();
+  const onChange = vi.fn();
   const props = {
     id: 'theId',
     label: "What's your favourite colour?",
@@ -71,14 +71,13 @@ describe('Autocomplete Question', () => {
   it('renders all the options when there is no attribute filtering involved', async () => {
     await renderComponent(<AutocompleteQuestion {...props} />);
 
-    const openButton = screen.getByTitle('Open');
-    openButton.click();
+    await userEvent.click(page.getByTitle('Open', { exact: true }));
 
-    const displayOptions = await screen.findAllByRole('option');
-    expect(displayOptions.length).toBe(options.length);
+    await expect.poll(() => getOptions().length).toBe(options.length);
+    const displayOptions = getOptions();
     displayOptions.forEach((option, index) => {
       const text = options[index].label || options[index].value;
-      expect(option).toHaveTextContent(text);
+      expect(option.textContent).toContain(text);
     });
   });
 
@@ -98,13 +97,12 @@ describe('Autocomplete Question', () => {
       />,
     );
 
-    const openButton = screen.getByTitle('Open');
-    openButton.click();
+    await userEvent.click(page.getByTitle('Open', { exact: true }));
 
-    const displayOptions = await screen.findAllByRole('option');
-    expect(displayOptions.length).toBe(2);
-    expect(displayOptions[0]).toHaveTextContent('Blue');
-    expect(displayOptions[1]).toHaveTextContent('green');
+    await expect.poll(() => getOptions().length).toBe(2);
+    const displayOptions = getOptions();
+    expect(displayOptions[0].textContent).toContain('Blue');
+    expect(displayOptions[1].textContent).toContain('green');
   });
 
   it('renders a "create new" option when createNew is enabled and there is an input value in the search', async () => {
@@ -119,13 +117,12 @@ describe('Autocomplete Question', () => {
       />,
     );
 
-    const searchInput = screen.getByRole('textbox');
-    userEvent.type(searchInput, 'Purple');
+    await userEvent.type(page.getByRole('textbox'), 'Purple');
 
-    const displayOptions = await screen.findAllByRole('option');
-    expect(displayOptions.length).toBe(1);
+    await expect.poll(() => getOptions().length).toBe(1);
+    const displayOptions = getOptions();
 
-    expect(displayOptions[0]).toHaveTextContent('Add “Purple”');
+    expect(displayOptions[0].textContent).toContain('Add “Purple”');
   });
 
   it('Calls the onChange method with a new option when “Add…” option is selected', async () => {
@@ -140,11 +137,9 @@ describe('Autocomplete Question', () => {
       />,
     );
 
-    const searchInput = screen.getByRole('textbox');
-    userEvent.type(searchInput, 'Purple');
+    await userEvent.type(page.getByRole('textbox'), 'Purple');
 
-    const displayOption = await screen.findByRole('option', { name: 'Add “Purple”' });
-    userEvent.click(displayOption);
+    await userEvent.click(page.getByRole('option', { name: 'Add “Purple”', exact: true }));
 
     expect(onChange).toHaveBeenCalledWith('Purple');
   });
@@ -152,11 +147,9 @@ describe('Autocomplete Question', () => {
   it('Calls the onChange method with the option when an existing option is selected', async () => {
     await renderComponent(<AutocompleteQuestion {...props} />);
 
-    const openButton = screen.getByTitle('Open');
-    openButton.click();
+    await userEvent.click(page.getByTitle('Open', { exact: true }));
 
-    const displayOption = await screen.findByRole('option', { name: options[0].label });
-    userEvent.click(displayOption);
+    await userEvent.click(page.getByRole('option', { name: options[0].label, exact: true }));
 
     expect(onChange).toHaveBeenCalledWith(options[0].value);
   });

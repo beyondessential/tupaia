@@ -1,67 +1,61 @@
-import '../mocks/matchMedia.mock'; // Import before components under test
-
-import { fireEvent, screen } from '@testing-library/react';
-import { rest } from 'msw';
-import { setupServer } from 'msw/node';
+import { describe, it, expect, beforeAll, afterEach, afterAll } from 'vitest';
+import { page, userEvent } from 'vitest/browser';
+import { http, HttpResponse } from 'msw';
+import { setupWorker } from 'msw/browser';
 import { renderPage } from '../helpers/render';
 import { handlers } from '../mocks/handlers';
 
 const doLogin = async () => {
-  const userInput = await screen.findByLabelText(/Email*/);
-  const passwordInput = await screen.findByLabelText(/Password*/);
-  fireEvent.change(userInput, { target: { value: 'john@gmail.com' } });
-  fireEvent.change(passwordInput, { target: { value: 'Qwerty1234!@#$' } });
-  const submitButton = document.querySelector('button[type="submit"]');
-  fireEvent.click(submitButton!);
+  await userEvent.fill(page.getByLabelText(/Email*/), 'john@gmail.com');
+  await userEvent.fill(page.getByLabelText(/Password*/), 'Qwerty1234!@#$');
+  await userEvent.click(page.elementLocator(document.querySelector('button[type="submit"]')!));
 };
 
 const mockUserRequest = (userData = {}) => {
-  return rest.get('*/v1/getUser', (_, res, ctx) => {
-    return res(ctx.status(200), ctx.json(userData));
-  });
+  return http.get('*/v1/getUser', () => HttpResponse.json(userData));
 };
 
-const server = setupServer(
+const worker = setupWorker(
   ...handlers,
   mockUserRequest(),
-  rest.post('*/v1/login', (_, res, ctx) => {
-    return res(ctx.status(200), ctx.json({ user: {} }));
-  }),
-  rest.get('*/v1/*', (_, res, ctx) => {
-    return res(ctx.status(200), ctx.json([]));
-  }),
+  http.post('*/v1/login', () => HttpResponse.json({ user: {} })),
+  http.get('*/v1/*', () => HttpResponse.json([])),
 );
-beforeAll(() => server.listen());
-afterEach(() => server.resetHandlers());
-afterAll(() => server.close());
+beforeAll(() => worker.start({ quiet: true, onUnhandledRequest: 'bypass' }));
+afterEach(() => worker.resetHandlers());
+afterAll(() => worker.stop());
 
 describe('Login', () => {
   it('Redirects to project page if user has no preferred project', async () => {
     renderPage('/login');
-    expect(await screen.findByRole('heading', { level: 2 })).toHaveTextContent('Log in');
+    await expect.element(page.getByRole('heading', { level: 2 })).toMatchTextContent('Log in');
     await doLogin();
-    server.use(mockUserRequest({ email: 'john@gmail.com', accessPolicy: [] }));
+    worker.use(mockUserRequest({ email: 'john@gmail.com', accessPolicy: [] }));
 
-    expect(await screen.findByRole('heading', { level: 1 })).toHaveTextContent(/Select project/i);
+    await expect
+      .element(page.getByRole('heading', { level: 1 }))
+      .toMatchTextContent(/Select project/i);
   });
 
   it('Redirects to landing page', async () => {
     renderPage('/login');
-    expect(await screen.findByRole('heading', { level: 2 })).toHaveTextContent('Log in');
+    await expect.element(page.getByRole('heading', { level: 2 })).toMatchTextContent('Log in');
 
-    server.use(mockUserRequest({ email: 'john@gmail.com', projectId: 'foo', accessPolicy: [] }));
+    worker.use(mockUserRequest({ email: 'john@gmail.com', projectId: 'foo', accessPolicy: [] }));
     await doLogin();
 
-    await screen.findByText(/Select survey/i);
+    await expect.element(page.getByText(/Select survey/i)).toBeInTheDocument();
   });
 
   it('Redirects back where it came from', async () => {
     renderPage('/survey');
-    expect(await screen.findByRole('heading', { level: 2 })).toHaveTextContent('Log in');
+    await expect.element(page.getByRole('heading', { level: 2 })).toMatchTextContent('Log in');
 
-    server.use(mockUserRequest({ email: 'john@gmail.com', projectId: 'foo', accessPolicy: [] }));
+    worker.use(mockUserRequest({ email: 'john@gmail.com', projectId: 'foo', accessPolicy: [] }));
     await doLogin();
 
-    expect(await screen.findByRole('heading', { level: 1 })).toHaveTextContent(/Select survey/i);
+    await expect
+      .element(page.getByRole('heading', { level: 1 }))
+      .toMatchTextContent(/Select survey/i);
   });
 });
