@@ -1,7 +1,7 @@
 import React, { useMemo } from 'react';
 import styled from 'styled-components';
 import { getFormattedInfo } from '../../utils';
-import { MeasureData, Series } from '../../types';
+import type { MeasureData, Series } from '../../types';
 
 const FirstColumnCell = styled.span`
   font-weight: 500;

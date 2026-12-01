@@ -1,4 +1,4 @@
-import { ReqContext } from '../context';
+import type { ReqContext } from '../context';
 
 export const testCustomReport = async (reqContext: ReqContext) => {
   const { organisationUnitCodes: entityCodes, hierarchy } = reqContext.query;

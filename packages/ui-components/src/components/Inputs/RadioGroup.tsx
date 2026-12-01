@@ -1,12 +1,12 @@
 import React from 'react';
 import styled from 'styled-components';
 import { FormLabel } from '@material-ui/core';
-import MuiRadio, { RadioProps } from '@material-ui/core/Radio';
-import MuiRadioGroup, { RadioGroupProps as MuiRadioGroupProps } from '@material-ui/core/RadioGroup';
+import MuiRadio, { type RadioProps } from '@material-ui/core/Radio';
+import MuiRadioGroup, { type RadioGroupProps as MuiRadioGroupProps } from '@material-ui/core/RadioGroup';
 import FormHelperText from '@material-ui/core/FormHelperText';
 import MuiFormControlLabel from '@material-ui/core/FormControlLabel';
-import MuiFormControl, { FormControlProps } from '@material-ui/core/FormControl';
-import { OverrideableComponentProps } from '../../types';
+import MuiFormControl, { type FormControlProps } from '@material-ui/core/FormControl';
+import type { OverrideableComponentProps } from '../../types';
 import { InputLabel } from './InputLabel';
 
 const FormControl = styled(MuiFormControl)<OverrideableComponentProps<FormControlProps>>`

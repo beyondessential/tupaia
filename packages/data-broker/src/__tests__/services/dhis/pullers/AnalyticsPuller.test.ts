@@ -8,7 +8,7 @@ import {
 } from '../DhisService.stubs';
 import { DhisTranslator } from '../../../../services/dhis/translators/DhisTranslator';
 import {
-  PullAnalyticsOptions,
+  type PullAnalyticsOptions,
   DataElementsMetadataPuller,
 } from '../../../../services/dhis/pullers';
 import { DataServiceMapping } from '../../../../services/DataServiceMapping';

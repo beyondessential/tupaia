@@ -1,5 +1,5 @@
 import { sendEmail } from '@tupaia/server-utils';
-import { UserAccount } from '@tupaia/types';
+import type { UserAccount } from '@tupaia/types';
 import { respond } from '@tupaia/utils';
 
 type TemplateContext = {

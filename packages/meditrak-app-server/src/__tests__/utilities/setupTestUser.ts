@@ -2,7 +2,7 @@ import { encryptPassword } from '@tupaia/auth';
 import { findOrCreateDummyRecord, getTestModels } from '@tupaia/database';
 
 import { CAT_USER } from '../__integration__/fixtures';
-import { TestModelRegistry } from '../types';
+import type { TestModelRegistry } from '../types';
 
 const models = getTestModels() as TestModelRegistry;
 

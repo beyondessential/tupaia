@@ -2,11 +2,11 @@ import { uniq } from 'es-toolkit';
 import { keyBy } from 'es-toolkit/compat';
 
 import { reduceToDictionary, reduceToArrayDictionary } from '@tupaia/utils';
-import { QueryConjunctions, EntityFilter, EntityRecord } from '@tupaia/server-boilerplate';
-import { EntityServerModelRegistry } from '../../../types';
+import { QueryConjunctions, type EntityFilter, type EntityRecord } from '@tupaia/server-boilerplate';
+import type { EntityServerModelRegistry } from '../../../types';
 import { formatEntitiesForResponse } from '../format';
-import { MultiEntityRelationshipsContext } from './types';
-import { FlattenedEntity } from '../../../type-exports';
+import type { MultiEntityRelationshipsContext } from './types';
+import type { FlattenedEntity } from '../../../type-exports';
 
 type Pair = {
   descendant: string;

@@ -1,7 +1,7 @@
 import React from 'react';
 import { MenuItem } from '../Inputs';
 import { DatePicker } from './DatePicker';
-import { BaseDatePickerProps } from '../../types';
+import type { BaseDatePickerProps } from '../../types';
 
 export const DayPicker = ({
   momentDateValue,

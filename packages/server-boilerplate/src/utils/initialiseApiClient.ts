@@ -3,8 +3,8 @@ import { generateId } from '@tupaia/database';
 import { isNotNullish } from '@tupaia/tsutils';
 import { requireEnv } from '@tupaia/utils';
 import { encryptPassword } from '@tupaia/auth';
-import { ServerBoilerplateModelRegistry } from '../types';
-import { Entity, PermissionGroup } from '@tupaia/types';
+import type { ServerBoilerplateModelRegistry } from '../types';
+import type { Entity, PermissionGroup } from '@tupaia/types';
 
 const upsertUserAccount = async ({
   models,

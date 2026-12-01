@@ -1,8 +1,8 @@
 import type { DhisApi } from '@tupaia/dhis-api';
-import { DataGroup } from '../types';
-import { DataBrokerModelRegistry, Event } from '../../../types';
-import { DataServiceMapping } from '../../DataServiceMapping';
-import { DhisTranslator } from '../translators';
+import type { DataGroup } from '../types';
+import type { DataBrokerModelRegistry, Event } from '../../../types';
+import type { DataServiceMapping } from '../../DataServiceMapping';
+import type { DhisTranslator } from '../translators';
 
 export type DeprecatedPullEventsOptions = {
   dataServiceMapping: DataServiceMapping;

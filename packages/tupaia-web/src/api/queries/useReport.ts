@@ -1,9 +1,9 @@
-import moment, { Moment } from 'moment';
+import moment, { type Moment } from 'moment';
 import { useQuery } from '@tanstack/react-query';
 import { formatDateForApi, getBrowserTimeZone } from '@tupaia/utils';
-import { TupaiaWebReportRequest } from '@tupaia/types';
+import type { TupaiaWebReportRequest } from '@tupaia/types';
 import { get } from '../api';
-import { DashboardItem, EntityCode, ProjectCode } from '../../types';
+import type { DashboardItem, EntityCode, ProjectCode } from '../../types';
 
 interface QueryParams extends Record<string, unknown> {
   projectCode?: ProjectCode;

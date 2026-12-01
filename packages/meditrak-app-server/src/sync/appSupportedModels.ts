@@ -1,5 +1,5 @@
 import semverCompare from 'semver-compare';
-import { MeditrakAppServerModelRegistry } from '../types';
+import type { MeditrakAppServerModelRegistry } from '../types';
 import { translateSurveyScreenComponentForSync } from './syncRecordTranslators';
 
 const appSupportedModels = {

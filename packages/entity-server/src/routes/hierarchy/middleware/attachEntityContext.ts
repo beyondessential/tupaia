@@ -1,10 +1,10 @@
-import { NextFunction, Request, Response } from 'express';
+import type { NextFunction, Request, Response } from 'express';
 
-import { EntityFilter, EntityRecord, extractEntityFilterFromQuery } from '@tupaia/tsmodels';
+import { type EntityFilter, type EntityRecord, extractEntityFilterFromQuery } from '@tupaia/tsmodels';
 import { ajvValidate, isNotNullish } from '@tupaia/tsutils';
-import { Entity, EntityTypeEnum } from '@tupaia/types';
+import { type Entity, EntityTypeEnum } from '@tupaia/types';
 import { PermissionsError } from '@tupaia/utils';
-import { MultiEntityRequestBody, MultiEntityRequestBodySchema } from '../types';
+import { type MultiEntityRequestBody, MultiEntityRequestBodySchema } from '../types';
 
 const throwNoAccessError = (entityCodes: string[]) => {
   throw new PermissionsError(`No access to requested entities: ${entityCodes}`);

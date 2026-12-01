@@ -1,7 +1,7 @@
 import { createModelsStub } from '@tupaia/database';
 import { DataTableServiceBuilder } from '../../../dataTableService';
 import { ENTITIES } from './fixtures';
-import { DataTableServerModelRegistry } from '../../../types';
+import type { DataTableServerModelRegistry } from '../../../types';
 
 const modelsStub = createModelsStub({
   entity: { records: ENTITIES },

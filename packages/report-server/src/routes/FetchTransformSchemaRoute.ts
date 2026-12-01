@@ -1,10 +1,10 @@
-import { Request } from 'express';
+import type { Request } from 'express';
 
 import { Route } from '@tupaia/server-boilerplate';
 import { isEmptyArray } from '@tupaia/tsutils';
-import { yup } from '@tupaia/utils';
+import type { yup } from '@tupaia/utils';
 
-import { TransformSchema } from '../types';
+import type { TransformSchema } from '../types';
 import { transformSchemas } from '../reportBuilder/transform/functions';
 import { aliases } from '../reportBuilder/transform/aliases';
 

@@ -1,7 +1,7 @@
-import { QueryParameters } from '../types';
-import { RequestBody } from './ApiConnection';
+import type { QueryParameters } from '../types';
+import type { RequestBody } from './ApiConnection';
 import { BaseApi } from './BaseApi';
-import { PublicInterface } from './types';
+import type { PublicInterface } from './types';
 
 export class ReportApi extends BaseApi {
   public async testReport(query: QueryParameters, body: RequestBody) {

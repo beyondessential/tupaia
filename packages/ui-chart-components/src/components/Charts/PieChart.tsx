@@ -5,18 +5,18 @@ import { formatDataValueByType } from '@tupaia/utils';
 import {
   Cell,
   Legend,
-  LegendProps,
+  type LegendProps,
   Pie,
   PieChart as BasePieChart,
   ResponsiveContainer,
   Tooltip,
-  TooltipProps,
+  type TooltipProps,
 } from 'recharts';
 import type { NameType, ValueType } from 'recharts/types/component/DefaultTooltipContent';
-import { ChartReport, PieChartConfig, PieChartSegmentConfig } from '@tupaia/types';
+import type { ChartReport, PieChartConfig, PieChartSegmentConfig } from '@tupaia/types';
 import { CHART_COLOR_PALETTE, OFF_WHITE } from '../../constants';
 import { isMobile } from '../../utils';
-import { LegendPosition } from '../../types';
+import type { LegendPosition } from '../../types';
 import { TooltipContainer } from '../Reference';
 import { getPieChartLegend } from '../Legend';
 

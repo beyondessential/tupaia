@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from 'react';
-import moment, { Moment } from 'moment';
+import moment, { type Moment } from 'moment';
 import styled from 'styled-components';
-import { DialogProps, Typography } from '@material-ui/core';
-import { DatePickerOffsetSpec } from '@tupaia/types';
+import { type DialogProps, Typography } from '@material-ui/core';
+import type { DatePickerOffsetSpec } from '@tupaia/types';
 import {
   DEFAULT_MIN_DATE,
   GRANULARITIES,
@@ -17,7 +17,7 @@ import { YearPicker } from './YearPicker';
 import { WeekPicker } from './WeekPicker';
 import { QuarterPicker } from './QuarterPicker';
 import { Button, OutlinedButton } from '../Button';
-import {
+import type {
   BaseDatePickerProps,
   GranularityType,
   WeekPickerProps,
@@ -247,16 +247,6 @@ export const DatePickerDialog = ({
       setSelectedEndDate(momentEndDate);
     }
   }, [momentStartDate?.format('DD/MM/YYYY'), momentEndDate?.format('DD/MM/YYYY')]);
-
-  useEffect(() => {
-    if (!isSingleDate) return;
-
-    // FIXME: Subtracts 1 ms. This used to read `momentUnit` off `granularity`, which is a string, so
-    // the unit was always undefined. Behaviour kept as is; `GRANULARITY_CONFIG[granularity]` was
-    // probably intended.
-    const newStartDate = selectedEndDate.clone().subtract(1);
-    setSelectedStartDate(newStartDate);
-  }, [selectedEndDate?.format('DD/MM/YYYY')]);
 
   return (
     <Dialog

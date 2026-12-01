@@ -1,5 +1,5 @@
 import { upsertDummyRecord } from '@tupaia/database';
-import { TestModelRegistry } from '../../types';
+import type { TestModelRegistry } from '../../types';
 
 export const upsertDummyQuestion = async (models: TestModelRegistry) => {
   const dataElement = await upsertDummyRecord(models.dataElement, {

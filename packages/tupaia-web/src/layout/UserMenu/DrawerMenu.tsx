@@ -6,7 +6,7 @@ import styled from 'styled-components';
 import { IconButton } from '@tupaia/ui-components';
 import { RouterButton } from '../../components';
 import { MODAL_ROUTES } from '../../constants';
-import { User } from '../../types';
+import type { User } from '../../types';
 import { MenuItem, MenuList } from './MenuList';
 
 /**

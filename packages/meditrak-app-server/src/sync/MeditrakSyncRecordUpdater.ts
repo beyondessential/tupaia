@@ -1,6 +1,6 @@
 import { getSyncQueueChangeTime } from '@tupaia/tsutils';
-import { MeditrakAppServerModelRegistry } from '../types';
-import { Change } from './types';
+import type { MeditrakAppServerModelRegistry } from '../types';
+import type { Change } from './types';
 
 const arraysAreSame = (arr1: unknown[], arr2: unknown[]) =>
   arr1.length === arr2.length && arr1.every(item => arr2.includes(item));

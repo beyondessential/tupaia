@@ -1,12 +1,12 @@
 import {
   calculateRadiusScaleFactor,
   getMeasureDisplayInfo,
-  LegendProps,
-  MeasureData,
-  Series,
+  type LegendProps,
+  type MeasureData,
+  type Series,
   MEASURE_TYPE_RADIUS,
 } from '@tupaia/ui-map-components';
-import { Entity } from '../../../types';
+import type { Entity } from '../../../types';
 
 interface ProcessMeasureDataProps {
   measureData: MeasureData[];

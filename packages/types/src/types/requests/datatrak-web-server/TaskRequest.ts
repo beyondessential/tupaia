@@ -1,6 +1,6 @@
-import { KeysToCamelCase } from '../../../utils';
-import { TaskComment } from '../../models';
-import { TaskResponse } from './TasksRequest';
+import type { KeysToCamelCase } from '../../../utils';
+import type { TaskComment } from '../../models';
+import type { TaskResponse } from './TasksRequest';
 
 export type Params = {
   taskId: string;

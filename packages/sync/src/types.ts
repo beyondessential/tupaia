@@ -1,6 +1,6 @@
-import { type PublicSchemaRecordName } from '@tupaia/database';
-import { type ValueOf } from '@tupaia/types';
-import { SYNC_SESSION_DIRECTION } from './constants';
+import type { PublicSchemaRecordName } from '@tupaia/database';
+import type { ValueOf } from '@tupaia/types';
+import type { SYNC_SESSION_DIRECTION } from './constants';
 
 export type SyncSessionDirectionValues = ValueOf<typeof SYNC_SESSION_DIRECTION>;
 

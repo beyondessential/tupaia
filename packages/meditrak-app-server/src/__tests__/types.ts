@@ -1,4 +1,4 @@
-import { ModelRegistry, TupaiaDatabase, modelClasses } from '@tupaia/database';
+import type { ModelRegistry, TupaiaDatabase, modelClasses } from '@tupaia/database';
 
 export interface TestModelRegistry extends ModelRegistry {
   readonly database: TupaiaDatabase;

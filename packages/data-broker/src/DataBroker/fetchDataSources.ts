@@ -1,4 +1,4 @@
-import { DataBrokerModelRegistry } from '../types';
+import type { DataBrokerModelRegistry } from '../types';
 
 const checkRequestedVsFound = (requested: string[], found: string[], description: string) => {
   if (found.length === 0) {

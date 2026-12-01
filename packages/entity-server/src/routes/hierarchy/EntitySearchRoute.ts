@@ -1,7 +1,7 @@
 import { Route } from '@tupaia/server-boilerplate';
 import { QUERY_CONJUNCTIONS } from '@tupaia/database';
 import { formatEntitiesForResponse } from './format';
-import {
+import type {
   MultiEntityRequest,
   MultiEntityRequestParams,
   MultiEntityRequestBody,

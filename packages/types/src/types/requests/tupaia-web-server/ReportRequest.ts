@@ -1,4 +1,4 @@
-import { DashboardItemReport } from '../../models-extra';
+import type { DashboardItemReport } from '../../models-extra';
 
 export interface Params {
   reportCode: string;

@@ -1,9 +1,9 @@
 import camelcaseKeys from 'camelcase-keys';
-import { Request } from 'express';
+import type { Request } from 'express';
 
 import { Route } from '@tupaia/server-boilerplate';
 import { ensure, isNotNullish } from '@tupaia/tsutils';
-import { DatatrakWebEntityDescendantsRequest, Entity } from '@tupaia/types';
+import type { DatatrakWebEntityDescendantsRequest, Entity } from '@tupaia/types';
 
 import { DatatrakWebServerModelRegistry } from '../types';
 import { sortSearchResults } from '../utils';

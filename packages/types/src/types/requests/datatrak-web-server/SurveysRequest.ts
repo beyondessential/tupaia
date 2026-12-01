@@ -1,5 +1,5 @@
-import { Question, Survey } from '../../models';
-import { KeysToCamelCase } from '../../../utils/casing';
+import type { Question, Survey } from '../../models';
+import type { KeysToCamelCase } from '../../../utils/casing';
 
 export type Params = Record<string, never>;
 

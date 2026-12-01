@@ -11,7 +11,7 @@ import type {
   RECORDS,
   TupaiaDatabase,
 } from '@tupaia/database';
-import { Join, Override, Values } from './utils';
+import type { Join, Override, Values } from './utils';
 
 type DbValue = string | number | boolean | null | DbValue[] | { [key: string]: DbValue };
 

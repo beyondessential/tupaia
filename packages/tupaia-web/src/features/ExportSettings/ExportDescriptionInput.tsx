@@ -2,7 +2,7 @@ import React from 'react';
 import styled from 'styled-components';
 import { useExportSettings } from './ExportSettingsContext';
 import { ExportSettingLabel } from './ExportSettingLabel';
-import { TextField, OutlinedTextFieldProps } from '@material-ui/core';
+import { TextField, type OutlinedTextFieldProps } from '@material-ui/core';
 
 const Wrapper = styled.div`
   display: flex;

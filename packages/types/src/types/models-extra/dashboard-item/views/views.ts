@@ -1,7 +1,7 @@
-import { CssColor } from '../../../css';
-import { BaseViewConfig } from './common';
-import { MultiValuePresentationOptions, MultiValueViewConfig } from './multiValue';
-import { MultiValueRowPresentationOptions, MultiValueRowViewConfig } from './multiValueRow';
+import type { CssColor } from '../../../css';
+import type { BaseViewConfig } from './common';
+import type { MultiValuePresentationOptions, MultiValueViewConfig } from './multiValue';
+import type { MultiValueRowPresentationOptions, MultiValueRowViewConfig } from './multiValueRow';
 
 export type SingleValueViewConfig = BaseViewConfig & {
   viewType: 'singleValue';

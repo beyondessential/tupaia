@@ -1,12 +1,12 @@
 import moment from 'moment';
 import { useTheme } from '@material-ui/core/styles';
 import {
-  CartesianChartPresentationOptions,
-  ChartData,
-  ChartReport,
+  type CartesianChartPresentationOptions,
+  type ChartData,
+  type ChartReport,
   ChartType,
-  ViewDataItem,
-  VizPeriodGranularity,
+  type ViewDataItem,
+  type VizPeriodGranularity,
 } from '@tupaia/types';
 import { GRANULARITY_CONFIG } from '@tupaia/utils';
 

@@ -1,7 +1,7 @@
 import React from 'react';
 import { PopupDataItemList } from '../PopupDataItemList';
 import { PopupMarker } from './PopupMarker';
-import { MeasureData, Series } from '../../types';
+import type { MeasureData, Series } from '../../types';
 
 const buildHeaderText = (markerData: MeasureData, popupHeaderFormat: string): string => {
   const { organisationUnitCode, name } = markerData;

@@ -1,6 +1,6 @@
-import { ReportModel as BaseReportModel, ReportRecord as BaseReportRecord } from '@tupaia/database';
-import { Report } from '@tupaia/types';
-import { Model } from './types';
+import type { ReportModel as BaseReportModel, ReportRecord as BaseReportRecord } from '@tupaia/database';
+import type { Report } from '@tupaia/types';
+import type { Model } from './types';
 
 export interface ReportRecord extends Report, BaseReportRecord {}
 

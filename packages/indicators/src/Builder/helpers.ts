@@ -1,8 +1,8 @@
-import { Aggregator } from '@tupaia/aggregator';
+import type { Aggregator } from '@tupaia/aggregator';
 import { ObjectValidator } from '@tupaia/utils';
-import { ExpressionParser } from '@tupaia/expression-parser';
+import type { ExpressionParser } from '@tupaia/expression-parser';
 import { groupBy } from 'es-toolkit/compat';
-import { Aggregation, Analytic, DataValues, FetchOptions } from '../types';
+import type { Aggregation, Analytic, DataValues, FetchOptions } from '../types';
 
 export function validateConfig<T extends Record<string, unknown>>(
   config: Record<string, unknown>,

@@ -1,5 +1,5 @@
 import { yup } from '@tupaia/utils';
-import { TupaiaDatabase, SqlQuery } from '@tupaia/database';
+import { type TupaiaDatabase, SqlQuery } from '@tupaia/database';
 
 const VALUE_AGGREGATION_FUNCTIONS = {
   SUM: 'sum(value::numeric)::text',

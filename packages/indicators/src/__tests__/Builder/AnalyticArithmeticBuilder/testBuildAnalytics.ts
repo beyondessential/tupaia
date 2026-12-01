@@ -1,6 +1,6 @@
 import { createJestMockInstance } from '@tupaia/utils';
 import { AnalyticArithmeticBuilder } from '../../../Builder/AnalyticArithmeticBuilder/AnalyticArithmeticBuilder';
-import { DbRecord } from '../../../types';
+import type { DbRecord } from '../../../types';
 import { createAggregator } from '../stubs';
 import { AGGREGATOR_ANALYTICS } from './AnalyticArithmeticBuilder.fixtures';
 

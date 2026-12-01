@@ -5,6 +5,9 @@
   "testMatch": ["<rootDir>/src/__tests__/**/**.test.js"],
   "setupFilesAfterEnv": ["../../jest.setup.js"],
   "transformIgnorePatterns": ["/node_modules/"],
+  "moduleNameMapper": {
+    "^http-proxy-middleware$": "<rootDir>/../../jestMocks/httpProxyMiddleware.mock.js"
+  },
   "transform": {
     "^.+\\.jsx?$": "../../jestTransformer.js"
   },

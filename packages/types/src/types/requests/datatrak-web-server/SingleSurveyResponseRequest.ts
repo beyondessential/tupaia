@@ -1,6 +1,6 @@
-import { KeysToCamelCase } from '../../../utils/casing';
-import { ISO8601Timestamp, ISO9075Timestamp } from '../../../utils/datetime';
-import { Country, Entity, Question, Survey, SurveyResponse } from '../../models';
+import type { KeysToCamelCase } from '../../../utils/casing';
+import type { ISO8601Timestamp, ISO9075Timestamp } from '../../../utils/datetime';
+import type { Country, Entity, Question, Survey, SurveyResponse } from '../../models';
 
 export interface Params {
   id: string;

@@ -1,5 +1,5 @@
 import React from 'react';
-import { ViewConfig, ViewReport } from '@tupaia/types';
+import type { ViewConfig, ViewReport } from '@tupaia/types';
 import { MultiPhotographPreview } from './MultiPhotographPreview';
 import { MultiPhotographEnlarged } from './MultiPhotographEnlarged';
 

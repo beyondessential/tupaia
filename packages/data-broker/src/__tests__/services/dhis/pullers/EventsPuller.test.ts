@@ -2,9 +2,9 @@ import type { DhisApi } from '@tupaia/dhis-api';
 import { createMockDhisApi, createModelsStub } from '../DhisService.stubs';
 import { DATA_GROUPS } from '../DhisService.fixtures';
 import * as BuildEventAnalytics from '../../../../services/dhis/builders/buildEventsFromDhisEventAnalytics';
-import { EventsPuller, PullEventsOptions } from '../../../../services/dhis/pullers';
+import { EventsPuller, type PullEventsOptions } from '../../../../services/dhis/pullers';
 import { DhisTranslator } from '../../../../services/dhis/translators/DhisTranslator';
-import { DhisEventAnalytics } from '../../../../services/dhis/types';
+import type { DhisEventAnalytics } from '../../../../services/dhis/types';
 import { DataServiceMapping } from '../../../../services/DataServiceMapping';
 
 describe('EventsPuller', () => {

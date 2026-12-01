@@ -1,7 +1,7 @@
 import React from 'react';
 import styled, { css } from 'styled-components';
-import { FormLabel, Typography, FormLabelProps } from '@material-ui/core';
-import { ListItemType } from './types';
+import { FormLabel, Typography, type FormLabelProps } from '@material-ui/core';
+import type { ListItemType } from './types';
 import { List, ListSkeleton } from './List';
 
 const Wrapper = styled.div`

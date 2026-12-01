@@ -7,7 +7,7 @@ import styled from 'styled-components';
 import { useAriaId } from '@tupaia/ui-components';
 import { useDashboards } from '../../../api/queries';
 import { TOP_BAR_HEIGHT } from '../../../constants';
-import { Dashboard } from '../../../types';
+import type { Dashboard } from '../../../types';
 import { useDashboardContext } from '../utils';
 import { ActionsMenu } from './ActionsMenu';
 

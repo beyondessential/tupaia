@@ -1,8 +1,8 @@
 import { yup } from '@tupaia/utils';
 
-import { Context } from '../context';
+import type { Context } from '../context';
 import { aliases } from './aliases';
-import { TransformBuilder, transformBuilders, TransformName, TransformStep } from './functions';
+import { type TransformBuilder, transformBuilders, type TransformName, type TransformStep } from './functions';
 import { TransformTable } from './table';
 
 interface BuiltTransformParams {

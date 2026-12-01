@@ -1,4 +1,4 @@
-import { MarkerSeries, SeriesValue, SpectrumSeries } from './series';
+import type { MarkerSeries, SeriesValue, SpectrumSeries } from './series';
 
 export type LegendProps = {
   setValueHidden: (dataKey: string, value: SeriesValue['value'], hidden: boolean) => void;

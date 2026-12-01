@@ -1,6 +1,6 @@
-import { Knex } from 'knex';
+import type { Knex } from 'knex';
 
-import {
+import type {
   ModelRegistry,
   PermissionGroupModel,
   ReportModel,

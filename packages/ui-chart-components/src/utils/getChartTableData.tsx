@@ -2,17 +2,17 @@ import React, { useMemo } from 'react';
 import styled from 'styled-components';
 import { formatDataValueByType } from '@tupaia/utils';
 import {
-  ValueType,
+  type ValueType,
   ChartType,
   isChartConfig,
-  DashboardItemReport,
-  ChartReport,
-  ChartConfig,
-  DashboardItemConfig,
+  type DashboardItemReport,
+  type ChartReport,
+  type ChartConfig,
+  type DashboardItemConfig,
   isChartReport,
 } from '@tupaia/types';
 import { DEFAULT_DATA_KEY } from '../constants';
-import { LooseObject, TableAccessor } from '../types';
+import type { LooseObject, TableAccessor } from '../types';
 import { formatTimestampForChart, getIsTimeSeries } from './utils';
 import { parseChartConfig } from './parseChartConfig';
 

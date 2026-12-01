@@ -1,4 +1,4 @@
-import { NextFunction } from 'express';
+import type { NextFunction } from 'express';
 import { TasksRoute } from '../routes';
 
 const mockFunc = jest.fn(() => []);

@@ -1,9 +1,9 @@
-import {
+import type {
   AncestorDescendantRelationModel as BaseAncestorDescendantRelationModel,
   AncestorDescendantRelationRecord as BaseAncestorDescendantRelationRecord,
 } from '@tupaia/database';
-import { AncestorDescendantRelation, Entity } from '@tupaia/types';
-import { Model, DbFilter, Joined } from './types';
+import type { AncestorDescendantRelation, Entity } from '@tupaia/types';
+import type { Model, DbFilter, Joined } from './types';
 
 type AncestorDescendantRelationFields = AncestorDescendantRelation &
   Joined<Entity, 'ancestor'> &

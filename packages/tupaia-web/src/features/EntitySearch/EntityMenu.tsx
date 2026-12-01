@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import styled from 'styled-components';
-import { Entity, ProjectCode } from '../../types';
+import type { Entity, ProjectCode } from '../../types';
 import { LocalHospital as HospitalIcon, ExpandMore as ExpandIcon } from '@material-ui/icons';
-import { Button, IconButton, List as MuiList, ListItemProps } from '@material-ui/core';
+import { Button, IconButton, List as MuiList, type ListItemProps } from '@material-ui/core';
 import { useEntities } from '../../api/queries';
 
 const FlexRow = styled.div`

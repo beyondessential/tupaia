@@ -1,6 +1,6 @@
 import { RECORDS } from '@tupaia/database';
-import { DataBrokerModelRegistry, DataGroup, DataSourceTypeInstance, Entity } from '../types';
-import { DataServiceMapping, DataServiceMappingEntry } from './DataServiceMapping';
+import type { DataBrokerModelRegistry, DataGroup, DataSourceTypeInstance, Entity } from '../types';
+import { DataServiceMapping, type DataServiceMappingEntry } from './DataServiceMapping';
 
 /**
  * A data service e.g. tupaia or a specific instance of DHIS can be configured for each

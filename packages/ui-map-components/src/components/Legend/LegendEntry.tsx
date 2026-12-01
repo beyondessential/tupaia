@@ -1,7 +1,7 @@
 import React from 'react';
 import styled from 'styled-components';
 import MuiButton from '@material-ui/core/Button';
-import { LegendProps, Value } from '../../types';
+import type { LegendProps, Value } from '../../types';
 
 const Button = styled(MuiButton)`
   display: flex;

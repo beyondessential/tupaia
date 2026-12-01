@@ -1,7 +1,7 @@
-import { Request } from 'express';
+import type { Request } from 'express';
 import { Route } from '@tupaia/server-boilerplate';
-import { DatatrakWebUsersRequest, Project, UserAccount } from '@tupaia/types';
-import { DatatrakWebServerModelRegistry } from '../types';
+import type { DatatrakWebUsersRequest, Project, UserAccount } from '@tupaia/types';
+import type { DatatrakWebServerModelRegistry } from '../types';
 
 export interface ProjectUsersRequest
   extends Request<

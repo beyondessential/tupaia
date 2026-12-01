@@ -1,7 +1,7 @@
 import type { DhisApi } from '@tupaia/dhis-api';
 import { createModelsStub as baseCreateModelsStub } from '@tupaia/database';
 import { DhisCodeToIdTranslator } from '../../../../services/dhis/translators/DhisCodeToIdTranslator';
-import { DataBrokerModelRegistry } from '../../../../types';
+import type { DataBrokerModelRegistry } from '../../../../types';
 
 const DATA_ELEMENTS = [
   { code: 'EL1', config: { dhisId: 'dhisId_el1' } },

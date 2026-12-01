@@ -1,6 +1,6 @@
 import { EntityTypeEnum } from '@tupaia/types';
 import { DataServiceMapping } from '../../../services/DataServiceMapping';
-import { DhisEventAnalytics } from '../../../services/dhis/types';
+import type { DhisEventAnalytics } from '../../../services/dhis/types';
 import { dataElements, dataGroups, entityType } from '../../testUtils';
 
 export const SERVER_NAME = 'test server name';

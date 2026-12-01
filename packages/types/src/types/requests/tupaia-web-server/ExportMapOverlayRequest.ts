@@ -1,4 +1,4 @@
-import { MapOverlay } from '../../models';
+import type { MapOverlay } from '../../models';
 
 export interface Params {
   projectCode: string;

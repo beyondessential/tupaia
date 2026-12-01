@@ -3,21 +3,21 @@
 import { constructAccessToken } from '@tupaia/auth';
 import {
   clearTestData,
-  DatabaseModel,
+  type DatabaseModel,
   getTestDatabase,
   getTestModels,
   upsertDummyRecord,
   buildAndInsertSurvey,
 } from '@tupaia/database';
-import { TestableServer } from '@tupaia/server-boilerplate';
+import type { TestableServer } from '@tupaia/server-boilerplate';
 import { oneSecondSleep, randomIntBetween, createBearerHeader } from '@tupaia/utils';
 import {
   SyncableChangeEnqueuer,
   createPermissionsBasedMeditrakSyncQueue,
   getUnsupportedModelFields,
 } from '../../../../sync';
-import { MeditrakAppServerModelRegistry } from '../../../../types';
-import { TestModelRegistry } from '../../../types';
+import type { MeditrakAppServerModelRegistry } from '../../../../types';
+import type { TestModelRegistry } from '../../../types';
 import { grantUserAccess, revokeAccess, setupTestApp, setupTestUser } from '../../../utilities';
 import { upsertDummyQuestion } from '../upsertDummyQuestion';
 import {
@@ -29,7 +29,7 @@ import {
   PERM_SYNC_COUNTRY_2,
   PERM_SYNC_PG_ADMIN,
   PERM_SYNC_PG_PUBLIC,
-  PermissionsBasedSyncTestData,
+  type PermissionsBasedSyncTestData,
 } from './fixtures';
 import { PERMISSIONS_BASED_SYNC_MIN_APP_VERSION } from '../../../../routes/sync/pullChanges/supportsPermissionsBasedSync';
 

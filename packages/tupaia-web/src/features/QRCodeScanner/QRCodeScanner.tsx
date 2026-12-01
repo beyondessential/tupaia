@@ -1,7 +1,7 @@
 import { ClickAwayListener, Typography } from '@material-ui/core';
 import { Close } from '@material-ui/icons';
 import React, { useState } from 'react';
-import { OnResultFunction, QrReader } from 'react-qr-reader';
+import { type OnResultFunction, QrReader } from 'react-qr-reader';
 import { generatePath, useLocation, useNavigate, useParams } from 'react-router';
 import styled from 'styled-components';
 

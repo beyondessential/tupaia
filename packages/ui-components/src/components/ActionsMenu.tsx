@@ -11,7 +11,7 @@ import { EllipsisVertical } from 'lucide-react';
 import React from 'react';
 import styled from 'styled-components';
 import { useAriaId } from '../hooks';
-import { ActionsMenuOptionType } from '../types';
+import type { ActionsMenuOptionType } from '../types';
 import { VisuallyHidden } from './VisuallyHidden';
 
 const StyledMenu = styled(MuiMenu)`

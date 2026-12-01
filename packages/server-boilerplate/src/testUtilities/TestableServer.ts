@@ -1,7 +1,7 @@
 // eslint-disable-next-line import/no-extraneous-dependencies
-import supertest, { Test } from 'supertest';
+import supertest, { type Test } from 'supertest';
 
-import { Express } from 'express';
+import type { Express } from 'express';
 
 type RequestOptions = { headers?: Record<string, string>; query?: Record<string, any>; body?: any };
 

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { LegendProps, Series, Value } from '@tupaia/ui-map-components';
+import type { LegendProps, Series, Value } from '@tupaia/ui-map-components';
 
 export const useHiddenMapValues = (serieses: Series[] = []) => {
   const [hiddenValues, setHiddenValues] = useState({});

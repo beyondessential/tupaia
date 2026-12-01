@@ -1,7 +1,7 @@
-import { Knex } from 'knex';
+import type { Knex } from 'knex';
 
-import { ModelRegistry, TupaiaDatabase } from '@tupaia/database';
-import {
+import type { ModelRegistry, TupaiaDatabase } from '@tupaia/database';
+import type {
   AncestorDescendantRelationModel,
   EntityModel,
   ProjectModel,

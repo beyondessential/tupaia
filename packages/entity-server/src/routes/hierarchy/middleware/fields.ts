@@ -1,5 +1,5 @@
-import { Entity } from '@tupaia/types';
-import { ExtendedEntityFieldName, FlattableEntityFieldName } from '../types';
+import type { Entity } from '@tupaia/types';
+import type { ExtendedEntityFieldName, FlattableEntityFieldName } from '../types';
 import { extendedFieldFunctions } from '../extendedFieldFunctions';
 import { extractFieldFromQuery, extractFieldsFromQuery } from '../../utils/fields';
 

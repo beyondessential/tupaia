@@ -1,9 +1,9 @@
-import {
+import type {
   DebugLogModel as BaseDebugLogModel,
   DebugLogRecord as BaseDebugLogRecord,
 } from '@tupaia/database';
-import { DebugLog } from '@tupaia/types';
-import { Model } from './types';
+import type { DebugLog } from '@tupaia/types';
+import type { Model } from './types';
 
 export interface DebugLogRecord extends DebugLog, BaseDebugLogRecord {}
 

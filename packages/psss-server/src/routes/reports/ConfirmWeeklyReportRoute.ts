@@ -1,6 +1,6 @@
 import { groupBy } from 'es-toolkit/compat';
 import { RespondingError, dateStringToPeriod } from '@tupaia/utils';
-import { Request } from 'express';
+import type { Request } from 'express';
 import { Route } from '../Route';
 import { validateIsNumber } from '../../utils';
 import {

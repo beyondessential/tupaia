@@ -1,4 +1,4 @@
-import React, { ReactNode } from 'react';
+import React, { type ReactNode } from 'react';
 import { Dialog, Paper as MuiPaper, useTheme, useMediaQuery, IconButton } from '@material-ui/core';
 import MuiCloseIcon from '@material-ui/icons/Close';
 import styled from 'styled-components';

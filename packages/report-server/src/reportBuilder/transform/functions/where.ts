@@ -1,6 +1,6 @@
 import { yup } from '@tupaia/utils';
 
-import { TransformParser } from '../parser';
+import type { TransformParser } from '../parser';
 
 type WhereParams = {
   where?: string;

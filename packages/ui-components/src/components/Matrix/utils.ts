@@ -4,14 +4,14 @@
  */
 
 import { find, isNumber, isString } from 'es-toolkit/compat';
-import {
+import type {
   ConditionalPresentationOptions,
   ConditionValue,
   MatrixPresentationOptions,
   PresentationOptionCondition,
   RangePresentationOptions,
 } from '@tupaia/types';
-import { MatrixColumnType } from '../../types';
+import type { MatrixColumnType } from '../../types';
 
 export const areStringsEqual = (a: string, b: string, caseSensitive = true) =>
   a

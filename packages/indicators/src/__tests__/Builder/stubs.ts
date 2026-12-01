@@ -1,6 +1,6 @@
-import { Aggregator } from '@tupaia/aggregator';
+import type { Aggregator } from '@tupaia/aggregator';
 import { createJestMockInstance } from '@tupaia/utils';
-import { Analytic } from '../../types';
+import type { Analytic } from '../../types';
 
 export const createAggregator = (analyticFixtures: Analytic[] = []): Aggregator => {
   const fetchAnalytics = async (codes: string[]) => {

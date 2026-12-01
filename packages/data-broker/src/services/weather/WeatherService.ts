@@ -1,6 +1,6 @@
 import { ValidationError } from '@tupaia/utils';
 import type { WeatherApi, WeatherResult, WeatherSnapshot } from '@tupaia/weather-api';
-import {
+import type {
   DataBrokerModelRegistry,
   DataGroup,
   DataSource,
@@ -10,12 +10,12 @@ import {
   RawAnalyticResults,
 } from '../../types';
 import { EMPTY_ANALYTICS_RESULTS } from '../../utils';
-import { DataServiceMapping } from '../DataServiceMapping';
+import type { DataServiceMapping } from '../DataServiceMapping';
 import type { PullMetadataOptions as BasePullMetadataOptions } from '../Service';
 import { Service } from '../Service';
-import { ApiResultTranslator, WeatherDataElementCode } from './ApiResultTranslator';
+import { ApiResultTranslator, type WeatherDataElementCode } from './ApiResultTranslator';
 import { DateSanitiser } from './DateSanitiser';
-import { DataElement } from './types';
+import type { DataElement } from './types';
 
 export type PullOptions = {
   dataServiceMapping: DataServiceMapping;

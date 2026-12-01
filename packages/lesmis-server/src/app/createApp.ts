@@ -1,4 +1,4 @@
-import { Request } from 'express';
+import type { Request } from 'express';
 import { TupaiaDatabase } from '@tupaia/database';
 import {
   OrchestratorApiBuilder,
@@ -21,15 +21,15 @@ import {
 } from '../routes';
 import { attachSession } from '../session';
 import { hasLesmisAccess } from '../utils';
-import { DashboardRequest } from '../routes/DashboardRoute';
-import { UserRequest } from '../routes/UserRoute';
-import { EntitiesRequest } from '../routes/EntitiesRoute';
-import { MapOverlaysRequest } from '../routes/MapOverlaysRoute';
-import { EntityRequest } from '../routes/EntityRoute';
-import { ReportRequest } from '../routes/ReportRoute';
-import { VerifyEmailRequest } from '../routes/VerifyEmailRoute';
-import { RegisterRequest } from '../routes/RegisterRoute';
-import { PDFExportRequest } from '../routes/PDFExportRoute';
+import type { DashboardRequest } from '../routes/DashboardRoute';
+import type { UserRequest } from '../routes/UserRoute';
+import type { EntitiesRequest } from '../routes/EntitiesRoute';
+import type { MapOverlaysRequest } from '../routes/MapOverlaysRoute';
+import type { EntityRequest } from '../routes/EntityRoute';
+import type { ReportRequest } from '../routes/ReportRoute';
+import type { VerifyEmailRequest } from '../routes/VerifyEmailRoute';
+import type { RegisterRequest } from '../routes/RegisterRoute';
+import type { PDFExportRequest } from '../routes/PDFExportRoute';
 
 // eslint-disable-next-line @typescript-eslint/no-var-requires
 const path = require('path');

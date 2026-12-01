@@ -1,4 +1,4 @@
-import { TestModelRegistry } from '../../types';
+import type { TestModelRegistry } from '../../types';
 import { DummySyncQueue } from './DummySyncQueue';
 
 export function setupDummySyncQueue(models: TestModelRegistry) {

@@ -1,6 +1,6 @@
-import { NextFunction, Request, Response } from 'express';
+import type { NextFunction, Request, Response } from 'express';
 import { PermissionsError } from '@tupaia/utils';
-import { CommonContext } from '../types';
+import type { CommonContext } from '../types';
 import { extractEntityFieldsFromQuery, extractEntityFieldFromQuery } from './fields';
 
 export const attachCommonEntityContext = async (

@@ -1,7 +1,7 @@
-import React, { ReactNode } from 'react';
+import React, { type ReactNode } from 'react';
 import MuiCard from '@material-ui/core/Card';
 import MuiCardContent from '@material-ui/core/CardContent';
-import Typography, { TypographyProps } from '@material-ui/core/Typography';
+import Typography, { type TypographyProps } from '@material-ui/core/Typography';
 import styled from 'styled-components';
 
 export const Card = styled(MuiCard)`

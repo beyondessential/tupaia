@@ -1,10 +1,10 @@
 import { constructAccessToken } from '@tupaia/auth';
 import { clearTestData, getTestDatabase, getTestModels } from '@tupaia/database';
-import { TestableServer } from '@tupaia/server-boilerplate';
+import type { TestableServer } from '@tupaia/server-boilerplate';
 import { oneSecondSleep, createBearerHeader } from '@tupaia/utils';
 import { SyncableChangeEnqueuer, createPermissionsBasedMeditrakSyncQueue } from '../../../../sync';
-import { MeditrakAppServerModelRegistry } from '../../../../types';
-import { TestModelRegistry } from '../../../types';
+import type { MeditrakAppServerModelRegistry } from '../../../../types';
+import type { TestModelRegistry } from '../../../types';
 import { grantUserAccess, revokeAccess, setupTestApp, setupTestUser } from '../../../utilities';
 
 import { PERMISSIONS_BASED_SYNC_MIN_APP_VERSION } from '../../../../routes/sync/pullChanges/supportsPermissionsBasedSync';

@@ -1,4 +1,4 @@
-import { LatLngBoundsLiteral } from 'leaflet';
+import type { LatLngBoundsLiteral } from 'leaflet';
 
 // Note: There's a little bit of a hack going on here, the bounds[0] for explore are actually [6.5, 110]
 // However in order to trigger the map to re-render we set them slightly adjusted as [6.5001, 110]

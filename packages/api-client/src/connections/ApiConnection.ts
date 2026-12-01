@@ -4,7 +4,7 @@ import type { ReadableStream as NodeReadableStream } from 'node:stream/web';
 import { stringify } from 'qs';
 
 import { CustomError } from '@tupaia/utils';
-import { AuthHandler, QueryParameters } from '../types';
+import type { AuthHandler, QueryParameters } from '../types';
 
 export type RequestBody = Record<string, unknown> | Record<string, unknown>[];
 

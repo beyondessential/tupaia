@@ -1,5 +1,5 @@
-import { MatrixEntityCell } from '@tupaia/types';
-import { Row } from '../../../types';
+import type { MatrixEntityCell } from '@tupaia/types';
+import type { Row } from '../../../types';
 
 export type MatrixParams = {
   columns: { includeFields: (string | MatrixEntityCell)[]; excludeFields: string[] };

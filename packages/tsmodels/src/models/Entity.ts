@@ -1,6 +1,6 @@
-import { EntityModel as BaseEntityModel, EntityRecord as BaseEntityRecord } from '@tupaia/database';
-import { Entity } from '@tupaia/types';
-import { Model, DbFilter } from './types';
+import type { EntityModel as BaseEntityModel, EntityRecord as BaseEntityRecord } from '@tupaia/database';
+import type { Entity } from '@tupaia/types';
+import type { Model, DbFilter } from './types';
 
 export interface EntityFilterFields extends Entity {
   generational_distance: number;

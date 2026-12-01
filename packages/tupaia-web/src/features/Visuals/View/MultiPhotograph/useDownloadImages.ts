@@ -1,7 +1,7 @@
 import download from 'downloadjs';
 import JSZip from 'jszip';
 import { useMutation } from '@tanstack/react-query';
-import { ViewReport } from '@tupaia/types';
+import type { ViewReport } from '@tupaia/types';
 
 export const useDownloadImages = (
   projectCode,

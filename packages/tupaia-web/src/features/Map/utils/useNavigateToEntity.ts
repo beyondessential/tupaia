@@ -1,7 +1,7 @@
 import { useParams } from 'react-router';
 import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { useProject } from '../../../api/queries';
-import { EntityCode } from '../../../types';
+import type { EntityCode } from '../../../types';
 import { DEFAULT_PERIOD_PARAM_STRING, URL_SEARCH_PARAMS } from '../../../constants';
 
 export const useNavigateToEntity = () => {

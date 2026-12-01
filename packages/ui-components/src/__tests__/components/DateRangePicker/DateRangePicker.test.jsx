@@ -8,6 +8,7 @@ import {
   GRANULARITIES_WITH_ONE_DATE,
   GRANULARITY_CONFIG,
   momentToDateDisplayString,
+  WEEK_DISPLAY_FORMATS,
 } from '@tupaia/utils';
 import { render } from '../../../../helpers/testingRenderer';
 import { DateRangePicker } from '../../../components';
@@ -132,6 +133,31 @@ describe('dateRangePicker', () => {
 
     expect(labelText).toHaveTextContent('Q3 2017/Q2 2018');
   });
+
+  it.each([
+    [GRANULARITIES.SINGLE_WEEK, '2018-03-20', '2018-03-20', 'Week Ending 25 Mar 2018'],
+    [GRANULARITIES.WEEK, '2018-03-19', '2018-03-21', 'Week Ending 25 Mar 2018'],
+    [
+      GRANULARITIES.WEEK,
+      '2018-03-12',
+      '2018-03-21',
+      'Week Ending 18 Mar 2018 – Week Ending 25 Mar 2018',
+    ],
+  ])(
+    'displays %s granularity from %s to %s with a week display format as "%s"',
+    (granularity, startDate, endDate, expected) => {
+      render(
+        <DateRangePicker
+          startDate={startDate}
+          endDate={endDate}
+          granularity={granularity}
+          weekDisplayFormat={WEEK_DISPLAY_FORMATS.WEEK_ENDING}
+        />,
+      );
+
+      expect(screen.getByLabelText('active-date').textContent).toBe(expected);
+    },
+  );
 });
 // make this the same by default because this is always going to be a single date type
 const ControlledDateRangePicker = ({

@@ -1,7 +1,7 @@
-import { Request } from 'express';
+import type { Request } from 'express';
 
 import { Route } from '@tupaia/server-boilerplate';
-import { SyncServerPushRequest } from '@tupaia/types';
+import type { SyncServerPushRequest } from '@tupaia/types';
 
 export type SyncPushRequest = Request<
   SyncServerPushRequest.Params,

@@ -1,6 +1,6 @@
-import { Dispatch, ReactNode, createContext } from 'react';
-import { MatrixConfig, MatrixReportRow } from '@tupaia/types';
-import { MatrixColumnType, MatrixRowType } from '../../types';
+import { type Dispatch, type ReactNode, createContext } from 'react';
+import type { MatrixConfig, MatrixReportRow } from '@tupaia/types';
+import type { MatrixColumnType, MatrixRowType } from '../../types';
 
 type RowTitle = MatrixRowType['title'];
 

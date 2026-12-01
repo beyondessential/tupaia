@@ -1,7 +1,7 @@
 import { Aggregator } from '@tupaia/aggregator';
 import { getSortByKey } from '@tupaia/utils';
-import { Builder, createBuilder } from './Builder';
-import { Analytic, DataBroker, FetchOptions, ModelRegistry } from './types';
+import { type Builder, createBuilder } from './Builder';
+import type { Analytic, DataBroker, FetchOptions, ModelRegistry } from './types';
 
 export class IndicatorApi {
   private readonly models: ModelRegistry;

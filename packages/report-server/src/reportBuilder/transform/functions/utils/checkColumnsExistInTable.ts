@@ -1,4 +1,4 @@
-import { TransformTable } from '../../table';
+import type { TransformTable } from '../../table';
 
 export const checkColumnsExistInTable = (
   columns: string[],

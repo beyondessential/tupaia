@@ -1,9 +1,9 @@
-import { Request } from 'express';
+import type { Request } from 'express';
 
 import { Route } from '@tupaia/server-boilerplate';
-import { Resolved } from '@tupaia/types';
+import type { Resolved } from '@tupaia/types';
 import { yup } from '@tupaia/utils';
-import { TupaiaApiClient } from '@tupaia/api-client';
+import type { TupaiaApiClient } from '@tupaia/api-client';
 
 export type AuthRequest = Request<
   Record<string, never>,

@@ -1,12 +1,12 @@
-import express, { Express, Request, Response, NextFunction, RequestHandler } from 'express';
+import express, { type Express, type Request, type Response, type NextFunction, type RequestHandler } from 'express';
 import cors from 'cors';
 import bodyParser from 'body-parser';
 import errorHandler from 'api-error-handler';
 import publicIp from 'public-ip';
 import { getBaseUrlsForHost, LOCALHOST_BASE_URLS, TupaiaApiClient } from '@tupaia/api-client';
 import type { AuthHandler, ApiConnectionOptions } from '@tupaia/api-client';
-import { ModelRegistry, TupaiaDatabase } from '@tupaia/database';
-import { AccessPolicy } from '@tupaia/access-policy';
+import { ModelRegistry, type TupaiaDatabase } from '@tupaia/database';
+import type { AccessPolicy } from '@tupaia/access-policy';
 import { UnauthenticatedError } from '@tupaia/utils';
 
 // @ts-expect-error no types
@@ -15,10 +15,10 @@ import { handleWith, handleError, emptyMiddleware, initialiseApiClient } from '.
 import { TestRoute } from '../../routes';
 import { LoginRoute, LogoutRoute, OneTimeLoginRoute, RequestResetPasswordRoute } from '../routes';
 import { attachSession as defaultAttachSession } from '../session';
-import { ExpressRequest, Params, ReqBody, ResBody, Query } from '../../routes/Route';
-import { SessionModel } from '../models';
+import type { ExpressRequest, Params, ReqBody, ResBody, Query } from '../../routes/Route';
+import type { SessionModel } from '../models';
 import { buildAttachAccessPolicy, logApiRequest } from '../utils';
-import { ServerBoilerplateModelRegistry } from '../../types';
+import type { ServerBoilerplateModelRegistry } from '../../types';
 import { sessionCookie } from './sessionCookie';
 import { AccessPolicyBuilder } from '@tupaia/auth';
 

@@ -1,10 +1,10 @@
 import { yup } from '@tupaia/utils';
-import { Context, updateContext } from '../../../context';
-import { Row } from '../../../types';
+import { type Context, updateContext } from '../../../context';
+import type { Row } from '../../../types';
 import { TransformParser } from '../../parser';
 import { TransformTable } from '../../table';
 import { ExitWithNoDataSignal } from '../../transform';
-import { TransformBuilder } from '..';
+import type { TransformBuilder } from '..';
 import { createJoin } from './createJoin';
 
 type FetchParams = {

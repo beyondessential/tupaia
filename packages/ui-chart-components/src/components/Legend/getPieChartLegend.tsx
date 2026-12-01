@@ -1,8 +1,8 @@
 import React from 'react';
-import { PieChartConfig } from '@tupaia/types';
-import { DefaultLegendContentProps } from 'recharts';
+import type { PieChartConfig } from '@tupaia/types';
+import type { DefaultLegendContentProps } from 'recharts';
 import { formatDataValueByType } from '@tupaia/utils';
-import { LegendPosition } from '../../types';
+import type { LegendPosition } from '../../types';
 import { isMobile } from '../../utils';
 import { LegendItem } from './LegendItem';
 import styled from 'styled-components';

@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
-import { AuthApiInterface } from '..';
-import { AccessPolicyObject } from '../../types';
+import type { AuthApiInterface } from '..';
+import type { AccessPolicyObject } from '../../types';
 
 export class MockAuthApi implements AuthApiInterface {
   public login(authDetails: {

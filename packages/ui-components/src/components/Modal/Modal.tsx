@@ -1,9 +1,9 @@
 import React from 'react';
 import styled from 'styled-components';
-import { ButtonProps, Dialog, DialogProps } from '@material-ui/core';
+import { type ButtonProps, Dialog, type DialogProps } from '@material-ui/core';
 import { DialogFooter as BaseDialogFooter } from '../Dialog';
 import { Button } from '../Button';
-import { ModalContentProvider, ModalContentProviderProps } from './ModalContentProvider';
+import { ModalContentProvider, type ModalContentProviderProps } from './ModalContentProvider';
 import { ModalHeader } from './ModalHeader';
 
 export const ModalFooter = styled(BaseDialogFooter)`

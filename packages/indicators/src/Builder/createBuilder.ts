@@ -1,5 +1,5 @@
-import { IndicatorApi } from '../IndicatorApi';
-import { Indicator } from '../types';
+import type { IndicatorApi } from '../IndicatorApi';
+import type { Indicator } from '../types';
 import { Builder } from './Builder';
 import { builders } from './builders';
 

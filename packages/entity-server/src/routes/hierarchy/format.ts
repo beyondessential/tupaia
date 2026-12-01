@@ -1,7 +1,7 @@
-import { EntityRecord } from '@tupaia/server-boilerplate';
+import type { EntityRecord } from '@tupaia/server-boilerplate';
 import { isNotNullish, ResponseObjectBuilder } from '@tupaia/tsutils';
-import { EntityServerModelRegistry } from '../../types';
-import {
+import type { EntityServerModelRegistry } from '../../types';
+import type {
   ExtendedEntityFieldName,
   FlattableEntityFieldName,
   EntityResponseObject,

@@ -1,6 +1,6 @@
 import React from 'react';
 import styled from 'styled-components';
-import { SubmitHandler, useForm } from 'react-hook-form';
+import { type SubmitHandler, useForm } from 'react-hook-form';
 import { Checkbox } from '../../components';
 import { FORM_FIELD_VALIDATION } from '../../constants';
 import { Form, FormInput } from '../Form';

@@ -1,5 +1,5 @@
 import { NUMBER } from '../dhisValueTypes';
-import { ValueType } from '../types';
+import type { ValueType } from '../types';
 
 export const sanitizeValue = (value: string | number, valueType?: ValueType): string | number => {
   if (valueType === NUMBER) {

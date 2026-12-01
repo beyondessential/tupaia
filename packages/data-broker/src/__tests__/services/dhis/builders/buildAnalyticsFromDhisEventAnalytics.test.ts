@@ -1,8 +1,8 @@
 import { buildAnalyticsFromDhisEventAnalytics } from '../../../../services/dhis/builders/buildAnalyticsFromDhisEventAnalytics';
 import { EVENT_ANALYTICS } from './buildAnalytics.fixtures';
 import { createModelsStub } from '../DhisService.stubs';
-import { DhisEventAnalytics } from '../../../../services/dhis/types';
-import { Analytic } from '../../../../types';
+import type { DhisEventAnalytics } from '../../../../services/dhis/types';
+import type { Analytic } from '../../../../types';
 
 describe('buildAnalyticsFromDhisEventAnalytics', () => {
   const models = createModelsStub();

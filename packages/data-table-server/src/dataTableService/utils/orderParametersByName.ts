@@ -1,4 +1,4 @@
-import { DataTableParameter } from '../types';
+import type { DataTableParameter } from '../types';
 
 export const orderParametersByName = (parameters: DataTableParameter[], namesOrder: string[]) => {
   return parameters.sort(({ name: name1 }, { name: name2 }) =>
