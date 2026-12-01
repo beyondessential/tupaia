@@ -2,6 +2,7 @@ import { dbProject } from '../../vitest.shared.mjs';
 
 export default dbProject({
   include: ['src/tests/**/*.test.js'],
+  setupFiles: ['./vitest.setup.js'],
   config: {
     test: {
       globalSetup: ['./vitest.globalSetup.js'],
