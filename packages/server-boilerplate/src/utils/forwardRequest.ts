@@ -3,7 +3,7 @@ import type { IncomingMessage, ServerResponse } from 'http';
 import { createProxyMiddleware, fixRequestBody, type Options } from 'http-proxy-middleware';
 import winston from 'winston';
 
-import { AuthHandler } from '@tupaia/api-client';
+import type { AuthHandler } from '@tupaia/api-client';
 
 import { RequiresSessionAuthHandler } from '../orchestrator';
 

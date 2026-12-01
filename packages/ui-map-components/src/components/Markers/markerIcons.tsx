@@ -1,15 +1,15 @@
 /* eslint-disable react/prop-types */
 
 import L from 'leaflet';
-import React, { ElementType } from 'react';
+import React, { type ElementType } from 'react';
 import ReactDOMServer from 'react-dom/server';
 import Warning from '@material-ui/icons/Warning';
 import Help from '@material-ui/icons/Help';
 import CheckBox from '@material-ui/icons/CheckBox';
-import { PointExpression } from 'leaflet';
-import { CssColor, IconKey } from '@tupaia/types';
+import type { PointExpression } from 'leaflet';
+import { type CssColor, IconKey } from '@tupaia/types';
 import { BREWER_PALETTE, WHITE } from '../../constants';
-import { Color, ColorKey } from '../../types';
+import type { Color, ColorKey } from '../../types';
 import { ICON_BASE_SIZE } from './constants';
 import { IconContainer } from './IconContainer';
 // from https://thenounproject.com/ochavisual/collection/ocha-humanitarian-icons/

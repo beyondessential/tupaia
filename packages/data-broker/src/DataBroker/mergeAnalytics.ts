@@ -1,4 +1,4 @@
-import { Analytic, RawAnalyticResults } from '../types';
+import type { Analytic, RawAnalyticResults } from '../types';
 
 export interface AnalyticResults {
   results: {

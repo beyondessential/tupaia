@@ -3,8 +3,8 @@ import React, {
   createContext,
   useContext,
   useCallback,
-  ReactNode,
-  ReactElement,
+  type ReactNode,
+  type ReactElement,
 } from 'react';
 import MuiTabs from '@material-ui/core/Tabs';
 import MuiTab from '@material-ui/core/Tab';

@@ -1,7 +1,7 @@
-import { RequestHandler } from 'express';
+import type { RequestHandler } from 'express';
 import { AccessPolicy } from '@tupaia/access-policy';
 import { Authenticator, getJwtToken } from '@tupaia/auth';
-import { ModelRegistry, TupaiaDatabase } from '@tupaia/database';
+import { ModelRegistry, type TupaiaDatabase } from '@tupaia/database';
 
 export const buildAuthMiddleware = (database: TupaiaDatabase): RequestHandler => {
   const models = new ModelRegistry(database);

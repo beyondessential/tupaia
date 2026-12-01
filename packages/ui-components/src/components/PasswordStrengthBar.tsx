@@ -1,8 +1,8 @@
-import React, { ElementType, Suspense } from 'react';
+import React, { type ElementType, Suspense } from 'react';
 import styled from 'styled-components';
 import { useTheme } from '@material-ui/core/styles';
 import Typography from '@material-ui/core/Typography';
-import MuiBox, { BoxProps } from '@material-ui/core/Box';
+import MuiBox, { type BoxProps } from '@material-ui/core/Box';
 
 const Container = styled(MuiBox)`
   .bar > div > div {

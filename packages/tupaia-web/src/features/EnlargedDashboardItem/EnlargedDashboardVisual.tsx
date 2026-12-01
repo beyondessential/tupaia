@@ -1,12 +1,12 @@
 import React, { useContext } from 'react';
-import moment, { Moment } from 'moment';
+import moment, { type Moment } from 'moment';
 import styled from 'styled-components';
 import { Typography } from '@material-ui/core';
 import { FlexColumn, ReferenceTooltip } from '@tupaia/ui-components';
 import { URL_SEARCH_PARAMS } from '../../constants';
 import { useDateRanges } from '../../utils';
 import { DateRangePicker } from '../../components';
-import { Entity } from '../../types';
+import type { Entity } from '../../types';
 import { useExportSettings } from '../ExportSettings';
 import { DashboardItemContent, DashboardItemContext } from '../DashboardItem';
 import { BackLink } from './BackLink';

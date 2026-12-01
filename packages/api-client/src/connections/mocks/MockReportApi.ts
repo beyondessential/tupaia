@@ -1,8 +1,8 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 import { isEqual } from 'es-toolkit/compat';
-import { ReportApiInterface } from '..';
-import { RequestBody } from '../ApiConnection';
-import { QueryParameters } from '../../types';
+import type { ReportApiInterface } from '..';
+import type { RequestBody } from '../ApiConnection';
+import type { QueryParameters } from '../../types';
 
 type ReportStub = {
   parameters?: Record<string, unknown>;

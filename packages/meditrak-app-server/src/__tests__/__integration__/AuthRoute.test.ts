@@ -1,4 +1,4 @@
-import { TestableServer } from '@tupaia/server-boilerplate';
+import type { TestableServer } from '@tupaia/server-boilerplate';
 import { AuthApiMock, setupTestApp } from '../utilities';
 import { CAT_USER, CAT_USER_SESSION, TEST_DATA } from './fixtures';
 

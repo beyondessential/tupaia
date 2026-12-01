@@ -5,7 +5,7 @@ import { Link } from 'react-router-dom';
 import { Button } from '@tupaia/ui-components';
 import { PROJECT_ACCESS_TYPES, MODAL_ROUTES, URL_SEARCH_PARAMS } from '../../constants';
 import { getProjectAccessType } from '../../utils';
-import { SingleLandingPage, SingleProject } from '../../types';
+import type { SingleLandingPage, SingleProject } from '../../types';
 
 /**
  * This is the template for the content of a landing page if there is only one project

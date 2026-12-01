@@ -1,7 +1,7 @@
 import { AccessPolicy } from '@tupaia/access-policy';
 import { MockEntityApi, MockTupaiaApiClient } from '@tupaia/api-client';
-import { ReportServerAggregator } from '../../../aggregator';
-import { ReqContext } from '../../../reportBuilder/context';
+import type { ReportServerAggregator } from '../../../aggregator';
+import type { ReqContext } from '../../../reportBuilder/context';
 
 import { testCustomReport } from '../../../reportBuilder/customReports/testCustomReport';
 

@@ -2,7 +2,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useParams, useSearchParams } from 'react-router-dom';
 import { post } from '../api';
 import { URL_SEARCH_PARAMS } from '../../constants';
-import { CountryAccessListItem } from '../../types';
+import type { CountryAccessListItem } from '../../types';
 import { useLandingPage } from '../queries';
 
 type RequestCountryAccessParams = {

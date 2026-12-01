@@ -1,8 +1,8 @@
-import React, { forwardRef, ReactNode, Ref } from 'react';
+import React, { forwardRef, type ReactNode, type Ref } from 'react';
 import styled from 'styled-components';
-import MuiButton, { ButtonProps as MuiButtonProps } from '@material-ui/core/Button';
-import MuiLink, { LinkProps as MuiLinkProps } from '@material-ui/core/Link';
-import { OverrideableComponentProps } from '../types';
+import MuiButton, { type ButtonProps as MuiButtonProps } from '@material-ui/core/Button';
+import MuiLink, { type LinkProps as MuiLinkProps } from '@material-ui/core/Link';
+import type { OverrideableComponentProps } from '../types';
 
 const StyledButton = styled(MuiButton)`
   line-height: 1.75;

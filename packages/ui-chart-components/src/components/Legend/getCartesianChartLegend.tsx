@@ -1,9 +1,9 @@
 import React from 'react';
-import { CartesianChartConfig } from '@tupaia/types';
+import type { CartesianChartConfig } from '@tupaia/types';
 import styled from 'styled-components';
-import { DefaultLegendContentProps } from 'recharts';
+import type { DefaultLegendContentProps } from 'recharts';
 import Tooltip from '@material-ui/core/Tooltip';
-import { LegendPosition } from '../../types';
+import type { LegendPosition } from '../../types';
 import { isMobile } from '../../utils';
 import { LegendItem } from './LegendItem';
 

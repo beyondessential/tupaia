@@ -1,4 +1,4 @@
-import { CamelKeysToSnake, Report, VizData } from '../types';
+import type { CamelKeysToSnake, Report, VizData } from '../types';
 
 type Presentation = Record<string, unknown>;
 

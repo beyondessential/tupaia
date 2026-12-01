@@ -1,4 +1,4 @@
-import { Context } from '../../../../reportBuilder/context';
+import type { Context } from '../../../../reportBuilder/context';
 import { TransformParser } from '../../../../reportBuilder/transform/parser';
 
 describe('functions', () => {

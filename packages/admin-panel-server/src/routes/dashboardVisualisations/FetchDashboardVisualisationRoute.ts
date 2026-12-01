@@ -1,8 +1,8 @@
-import { Request } from 'express';
+import type { Request } from 'express';
 
 import { Route } from '@tupaia/server-boilerplate';
 
-import { combineDashboardVisualisation, DashboardViz } from '../../viz-builder';
+import { combineDashboardVisualisation, type DashboardViz } from '../../viz-builder';
 
 export type FetchDashboardVisualisationRequest = Request<
   { dashboardVisualisationId: string },

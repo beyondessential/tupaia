@@ -1,11 +1,11 @@
 import polyline from '@mapbox/polyline';
 import type { Position } from 'geojson';
-import { LatLngBoundsLiteral } from 'leaflet';
+import type { LatLngBoundsLiteral } from 'leaflet';
 import React from 'react';
 import styled from 'styled-components';
 
 import { DEFAULT_BOUNDS, MOBILE_BREAKPOINT } from '../../constants';
-import { Entity } from '../../types';
+import type { Entity } from '../../types';
 import { Image } from './Image';
 
 type EntityBounds = Entity['bounds'];

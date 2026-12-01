@@ -1,11 +1,11 @@
 import { yup, orderBy } from '@tupaia/utils';
 import { yupTsUtils } from '@tupaia/tsutils';
 
-import { Row } from '../../types';
+import type { Row } from '../../types';
 import { ascOrDescValidator, starSingleOrMultipleColumnsValidator } from './utils';
 import { TransformTable } from '../table';
 import { TransformParser } from '../parser';
-import { TransformBuilder } from '.';
+import type { TransformBuilder } from '.';
 
 type SortParams = {
   by: string | string[];

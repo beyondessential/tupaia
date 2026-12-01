@@ -1,4 +1,4 @@
-import { Request } from 'express';
+import type { Request } from 'express';
 import { getSortByKey } from '@tupaia/utils';
 import { PSSS_PERMISSION_GROUP } from '../../constants';
 import { Route } from '../Route';

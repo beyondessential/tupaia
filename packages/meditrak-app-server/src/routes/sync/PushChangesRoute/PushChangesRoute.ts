@@ -1,4 +1,4 @@
-import { Request } from 'express';
+import type { Request } from 'express';
 import { Route } from '@tupaia/server-boilerplate';
 import { ValidationError, yup } from '@tupaia/utils';
 import { addSurveyImage } from './addSurveyImage';

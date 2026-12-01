@@ -1,4 +1,4 @@
-import { Request, NextFunction, Response } from 'express';
+import type { Request, NextFunction, Response } from 'express';
 import fs from 'fs';
 
 import { respond, writeJsonFile } from '@tupaia/utils';

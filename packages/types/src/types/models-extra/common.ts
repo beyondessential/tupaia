@@ -1,4 +1,4 @@
-import { DataElement, DhisInstance } from '../models';
+import type { DataElement, DhisInstance } from '../models';
 
 export enum VizPeriodGranularity {
   'DAY' = 'day',

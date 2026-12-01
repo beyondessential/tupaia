@@ -1,7 +1,7 @@
 import { createModelsStub as baseCreateModelsStub } from '@tupaia/database';
 import type { TupaiaDataApi } from '@tupaia/data-api';
 import { createJestMockInstance } from '@tupaia/utils';
-import { Analytic, Event } from '../../../types';
+import type { Analytic, Event } from '../../../types';
 import { DATA_ELEMENT_METADATA } from './TupaiaService.fixtures';
 
 export const createModelsStub = () => {

@@ -1,6 +1,6 @@
-import { Request } from 'express';
+import type { Request } from 'express';
 import { Route } from '@tupaia/server-boilerplate';
-import { TupaiaWebUserRequest } from '@tupaia/types';
+import type { TupaiaWebUserRequest } from '@tupaia/types';
 import { getProjectById } from '../utils';
 
 export type UserRequest = Request<

@@ -1,6 +1,6 @@
 import { constructAccessToken } from '@tupaia/auth';
 import { clearTestData, getTestDatabase } from '@tupaia/database';
-import { TestableServer } from '@tupaia/server-boilerplate';
+import type { TestableServer } from '@tupaia/server-boilerplate';
 import { createBearerHeader } from '@tupaia/utils';
 import { grantUserAccess, revokeAccess, setupTestApp, setupTestUser } from '../utilities';
 import { CAT_USER } from './fixtures';

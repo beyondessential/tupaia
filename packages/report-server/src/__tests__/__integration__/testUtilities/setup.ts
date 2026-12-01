@@ -6,7 +6,7 @@ import { createBasicHeader } from '@tupaia/utils';
 
 import { createApp } from '../../../app';
 import { eventsDataTable } from '../../fixtures';
-import { TestModelRegistry } from '../../types';
+import type { TestModelRegistry } from '../../types';
 import { PUBLIC_PERMISSION_GROUP, REPORT } from './integration.fixtures';
 
 export const models = getTestModels() as TestModelRegistry;

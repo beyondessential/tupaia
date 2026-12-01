@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 import { useDebounce } from '@tupaia/ui-components';
-import { ProjectCode, Entity } from '../../types';
+import type { ProjectCode, Entity } from '../../types';
 import { get } from '../api';
 
 export const useEntitySearch = (

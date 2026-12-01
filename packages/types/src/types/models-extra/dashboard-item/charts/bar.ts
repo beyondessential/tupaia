@@ -1,8 +1,8 @@
-import { CssColor } from '../../../css';
+import type { CssColor } from '../../../css';
 import {
-  BaseChartConfig,
-  CartesianChartConfig,
-  CartesianChartPresentationOptions,
+  type BaseChartConfig,
+  type CartesianChartConfig,
+  type CartesianChartPresentationOptions,
   ChartType,
 } from './common';
 

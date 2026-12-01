@@ -1,4 +1,4 @@
-import { BaseDatabase, PublicSchemaRecordName } from '@tupaia/database';
+import type { BaseDatabase, PublicSchemaRecordName } from '@tupaia/database';
 import { camelcaseKeys } from '@tupaia/tsutils';
 
 import type { SyncSessionDirectionValues, SyncSnapshotAttributes } from '../types';

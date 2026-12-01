@@ -2,9 +2,9 @@ import { PERIOD_TYPES, utcMoment } from '@tupaia/tsutils';
 import { momentToPeriod } from '@tupaia/utils';
 
 import { Builder } from '../Builder';
-import { FetchOptions, Event } from '../../types';
+import type { FetchOptions, Event } from '../../types';
 import { getExpressionParserInstance } from '../../getExpressionParserInstance';
-import { EventCheckConditionsConfig, DefaultValue, configValidators } from './config';
+import { type EventCheckConditionsConfig, type DefaultValue, configValidators } from './config';
 import {
   validateConfig,
   convertBooleanToNumber,

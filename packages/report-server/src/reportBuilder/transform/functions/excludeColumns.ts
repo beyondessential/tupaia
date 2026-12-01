@@ -1,8 +1,8 @@
 import { yup } from '@tupaia/utils';
 import { starSingleOrMultipleColumnsValidator } from './utils';
 import { getColumnMatcher } from './helpers';
-import { TransformTable } from '../table';
-import { TransformBuilder } from '.';
+import type { TransformTable } from '../table';
+import type { TransformBuilder } from '.';
 
 type ExcludeColumnsParams = {
   shouldIncludeColumn: (field: string) => boolean;

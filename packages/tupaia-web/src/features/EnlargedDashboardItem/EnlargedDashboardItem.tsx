@@ -1,10 +1,10 @@
 import React, { useContext } from 'react';
 import styled, { css } from 'styled-components';
 import { useSearchParams } from 'react-router-dom';
-import { BaseReport, ChartPresentationOptions } from '@tupaia/types';
+import type { BaseReport, ChartPresentationOptions } from '@tupaia/types';
 import { URL_SEARCH_PARAMS } from '../../constants';
 import { Modal } from '../../components';
-import { Entity } from '../../types';
+import type { Entity } from '../../types';
 import { ExportFormats } from '../ExportSettings';
 import { EnlargedDashboardVisual } from './EnlargedDashboardVisual';
 import {

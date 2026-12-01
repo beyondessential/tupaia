@@ -1,5 +1,5 @@
-import { DataTable } from '@tupaia/types';
-import { DataTableService, ClassOfDataTableService, ServiceContext } from './DataTableService';
+import type { DataTable } from '@tupaia/types';
+import type { DataTableService, ClassOfDataTableService, ServiceContext } from './DataTableService';
 import {
   AnalyticsDataTableService,
   DataElementMetadataDataTableService,

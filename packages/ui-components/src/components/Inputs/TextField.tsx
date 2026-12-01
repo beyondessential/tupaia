@@ -1,5 +1,5 @@
-import MuiTextField, { TextFieldProps } from '@material-ui/core/TextField';
-import { Property } from 'csstype';
+import MuiTextField, { type TextFieldProps } from '@material-ui/core/TextField';
+import type { Property } from 'csstype';
 import React from 'react';
 import styled from 'styled-components';
 

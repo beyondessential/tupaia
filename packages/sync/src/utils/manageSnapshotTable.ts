@@ -1,4 +1,4 @@
-import { TupaiaDatabase, type SCHEMA_NAMES } from '@tupaia/database';
+import type { TupaiaDatabase, SCHEMA_NAMES } from '@tupaia/database';
 import { snakeKeys } from '@tupaia/utils';
 
 /**

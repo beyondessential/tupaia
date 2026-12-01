@@ -1,5 +1,5 @@
 import { SyncTickFlags } from '@tupaia/constants';
-import { DatabaseModel } from '@tupaia/database';
+import type { DatabaseModel } from '@tupaia/database';
 
 export const saveCreates = async (
   model: DatabaseModel,

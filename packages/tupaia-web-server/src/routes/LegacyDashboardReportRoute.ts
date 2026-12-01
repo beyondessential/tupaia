@@ -1,6 +1,6 @@
-import { Request } from 'express';
+import type { Request } from 'express';
 import { Route } from '@tupaia/server-boilerplate';
-import { TupaiaWebLegacyDashboardReportRequest } from '@tupaia/types';
+import type { TupaiaWebLegacyDashboardReportRequest } from '@tupaia/types';
 
 export type LegacyDashboardReportRequest = Request<
   TupaiaWebLegacyDashboardReportRequest.Params,

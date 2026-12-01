@@ -1,5 +1,5 @@
-import { ModelRegistry, TupaiaDatabase } from '@tupaia/database';
-import {
+import type { ModelRegistry, TupaiaDatabase } from '@tupaia/database';
+import type {
   CountryModel,
   EntityModel,
   FeedItemModel,

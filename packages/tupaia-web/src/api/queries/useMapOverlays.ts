@@ -1,9 +1,9 @@
 import { useSearchParams } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { POLYGON_MEASURE_TYPES } from '@tupaia/ui-map-components';
-import { TupaiaWebMapOverlaysRequest } from '@tupaia/types';
+import type { TupaiaWebMapOverlaysRequest } from '@tupaia/types';
 import { get } from '../api';
-import { EntityCode, ProjectCode } from '../../types';
+import type { EntityCode, ProjectCode } from '../../types';
 import { URL_SEARCH_PARAMS } from '../../constants';
 
 // Retype so we can use shortened names

@@ -1,8 +1,8 @@
-import { Request } from 'express';
-import { Entity, Resolved } from '@tupaia/types';
-import { EntityFilter, EntityRecord } from '@tupaia/server-boilerplate';
-import { Flattable, Flattened } from '../../types';
-import { extendedFieldFunctions } from './extendedFieldFunctions';
+import type { Request } from 'express';
+import type { Entity, Resolved } from '@tupaia/types';
+import type { EntityFilter, EntityRecord } from '@tupaia/server-boilerplate';
+import type { Flattable, Flattened } from '../../types';
+import type { extendedFieldFunctions } from './extendedFieldFunctions';
 
 export interface SingleEntityRequestParams {
   hierarchyName: string;

@@ -1,7 +1,7 @@
 import React from 'react';
 import styled from 'styled-components';
 import { Link } from '@material-ui/core';
-import { ViewConfig, ViewReport } from '@tupaia/types';
+import type { ViewConfig, ViewReport } from '@tupaia/types';
 import { transformDownloadLink } from '../../../utils';
 
 const LinkText = styled(Link).attrs({

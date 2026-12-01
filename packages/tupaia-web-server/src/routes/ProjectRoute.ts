@@ -1,6 +1,6 @@
-import { Request } from 'express';
+import type { Request } from 'express';
 import { Route } from '@tupaia/server-boilerplate';
-import { WebServerProjectRequest } from '@tupaia/types';
+import type { WebServerProjectRequest } from '@tupaia/types';
 
 export type ProjectRequest = Request<
   WebServerProjectRequest.Params,

@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import {
-  Location,
+  type Location,
   generatePath,
   useLocation,
   useNavigate,

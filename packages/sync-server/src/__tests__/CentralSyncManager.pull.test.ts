@@ -7,7 +7,7 @@ import {
 import {
   findSyncSnapshotRecords,
   SYNC_SESSION_DIRECTION,
-  SyncSnapshotAttributes,
+  type SyncSnapshotAttributes,
 } from '@tupaia/sync';
 import { sleep } from '@tupaia/utils';
 import { AccessPolicy } from '@tupaia/access-policy';

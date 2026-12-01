@@ -1,5 +1,5 @@
-import React, { ComponentType } from 'react';
-import { RegisterOptions, useFormContext } from 'react-hook-form';
+import React, { type ComponentType } from 'react';
+import { type RegisterOptions, useFormContext } from 'react-hook-form';
 
 type HookFormInputWrapperProps = Record<string, unknown> & {
   options?: RegisterOptions;

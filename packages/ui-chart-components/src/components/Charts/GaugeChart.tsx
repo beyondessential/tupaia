@@ -8,9 +8,9 @@ import {
   ResponsiveContainer,
   Label,
   Text as RechartText,
-  LabelProps,
+  type LabelProps,
 } from 'recharts';
-import { ChartReport, GaugeChartConfig } from '@tupaia/types';
+import type { ChartReport, GaugeChartConfig } from '@tupaia/types';
 import { BLUE, TRANS_BLACK, WHITE } from '../../constants';
 import { isMobile } from '../../utils';
 

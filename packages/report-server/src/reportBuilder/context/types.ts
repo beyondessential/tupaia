@@ -1,7 +1,7 @@
-import { AccessPolicy } from '@tupaia/access-policy';
-import { ReportServerAggregator } from '../../aggregator';
-import { FetchReportQuery, RequestContext } from '../../types';
-import { Row } from '../types';
+import type { AccessPolicy } from '@tupaia/access-policy';
+import type { ReportServerAggregator } from '../../aggregator';
+import type { FetchReportQuery, RequestContext } from '../../types';
+import type { Row } from '../types';
 
 export interface ReqContext {
   query: FetchReportQuery;

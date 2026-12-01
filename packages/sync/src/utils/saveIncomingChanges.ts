@@ -2,14 +2,14 @@ import { groupBy, partition } from 'es-toolkit';
 import winston from 'winston';
 
 import {
-  BaseDatabase,
-  DatabaseModel,
-  ModelRegistry,
-  PublicSchemaRecordName,
+  type BaseDatabase,
+  type DatabaseModel,
+  type ModelRegistry,
+  type PublicSchemaRecordName,
   runDatabaseFunctionInBatches,
 } from '@tupaia/database';
 import { sleep } from '@tupaia/utils';
-import { ModelSanitizeArgs, SyncSnapshotAttributes } from '../types';
+import type { ModelSanitizeArgs, SyncSnapshotAttributes } from '../types';
 import { findSyncSnapshotRecords } from './findSyncSnapshotRecords';
 import { sortModelsByDependencyOrder } from './getDependencyOrder';
 import { saveCreates, saveDeletes, saveUpdates } from './saveChanges';

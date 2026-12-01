@@ -1,6 +1,6 @@
-import { MatrixColumnType, MatrixRowType, SearchFilter } from '@tupaia/ui-components';
+import type { MatrixColumnType, MatrixRowType, SearchFilter } from '@tupaia/ui-components';
 import { formatDataValueByType } from '@tupaia/utils';
-import { MatrixConfig, MatrixReportColumn, MatrixReportRow, MatrixEntityCell } from '@tupaia/types';
+import type { MatrixConfig, MatrixReportColumn, MatrixReportRow, MatrixEntityCell } from '@tupaia/types';
 import { URL_SEARCH_PARAMS } from '../../../constants';
 
 function isMatrixEntityCell(cell: unknown): cell is MatrixEntityCell {

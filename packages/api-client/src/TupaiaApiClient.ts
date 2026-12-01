@@ -1,4 +1,4 @@
-import { AuthHandler } from './types';
+import type { AuthHandler } from './types';
 import {
   ApiConnection,
   AuthApi,
@@ -7,16 +7,16 @@ import {
   EntityApi,
   ReportApi,
   WebConfigApi,
-  AuthApiInterface,
-  CentralApiInterface,
-  DataTableApiInterface,
-  EntityApiInterface,
-  ReportApiInterface,
-  WebConfigApiInterface,
-  ApiConnectionOptions,
+  type AuthApiInterface,
+  type CentralApiInterface,
+  type DataTableApiInterface,
+  type EntityApiInterface,
+  type ReportApiInterface,
+  type WebConfigApiInterface,
+  type ApiConnectionOptions,
 } from './connections';
-import { PRODUCTION_BASE_URLS, ServiceBaseUrlSet } from './constants';
-import { SyncApi, SyncApiInterface } from './connections/SyncApi';
+import { PRODUCTION_BASE_URLS, type ServiceBaseUrlSet } from './constants';
+import { SyncApi, type SyncApiInterface } from './connections/SyncApi';
 
 export class TupaiaApiClient {
   public readonly entity: EntityApiInterface;

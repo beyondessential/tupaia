@@ -1,5 +1,5 @@
-import { AnySchema, ArraySchema } from 'yup';
-import Lazy, { LazyBuilder } from 'yup/lib/Lazy';
+import type { AnySchema, ArraySchema } from 'yup';
+import Lazy, { type LazyBuilder } from 'yup/lib/Lazy';
 
 function validateArraySchema(schema: any): asserts schema is ArraySchema<any> {
   if (!schema || !schema.innerType || !schema.innerType.oneOf) {

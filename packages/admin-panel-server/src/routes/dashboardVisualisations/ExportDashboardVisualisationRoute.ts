@@ -1,4 +1,4 @@
-import { Request } from 'express';
+import type { Request } from 'express';
 import { keyBy } from 'es-toolkit/compat';
 
 import { camelKeys } from '@tupaia/utils';

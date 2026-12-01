@@ -1,6 +1,6 @@
-import { FieldValue, Row } from '../../../types';
-import { TransformParser } from '../../parser';
-import { TransformTable } from '../../table';
+import type { FieldValue, Row } from '../../../types';
+import type { TransformParser } from '../../parser';
+import type { TransformTable } from '../../table';
 import { buildRowKey } from '../utils';
 import { ExpectedRows } from './ExpectedRows';
 

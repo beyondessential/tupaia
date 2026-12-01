@@ -1,9 +1,9 @@
-import { Request } from 'express';
+import type { Request } from 'express';
 import { keyBy } from 'es-toolkit/compat';
 import { isNotNullish } from '@tupaia/tsutils';
 import { Route } from '@tupaia/server-boilerplate';
 import { formatHierarchiesForResponse } from './format';
-import { FlattenedHierarchy, HierarchyContext, HierarchyResponseObject } from './types';
+import type { FlattenedHierarchy, HierarchyContext, HierarchyResponseObject } from './types';
 
 type ReqParams = Record<string, never>;
 type ResBody = HierarchyResponseObject[] | FlattenedHierarchy[];

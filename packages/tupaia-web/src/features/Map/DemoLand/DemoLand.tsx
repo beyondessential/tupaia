@@ -1,5 +1,5 @@
 import React from 'react';
-import { LayerGroup, GeoJSON, GeoJSONProps } from '@tupaia/ui-map-components';
+import { LayerGroup, GeoJSON, type GeoJSONProps } from '@tupaia/ui-map-components';
 import land from './demoLandLand.json';
 import rivers from './demoLandRivers.json';
 import roads from './demoLandRoads.json';

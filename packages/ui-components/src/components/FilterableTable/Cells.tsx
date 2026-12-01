@@ -1,7 +1,7 @@
 import { TableCell as MuiTableCell } from '@material-ui/core';
-import React, { ReactNode } from 'react';
-import { Link, LinkProps } from 'react-router-dom';
-import { TableResizerProps } from 'react-table';
+import React, { type ReactNode } from 'react';
+import { Link, type LinkProps } from 'react-router-dom';
+import type { TableResizerProps } from 'react-table';
 import styled from 'styled-components';
 
 const Cell = styled(MuiTableCell)`

@@ -1,5 +1,5 @@
-import { ProjectResponse } from '../web-server';
-import { Country } from '../../models';
+import type { ProjectResponse } from '../web-server';
+import type { Country } from '../../models';
 
 export type Params = Record<string, never>;
 export interface ResBody {

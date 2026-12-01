@@ -1,7 +1,7 @@
 import React from 'react';
 import styled from 'styled-components';
 import Typography from '@material-ui/core/Typography';
-import { SubmitHandler, useForm } from 'react-hook-form';
+import { type SubmitHandler, useForm } from 'react-hook-form';
 import { AuthModalBody, AuthModalButton, TextField, Form, Modal } from '../components';
 import { FORM_FIELD_VALIDATION } from '../constants';
 import { useResendVerificationEmail } from '../api/mutations';

@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/naming-convention */
 
 import { EntityModel, EntityRecord as BaseEntityRecord, RECORDS } from '@tupaia/database';
-import { DataElement, DataGroup, Entity, EntityRecord } from '../../types';
+import type { DataElement, DataGroup, Entity, EntityRecord } from '../../types';
 
 const createInstances = <K extends string, T, S>(
   fieldsByKey: Record<K, T>,

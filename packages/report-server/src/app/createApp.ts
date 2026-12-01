@@ -2,13 +2,13 @@ import { MicroServiceApiBuilder, handleWith } from '@tupaia/server-boilerplate';
 import { TupaiaDatabase } from '@tupaia/database';
 import { ForwardingAuthHandler } from '@tupaia/api-client';
 import {
-  FetchReportRequest,
+  type FetchReportRequest,
   FetchReportRoute,
   FetchTransformSchemaRoute,
-  TestReportRequest,
+  type TestReportRequest,
   TestReportRoute,
 } from '../routes';
-import { FetchTransformSchemaRequest } from '../routes/FetchTransformSchemaRoute';
+import type { FetchTransformSchemaRequest } from '../routes/FetchTransformSchemaRoute';
 
 /**
  * Set up express server

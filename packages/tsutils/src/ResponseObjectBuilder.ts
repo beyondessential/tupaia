@@ -1,4 +1,4 @@
-import { Writable } from '@tupaia/types';
+import type { Writable } from '@tupaia/types';
 export class ResponseObjectBuilder<T> {
   private readonly responseObject: Writable<T> = {};
 

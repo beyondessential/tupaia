@@ -1,5 +1,5 @@
-import { useQuery, UseQueryOptions } from '@tanstack/react-query';
-import { SingleProject } from '../../types';
+import { useQuery, type UseQueryOptions } from '@tanstack/react-query';
+import type { SingleProject } from '../../types';
 import { get } from '../api';
 
 const queryFn = async () => {

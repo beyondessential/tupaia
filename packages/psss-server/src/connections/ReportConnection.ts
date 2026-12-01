@@ -1,6 +1,6 @@
 import { convertPeriodStringToDateRange } from '@tupaia/utils';
 import { PSSS_HIERARCHY } from '../constants';
-import { TupaiaApiClient } from '@tupaia/api-client';
+import type { TupaiaApiClient } from '@tupaia/api-client';
 
 const buildEmptyReport = (periods: string[]) => ({
   results: [],

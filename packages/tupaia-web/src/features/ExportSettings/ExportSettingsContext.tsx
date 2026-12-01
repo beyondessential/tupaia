@@ -1,4 +1,4 @@
-import React, { ChangeEvent, createContext, useContext, useState } from 'react';
+import React, { type ChangeEvent, createContext, useContext, useState } from 'react';
 
 export enum ExportFormats {
   PNG = 'png',

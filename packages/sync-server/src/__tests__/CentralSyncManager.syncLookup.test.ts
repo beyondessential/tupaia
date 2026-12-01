@@ -14,7 +14,7 @@ import {
 } from '@tupaia/sync';
 
 import { snapshotOutgoingChanges } from '../sync/snapshotOutgoingChanges';
-import { SyncLookupQueryDetails, TestSyncServerModelRegistry } from '../types';
+import type { SyncLookupQueryDetails, TestSyncServerModelRegistry } from '../types';
 
 const SYNC_CONFIG = {
   maxRecordsPerSnapshotChunk: 10_000,

@@ -1,9 +1,9 @@
 import { createModelsStub as baseCreateModelsStub } from '@tupaia/database';
-import { DhisApi } from '@tupaia/dhis-api';
+import type { DhisApi } from '@tupaia/dhis-api';
 import { createJestMockInstance } from '@tupaia/utils';
 import * as GetDhisApi from '../../../services/dhis/getDhisApi';
-import { DhisAnalytics, DhisEventAnalytics } from '../../../services/dhis/types';
-import { Analytic, DataBrokerModelRegistry, Event } from '../../../types';
+import type { DhisAnalytics, DhisEventAnalytics } from '../../../services/dhis/types';
+import type { Analytic, DataBrokerModelRegistry, Event } from '../../../types';
 import {
   DATA_ELEMENTS_BY_GROUP,
   DHIS_RESPONSE_DATA_ELEMENTS,

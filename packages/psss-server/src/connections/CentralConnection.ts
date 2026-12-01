@@ -1,7 +1,7 @@
 import { generateId } from '@tupaia/database';
 import { convertPeriodStringToDateRange, stripTimezoneFromDate } from '@tupaia/utils';
-import { Entity, Survey } from '@tupaia/types';
-import { TupaiaApiClient } from '@tupaia/api-client';
+import type { Entity, Survey } from '@tupaia/types';
+import type { TupaiaApiClient } from '@tupaia/api-client';
 
 type SurveyResponseObject = {
   'entity.code': string;

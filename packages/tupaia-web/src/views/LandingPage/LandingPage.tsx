@@ -6,7 +6,7 @@ import { useLandingPage, useUser } from '../../api/queries';
 import { LoadingScreen } from '../../components';
 import { SingleProjectLandingPage } from './SingleProjectLandingPage';
 import { LandingPageFooter } from './LandingPageFooter';
-import { SingleLandingPage } from '../../types';
+import type { SingleLandingPage } from '../../types';
 import { MultiProjectLandingPage } from './MultiProjectLandingPage';
 import { DEFAULT_URL } from '../../constants';
 

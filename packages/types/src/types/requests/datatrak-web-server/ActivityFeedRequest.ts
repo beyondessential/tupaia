@@ -1,6 +1,6 @@
-import { KeysToCamelCase } from '../../../utils/casing';
-import { FeedItem as BaseFeedItem } from '../../models';
-import {
+import type { KeysToCamelCase } from '../../../utils/casing';
+import type { FeedItem as BaseFeedItem } from '../../models';
+import type {
   FeedItemTemplateVariables,
   FeedItemTypes,
   MarkdownTemplateVariables,

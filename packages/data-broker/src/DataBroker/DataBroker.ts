@@ -4,7 +4,7 @@ import type { AccessPolicy } from '@tupaia/access-policy';
 import { ModelRegistry, TupaiaDatabase } from '@tupaia/database';
 import { toArray } from '@tupaia/utils';
 import { createService } from '../services';
-import { DataServiceMapping } from '../services/DataServiceMapping';
+import type { DataServiceMapping } from '../services/DataServiceMapping';
 import { DataServiceResolver } from '../services/DataServiceResolver';
 import type {
   DataBrokerModelRegistry,

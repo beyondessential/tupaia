@@ -3,7 +3,7 @@ import styled from 'styled-components';
 import { useParams } from 'react-router';
 import BaseErrorIcon from '@material-ui/icons/ErrorOutline';
 import BaseSuccessIcon from '@material-ui/icons/CheckCircle';
-import { TupaiaWebEmailDashboardRequest } from '@tupaia/types';
+import type { TupaiaWebEmailDashboardRequest } from '@tupaia/types';
 import { Button, SpinningLoader as BaseSpinningLoader } from '@tupaia/ui-components';
 import { useEmailDashboard } from '../../../api/mutations';
 import { ExportSettingLabel } from '../../ExportSettings';

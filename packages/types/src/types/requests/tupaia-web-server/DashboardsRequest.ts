@@ -1,5 +1,5 @@
-import { Dashboard, DashboardItem } from '../../models';
-import { KeysToCamelCase } from '../../../utils/casing';
+import type { Dashboard, DashboardItem } from '../../models';
+import type { KeysToCamelCase } from '../../../utils/casing';
 
 export interface Params {
   projectCode: string;

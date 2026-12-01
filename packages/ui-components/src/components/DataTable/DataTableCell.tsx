@@ -1,5 +1,5 @@
 import React from 'react';
-import { TableCell, TableCellProps } from '@material-ui/core';
+import { TableCell, type TableCellProps } from '@material-ui/core';
 
 const getDataType = (value: any): string => (value === null ? 'null' : typeof value);
 

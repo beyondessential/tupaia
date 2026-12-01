@@ -1,5 +1,5 @@
-import { Entity, Project } from '../../models';
-import { KeysToCamelCase } from '../../../utils';
+import type { Entity, Project } from '../../models';
+import type { KeysToCamelCase } from '../../../utils';
 
 export interface Params {
   projectCode: string;

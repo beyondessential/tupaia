@@ -1,6 +1,6 @@
-import { UserModel as BaseUserModel, UserRecord as BaseUserRecord } from '@tupaia/database';
-import { UserAccount, NullableKeysToOptional } from '@tupaia/types';
-import { Model } from './types';
+import type { UserModel as BaseUserModel, UserRecord as BaseUserRecord } from '@tupaia/database';
+import type { UserAccount, NullableKeysToOptional } from '@tupaia/types';
+import type { Model } from './types';
 
 export interface UserRecord extends UserAccount, BaseUserRecord {
   getData: () => Promise<NullableKeysToOptional<UserAccount>>;

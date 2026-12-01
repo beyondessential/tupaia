@@ -1,5 +1,5 @@
-import { NextFunction, Request, Response } from 'express';
-import { HierarchyContext } from '../types';
+import type { NextFunction, Request, Response } from 'express';
+import type { HierarchyContext } from '../types';
 import { extractHierarchyFieldsFromQuery, extractHierarchyFieldFromQuery } from './fields';
 
 export const attachHierarchyContext = async (

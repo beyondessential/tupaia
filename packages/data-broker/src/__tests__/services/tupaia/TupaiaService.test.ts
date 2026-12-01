@@ -7,7 +7,7 @@ import {
   DATA_ELEMENT_METADATA,
   DATA_GROUPS,
 } from './TupaiaService.fixtures';
-import { DataBrokerModelRegistry } from '../../../types';
+import type { DataBrokerModelRegistry } from '../../../types';
 import { DataServiceMapping } from '../../../services/DataServiceMapping';
 
 const models = {} as DataBrokerModelRegistry;

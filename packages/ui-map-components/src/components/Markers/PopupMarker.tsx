@@ -1,9 +1,9 @@
 import Typography from '@material-ui/core/Typography';
-import { LatLngTuple } from 'leaflet';
+import type { LatLngTuple } from 'leaflet';
 import React from 'react';
 import { Popup } from 'react-leaflet';
 import styled from 'styled-components';
-import { MeasureData } from '../../types';
+import type { MeasureData } from '../../types';
 
 const TOP_BAR_HEIGHT = 60;
 const DARK_BACKGROUND_COLOR = 'rgb(43,45,56)';

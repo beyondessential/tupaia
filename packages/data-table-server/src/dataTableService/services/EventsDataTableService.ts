@@ -1,6 +1,6 @@
-import { AccessPolicy } from '@tupaia/access-policy';
+import type { AccessPolicy } from '@tupaia/access-policy';
 import { Aggregator } from '@tupaia/aggregator';
-import { TupaiaApiClient } from '@tupaia/api-client';
+import type { TupaiaApiClient } from '@tupaia/api-client';
 import { DataBroker } from '@tupaia/data-broker';
 import { yup } from '@tupaia/utils';
 import { ISO_DATE_PATTERN } from '@tupaia/tsutils';

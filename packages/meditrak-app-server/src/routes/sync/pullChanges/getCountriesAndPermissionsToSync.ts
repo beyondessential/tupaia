@@ -1,4 +1,4 @@
-import { Request } from 'express';
+import type { Request } from 'express';
 
 /**
  * This function determines which countries and permissions should be synced to a given meditrak app

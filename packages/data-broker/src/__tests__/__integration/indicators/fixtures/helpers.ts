@@ -1,4 +1,4 @@
-import { arrayToAnalytics, ArrayAnalytic } from '@tupaia/tsutils';
+import { arrayToAnalytics, type ArrayAnalytic } from '@tupaia/tsutils';
 
 // surveyCode, entityCode, data_time, answers
 export type ArraySurveyResponse = [string, string, string, Record<string, string>];

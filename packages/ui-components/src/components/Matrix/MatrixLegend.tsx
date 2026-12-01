@@ -1,5 +1,5 @@
 import React, { useContext } from 'react';
-import {
+import type {
   ConditionsObject,
   ConditionalPresentationOptions,
   PresentationOptionCondition,

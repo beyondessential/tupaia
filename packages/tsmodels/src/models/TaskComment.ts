@@ -1,9 +1,9 @@
-import {
+import type {
   TaskCommentRecord as BaseTaskCommentRecord,
   TaskCommentModel as BaseTaskCommentModel,
 } from '@tupaia/database';
-import { TaskComment } from '@tupaia/types';
-import { Model } from './types';
+import type { TaskComment } from '@tupaia/types';
+import type { Model } from './types';
 
 export interface TaskCommentRecord extends TaskComment, BaseTaskCommentRecord {}
 

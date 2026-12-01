@@ -1,7 +1,7 @@
 import { blue, red, green } from '@material-ui/core/colors';
 import { ScaleType, MeasureColorScheme } from '@tupaia/types';
 import { BREWER_PALETTE, HEATMAP_UNKNOWN_COLOR } from '../constants';
-import { Color, ColorKey } from '../types';
+import type { Color, ColorKey } from '../types';
 
 const COLOR_SCHEME_TO_FUNCTION = {
   [MeasureColorScheme.DEFAULT]: getHeatmapColor,

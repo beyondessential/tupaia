@@ -2,13 +2,13 @@ import { reduceToDictionary } from '@tupaia/utils';
 import { createModelsStub as baseCreateModelsStub } from '@tupaia/database';
 import * as CreateService from '../../services/createService';
 import { Service } from '../../services/Service';
-import { DataBrokerModelRegistry, DataElement, DataGroup } from '../../types';
+import type { DataBrokerModelRegistry, DataElement, DataGroup } from '../../types';
 import {
   DATA_ELEMENT_DATA_SERVICES,
   DATA_ELEMENTS,
   DATA_GROUPS,
   ENTITIES,
-  MockServiceData,
+  type MockServiceData,
 } from './DataBroker.fixtures';
 
 export const stubCreateService = (services: Record<string, Service>) =>

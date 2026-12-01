@@ -1,6 +1,6 @@
 import type { TupaiaDataApi } from '@tupaia/data-api';
 import { reduceToDictionary } from '@tupaia/utils';
-import {
+import type {
   DataBrokerModelRegistry,
   DataElement,
   DataElementMetadata,
@@ -9,7 +9,7 @@ import {
   DataSource,
   DataSourceType,
 } from '../../types';
-import { DataServiceMapping } from '../DataServiceMapping';
+import type { DataServiceMapping } from '../DataServiceMapping';
 import { Service } from '../Service';
 import type { PullMetadataOptions as BasePullMetadataOptions } from '../Service';
 import { translateOptionsForApi } from './translation';

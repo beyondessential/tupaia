@@ -1,4 +1,4 @@
-import { Entity, Project } from '../..';
+import type { Entity, Project } from '../..';
 
 export interface Params {
   projectCode: string;

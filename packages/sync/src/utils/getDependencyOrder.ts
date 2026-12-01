@@ -1,6 +1,6 @@
 import { groupBy, mapValues } from 'es-toolkit';
 
-import { BaseDatabase, DatabaseModel, type PublicSchemaRecordName } from '@tupaia/database';
+import type { BaseDatabase, DatabaseModel, PublicSchemaRecordName } from '@tupaia/database';
 import { isNotNullish } from '@tupaia/tsutils';
 
 interface Dependency {

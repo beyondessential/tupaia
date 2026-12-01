@@ -1,9 +1,9 @@
 import { uniq } from 'es-toolkit';
-import { Row } from '../types';
+import type { Row } from '../types';
 
-import { Transform } from '@tupaia/types';
+import type { Transform } from '@tupaia/types';
 import { detectDependencies } from './detectDependencies';
-import { Context, ContextDependency, ReqContext } from './types';
+import type { Context, ContextDependency, ReqContext } from './types';
 
 type ContextBuilder<K extends ContextDependency> = (
   reqContext: ReqContext,

@@ -5,9 +5,9 @@ import * as locales from 'date-fns/locale';
 import CalendarTodayIcon from '@material-ui/icons/CalendarToday';
 import {
   KeyboardDatePicker as MuiDatePicker,
-  KeyboardDatePickerProps,
+  type KeyboardDatePickerProps,
   KeyboardDateTimePicker as MuiDateTimePicker,
-  KeyboardDateTimePickerProps,
+  type KeyboardDateTimePickerProps,
   MuiPickersUtilsProvider,
 } from '@material-ui/pickers';
 import { AM_PM_DATE_FORMAT, DAY_MONTH_YEAR_DATE_FORMAT } from '../../constants';

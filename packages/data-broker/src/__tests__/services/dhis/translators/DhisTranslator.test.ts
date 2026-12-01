@@ -2,7 +2,7 @@ import { createJestMockInstance } from '@tupaia/utils';
 import { DhisTranslator } from '../../../../services/dhis/translators/DhisTranslator';
 import { DATA_ELEMENT_DESCRIPTORS } from './DhisTranslator.fixtures';
 import * as ParseValueFromDhis from '../../../../services/dhis/translators/parseValueForDhis';
-import { DataElement } from '../../../../types';
+import type { DataElement } from '../../../../types';
 
 describe('DhisTranslator', () => {
   const mockModels = createJestMockInstance('@tupaia/database', 'ModelRegistry');

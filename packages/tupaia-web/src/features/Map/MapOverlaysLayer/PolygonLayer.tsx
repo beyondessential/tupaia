@@ -9,8 +9,8 @@ import {
   BREWER_PALETTE,
   LayerGroup,
   MAP_COLORS,
-  MeasureData,
-  Series,
+  type MeasureData,
+  type Series,
 } from '@tupaia/ui-map-components';
 
 import { useMapOverlays } from '../../../api/queries';

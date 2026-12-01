@@ -1,6 +1,6 @@
-import { Request } from 'express';
+import type { Request } from 'express';
 import { Route } from '@tupaia/server-boilerplate';
-import { TupaiaWebChangePasswordRequest } from '@tupaia/types';
+import type { TupaiaWebChangePasswordRequest } from '@tupaia/types';
 
 export type ChangePasswordRequest = Request<
   TupaiaWebChangePasswordRequest.Params,

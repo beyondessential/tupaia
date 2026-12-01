@@ -5,7 +5,7 @@ import {
   useEntityAncestors,
   useMapOverlays,
 } from '../../../api/queries';
-import { Entity } from '../../../types';
+import type { Entity } from '../../../types';
 import { useMapOverlayTableData } from './useMapOverlayTableData';
 
 /**
