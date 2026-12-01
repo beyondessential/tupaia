@@ -96,6 +96,9 @@
     "test:jest": "yarn package:test --env=jsdom",
     "storybook": "yarn package:storybook:start"
   },
+  "browserslist": [
+    "baseline widely available"
+  ],
   "msw": {
     "workerDirectory": "public"
   }

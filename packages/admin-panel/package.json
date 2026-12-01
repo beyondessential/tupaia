@@ -24,7 +24,7 @@
     "test": "echo No tests"
   },
   "browserslist": [
-    "defaults"
+    "baseline widely available"
   ],
   "dependencies": {
     "@emotion/react": "^11.14.0",

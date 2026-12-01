@@ -19,6 +19,9 @@
     "test": "yarn package:test",
     "test:coverage": "yarn test --coverage"
   },
+  "browserslist": [
+    "node 26"
+  ],
   "dependencies": {
     "@tupaia/tsutils": "workspace:*",
     "@tupaia/utils": "workspace:*",

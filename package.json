@@ -50,6 +50,9 @@
     "package:storybook:build": "cd \"$INIT_CWD\" && storybook build -c .storybook",
     "preinstall": "npx only-allow yarn"
   },
+  "browserslist": [
+    "node 26"
+  ],
   "resolutions": {
     "@typescript-eslint/eslint-plugin": "^5.62.0",
     "@babel/types": "7.25.6",

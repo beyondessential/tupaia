@@ -21,6 +21,10 @@
     "lint": "yarn package:lint",
     "lint:fix": "yarn lint --fix"
   },
+  "browserslist": [
+    "baseline widely available",
+    "node 26"
+  ],
   "dependencies": {
     "@tupaia/access-policy": "workspace:*",
     "@tupaia/database": "workspace:*",
