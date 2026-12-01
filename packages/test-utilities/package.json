@@ -17,6 +17,8 @@
     "test": "yarn package:vitest"
   },
   "peerDependencies": {
+    "react": "^16.14.0",
+    "react-dom": "^16.13.1",
     "vitest": "^5.1.1"
   },
   "devDependencies": {
@@ -25,5 +27,17 @@
   },
   "dependencies": {
     "@vitest/expect": "^5.1.1"
+  },
+  "exports": {
+    ".": "./src/index.ts",
+    "./browser": "./src/browser/index.ts"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    },
+    "react-dom": {
+      "optional": true
+    }
   }
 }

@@ -1,8 +1,11 @@
 /**
  * Shared Vitest configuration. Each package’s `vitest.config.mts` calls one of these factories.
  */
-import { existsSync } from 'node:fs';
+import { playwright } from '@vitest/browser-playwright';
+import { existsSync, readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
 import path from 'node:path';
+import type { Plugin, UserConfigFnPromise } from 'vite';
 import { defineConfig, mergeConfig, type ViteUserConfig } from 'vitest/config';
 
 const repoRoot = import.meta.dirname;
@@ -18,6 +21,11 @@ export interface ProjectOptions {
    * a test mocks a module that another workspace package imports.
    */
   sourcePackages?: string[];
+  /**
+   * Browser projects only: serve Mock Service Worker’s `mockServiceWorker.js` from the package’s
+   * own `msw`, for tests that use `setupWorker`. Replaces the package’s `public` directory in tests.
+   */
+  serveMockServiceWorker?: boolean;
   /** Any other config, deep-merged last. */
   config?: ViteUserConfig;
 }
@@ -81,3 +89,81 @@ export const dbProject = (options: ProjectOptions = {}) =>
     ...options,
     config: mergeConfig({ test: { fileParallelism: false } }, options.config ?? {}),
   });
+
+/** Plugins of the frontend Vite config that only matter for builds or the dev server */
+const BUILD_ONLY_PLUGINS = ['vite:compression', 'vite-plugin-ejs'];
+
+/**
+ * The parts of the frontend Vite config (`vite.config.js`) that tests need, as the dev server sees
+ * it: aliases, defines and plugins, but not build or server options.
+ */
+const frontendViteConfig = async (): Promise<ViteUserConfig> => {
+  // @ts-ignore -- vite.config.js has no type declarations
+  const viteConfigModule: { default: UserConfigFnPromise } = await import('./vite.config.js');
+  const { resolve, define, plugins, optimizeDeps, envPrefix } = await viteConfigModule.default({
+    command: 'serve',
+    mode: 'test',
+  });
+  return {
+    resolve,
+    define,
+    optimizeDeps,
+    envPrefix,
+    plugins: ((plugins ?? []) as unknown[])
+      .flat(Infinity)
+      .filter(
+        (plugin): plugin is Plugin =>
+          !!plugin &&
+          typeof plugin === 'object' &&
+          !BUILD_ONLY_PLUGINS.includes((plugin as Plugin).name),
+      ),
+  };
+};
+
+/**
+ * Serves `/mockServiceWorker.js` from the `msw` that the package in the current directory resolves,
+ * so the worker always matches the installed version and isn’t copied into the package
+ */
+const serveMockServiceWorker = (): Plugin => {
+  const require = createRequire(path.join(process.cwd(), 'package.json'));
+  const workerPath = path.join(
+    path.dirname(require.resolve('msw/package.json')),
+    'lib/mockServiceWorker.js',
+  );
+  return {
+    name: 'tupaia:serve-mock-service-worker',
+    configureServer(server) {
+      server.middlewares.use('/mockServiceWorker.js', (_request, response) => {
+        response.setHeader('Content-Type', 'text/javascript');
+        response.end(readFileSync(workerPath));
+      });
+    },
+  };
+};
+
+/** Tests of frontend code, which run in a real browser (Chromium, through Playwright). */
+export const browserProject = async (options: ProjectOptions = {}) =>
+  mergeConfig(
+    mergeConfig(mergeConfig(await frontendViteConfig(), baseConfig(options)), {
+      plugins: options.serveMockServiceWorker ? [serveMockServiceWorker()] : [],
+      optimizeDeps: {
+        // Find every dependency before the tests start. Otherwise Vite finds some as tests import
+        // them, then reloads the page to re-optimise, which fails the test files being run
+        entries: ['src/**/*.{js,jsx,ts,tsx}', '!src/**/*.d.ts'],
+      },
+      test: {
+        setupFiles: [path.join(repoRoot, 'vitest.setup.browser.ts'), ...(options.setupFiles ?? [])],
+        browser: {
+          enabled: true,
+          // Node’s default locale, which jsdom used: some components format dates by locale
+          provider: playwright({ contextOptions: { locale: 'en-US' } }),
+          headless: true,
+          instances: [{ browser: 'chromium' }],
+          // jsdom’s window size, which the tests were written against. Vitest’s default is a phone’s.
+          viewport: { width: 1024, height: 768 },
+          screenshotFailures: false,
+        },
+      },
+    } satisfies ViteUserConfig),
+    options.config ?? {},
+  );
