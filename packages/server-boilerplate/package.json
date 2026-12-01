@@ -45,7 +45,7 @@
     "http-proxy-middleware": "^4.2.2",
     "i18n": "^0.13.3",
     "morgan": "^1.12.1",
-    "public-ip": "4.0.4",
+    "public-ip": "^8.0.0",
     "winston": "^3.17.0"
   },
   "devDependencies": {

@@ -4,17 +4,18 @@ import { constructExportEmail } from '@tupaia/server-utils';
 import { appRequestCountryAccess, appResendEmail, appVerifyEmail } from '../appServer';
 import { oneTimeLogin } from '../authSession';
 import {
-  exportChartHandler,
   ExportSurveyDataHandler,
   ExportSurveyResponsesHandler,
+  exportChartHandler,
 } from '../export';
-import { getUser } from './getUser';
-import MeasuresHandler from './measures';
-import MeasuresDataHandler from './measureData';
+import { exportRateLimiter, oneTimeLoginRateLimiter, verifyEmailRateLimiter } from '../utils';
 import DashboardsHandler from './dashboards';
-import { ReportHandler } from './report';
-import { getProject, getProjects } from './projects';
+import { getUser } from './getUser';
 import { getLandingPage } from './landingPages';
+import MeasuresDataHandler from './measureData';
+import MeasuresHandler from './measures';
+import { getProject, getProjects } from './projects';
+import { ReportHandler } from './report';
 
 const handleWith = Handler =>
   catchAsyncErrors((...params) => new Handler(...params).handleRequest());
@@ -23,17 +24,18 @@ export const getRoutesForApiV1 = () => {
   const api = Router();
   // mount the routes
   api.get('/getUser', catchAsyncErrors(getUser()));
-  api.post('/login/oneTimeLogin', catchAsyncErrors(oneTimeLogin));
+  api.post('/login/oneTimeLogin', oneTimeLoginRateLimiter, catchAsyncErrors(oneTimeLogin));
   api.post('/requestCountryAccess', catchAsyncErrors(appRequestCountryAccess()));
-  api.get('/verifyEmail', catchAsyncErrors(appVerifyEmail()));
+  api.get('/verifyEmail', verifyEmailRateLimiter, catchAsyncErrors(appVerifyEmail()));
   api.post('/resendEmail', catchAsyncErrors(appResendEmail()));
-  api.get('/export/chart', catchAsyncErrors(exportChartHandler));
+  api.get('/export/chart', exportRateLimiter, catchAsyncErrors(exportChartHandler));
   api.get(
     '/export/surveyDataDownload',
+    exportRateLimiter,
     emailAfterTimeout(constructExportEmail),
     handleWith(ExportSurveyDataHandler),
   );
-  api.get('/export/surveyResponses', handleWith(ExportSurveyResponsesHandler));
+  api.get('/export/surveyResponses', exportRateLimiter, handleWith(ExportSurveyResponsesHandler));
   api.get('/measures', handleWith(MeasuresHandler));
   api.get('/measureData', handleWith(MeasuresDataHandler));
   api.get('/projects', catchAsyncErrors(getProjects));

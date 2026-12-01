@@ -2,7 +2,7 @@ import express, { type Express, type Request, type Response, type NextFunction, 
 import cors from 'cors';
 import bodyParser from 'body-parser';
 import errorHandler from 'api-error-handler';
-import publicIp from 'public-ip';
+import { publicIpv4 } from 'public-ip';
 import { getBaseUrlsForHost, LOCALHOST_BASE_URLS, TupaiaApiClient } from '@tupaia/api-client';
 import type { AuthHandler, ApiConnectionOptions } from '@tupaia/api-client';
 import { ModelRegistry, type TupaiaDatabase } from '@tupaia/database';
@@ -233,19 +233,17 @@ export class ApiBuilder {
   /**
    * Dynamically set trusted proxy so that we can trust the IP address of the client
    */
-  private setTrustedProxies = () => {
+  private setTrustedProxies = async () => {
     const trustedProxyIPs = process.env.TRUSTED_PROXY_IPS
       ? process.env.TRUSTED_PROXY_IPS.split(',').map(ip => ip.trim())
       : [];
 
-    publicIp
-      .v4()
-      .then(publicIp => {
-        this.app.set('trust proxy', ['loopback', ...trustedProxyIPs, publicIp]);
-      })
-      .catch(err => {
-        console.error('Error fetching public IP:', err);
-      });
+    try {
+      const publicIp = await publicIpv4();
+      this.app.set('trust proxy', ['loopback', ...trustedProxyIPs, publicIp]);
+    } catch (err) {
+      console.error('Error fetching public IP:', err);
+    }
   };
 
   public use(path: string, ...middleware: RequestHandler[]) {

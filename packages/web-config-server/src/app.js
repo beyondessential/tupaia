@@ -5,6 +5,8 @@ import cors from 'cors';
 import express from 'express';
 import http from 'http';
 import morgan from 'morgan';
+import { publicIpv4 } from 'public-ip';
+import winston from 'winston';
 
 import { Authenticator } from '@tupaia/auth';
 import { ModelRegistry, TupaiaDatabase } from '@tupaia/database';
@@ -17,10 +19,38 @@ import { handleError, logApiRequest } from './utils';
 
 configureEnv();
 
+const TRUSTED_PROXIES_INTERVAL_MS = 60_000;
+
+/**
+ * Trust proxies so that `req.ip` is the client's IP address (needed for rate limiting). Requests
+ * arrive via nginx on loopback, or from orchestration servers via the public URL, in which case the
+ * server's own public IP appears in X-Forwarded-For.
+ */
+async function setTrustedProxies(app) {
+  const trustedProxyIPs = process.env.TRUSTED_PROXY_IPS
+    ? process.env.TRUSTED_PROXY_IPS.split(',').map(ip => ip.trim())
+    : [];
+
+  // Set before awaiting, so requests aren't handled untrusted before the public IP resolves
+  if (!app.get('trust proxy')) {
+    app.set('trust proxy', ['loopback', ...trustedProxyIPs]);
+  }
+
+  try {
+    const publicIp = await publicIpv4();
+    app.set('trust proxy', ['loopback', ...trustedProxyIPs, publicIp]);
+  } catch (err) {
+    winston.error('Error fetching public IP:', err);
+  }
+}
+
 export async function createApp() {
   const app = express();
 
   app.server = http.createServer(app);
+
+  setTrustedProxies(app);
+  setInterval(() => setTrustedProxies(app), TRUSTED_PROXIES_INTERVAL_MS).unref();
 
   /**
    * Access logs

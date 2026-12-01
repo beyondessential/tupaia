@@ -3,7 +3,7 @@ import cors from 'cors';
 import bodyParser from 'body-parser';
 import errorHandler from 'api-error-handler';
 import morgan from 'morgan';
-import publicIp from 'public-ip';
+import { publicIpv4 } from 'public-ip';
 import { Authenticator } from '@tupaia/auth';
 import { buildBasicBearerAuthMiddleware } from '@tupaia/server-boilerplate';
 import { handleError } from './apiV2/middleware';
@@ -14,19 +14,17 @@ const TRUSTED_PROXIES_INTERVAL = 60000; // 1 minute
 /**
  * Dynamically set trusted proxy so that we can trust the IP address of the client
  */
-function setTrustedProxies(app) {
+async function setTrustedProxies(app) {
   const trustedProxyIPs = process.env.TRUSTED_PROXY_IPS
     ? process.env.TRUSTED_PROXY_IPS.split(',').map(ip => ip.trim())
     : [];
 
-  publicIp
-    .v4()
-    .then(publicIp => {
-      app.set('trust proxy', ['loopback', ...trustedProxyIPs, publicIp]);
-    })
-    .catch(err => {
-      console.error('Error fetching public IP:', err);
-    });
+  try {
+    const publicIp = await publicIpv4();
+    app.set('trust proxy', ['loopback', ...trustedProxyIPs, publicIp]);
+  } catch (err) {
+    console.error('Error fetching public IP:', err);
+  }
 }
 
 /**
