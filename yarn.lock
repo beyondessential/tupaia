@@ -5833,6 +5833,7 @@ __metadata:
     "@tupaia/tsutils": "workspace:*"
     "@tupaia/types": "workspace:*"
     "@tupaia/utils": "workspace:*"
+    "@types/node": "npm:^26.6.6"
     es-toolkit: "npm:^1.46.0"
     express: "npm:^4.22.3"
     qs: "npm:^6.12.0"
@@ -5912,7 +5913,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@tupaia/constants@workspace:packages/constants"
   dependencies:
-    "@types/node": "npm:^26.1.2"
+    "@types/node": "npm:^26.6.6"
     rimraf: "npm:^6.1.4"
     ts-node: "npm:^10.9.1"
     typescript: "npm:~6.0.3"
@@ -5927,7 +5928,7 @@ __metadata:
     "@tupaia/server-utils": "workspace:*"
     "@tupaia/tsutils": "workspace:*"
     "@tupaia/utils": "workspace:*"
-    "@types/node": "npm:^26.1.2"
+    "@types/node": "npm:^26.6.6"
     db-migrate: "npm:^0.11.5"
     es-toolkit: "npm:^1.46.0"
     moment: "npm:^2.24.0"
@@ -6463,6 +6464,7 @@ __metadata:
     "@types/api-error-handler": "npm:^1.0.32"
     "@types/client-sessions": "npm:^0.8.0"
     "@types/cors": "npm:^2.8.8"
+    "@types/node": "npm:^26.6.6"
     api-error-handler: "npm:^1.0.0"
     body-parser: "npm:^1.20.8"
     client-sessions: "npm:^0.8.0"
@@ -6583,7 +6585,7 @@ __metadata:
     "@tupaia/access-policy": "workspace:*"
     "@tupaia/database": "workspace:*"
     "@tupaia/types": "workspace:*"
-    "@types/node": "npm:^26.1.2"
+    "@types/node": "npm:^26.6.6"
     knex: "npm:^3.1.0"
     rimraf: "npm:^6.1.4"
     ts-node: "npm:^10.9.1"
@@ -6689,7 +6691,7 @@ __metadata:
   dependencies:
     "@rmp135/sql-ts": "npm:^1.15.1"
     "@tupaia/database": "workspace:*"
-    "@types/node": "npm:^26.1.2"
+    "@types/node": "npm:^26.6.6"
     diff: "npm:^8.0.2"
     dotenv: "npm:^16.4.5"
     knex: "npm:^3.1.0"
@@ -6836,7 +6838,7 @@ __metadata:
     "@tupaia/types": "workspace:*"
     "@tupaia/utils": "workspace:*"
     "@types/cli-progress": "npm:^3.11.5"
-    "@types/node": "npm:^26.1.2"
+    "@types/node": "npm:^26.6.6"
     cli-progress: "npm:^3.12.0"
     es-toolkit: "npm:^1.46.0"
     rimraf: "npm:^6.1.4"
@@ -6851,6 +6853,7 @@ __metadata:
   resolution: "@tupaia/weather-api@workspace:packages/weather-api"
   dependencies:
     "@tupaia/utils": "workspace:*"
+    "@types/node": "npm:^26.6.6"
     rimraf: "npm:^6.1.4"
     typescript: "npm:~6.0.3"
     vitest: "npm:^5.1.1"
@@ -7374,12 +7377,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@types/node@npm:*, @types/node@npm:>=20, @types/node@npm:^26.1.2":
-  version: 26.1.2
-  resolution: "@types/node@npm:26.1.2"
+"@types/node@npm:*, @types/node@npm:>=20, @types/node@npm:^26.6.6":
+  version: 26.6.6
+  resolution: "@types/node@npm:26.6.6"
   dependencies:
-    undici-types: "npm:~8.3.0"
-  checksum: 10c0/a45503222c7db8f374afd5c9381db63dd95b6b1f703abea0890dd3d4a09eeb41da489e08a1a45baf18fe89fb77fbf310ff2789f680c490b04dafc41a60800a86
+    undici-types: "npm:~8.9.0"
+  checksum: 10c0/5cb63f644f6e85a257a9cd2403cbcbe196760e2a35fd3ec9fb8b5cff663e14cc832b198cc17b53f870a2e30900ed45a1fb3f53e6589aba26b8e8c484aa672053
   languageName: node
   linkType: hard
 
@@ -23827,7 +23830,7 @@ __metadata:
     "@storybook/builder-vite": "npm:^10.6.0"
     "@storybook/react": "npm:^10.6.0"
     "@storybook/react-vite": "npm:^10.6.0"
-    "@types/node": "npm:^26.1.2"
+    "@types/node": "npm:^26.6.6"
     "@vitejs/plugin-react": "npm:^6.1.1"
     "@vitest/browser-playwright": "npm:^5.1.1"
     "@vitest/coverage-v8": "npm:^5.1.1"
@@ -24173,10 +24176,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"undici-types@npm:~8.3.0":
-  version: 8.3.0
-  resolution: "undici-types@npm:8.3.0"
-  checksum: 10c0/c8aa7e2fbebfce519654dafadc0ece59be888d2ccaf180fb4495da875e7b536d2456345c384069c7e6f3e9c9ab7435f074957da306f142343eee86ff8048855a
+"undici-types@npm:~8.9.0":
+  version: 8.9.0
+  resolution: "undici-types@npm:8.9.0"
+  checksum: 10c0/51c712c20c087368f62c6fc0f2bc49fa76bfe5dec28ff01584bb677ff29b0622569783c02d43e151143808c48c0503f804093bd2c491b10f2a830138034cb451
   languageName: node
   linkType: hard
 

@@ -35,7 +35,7 @@
     "moment": "^2.24.0"
   },
   "devDependencies": {
-    "@types/node": "^26.1.2",
+    "@types/node": "^26.6.6",
     "db-migrate": "^0.11.5",
     "rimraf": "^6.1.4",
     "ts-node": "^10.9.2",

@@ -49,6 +49,7 @@
     "@types/api-error-handler": "^1.0.32",
     "@types/client-sessions": "^0.8.0",
     "@types/cors": "^2.8.8",
+    "@types/node": "^26.6.6",
     "knex": "^3.1.0",
     "rimraf": "^6.1.4",
     "typescript": "~6.0.3",

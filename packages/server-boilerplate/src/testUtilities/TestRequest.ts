@@ -128,7 +128,7 @@ export class TestRequest implements PromiseLike<TestResponse> {
     return this.response.then(onFulfilled, onRejected);
   }
 
-  private async buildBody(): Promise<BodyInit | undefined> {
+  private async buildBody(): Promise<RequestInit['body']> {
     if (this.formParts.length > 0) {
       const formData = new FormData();
       for (const part of this.formParts) {
