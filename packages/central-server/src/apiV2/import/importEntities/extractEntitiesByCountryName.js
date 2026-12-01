@@ -70,7 +70,7 @@ const EXTENSION_TO_FILE_PARSER = new Map([
 export const extractEntitiesByCountryName = filePath => {
   const extension = path.extname(filePath);
   const parseFile = EXTENSION_TO_FILE_PARSER.get(extension);
-  if (!parseFile) {
+  if (parseFile === undefined) {
     throw new Error(`Unsupported file type: ${extension}`);
   }
 
