@@ -58,10 +58,10 @@ const xlsxParser = filePath => {
   );
 };
 
-const EXTENSION_TO_FILE_PARSER = {
-  '.geojson': geojsonParser,
-  '.xlsx': xlsxParser,
-};
+const EXTENSION_TO_FILE_PARSER = new Map([
+  ['.geojson', geojsonParser],
+  ['.xlsx', xlsxParser],
+]);
 
 /**
  * @param {string} filePath
@@ -69,7 +69,7 @@ const EXTENSION_TO_FILE_PARSER = {
  */
 export const extractEntitiesByCountryName = filePath => {
   const extension = path.extname(filePath);
-  const parseFile = EXTENSION_TO_FILE_PARSER[extension];
+  const parseFile = EXTENSION_TO_FILE_PARSER.get(extension);
   if (!parseFile) {
     throw new Error(`Unsupported file type: ${extension}`);
   }
