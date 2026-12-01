@@ -47,7 +47,6 @@
     "moment": "^2.24.0",
     "moment-timezone": "^0.5.45",
     "morgan": "^1.12.1",
-    "public-ip": "^8.0.0",
     "winston": "^3.17.0",
     "xlsx": "file:../../vendor/xlsx-0.20.3.tgz"
   },
