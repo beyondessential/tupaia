@@ -46,6 +46,9 @@ yarn workspace @tupaia/<package-name> test:coverage
 
 # Run all tests
 yarn test-all
+
+# Install the browser that frontend packages' tests run in (once, before their first run)
+yarn workspace @tupaia/<package-name> setup-test
 ```
 
 ### Lint
@@ -119,7 +122,7 @@ Tupaia is a **yarn workspaces monorepo** with 30+ packages in three categories:
 
 **Database models** – `packages/database/src/modelClasses/` contains JS classes extending `DatabaseModel`/`DatabaseRecord`. TypeScript wrappers for orchestration servers are in `packages/server-boilerplate/src/models/`.
 
-**Testing** – Most TS packages use Jest. `central-server` uses Mocha + Chai. Packages that need DB access require a test database (`yarn workspace @tupaia/<package-name> setup-test` before the first run).
+**Testing** – Every package uses Vitest. Each has a `vitest.config.mts` calling a factory from the root `vitest.shared.mts`: `nodeProject` (backend and library code), `dbProject` (needs the test database; files run one at a time) or `browserProject` (frontend code, run in Chromium through Playwright, queried with Vitest's locators rather than Testing Library). Import test APIs (`describe`, `it`, `expect`, `vi`) from `vitest`; there are no globals. Shared helpers (`createMockInstance`, `when`, and a React 16 `render` in `@tupaia/test-utilities/browser`) are in `@tupaia/test-utilities`. `central-server` keeps Chai-style assertions (`expect(x).to.equal(y)`), which Vitest supports. Packages that need DB access require a test database, and frontend packages a browser (`yarn workspace @tupaia/<package-name> setup-test` before the first run). `vi.mock` only applies to imports in code Vite transforms, not to `require()` in other packages' built `dist`; to mock a module another workspace package imports, load that package from source with `sourcePackages`.
 
 **Mix of JS and TS** – Older packages (e.g. `central-server`, `database`) are JavaScript with Babel. Newer packages (e.g. `tupaia-web-server`, `server-boilerplate`) are TypeScript. Prefer TypeScript for new packages.
 
