@@ -139,7 +139,6 @@ describe('DataTableService', () => {
         );
 
         // TODO: Add unit test
-        // eslint-disable-next-line jest/no-commented-out-tests
         // it('parses default date parameters from string to date type', async () => {
         // });
       });

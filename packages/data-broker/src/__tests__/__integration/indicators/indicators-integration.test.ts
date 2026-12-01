@@ -1,5 +1,3 @@
-/* eslint-disable jest/expect-expect */
-
 import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import { getTestModels, setupTest } from '@tupaia/database';
 import type { FetchOptions } from '@tupaia/indicators';

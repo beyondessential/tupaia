@@ -72,7 +72,7 @@ describe('SurveyResponseOutdater', () => {
 
     for (const [surveyResponseId, expected] of Object.entries(expectedByResponseId)) {
       const surveyResponse = surveyResponses.find(r => r.id === surveyResponseId);
-      // TODO use custom assertion message when jest-expect-message is re-enabled
+      // TODO: use a custom assertion message, now that `expect(value, message)` is supported
       // const survey = await models.survey.findById(surveyResponse.survey_id);
       // const entity = await models.entity.findById(surveyResponse.entity_id);
       // const responseDescriptionFields = {

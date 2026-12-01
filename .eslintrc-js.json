@@ -8,14 +8,7 @@
   "overrides": [
     {
       "files": ["src/__tests__/**/*.js"],
-      "extends": "@beyondessential/jest",
       "rules": {
-        "jest/valid-expect": [
-          "error",
-          {
-            "maxArgs": 2
-          }
-        ],
         "no-new": "off",
         "import/no-extraneous-dependencies": [
           "error",
@@ -24,12 +17,6 @@
             "packageDir": ["./", "../../"]
           }
         ]
-      }
-    },
-    {
-      "files": ["jest.setup.js", "jest.config.js"],
-      "env": {
-        "jest": true
       }
     }
   ]

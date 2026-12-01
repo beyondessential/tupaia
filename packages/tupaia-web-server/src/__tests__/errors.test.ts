@@ -18,7 +18,7 @@ vi.mock('@tupaia/api-client', async importOriginal => {
 });
 
 describe('Error responses', () => {
-  // Placeholder until below is revived. (Jest fails suites with 0 tests.)
+  // Placeholder until below is revived. (Vitest fails files with no tests.)
   it.todo('Returns the original error from the backing server');
 
   // let app: TestableServer;

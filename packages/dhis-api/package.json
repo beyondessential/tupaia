@@ -17,7 +17,7 @@
     "lint": "yarn package:lint",
     "lint:fix": "yarn lint --fix",
     "test": "yarn package:vitest",
-    "test:coverage": "jest --coverage"
+    "test:coverage": "yarn test --coverage"
   },
   "dependencies": {
     "@tupaia/aggregator": "workspace:*",
