@@ -1,8 +1,7 @@
-import fs from 'fs';
 import { groupBy } from 'es-toolkit/compat';
-import path from 'path';
+import fs from 'node:fs';
+import path from 'node:path';
 import xlsx from 'xlsx';
-
 import { convertCellToJson } from '../importSurveys/utilities';
 
 const geojsonParser = filePath => {
@@ -58,10 +57,10 @@ const xlsxParser = filePath => {
   );
 };
 
-const EXTENSION_TO_FILE_PARSER = {
-  '.geojson': geojsonParser,
-  '.xlsx': xlsxParser,
-};
+const EXTENSION_TO_FILE_PARSER = new Map([
+  ['.geojson', geojsonParser],
+  ['.xlsx', xlsxParser],
+]);
 
 /**
  * @param {string} filePath
@@ -69,8 +68,8 @@ const EXTENSION_TO_FILE_PARSER = {
  */
 export const extractEntitiesByCountryName = filePath => {
   const extension = path.extname(filePath);
-  const parseFile = EXTENSION_TO_FILE_PARSER[extension];
-  if (!parseFile) {
+  const parseFile = EXTENSION_TO_FILE_PARSER.get(extension);
+  if (parseFile === undefined) {
     throw new Error(`Unsupported file type: ${extension}`);
   }
 
