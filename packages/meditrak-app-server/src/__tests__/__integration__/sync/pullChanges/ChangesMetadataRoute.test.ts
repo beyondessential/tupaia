@@ -2,7 +2,7 @@ import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import { constructAccessToken } from '@tupaia/auth';
 import { clearTestData, getTestDatabase, getTestModels } from '@tupaia/database';
 import type { TestableServer } from '@tupaia/server-boilerplate';
-import { oneSecondSleep, createBearerHeader } from '@tupaia/utils';
+import { sleep, createBearerHeader } from '@tupaia/utils';
 import { SyncableChangeEnqueuer, createPermissionsBasedMeditrakSyncQueue } from '../../../../sync';
 import type { MeditrakAppServerModelRegistry } from '../../../../types';
 import type { TestModelRegistry } from '../../../types';
@@ -211,7 +211,7 @@ describe('changes/metadata', () => {
         survey4.permission_group_id = publicPermissionGroupId;
         await survey4.save();
 
-        await oneSecondSleep();
+        await sleep(1000);
         await models.database.waitForAllChangeHandlers();
 
         revokeAccess();
@@ -245,7 +245,7 @@ describe('changes/metadata', () => {
         survey3.country_ids = [...survey3.country_ids, country1Id];
         await survey3.save();
 
-        await oneSecondSleep();
+        await sleep(1000);
         await models.database.waitForAllChangeHandlers();
 
         revokeAccess();

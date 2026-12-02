@@ -1,5 +1,5 @@
 import { DhisApi } from '@tupaia/dhis-api';
-import { createClassExtendingProxy } from '@tupaia/utils';
+import { createClassExtendingProxy } from './createClassExtendingProxy';
 import { DhisCodeToIdTranslator } from './translators';
 import type { DataBrokerModelRegistry, DhisInstance } from '../../types';
 import type { DataSource } from './types';

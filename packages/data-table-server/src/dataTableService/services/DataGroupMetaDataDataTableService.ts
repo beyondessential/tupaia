@@ -1,7 +1,9 @@
+import { upperFirst } from 'es-toolkit/string';
+
 import type { AccessPolicy } from '@tupaia/access-policy';
 import { Aggregator } from '@tupaia/aggregator';
 import { DataBroker } from '@tupaia/data-broker';
-import { upperFirst, yup } from '@tupaia/utils';
+import { yup } from '@tupaia/utils';
 import { DataTableService } from '../DataTableService';
 
 const requiredParamsSchema = yup.object().shape({

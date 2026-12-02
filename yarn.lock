@@ -5786,6 +5786,7 @@ __metadata:
     chance: "npm:^1.1.13"
     compare-versions: "npm:^6.1.0"
     cors: "npm:^2.8.5"
+    countrynames: "npm:^0.1.1"
     es-toolkit: "npm:^1.46.0"
     express: "npm:^4.22.3"
     format-link-header: "npm:^2.1.0"
@@ -5878,6 +5879,7 @@ __metadata:
     "@tupaia/types": "workspace:*"
     "@tupaia/utils": "workspace:*"
     "@types/node": "npm:^26.6.6"
+    es-toolkit: "npm:^1.46.0"
     express: "npm:^4.22.3"
     knex: "npm:^3.1.0"
     rimraf: "npm:^6.1.4"
@@ -5901,6 +5903,7 @@ __metadata:
     "@tupaia/constants": "workspace:*"
     "@tupaia/expression-parser": "workspace:*"
     "@tupaia/server-utils": "workspace:*"
+    "@tupaia/test-utils": "workspace:*"
     "@tupaia/tsutils": "workspace:*"
     "@tupaia/types": "workspace:*"
     "@tupaia/utils": "workspace:*"
@@ -6185,6 +6188,7 @@ __metadata:
     "@tupaia/database": "workspace:*"
     "@tupaia/server-boilerplate": "workspace:*"
     "@tupaia/server-utils": "workspace:*"
+    "@tupaia/test-utils": "workspace:*"
     "@tupaia/tsutils": "workspace:*"
     "@tupaia/types": "workspace:*"
     "@tupaia/utils": "workspace:*"
@@ -6484,6 +6488,8 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@tupaia/test-utils@workspace:packages/test-utils"
   dependencies:
+    "@types/chance": "npm:^1.1.8"
+    chance: "npm:^1.1.13"
     typescript: "npm:~6.0.3"
     vite: "npm:^8.3.8"
     vitest: "npm:^5.1.1"
@@ -6730,9 +6736,7 @@ __metadata:
   dependencies:
     "@babel/core": "npm:^7.26.10"
     "@babel/eslint-parser": "npm:^7.27.5"
-    bson-objectid: "npm:^1.2.2"
     case: "npm:^1.6.3"
-    chance: "npm:^1.1.13"
     countrynames: "npm:^0.1.1"
     date-fns: "npm:^2.30.0"
     date-fns-tz: "npm:^2.0.1"
@@ -6744,7 +6748,6 @@ __metadata:
     npm-run-all: "npm:^4.1.5"
     numeral: "npm:^2.0.6"
     omit-deep: "npm:^0.3.0"
-    prop-types: "npm:^15.6.2"
     rimraf: "npm:^6.1.4"
     rrule: "npm:^2.8.1"
     sanitize-filename: "npm:^1.6.4"
@@ -6921,6 +6924,13 @@ __metadata:
     "@types/deep-eql": "npm:*"
     assertion-error: "npm:^2.0.1"
   checksum: 10c0/e0ef1de3b6f8045a5e473e867c8565788c444271409d155588504840ad1a53611011f85072188c2833941189400228c1745d78323dac13fcede9c2b28bacfb2f
+  languageName: node
+  linkType: hard
+
+"@types/chance@npm:^1.1.8":
+  version: 1.1.8
+  resolution: "@types/chance@npm:1.1.8"
+  checksum: 10c0/9f919ed5c337efc1fe3cf62f27cb5f38eacbd7c3efa49ee679c25ebed7b767a3a5e4cbd4bb76436b9e1f601cfb72833fe4c97243ed06f100bbc61d7602f2a231
   languageName: node
   linkType: hard
 

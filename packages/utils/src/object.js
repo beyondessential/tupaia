@@ -1,5 +1,4 @@
 import { camel, snake } from 'case';
-import { uniq } from 'es-toolkit';
 
 import { compareAsc, compareDesc } from './compare';
 
@@ -80,22 +79,6 @@ export function getSortByExtractedValue(valueExtractor, options) {
 
 const collectionToArray = collection =>
   Array.isArray(collection) ? collection : Object.values(collection);
-
-/**
- * @param {ObjectCollection} objectCollection
- * @returns {Object<string, any>}
- */
-export const flattenToObject = objectCollection => {
-  const objects = collectionToArray(objectCollection);
-
-  return objects.reduce(
-    (result, object) => ({
-      ...result,
-      ...object,
-    }),
-    {},
-  );
-};
 
 const buildKeyAndValueFunctions = (keyMapper, valueMapper) => {
   const keyOf = typeof keyMapper === 'function' ? keyMapper : object => object[keyMapper];
@@ -192,39 +175,6 @@ export const mapKeys = (object, mapping, { defaultToExistingKeys = false } = {})
   return result;
 };
 
-/**
- * Changes values in `object` according to `mapping`
- *
- * @param {Object<string, any>} object
- * @param {Object<string, string>} mapping `oldValue` => `newValue` mapping
- * @param {Object} options
- * @returns {Object<string, any>}
- */
-export const mapValues = (object, mapping, { defaultToExistingValues = false } = {}) => {
-  const result = {};
-
-  Object.entries(object).forEach(([key, value]) => {
-    if (mapping.hasOwnProperty(value)) {
-      const newValue = mapping[value];
-      result[key] = newValue;
-    } else if (defaultToExistingValues) {
-      result[key] = value;
-    }
-  });
-
-  return result;
-};
-
-/**
- * Filters the entries of an object based on its values
- *
- * @param {Object<string, any>} object
- * @param {Function} valueFilter
- * @returns {Object<string, any>}
- */
-export const filterValues = (object, valueFilter) =>
-  Object.fromEntries(Object.entries(object).filter(([, value]) => valueFilter(value)));
-
 export const stripFields = (object = {}, fieldsToExclude = []) =>
   Object.fromEntries(Object.entries(object).filter(([key]) => !fieldsToExclude.includes(key)));
 
@@ -237,11 +187,6 @@ export const stripFields = (object = {}, fieldsToExclude = []) =>
 export const sortFields = object => {
   const sortedEntries = Object.entries(object).sort(([keyA], [keyB]) => compareAsc(keyA, keyB));
   return Object.fromEntries(sortedEntries);
-};
-
-export const getUniqueObjects = objects => {
-  const jsonStrings = objects.map(o => JSON.stringify(sortFields(o)));
-  return uniq(jsonStrings).map(JSON.parse);
 };
 
 /**

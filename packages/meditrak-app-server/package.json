@@ -46,6 +46,7 @@
     "winston": "^3.17.0"
   },
   "devDependencies": {
+    "@tupaia/test-utils": "workspace:*",
     "@types/node": "^26.6.6",
     "@types/semver-compare": "^1.0.1",
     "knex": "^3.1.0",

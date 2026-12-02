@@ -1,16 +1,13 @@
 import { describe, it, expect } from 'vitest';
 import {
-  allValuesAreNumbers,
-  constructEveryItemSync,
   constructIsArrayOf,
-  constructIsOneOfType,
   isURLPathSegment,
   isArray,
   isBoolean,
   isHexColor,
   isURL,
   constructIsShorterThan,
-} from '../../validation';
+} from '../../validation/validatorFunctions';
 
 describe('validatorFunctions', () => {
   describe('isArray', () => {
@@ -83,116 +80,6 @@ describe('validatorFunctions', () => {
     it('fails if given a non valid string', () => {
       expect(() => isURLPathSegment('about/page')).toThrow();
       expect(() => isURLPathSegment('invalid!segment"')).toThrow();
-    });
-  });
-
-  describe('allValuesAreNumbers', () => {
-    it('fails if a not given an object', () => {
-      expect(() => allValuesAreNumbers(null)).toThrowError();
-    });
-
-    it('fails if a value is not a number', () => {
-      expect(() => allValuesAreNumbers({ hi: 'hello' })).toThrowError(
-        "Value 'hi' is not a number: 'hello'",
-      );
-    });
-
-    it('passes if all values are numbers', () => {
-      expect(() => allValuesAreNumbers({ hi: 1, hello: 2 })).not.toThrowError();
-    });
-
-    it('passes if given an empty object', () => {
-      expect(() => allValuesAreNumbers({})).not.toThrowError();
-    });
-  });
-
-  describe('constructEveryItemSync', () => {
-    it('passes if input is empty', () => {
-      const validator = constructEveryItemSync(() => true);
-      expect(() => validator([])).not.toThrowError();
-    });
-
-    it('passes if input is empty, even if the validator always fails', () => {
-      const validator = constructEveryItemSync(() => {
-        throw new Error();
-      });
-      expect(() => validator([])).not.toThrowError();
-    });
-
-    it('fails if input is not an array ', () => {
-      const validator = constructEveryItemSync(() => true);
-      [undefined, null, {}].forEach(value => {
-        expect(() => validator(value)).toThrowError('array');
-      });
-    });
-
-    it('fails if any item in the input fails the validator', () => {
-      const errorMessage = 'Test error';
-      const validator = value => {
-        if (value !== '0') {
-          throw new Error(errorMessage);
-        }
-      };
-
-      expect(() => validator([0])).toThrowError(errorMessage);
-      expect(() => validator([1, 0])).toThrowError(errorMessage);
-    });
-  });
-
-  describe('constructIsOneOfType', () => {
-    it('throws if types are not an array', () => {
-      expect(() => constructIsOneOfType('string')).toThrow('expects an array');
-    });
-
-    it('throws if types are an empty array ', () => {
-      expect(() => constructIsOneOfType([])).toThrow('expects at least one type');
-    });
-
-    describe('single type - validator passes', () => {
-      const testData = [
-        ['array', [1, 2]],
-        ['object', { alpha: 1 }],
-        ['number', 1],
-        ['string', '1'],
-        ['boolean', false],
-        ['undefined', undefined],
-        ['null', null],
-      ];
-
-      it.each(testData)('%s', (type, value) => {
-        const validator = constructIsOneOfType([type]);
-        expect(() => validator(value)).not.toThrow();
-      });
-    });
-
-    describe('single type - validator fails', () => {
-      const testData = [
-        ['array', { alpha: 1 }],
-        ['object', [1, 2]],
-        ['number', '1'],
-        ['string', 1],
-        ['boolean', 'true'],
-        ['undefined', null],
-        ['null', { a: 1 }],
-      ];
-
-      it.each(testData)('%s', (type, value) => {
-        const validator = constructIsOneOfType([type]);
-        expect(() => validator(value)).toThrow(`Must be one of ${type}`);
-      });
-    });
-
-    it('multiple types - validator passes', () => {
-      const validator = constructIsOneOfType(['string', 'number', 'array']);
-      expect(() => validator(1)).not.toThrow();
-      expect(() => validator([1])).not.toThrow();
-    });
-
-    it('multiple types - validator fails', () => {
-      const validator = constructIsOneOfType(['string', 'number', 'array']);
-      const errorMessage = 'Must be one of string | number | array';
-      expect(() => validator({ alpha: 1 })).toThrow(errorMessage);
-      expect(() => validator(false)).toThrow(errorMessage);
     });
   });
 
