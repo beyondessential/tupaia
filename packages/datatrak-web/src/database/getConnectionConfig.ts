@@ -1,3 +1,4 @@
+import { types } from '@electric-sql/pglite';
 import { PGliteWorker } from '@electric-sql/pglite/worker';
 
 import { getEnvVarOrDefault } from '@tupaia/utils';
@@ -71,6 +72,12 @@ export const getConnectionConfig = () => {
     sharedPGliteInstance = new PGliteWorker(workerInstance, {
       dataDir: connectionString,
     });
+
+    // Default parser for TIMESTAMP (without time zone) is the `Date` constructor, which turns these
+    // floating times into instants. Once serialised for sync they become UTC (e.g. survey response
+    // `data_time`), so keep them as plain strings. Must be set here, on this thread: PGliteWorker
+    // only forwards wire-protocol messages to the worker, and parses rows itself, here.
+    sharedPGliteInstance.parsers[types.TIMESTAMP] = (value: string) => value;
   }
 
   return {

@@ -14,8 +14,8 @@ export class DatatrakDatabase extends BaseDatabase {
 
   /**
    * @override
-   * Custom type parsers are set inside the PGlite worker (see pglite.worker.ts) — rows are parsed
-   * there before being cloned to this thread, so parsers set here would never run.
+   * Custom type parsers are set on the shared PGliteWorker instance when it is created (see
+   * getConnectionConfig.ts), before any query can run.
    */
   async setCustomTypeParsers() {}
 
