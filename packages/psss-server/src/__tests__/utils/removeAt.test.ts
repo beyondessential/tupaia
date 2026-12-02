@@ -41,6 +41,6 @@ describe('removeAt', () => {
   it('does not mutate the provided array', () => {
     const array = ['a', 'b'];
     removeAt(array, 1);
-    expect(array).toBe(array);
+    expect(array).toStrictEqual(['a', 'b']);
   });
 });
