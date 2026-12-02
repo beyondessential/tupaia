@@ -1,5 +1,4 @@
 import { camel, snake } from 'case';
-import { uniq } from 'es-toolkit';
 
 import { compareAsc, compareDesc } from './compare';
 
@@ -188,11 +187,6 @@ export const stripFields = (object = {}, fieldsToExclude = []) =>
 export const sortFields = object => {
   const sortedEntries = Object.entries(object).sort(([keyA], [keyB]) => compareAsc(keyA, keyB));
   return Object.fromEntries(sortedEntries);
-};
-
-export const getUniqueObjects = objects => {
-  const jsonStrings = objects.map(o => JSON.stringify(sortFields(o)));
-  return uniq(jsonStrings).map(JSON.parse);
 };
 
 /**

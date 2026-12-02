@@ -27,7 +27,6 @@ export {
   getKeysSortedByValues,
   getSortByExtractedValue,
   getSortByKey,
-  getUniqueObjects,
   haveSameFields,
   mapKeys,
   orderBy,
