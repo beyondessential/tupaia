@@ -71,6 +71,7 @@ def set_db_instance_master_password(db_id, password):
     rds.modify_db_instance(
         DBInstanceIdentifier=db_id, MasterUserPassword=password, ApplyImmediately=True
     )
+    print(f"Requested master user password change for database instance {db_id}")
 
 
 def rename_db_instance(db_id, new_db_id):
@@ -79,6 +80,7 @@ def rename_db_instance(db_id, new_db_id):
         NewDBInstanceIdentifier=new_db_id,
         ApplyImmediately=True,
     )
+    print(f"Requested database instance rename {db_id} → {new_db_id}")
 
 
 def start_db_instance(db_id):
@@ -107,8 +109,10 @@ def get_latest_db_snapshot(source_db_id):
 
 
 async def wait_for_db_instance(instance_id, to_be):
+    print(f"Waiting for database instance {instance_id} to be {to_be}...")
     waiter = rds.get_waiter(f"db_instance_{to_be}")
     loop = asyncio.get_running_loop()
     await loop.run_in_executor(
         None, functools.partial(waiter.wait, DBInstanceIdentifier=instance_id)
     )
+    print(f"Done waiting for database instance {instance_id} to be {to_be}")

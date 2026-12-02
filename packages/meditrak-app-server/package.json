@@ -26,6 +26,9 @@
     "test": "yarn package:test:withdb",
     "create-meditrak-sync-view": "node dist/sync/createMeditrakSyncView.js"
   },
+  "browserslist": [
+    "node 26"
+  ],
   "dependencies": {
     "@tupaia/access-policy": "workspace:*",
     "@tupaia/api-client": "workspace:*",

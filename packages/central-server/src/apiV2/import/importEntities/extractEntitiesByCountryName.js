@@ -1,6 +1,5 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { groupBy } from 'es-toolkit/compat';
 
 import xlsx from '../../../utilities/xlsx';
 import { convertCellToJson } from '../importSurveys/utilities';
@@ -25,7 +24,7 @@ const geojsonParser = filePath => {
     return entity;
   });
 
-  return groupBy(entities, 'country_name');
+  return Map.groupBy(entities, e => e.country_name);
 };
 
 const processXlsxRow = (row, { countryName }) => {
@@ -44,18 +43,18 @@ const processXlsxRow = (row, { countryName }) => {
   return entity;
 };
 
+/** @param {string} filePath */
 const xlsxParser = filePath => {
   const workbook = xlsx.readFile(filePath, { raw: false });
-  return Object.entries(workbook.Sheets).reduce(
-    (entitiesByCountry, [countryName, sheet]) => ({
-      ...entitiesByCountry,
-      [countryName]: xlsx.utils
-        .sheet_to_json(sheet, { defval: null, raw: false })
-        .filter(row => Object.values(row).some(value => value !== null))
-        .map(row => processXlsxRow(row, { countryName })),
-    }),
-    {},
-  );
+  const entitiesByCountry = new Map();
+  for (const [countryName, sheet] of Object.entries(workbook.Sheets)) {
+    const entities = xlsx.utils
+      .sheet_to_json(sheet, { defval: null, raw: false })
+      .filter(row => Object.values(row).some(value => value !== null))
+      .map(row => processXlsxRow(row, { countryName }));
+    entitiesByCountry.set(countryName, entities);
+  }
+  return entitiesByCountry;
 };
 
 const EXTENSION_TO_FILE_PARSER = new Map([
@@ -65,7 +64,7 @@ const EXTENSION_TO_FILE_PARSER = new Map([
 
 /**
  * @param {string} filePath
- * @returns {[ string, Array ]} Entities grouped by country name
+ * @returns {Map<string, unknown[]>} Entities grouped by country name
  */
 export const extractEntitiesByCountryName = filePath => {
   const extension = path.extname(filePath);

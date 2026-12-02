@@ -21,6 +21,10 @@
     "lint": "yarn package:lint",
     "lint:fix": "yarn lint --fix"
   },
+  "browserslist": [
+    "baseline widely available",
+    "node 26"
+  ],
   "devDependencies": {
     "@types/node": "^26.6.6",
     "rimraf": "^6.1.4",

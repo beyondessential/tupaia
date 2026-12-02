@@ -26,6 +26,9 @@
     "drop-analytics-table": "scripts/dropAnalyticsMaterializedView.sh",
     "refresh-analytics-table": "scripts/refreshAnalyticsTable.sh"
   },
+  "browserslist": [
+    "node 26"
+  ],
   "dependencies": {
     "@tupaia/database": "workspace:*",
     "@tupaia/server-utils": "workspace:*",

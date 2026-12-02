@@ -22,7 +22,7 @@
     "setup-test": "yarn package:test:install-browser"
   },
   "browserslist": [
-    "defaults"
+    "baseline widely available"
   ],
   "dependencies": {
     "@material-ui/core": "^4.12.0",

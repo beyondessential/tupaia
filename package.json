@@ -22,8 +22,6 @@
     "build:from": "./scripts/bash/buildPackagesByGlob.sh --from",
     "build:only": "./scripts/bash/buildPackagesByGlob.sh --only",
     "build:nonlegacy": "yarn run build:from \"{admin-panel*,datatrak*,tupaia*,{central,data-table,entity,report,sync,web-config}-server}\"",
-    "build:internal-dependencies": "./scripts/bash/buildInternalDependencies.sh",
-    "build:non-internal-dependencies": "./scripts/bash/buildNonInternalDependencies.sh",
     "build:admin-panel": "yarn workspace @tupaia/admin-panel build",
     "start-dev": "echo Starting default stack tupaia-web && scripts/bash/pm2startInline.sh tupaia-web",
     "start-stack": "scripts/bash/pm2startInline.sh",
@@ -51,6 +49,9 @@
     "package:storybook:build": "cd \"$INIT_CWD\" && storybook build -c .storybook",
     "preinstall": "npx only-allow yarn"
   },
+  "browserslist": [
+    "node 26"
+  ],
   "resolutions": {
     "@typescript-eslint/eslint-plugin": "^5.62.0",
     "@babel/types": "7.25.6",
@@ -68,11 +69,6 @@
     "@babel/core": "^7.25.2",
     "@babel/eslint-parser": "^7.27.5",
     "@babel/node": "^7.25.0",
-    "@babel/plugin-proposal-class-properties": "^7.18.6",
-    "@babel/plugin-proposal-export-default-from": "^7.24.7",
-    "@babel/plugin-proposal-private-methods": "^7.18.6",
-    "@babel/plugin-proposal-private-property-in-object": "^7.21.11",
-    "@babel/plugin-transform-runtime": "^7.25.4",
     "@babel/preset-env": "^7.25.4",
     "@babel/preset-react": "^7.24.7",
     "@babel/types": "^7.25.6",
@@ -88,7 +84,6 @@
     "@vitejs/plugin-react": "^6.1.1",
     "@vitest/browser-playwright": "^5.1.1",
     "@vitest/coverage-v8": "^5.1.1",
-    "babel-preset-react-app": "^10.0.0",
     "dotenv": "16.4.5",
     "ejs": "^6.0.1",
     "eslint": "^7.32.0",

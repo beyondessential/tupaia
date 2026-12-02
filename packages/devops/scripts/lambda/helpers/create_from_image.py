@@ -16,7 +16,6 @@ def create_instance_from_image(
     iam_role_arn=None,
     security_group_code=None,
     security_group_id=None,
-    subdomains_via_dns=None,
     subdomains_via_gateway=None,
     user_data=None,
     volume_size=None,
@@ -33,7 +32,6 @@ def create_instance_from_image(
         image_code=image_code,
         security_group_code=security_group_code,
         security_group_id=security_group_id,
-        subdomains_via_dns=subdomains_via_dns,
         subdomains_via_gateway=subdomains_via_gateway,
         user_data=user_data,
         volume_size=volume_size,
@@ -47,14 +45,10 @@ def create_server_instance_from_image(
     branch,
     instance_type,
     image_code,
-    deployment_type="tupaia",
-    startup_script=Path("./resources/startupTupaia.sh").read_text(),
-    volume_size=20,  # 20GB
     extra_tags=None,
     security_group_code=None,
     security_group_id=None,
     setup_gateway=True,
-    setup_dns=False,
 ):
     tupaia_server_iam_role_arn = (
         "arn:aws:iam::843218180240:instance-profile/TupaiaServerRole"
@@ -82,7 +76,7 @@ def create_server_instance_from_image(
 
     return create_instance_from_image(
         deployment_name,
-        deployment_type,
+        "tupaia",
         instance_type,
         image_code,
         branch=branch,
@@ -91,7 +85,6 @@ def create_server_instance_from_image(
         security_group_code=security_group_code,
         security_group_id=security_group_id,
         subdomains_via_gateway=tupaia_subdomains if setup_gateway == True else None,
-        subdomains_via_dns=tupaia_subdomains if setup_dns == True else None,
-        user_data=startup_script,
-        volume_size=volume_size,
+        user_data=Path("./resources/startupTupaia.sh").read_text(),
+        volume_size=20,  # 20GB
     )

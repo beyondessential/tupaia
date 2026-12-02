@@ -26,6 +26,9 @@
     "test:coverage": "yarn test --coverage",
     "test:watch": "yarn test --watch"
   },
+  "browserslist": [
+    "node 26"
+  ],
   "dependencies": {
     "@langchain/anthropic": "^1.6.5",
     "@langchain/core": "^1.4.1",

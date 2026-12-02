@@ -90,6 +90,9 @@
     "storybook": "yarn package:storybook:start",
     "setup-test": "yarn package:test:install-browser"
   },
+  "browserslist": [
+    "baseline widely available"
+  ],
   "msw": {
     "workerDirectory": "public"
   }

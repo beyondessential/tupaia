@@ -26,6 +26,10 @@
     "generate:schemas": "ts-node generate-schemas.ts",
     "assert-no-changes": "yarn generate:models --failOnChanges && yarn generate:schemas --failOnChanges"
   },
+  "browserslist": [
+    "baseline widely available",
+    "node 26"
+  ],
   "devDependencies": {
     "@rmp135/sql-ts": "^1.15.1",
     "@tupaia/database": "workspace:*",

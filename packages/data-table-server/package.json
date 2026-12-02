@@ -24,6 +24,9 @@
     "start-verbose": "LOG_LEVEL=debug yarn start-dev",
     "test": "yarn package:test"
   },
+  "browserslist": [
+    "node 26"
+  ],
   "dependencies": {
     "@tupaia/access-policy": "workspace:*",
     "@tupaia/aggregator": "workspace:*",

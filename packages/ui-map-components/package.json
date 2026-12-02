@@ -22,6 +22,9 @@
     "build-storybook": "yarn package:storybook:build",
     "setup-test": "yarn package:test:install-browser"
   },
+  "browserslist": [
+    "baseline widely available"
+  ],
   "dependencies": {
     "@material-ui/core": "^4.12.0",
     "@material-ui/icons": "^4.9.1",

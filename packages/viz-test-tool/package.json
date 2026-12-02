@@ -23,6 +23,9 @@
     "compare": "ts-node src/index.ts compare",
     "health-check": "ts-node src/index.ts health-check"
   },
+  "browserslist": [
+    "node 26"
+  ],
   "dependencies": {
     "@slack/web-api": "^8.1.1",
     "@tupaia/api-client": "workspace:*",

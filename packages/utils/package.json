@@ -22,6 +22,10 @@
     "test": "yarn package:test",
     "test:coverage": "yarn test --coverage"
   },
+  "browserslist": [
+    "baseline widely available",
+    "node 26"
+  ],
   "dependencies": {
     "bson-objectid": "^1.2.2",
     "case": "^1.6.3",
