@@ -92,8 +92,5 @@
   },
   "browserslist": [
     "baseline widely available"
-  ],
-  "msw": {
-    "workerDirectory": "public"
-  }
+  ]
 }

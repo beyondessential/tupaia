@@ -6131,6 +6131,7 @@ __metadata:
     "@tanstack/react-query-devtools": "npm:4.36.1"
     "@tupaia/access-policy": "workspace:*"
     "@tupaia/admin-panel": "workspace:*"
+    "@tupaia/test-utils": "workspace:*"
     "@tupaia/ui-chart-components": "workspace:*"
     "@tupaia/ui-components": "workspace:*"
     "@tupaia/ui-map-components": "workspace:*"
@@ -6604,6 +6605,7 @@ __metadata:
   resolution: "@tupaia/ui-chart-components@workspace:packages/ui-chart-components"
   dependencies:
     "@material-ui/core": "npm:^4.12.0"
+    "@tupaia/test-utils": "workspace:*"
     "@tupaia/types": "workspace:*"
     "@tupaia/ui-components": "workspace:*"
     "@tupaia/utils": "workspace:*"
@@ -6672,6 +6674,7 @@ __metadata:
   dependencies:
     "@material-ui/core": "npm:^4.12.0"
     "@material-ui/icons": "npm:^4.9.1"
+    "@tupaia/test-utils": "workspace:*"
     "@tupaia/types": "workspace:*"
     "@tupaia/ui-components": "workspace:*"
     "@tupaia/utils": "workspace:*"
