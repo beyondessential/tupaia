@@ -50,12 +50,11 @@ describe('weekly reports panel', () => {
     const report = reportsByPeriod['2019W51'];
     const { countryReports } = renderWeeklyReportsPanel();
 
-    await expect.element(page.getByText(/loading*/i)).not.toBeInTheDocument();
-
+    // Retry until the values appear, rather than reading them once: the panel is fed by two
+    // requests, and it renders empty rows until both have responded
     for (const [syndromeKey, syndromeTitle] of Object.entries(SYNDROMES)) {
-      const row = countryReports.getByText(syndromeTitle, { exact: true }).element().closest('tr');
-      const values = [...row.querySelectorAll('input')].map(input => input.value);
-      expect(values).toContain(report[syndromeKey].toString());
+      const row = countryReports.getByRole('row').filter({ hasText: syndromeTitle });
+      await expect.element(row.getByRole('textbox')).toHaveValue(report[syndromeKey].toString());
     }
   });
 
