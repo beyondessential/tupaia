@@ -64,7 +64,7 @@ describe('Permissions checker for GETMapOverlays', async () => {
       const policy = {
         DL: ['Public'],
       };
-      app.grantAccess(policy);
+      await app.grantAccess(policy);
       const { body: result } = await app.get(`mapOverlays/${nationalMapOverlay1.id}`);
 
       expect(result).to.have.keys('error');
@@ -74,7 +74,7 @@ describe('Permissions checker for GETMapOverlays', async () => {
       const policy = {
         DL: ['Public'],
       };
-      app.grantAccess(policy);
+      await app.grantAccess(policy);
       const { body: result } = await app.get(`mapOverlays/${projectLevelMapOverlay1.id}`);
 
       expect(result).to.have.keys('error');
@@ -103,7 +103,7 @@ describe('Permissions checker for GETMapOverlays', async () => {
         /* LA: ['Admin'], */
         TO: ['Admin'],
       };
-      app.grantAccess(policy);
+      await app.grantAccess(policy);
       const { body: results } = await app.get(`mapOverlays?${filterString}`);
 
       expect(results.map(r => r.id)).to.deep.equal([
@@ -113,7 +113,7 @@ describe('Permissions checker for GETMapOverlays', async () => {
     });
 
     it('Sufficient permissions: Should return the full list of map overlays if we have BES admin access', async () => {
-      app.grantAccess(BES_ADMIN_POLICY);
+      await app.grantAccess(BES_ADMIN_POLICY);
       const { body: results } = await app.get(`mapOverlays?${filterString}`);
 
       expect(results.map(r => r.id)).to.deep.equal([
@@ -127,7 +127,7 @@ describe('Permissions checker for GETMapOverlays', async () => {
       const policy = {
         DL: ['Public'],
       };
-      app.grantAccess(policy);
+      await app.grantAccess(policy);
       const { body: results } = await app.get(`mapOverlays?${filterString}`);
 
       expect(results).to.be.empty;

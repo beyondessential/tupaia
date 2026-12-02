@@ -71,7 +71,7 @@ describe('Permissions checker for GETMapOverlayGroupRelations', async () => {
       const policy = {
         DL: ['Public'],
       };
-      app.grantAccess(policy);
+      await app.grantAccess(policy);
       const { body: result } = await app.get(
         `mapOverlayGroupRelations/${nationalMapOverlayGroupRelation1.id}`,
       );
@@ -83,7 +83,7 @@ describe('Permissions checker for GETMapOverlayGroupRelations', async () => {
       const policy = {
         DL: ['Public'],
       };
-      app.grantAccess(policy);
+      await app.grantAccess(policy);
       const { body: result } = await app.get(
         `mapOverlayGroupRelations/${projectLevelMapOverlayGroupRelation1.id}`,
       );
@@ -113,7 +113,7 @@ describe('Permissions checker for GETMapOverlayGroupRelations', async () => {
         /* LA: ['Admin'], */
         TO: ['Admin'],
       };
-      app.grantAccess(policy);
+      await app.grantAccess(policy);
       const { body: results } = await app.get(`mapOverlayGroupRelations?${filterString}`);
 
       expect(results.map(r => r.id)).to.deep.equal([
@@ -123,7 +123,7 @@ describe('Permissions checker for GETMapOverlayGroupRelations', async () => {
     });
 
     it('Sufficient permissions: Should return the full list of map overlay group relations if we have BES admin access', async () => {
-      app.grantAccess(BES_ADMIN_POLICY);
+      await app.grantAccess(BES_ADMIN_POLICY);
       const { body: results } = await app.get(`mapOverlayGroupRelations?${filterString}`);
 
       expect(results.map(r => r.id)).to.deep.equal([
@@ -137,7 +137,7 @@ describe('Permissions checker for GETMapOverlayGroupRelations', async () => {
       const policy = {
         DL: ['Public'],
       };
-      app.grantAccess(policy);
+      await app.grantAccess(policy);
       const { body: results } = await app.get(`mapOverlayGroupRelations?${filterString}`);
 
       expect(results).to.be.empty;

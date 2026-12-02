@@ -86,7 +86,7 @@ describe('POST dashboard visualisations', () => {
 
     it('Posts successfully with BES Permissions only', async () => {
       app.revokeAccess();
-      app.grantAccess(besAdminPolicy);
+      await app.grantAccess(besAdminPolicy);
       const response = await app.post('dashboardVisualisations/', {
         body: TEST_VISUALISATION,
       });
