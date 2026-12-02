@@ -1,41 +1,40 @@
 #!/bin/bash -e
 
-DIR=$(dirname "$0")
-TUPAIA_DIR=$DIR/../../../..
-HOME_DIR=/home/ubuntu
-CONFIG_DIR=$HOME_DIR/tupaia/packages/devops/configs
-TEMPLATE_DIR=$CONFIG_DIR/nginx-template
+dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" &>/dev/null && pwd)
+tupaia_dir=$dir/../../../..
+home_dir=/home/ubuntu
+config_dir=$home_dir/tupaia/packages/devops/configs
+template_dir=$config_dir/nginx-template
 
-DEFAULT_FRONTEND=tupaia-web
-DOMAIN=tupaia.org
-PORT=80
-HTTPS_CONFIG_FILE=$TEMPLATE_DIR/https-config-non-ssl.snippet
+default_frontend=tupaia-web
+domain=tupaia.org
+port=80
+https_config_file=$template_dir/https-config-non-ssl.snippet
 
-# Stop nginx
+main() {
+  local domain_prefix=
+  local subdomain_prefix=
+  if [[ $DEPLOYMENT_NAME != production ]]; then
+    domain_prefix="$DEPLOYMENT_NAME."
+    subdomain_prefix="$DEPLOYMENT_NAME-"
+  fi
+
+  # Build servers.conf from template, and copy it to proper nginx location
+  sed -e "/__HTTPS_CONFIG__/r $https_config_file" -e "s/__HTTPS_CONFIG__//g" "$template_dir/servers.template.conf" >"$home_dir/servers.conf"
+  sed -i "s/__DEFAULT_FRONTEND__/$default_frontend/g" "$home_dir/servers.conf"
+  sed -i "s/__DOMAIN_PREFIX__/$domain_prefix/g" "$home_dir/servers.conf"
+  sed -i "s/__SUBDOMAIN_PREFIX__/$subdomain_prefix/g" "$home_dir/servers.conf"
+  sed -i "s/__DOMAIN__/$domain/g" "$home_dir/servers.conf"
+  sed -i "s/__PORT__/$port/g" "$home_dir/servers.conf"
+
+  sudo cp "$config_dir/nginx.conf" /etc/nginx/nginx.conf
+  sudo cp "$home_dir/servers.conf" /etc/nginx/conf.d/servers.conf
+
+  rm -- "$home_dir/servers.conf"
+
+  cp "$tupaia_dir/packages/devops/misc/error_page.html" "$tupaia_dir/error_page.html"
+}
+
 service nginx stop
-
-if [[ $DEPLOYMENT_NAME == "production" ]]; then
-  DOMAIN_PREFIX=""
-  SUBDOMAIN_PREFIX=""
-else
-  DOMAIN_PREFIX="$DEPLOYMENT_NAME."
-  SUBDOMAIN_PREFIX="$DEPLOYMENT_NAME-"
-fi
-
-# Build servers.conf from template, and copy it to proper nginx location
-sed -e "/__HTTPS_CONFIG__/r $HTTPS_CONFIG_FILE" -e "s/__HTTPS_CONFIG__//g" $TEMPLATE_DIR/servers.template.conf > $HOME_DIR/servers.conf
-sed -i "s/__DEFAULT_FRONTEND__/$DEFAULT_FRONTEND/g" $HOME_DIR/servers.conf
-sed -i "s/__DOMAIN_PREFIX__/$DOMAIN_PREFIX/g" $HOME_DIR/servers.conf
-sed -i "s/__SUBDOMAIN_PREFIX__/$SUBDOMAIN_PREFIX/g" $HOME_DIR/servers.conf
-sed -i "s/__DOMAIN__/$DOMAIN/g" $HOME_DIR/servers.conf
-sed -i "s/__PORT__/$PORT/g" $HOME_DIR/servers.conf
-
-sudo cp $CONFIG_DIR/nginx.conf /etc/nginx/nginx.conf
-sudo cp $HOME_DIR/servers.conf /etc/nginx/conf.d/servers.conf
-
-rm $HOME_DIR/servers.conf
-
-cp ${TUPAIA_DIR}/packages/devops/misc/error_page.html ${TUPAIA_DIR}/error_page.html
-
-# Restart nginx
+main
 service nginx start
