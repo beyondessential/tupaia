@@ -39,7 +39,7 @@ export * from './request';
 export { replaceValues } from './replaceValues';
 export { respond, respondWithDownload } from './respond';
 export { Script } from './Script';
-export { singularise, stripFromString, upperFirst } from './string';
+export { singularise, stripFromString } from './string';
 export * from './validation';
 export { WorkBookParser } from './WorkBookParser';
 export { checkValueSatisfiesCondition } from './checkValueSatisfiesCondition';

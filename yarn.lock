@@ -5879,6 +5879,7 @@ __metadata:
     "@tupaia/types": "workspace:*"
     "@tupaia/utils": "workspace:*"
     "@types/node": "npm:^26.6.6"
+    es-toolkit: "npm:^1.46.0"
     express: "npm:^4.22.3"
     knex: "npm:^3.1.0"
     rimraf: "npm:^6.1.4"

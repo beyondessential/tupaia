@@ -2,8 +2,10 @@
  * Note: this file includes data that are referenced or used in import spreadsheets
  */
 
+import { upperFirst } from 'es-toolkit/string';
+
 import { findOrCreateRecords, generateId } from '@tupaia/database';
-import { reduceToDictionary, upperFirst } from '@tupaia/utils';
+import { reduceToDictionary } from '@tupaia/utils';
 
 const ID_LENGTH = 24;
 
