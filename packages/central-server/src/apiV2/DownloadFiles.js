@@ -3,11 +3,10 @@ import {
   respondWithDownload,
   writeStreamToFile,
   getUniqueFileNameParts,
-  getDeDuplicatedFileName,
 } from '@tupaia/utils';
 import { S3Client, getTempDirectory } from '@tupaia/server-utils';
 import { RouteHandler } from './RouteHandler';
-import { zipMultipleFiles } from './utilities';
+import { getDeDuplicatedFileName, zipMultipleFiles } from './utilities';
 
 export class DownloadFiles extends RouteHandler {
   assertUserHasAccess() {

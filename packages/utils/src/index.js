@@ -9,7 +9,6 @@ export { Multilock } from './Multilock';
 export * from './period';
 export * from './testUtilities';
 export * from './featureFlags';
-export { getDeDuplicatedFileName } from './getDeDuplicatedFileName';
 export { getUniqueFileNameParts } from './getUniqueFileNameParts';
 export { readJsonFile } from './readJsonFile';
 export { sanitizeWorksheetName } from './sanitizeWorksheetName';
