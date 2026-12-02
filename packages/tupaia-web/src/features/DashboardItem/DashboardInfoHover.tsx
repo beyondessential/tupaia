@@ -26,6 +26,7 @@ const DesktopWrapper = styled.div`
 
   p {
     font-size: 0.9rem;
+    white-space: pre-line;
   }
 
   &:hover,
@@ -67,6 +68,7 @@ const ExpandButton = styled(Button).attrs({
   .MuiTypography-root {
     display: ${props => (props.$active ? 'block' : 'none')};
     padding: 0.3rem;
+    white-space: pre-line;
   }
 `;
 

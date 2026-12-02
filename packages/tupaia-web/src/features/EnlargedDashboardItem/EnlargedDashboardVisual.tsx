@@ -50,6 +50,7 @@ const Subheading = styled(Typography).attrs({
   font-size: 1rem;
   margin-bottom: 0.5rem;
   text-align: center;
+  white-space: pre-line;
 `;
 
 const ContentWrapper = styled.div`
