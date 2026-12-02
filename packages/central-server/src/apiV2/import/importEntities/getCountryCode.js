@@ -1,4 +1,4 @@
-import { getCode as getCountryIsoCode } from 'countrynames';
+import { getCode } from 'countrynames';
 
 import { ImportValidationError } from '@tupaia/utils';
 
@@ -15,7 +15,7 @@ const UNOFFICIAL_NAME_TO_CODE = new Map([
 
 export const getCountryCode = countryName => {
   const countryCode =
-    UNOFFICIAL_NAME_TO_CODE.get(countryName.toLowerCase()) ?? getCountryIsoCode(countryName);
+    UNOFFICIAL_NAME_TO_CODE.get(countryName.toLowerCase()) ?? getCode(countryName);
   if (!countryCode) throw new ImportValidationError(`${countryName} is not a recognised country`);
   return countryCode;
 };
