@@ -2,9 +2,9 @@
 set -e
 
 dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" &>/dev/null && pwd)
-tupaia_dir=$dir/../../../..
 home_dir=/home/ubuntu
-config_dir=$home_dir/tupaia/packages/devops/configs
+tupaia_dir=$dir/../../../..
+config_dir=$tupaia_dir/packages/devops/configs
 template_dir=$config_dir/nginx-template
 
 default_frontend=tupaia-web
