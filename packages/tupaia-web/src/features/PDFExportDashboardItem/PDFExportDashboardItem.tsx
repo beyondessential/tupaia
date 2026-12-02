@@ -61,6 +61,7 @@ const Description = styled(Typography)`
 
 const ExportDescription = styled(Typography)`
   margin-bottom: 0.3rem;
+  white-space: pre-line;
   word-break: break-word;
 `;
 
