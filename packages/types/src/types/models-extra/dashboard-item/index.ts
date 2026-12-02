@@ -52,7 +52,6 @@ export {
 } from './charts';
 /**
  * The master list of viz types.
- * Please also keep ../../utils/vizTypes up to date when making changes
  */
 export type DashboardItemConfig = ChartConfig | ComponentConfig | MatrixConfig | ViewConfig;
 
