@@ -7,7 +7,7 @@ import { describe, it, beforeAll, afterAll, expect } from 'vitest';
 import moment from 'moment';
 
 import { buildAndInsertSurveys, generateId, upsertDummyRecord } from '@tupaia/database';
-import { oneSecondSleep } from '@tupaia/utils';
+import { sleep } from '@tupaia/utils';
 import {
   expectError,
   expectErrors,
@@ -550,7 +550,7 @@ describe('surveyResponse endpoint', () => {
       'should add the survey response and all answers to the sync queue after it is submitted',
       { retry: 10 },
       async () => {
-        await oneSecondSleep(1000);
+        await sleep(1000);
         expect(syncQueue.count(models.surveyResponse.databaseRecord)).to.equal(1);
         expect(syncQueue.count(models.answer.databaseRecord)).to.equal(
           numberOfAnswersInSurveyResponse,

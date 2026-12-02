@@ -2,7 +2,7 @@ import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import { constructAccessToken } from '@tupaia/auth';
 import { clearTestData, getTestDatabase, getTestModels, upsertDummyRecord } from '@tupaia/database';
 import type { TestableServer } from '@tupaia/server-boilerplate';
-import { oneSecondSleep, randomIntBetween, createBearerHeader } from '@tupaia/utils';
+import { sleep, randomIntBetween, createBearerHeader } from '@tupaia/utils';
 import { SyncableChangeEnqueuer, createPermissionsBasedMeditrakSyncQueue } from '../../../../sync';
 import type { MeditrakAppServerModelRegistry } from '../../../../types';
 import type { TestModelRegistry } from '../../../types';
@@ -73,7 +73,7 @@ describe('changes/count', () => {
   it('should return the correct number of changes since "since" if updates are made', async () => {
     const since = Date.now();
     const numberOfQuestionsToAdd = randomIntBetween(1, 20);
-    await oneSecondSleep();
+    await sleep(1000);
     for (let i = 0; i < numberOfQuestionsToAdd; i++) {
       await upsertDummyQuestion(models);
     }
@@ -100,7 +100,7 @@ describe('changes/count', () => {
 
     // Add some questions
     const timestampBeforeFirstUpdate = Date.now();
-    await oneSecondSleep();
+    await sleep(1000);
     const numberOfQuestionsToAddInFirstUpdate = randomIntBetween(1, 20);
     const newQuestionsInFirstUpdate = [];
     for (let i = 0; i < numberOfQuestionsToAddInFirstUpdate; i++) {
@@ -108,13 +108,13 @@ describe('changes/count', () => {
     }
 
     // Add some more questions
-    await oneSecondSleep();
+    await sleep(1000);
 
     // Wait for the triggers to have properly added the changes to the queue
     await models.database.waitForAllChangeHandlers();
 
     const timestampBeforeSecondUpdate = Date.now();
-    await oneSecondSleep();
+    await sleep(1000);
     const numberOfQuestionsToAddInSecondUpdate = randomIntBetween(1, 20);
     const newQuestionsInSecondUpdate = [];
     for (let i = 0; i < numberOfQuestionsToAddInSecondUpdate; i++) {
@@ -122,13 +122,13 @@ describe('changes/count', () => {
     }
 
     // Delete some of the questions added in the first update
-    await oneSecondSleep();
+    await sleep(1000);
 
     // Wait for the triggers to have properly added the changes to the queue
     await models.database.waitForAllChangeHandlers();
 
     const timestampBeforeFirstDelete = Date.now();
-    await oneSecondSleep();
+    await sleep(1000);
     const numberOfQuestionsToDeleteFromFirstUpdate = randomIntBetween(
       1,
       numberOfQuestionsToAddInFirstUpdate,
@@ -138,13 +138,13 @@ describe('changes/count', () => {
     }
 
     // Delete some of the questions added in the second update
-    await oneSecondSleep();
+    await sleep(1000);
 
     // Wait for the triggers to have properly added the changes to the queue
     await models.database.waitForAllChangeHandlers();
 
     const timestampBeforeSecondDelete = Date.now();
-    await oneSecondSleep();
+    await sleep(1000);
     const numberOfQuestionsToDeleteFromSecondUpdate = randomIntBetween(
       1,
       numberOfQuestionsToAddInSecondUpdate,
@@ -217,7 +217,7 @@ describe('changes/count', () => {
 
   it('should return the correct number of changes based on the models the appVersion supports', async () => {
     const since = Date.now();
-    await oneSecondSleep();
+    await sleep(1000);
 
     const numberOfEntitiesToAdd = randomIntBetween(1, 20);
     const entitySupportedAppVersion = '1.7.102';
@@ -253,7 +253,7 @@ describe('changes/count', () => {
 
   it('should return the correct number of changes based on the requested record types', async () => {
     const since = Date.now();
-    await oneSecondSleep();
+    await sleep(1000);
 
     const numberOfEntitiesToAdd = randomIntBetween(1, 20);
     const numberOfQuestionsToAdd = randomIntBetween(1, 20);

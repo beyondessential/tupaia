@@ -1,7 +1,7 @@
 /** @typedef {import('@tupaia/database').EntityRecord} EntityRecord */
 
 import { describe, it, beforeAll, afterAll, expect, assert } from 'vitest';
-import { oneSecondSleep, randomIntBetween } from '@tupaia/utils';
+import { sleep, randomIntBetween } from '@tupaia/utils';
 import {
   generateId,
   generateValueOfType,
@@ -202,7 +202,7 @@ describe('POST /surveyResponse', async () => {
         'adds the survey response to the sync queue after it is submitted',
         { retry: 10 },
         async () => {
-          await oneSecondSleep(1000);
+          await sleep(1000);
           expect(syncQueue.count(RECORDS.SURVEY_RESPONSE), 'survey responses added').to.equal(
             numberOfSurveyResponsesToAdd,
           );

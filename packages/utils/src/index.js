@@ -48,7 +48,7 @@ export { getBrowserTimeZone } from './getBrowserTimeZone';
 export { stripTimezoneFromDate, reformatDateStringWithoutTz } from './stripTimezoneFromDate';
 export { VALUE_TYPES, formatDataValueByType } from './formatDataValueByType';
 export { fetchPatiently } from './fetchPatiently';
-export { oneSecondSleep, sleep } from './sleep';
+export { sleep } from './sleep';
 export { getUniqueSurveyQuestionFileName } from './getUniqueSurveyQuestionFileName';
 export { RRULE_FREQUENCIES, generateRRule, getNextOccurrence } from './rrule';
 export { getOffsetForTimezone } from './timezone';
