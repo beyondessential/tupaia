@@ -1,5 +1,5 @@
 /// <reference lib="webworker" />
-import { PGlite, types } from '@electric-sql/pglite';
+import { PGlite } from '@electric-sql/pglite';
 import { worker } from '@electric-sql/pglite/worker';
 // PGlite locates these two files itself with `new URL('pglite.wasm', import.meta.url)`, but that
 // happens at runtime where Vite can't rewrite it, so after bundling it would request an asset
@@ -139,12 +139,6 @@ worker({
     console.log(
       `PGlite filesystem: ${dataDir?.split('://')[0] ?? 'memory'} (requested ${options.dataDir})`,
     );
-
-    // Default parser for TIMESTAMP (without time zone) is the `Date` constructor, but that
-    // interprets the input string in UTC. We want to treat these as floating times. Must be set
-    // here rather than on the main thread: rows are parsed in this worker before being cloned
-    // across, so parsers set on the PGliteWorker side would never run.
-    db.parsers[types.TIMESTAMP] = (value: string) => value;
 
     return db;
   },
