@@ -1,14 +1,11 @@
 import { describe, it, expect } from 'vitest';
 import {
-  filterValues,
-  flattenToObject,
   getKeysSortedByValues,
   getSortByKey,
   getUniqueObjects,
   haveSameFields,
   jsonOperatorAwareSnake,
   mapKeys,
-  mapValues,
   orderBy,
   reduceToArrayDictionary,
   reduceToDictionary,
@@ -317,44 +314,6 @@ describe('object', () => {
     });
   });
 
-  describe('flattenToObject()', () => {
-    const object1 = { id: 'id1', value: 10 };
-    const object2 = { id: 'id2', value: 20 };
-    const object3 = { name: 'Fiji', code: 'FJ' };
-
-    const testData = [
-      [
-        'should create an object out of an array of objects',
-        [object1, object3],
-        { id: 'id1', value: 10, name: 'Fiji', code: 'FJ' },
-      ],
-      [
-        'should create an object out of an object dictionary',
-        { object1, object3 },
-        { id: 'id1', value: 10, name: 'Fiji', code: 'FJ' },
-      ],
-      [
-        'should use the last value for key conflicts (i)',
-        { object2, object1, object3 },
-        { id: 'id1', value: 10, name: 'Fiji', code: 'FJ' },
-      ],
-      [
-        'should use the last value for key conflicts (ii)',
-        { object1, object2, object3 },
-        {
-          id: 'id2',
-          value: 20,
-          name: 'Fiji',
-          code: 'FJ',
-        },
-      ],
-    ];
-
-    it.each(testData)('%s', (_, objectCollection, expected) => {
-      expect(flattenToObject(objectCollection)).toStrictEqual(expected);
-    });
-  });
-
   describe('reduceToSet()', () => {
     const object1 = { id: 'id1', value: 10 };
     const object2 = { id: 'id2', value: 20 };
@@ -410,69 +369,6 @@ describe('object', () => {
       it.each(testData)('%s', (_, options, expected) => {
         expect(mapKeys(object, mapping, options)).toStrictEqual(expected);
       });
-    });
-  });
-
-  describe('mapValues', () => {
-    it('options parameter should be optional', () => {
-      expect(mapKeys({}, {})).toBeInstanceOf(Object);
-    });
-
-    it('should return a new object with mapped values', () => {
-      const object = { a: 1, b: 2 };
-      const mapping = { 1: 'alpha', 2: 'beta' };
-
-      expect(mapValues(object, mapping)).toStrictEqual({
-        a: 'alpha',
-        b: 'beta',
-      });
-    });
-
-    describe('`defaultToExistingKeys` option', () => {
-      const object = { a: 1, b: 2, c: 3 };
-      const mapping = { 1: 'alpha', 3: 'gamma' };
-
-      const testData = [
-        [
-          'should support an option to default to existing values',
-          { defaultToExistingValues: true },
-          { a: 'alpha', b: 2, c: 'gamma' },
-        ],
-        [
-          'should support an option to not default to existing values',
-          { defaultToExistingValues: false },
-          { a: 'alpha', c: 'gamma' },
-        ],
-        [
-          'should not default to existing values for undefined options',
-          undefined,
-          { a: 'alpha', c: 'gamma' },
-        ],
-        ['should not default to existing values for empty options', {}, { a: 'alpha', c: 'gamma' }],
-      ];
-
-      it.each(testData)('%s', (_, options, expected) => {
-        expect(mapValues(object, mapping, options)).toStrictEqual(expected);
-      });
-    });
-  });
-
-  describe('filterValues', () => {
-    const object = { a: 1, b: 2, alpha: 1 };
-
-    const testData = [
-      ['no entry passes', value => value === 3, {}],
-      ['one entry passes', value => value === 2, { b: 2 }],
-      ['multiple entries pass', value => value === 1, { a: 1, alpha: 1 }],
-      ['all entries pass', () => true, { a: 1, b: 2, alpha: 1 }],
-    ];
-
-    it.each(testData)('%s', (_, valueFilter, expected) => {
-      expect(filterValues(object, valueFilter)).toStrictEqual(expected);
-    });
-
-    it('no entries in object', () => {
-      expect(filterValues({}, () => true)).toStrictEqual({});
     });
   });
 

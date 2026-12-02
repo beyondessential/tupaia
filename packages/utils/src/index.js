@@ -1,6 +1,6 @@
 export * from './array';
 export { DEFAULT_BINARY_OPTIONS, DEFAULT_BINARY_OPTIONS_OBJECT } from './constant';
-export * from './compare';
+export { compareAsc } from './compare';
 export * from './authHeaderBuilders';
 export { utcMoment } from './datetime';
 export * from './legacyDhis';
@@ -10,7 +10,6 @@ export * from './period';
 export * from './testUtilities';
 export * from './featureFlags';
 export { getDeDuplicatedFileName } from './getDeDuplicatedFileName';
-export { getNestedFiles } from './getNestedFiles';
 export { getUniqueFileNameParts } from './getUniqueFileNameParts';
 export { readJsonFile } from './readJsonFile';
 export { sanitizeWorksheetName } from './sanitizeWorksheetName';
@@ -18,20 +17,32 @@ export { toFilename } from './toFilename';
 export { writeJsonFile } from './writeJsonFile';
 export { writeStreamToFile } from './writeStreamToFile';
 export { filterEntities } from './filterEntities';
-export * from './geoJson';
-export { getCountryNameFromCode } from './getCountryNameFromCode';
+export { calculateOuterBounds, translateBounds, translatePoint, translateRegion } from './geoJson';
 export { getCountryCode } from './getCountryCode';
 export { getIsProductionEnvironment } from './getIsProductionEnvironment';
 export { requireEnv, getEnvVarOrDefault } from './requireEnv';
-export { getLoggerInstance } from './getLoggerInstance';
 export { getTokenExpiry } from './getTokenExpiry';
-export * from './object';
+export {
+  camelKeys,
+  getKeysSortedByValues,
+  getSortByExtractedValue,
+  getSortByKey,
+  getUniqueObjects,
+  haveSameFields,
+  mapKeys,
+  orderBy,
+  reduceToArrayDictionary,
+  reduceToDictionary,
+  reduceToSet,
+  snakeKeys,
+  sortFields,
+  stripFields,
+} from './object';
 export * from './request';
 export { replaceValues } from './replaceValues';
 export { respond, respondWithDownload } from './respond';
-export * from './runScript';
-export * from './Script';
-export * from './string';
+export { Script } from './Script';
+export { singularise, stripFromString, upperFirst } from './string';
 export * from './validation';
 export { WorkBookParser } from './WorkBookParser';
 export { checkValueSatisfiesCondition } from './checkValueSatisfiesCondition';
@@ -43,8 +54,8 @@ export { createClassExtendingProxy } from './proxy';
 export { fetchPatiently } from './fetchPatiently';
 export { oneSecondSleep, sleep } from './sleep';
 export { getUniqueSurveyQuestionFileName } from './getUniqueSurveyQuestionFileName';
-export * from './rrule';
-export { formatDateInTimezone, getOffsetForTimezone } from './timezone';
+export { RRULE_FREQUENCIES, generateRRule, getNextOccurrence } from './rrule';
+export { getOffsetForTimezone } from './timezone';
 export {
   stripUpdatedAtSyncTickFromObject,
   stripUpdatedAtSyncTickFromArray,

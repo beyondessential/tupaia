@@ -6744,7 +6744,6 @@ __metadata:
     npm-run-all: "npm:^4.1.5"
     numeral: "npm:^2.0.6"
     omit-deep: "npm:^0.3.0"
-    prop-types: "npm:^15.6.2"
     rimraf: "npm:^6.1.4"
     rrule: "npm:^2.8.1"
     sanitize-filename: "npm:^1.6.4"

@@ -1,7 +1,7 @@
 import { getEnvVarOrDefault, requireEnv } from './requireEnv';
 
-export const FEATURE_FLAG_ON = 'on';
-export const FEATURE_FLAG_OFF = 'off';
+const FEATURE_FLAG_ON = 'on';
+const FEATURE_FLAG_OFF = 'off';
 
 const FLAGS = {
   MEDITRAK_SYNC_QUEUE: {
