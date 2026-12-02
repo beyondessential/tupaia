@@ -15,7 +15,7 @@
     "lint": "yarn package:lint",
     "lint:fix": "yarn lint --fix",
     "start-stack": "yarn package:start-stack psss",
-    "test": "yarn package:test",
+    "test": "yarn run package:test",
     "start-dev": "yarn package:start:vite",
     "setup-test": "yarn package:test:install-browser"
   },

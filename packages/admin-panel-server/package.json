@@ -22,7 +22,7 @@
     "lint:fix": "yarn lint --fix",
     "start": "node dist",
     "start-dev": "yarn package:start:backend-start-dev 9994 -ts",
-    "test": "yarn package:test",
+    "test": "yarn run package:test",
     "test:coverage": "yarn test --coverage",
     "test:watch": "yarn test --watch"
   },

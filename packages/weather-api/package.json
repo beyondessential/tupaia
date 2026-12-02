@@ -14,7 +14,7 @@
   "scripts": {
     "build": "rimraf dist && tsc --project tsconfig.build.json",
     "build-dev": "yarn run build",
-    "test": "yarn package:test",
+    "test": "yarn run package:test",
     "test-coverage": "yarn test --coverage"
   },
   "browserslist": [

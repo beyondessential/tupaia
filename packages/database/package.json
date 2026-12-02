@@ -31,7 +31,7 @@
     "migrate-down": "babel-node ./src/server/migrate.js  down -v --config-file ../../babel.config.json",
     "refresh-database": "node ./scripts/refreshDatabase.js",
     "setup-test": "yarn setup-test-database",
-    "test": "yarn package:test:withdb",
+    "test": "yarn run package:test:withdb",
     "test:coverage": "yarn test --coverage",
     "update-schema": "./scripts/updateSchema.sh",
     "setup-test-database": "DB_NAME=tupaia_test ./scripts/setupNewDatabase.sh OK",

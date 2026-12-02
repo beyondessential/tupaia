@@ -14,7 +14,7 @@
   "scripts": {
     "lint": "yarn package:lint",
     "lint:fix": "yarn lint --fix",
-    "test": "yarn package:test"
+    "test": "yarn run package:test"
   },
   "peerDependencies": {
     "react": "^16.14.0",

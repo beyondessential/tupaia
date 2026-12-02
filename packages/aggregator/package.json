@@ -16,7 +16,7 @@
     "build-dev": "yarn run build",
     "lint": "yarn package:lint",
     "lint:fix": "yarn lint --fix",
-    "test": "yarn package:test",
+    "test": "yarn run package:test",
     "test:coverage": "yarn test --coverage"
   },
   "browserslist": [

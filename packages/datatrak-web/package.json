@@ -86,7 +86,7 @@
     "preview": "vite preview",
     "start-dev": "yarn run package:start:vite",
     "start-stack": "yarn package:start-stack datatrak",
-    "test": "yarn package:test",
+    "test": "yarn run package:test",
     "storybook": "yarn package:storybook:start",
     "setup-test": "yarn package:test:install-browser"
   },

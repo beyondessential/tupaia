@@ -17,7 +17,7 @@
     "build-watch": "rimraf dist && tsc --project tsconfig.build.json --watch",
     "lint": "yarn package:lint",
     "lint:fix": "yarn lint --fix",
-    "test": "yarn package:test --passWithNoTests",
+    "test": "yarn run package:test --passWithNoTests",
     "test:coverage": "yarn test --coverage"
   },
   "browserslist": [

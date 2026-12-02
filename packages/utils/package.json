@@ -19,7 +19,7 @@
     "build-watch": "rimraf dist && yarn run build:types && yarn run package:build:js-watch",
     "lint": "yarn package:lint",
     "lint:fix": "yarn lint --fix",
-    "test": "yarn package:test",
+    "test": "yarn run package:test",
     "test:coverage": "yarn test --coverage"
   },
   "browserslist": [

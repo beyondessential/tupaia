@@ -17,7 +17,7 @@
     "lint": "yarn package:lint",
     "lint:fix": "yarn lint --fix",
     "setup-test": "yarn workspace @tupaia/database setup-test-database",
-    "test": "yarn package:test",
+    "test": "yarn run package:test",
     "test:coverage": "yarn test --coverage"
   },
   "browserslist": [

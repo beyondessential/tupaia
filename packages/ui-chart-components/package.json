@@ -15,7 +15,7 @@
   "scripts": {
     "lint": "yarn package:lint:js",
     "lint:fix": "yarn lint --fix",
-    "test": "yarn package:test",
+    "test": "yarn run package:test",
     "test:coverage": "yarn test --coverage",
     "test:watch": "vitest",
     "start-storybook": "yarn package:storybook:start",
