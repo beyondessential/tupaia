@@ -42,16 +42,14 @@ export async function importEntities(req, res) {
     }
 
     const importEntitiesPermissionsChecker = async accessPolicy =>
-      assertCanImportEntities(accessPolicy, Object.keys(entitiesByCountryName));
+      assertCanImportEntities(accessPolicy, Array.from(entitiesByCountryName.keys()));
 
     await req.assertPermissions(
       assertAnyPermissions([assertBESAdminAccess, importEntitiesPermissionsChecker]),
     );
 
     await models.wrapInTransaction(async transactingModels => {
-      for (const countryEntries of Object.entries(entitiesByCountryName)) {
-        const [countryName, entities] = countryEntries;
-
+      for (const [countryName, entities] of entitiesByCountryName) {
         await importEntity(
           transactingModels,
           countryName,
