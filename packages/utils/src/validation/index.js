@@ -1,4 +1,5 @@
 export { ObjectValidator } from './ObjectValidator';
+export { strictJsonParseValue } from './validationTypes';
 export {
   constructAtMostOneItem,
   constructEveryItem,
