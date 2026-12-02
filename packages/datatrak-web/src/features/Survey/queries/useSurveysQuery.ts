@@ -1,7 +1,7 @@
 import type { UseQueryOptions } from '@tanstack/react-query';
 
 import type { AccessPolicy } from '@tupaia/access-policy';
-import type { DbFilter } from '@tupaia/tsmodels';
+import { type DbFilter, QueryConjunctions } from '@tupaia/tsmodels';
 import { camelcaseKeys } from '@tupaia/tsutils';
 import type {
   Country,
@@ -157,7 +157,15 @@ async function constructDbFilter({
   searchTerm?: string;
   countryCode?: Country['code'];
 }): Promise<DbFilter<Survey>> {
-  const dbFilter: DbFilter<Survey> = {};
+  const dbFilter: DbFilter<Survey> = {
+    // Surveys sync to every device, but their screens only sync for the projects the device syncs.
+    // Until a newly selected project finishes its first sync, its surveys are here without their
+    // screens and can’t be opened, so leave them out.
+    [QueryConjunctions.RAW]: {
+      sql: 'EXISTS (SELECT 1 FROM survey_screen WHERE survey_screen.survey_id = survey.id)',
+      parameters: [],
+    },
+  };
 
   if (projectId) {
     dbFilter.project_id = projectId;
