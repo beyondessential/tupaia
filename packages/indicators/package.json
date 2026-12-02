@@ -29,7 +29,7 @@
     "@tupaia/expression-parser": "workspace:*",
     "@tupaia/tsutils": "workspace:*",
     "@tupaia/utils": "workspace:*",
-    "es-toolkit": "^1.46.0"
+    "es-toolkit": "^1.53.2"
   },
   "devDependencies": {
     "@tupaia/test-utils": "workspace:*",

@@ -34,7 +34,7 @@
     "@tupaia/server-utils": "workspace:*",
     "@tupaia/tsutils": "workspace:*",
     "@tupaia/utils": "workspace:*",
-    "es-toolkit": "^1.46.0",
+    "es-toolkit": "^1.53.2",
     "moment": "^2.24.0"
   },
   "devDependencies": {

@@ -28,7 +28,7 @@
     "@tupaia/tsutils": "workspace:*",
     "@tupaia/types": "workspace:*",
     "@tupaia/utils": "workspace:*",
-    "es-toolkit": "^1.46.0",
+    "es-toolkit": "^1.53.2",
     "express": "^4.22.3",
     "qs": "^6.12.0"
   },
