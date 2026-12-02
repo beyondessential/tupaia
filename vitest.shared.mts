@@ -90,9 +90,6 @@ export const dbProject = (options: ProjectOptions = {}) =>
     config: mergeConfig({ test: { fileParallelism: false } }, options.config ?? {}),
   });
 
-/** Plugins of the frontend Vite config that only matter for builds or the dev server */
-const BUILD_ONLY_PLUGINS = ['vite:compression', 'vite-plugin-ejs'];
-
 /**
  * The parts of the frontend Vite config (`vite.config.js`) that tests need, as the dev server sees
  * it: aliases, defines and plugins, but not build or server options.
@@ -104,20 +101,7 @@ const frontendViteConfig = async (): Promise<ViteUserConfig> => {
     command: 'serve',
     mode: 'test',
   });
-  return {
-    resolve,
-    define,
-    optimizeDeps,
-    envPrefix,
-    plugins: ((plugins ?? []) as unknown[])
-      .flat(Infinity)
-      .filter(
-        (plugin): plugin is Plugin =>
-          !!plugin &&
-          typeof plugin === 'object' &&
-          !BUILD_ONLY_PLUGINS.includes((plugin as Plugin).name),
-      ),
-  };
+  return { resolve, define, plugins, optimizeDeps, envPrefix };
 };
 
 /**
