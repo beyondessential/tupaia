@@ -1,4 +1,9 @@
-import { createServer, type RequestListener, type Server } from 'node:http';
+import {
+  createServer,
+  type IncomingHttpHeaders,
+  type RequestListener,
+  type Server,
+} from 'node:http';
 import { openAsBlob } from 'node:fs';
 import { basename } from 'node:path';
 
@@ -19,8 +24,8 @@ export interface TestResponse {
   statusCode: number;
   /** Whether the status is 2xx */
   ok: boolean;
-  /** Lower-case header names */
-  headers: Record<string, string>;
+  /** Lower-case header names. `set-cookie` is an array, with an item for each cookie. */
+  headers: IncomingHttpHeaders;
   /** Media type, without parameters, e.g. `application/json` */
   type: string;
   /** Raw body, for JSON and text responses */
@@ -181,6 +186,10 @@ export class TestRequest implements PromiseLike<TestResponse> {
       body = Buffer.from(await response.arrayBuffer());
     }
 
+    const headers: IncomingHttpHeaders = Object.fromEntries(response.headers);
+    const cookies = response.headers.getSetCookie();
+    if (cookies.length > 0) headers['set-cookie'] = cookies;
+
     const isError = status >= 400;
     const error = isError
       ? Object.assign(new Error(`cannot ${this.method} ${this.path} (${status})`), {
@@ -195,7 +204,7 @@ export class TestRequest implements PromiseLike<TestResponse> {
       status,
       statusCode: status,
       ok: status >= 200 && status < 300,
-      headers: Object.fromEntries(response.headers),
+      headers,
       type,
       text,
       body,

@@ -30,6 +30,9 @@ app.get('/binary', (_req, res) => {
 app.get('/redirect', (_req, res) => {
   res.redirect('/elsewhere');
 });
+app.get('/cookies', (_req, res) => {
+  res.cookie('first', '1', { expires: new Date(0) }).cookie('second', '2').json({});
+});
 app.get('/not-found', (_req, res) => {
   res.status(404).json({ error: 'Not found' });
 });
@@ -115,6 +118,15 @@ describe('TestRequest', () => {
 
     expect(response.status).toBe(302);
     expect(response.headers.location).toBe('/elsewhere');
+  });
+
+  it('returns each cookie that the response sets', async () => {
+    const response = await new TestRequest(app, 'GET', '/cookies');
+
+    expect(response.headers['set-cookie']).toEqual([
+      'first=1; Path=/; Expires=Thu, 01 Jan 1970 00:00:00 GMT',
+      'second=2; Path=/',
+    ]);
   });
 
   it('resolves for error statuses, with an `error`', async () => {
