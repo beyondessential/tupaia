@@ -1,5 +1,5 @@
-import { removeAt } from '@tupaia/utils';
 import { PSSS_ENTITY, PSSS_HIERARCHY } from '../constants';
+import { removeAt } from '../utils';
 import type { TupaiaApiClient } from '@tupaia/api-client';
 import type { Entity } from '@tupaia/types';
 

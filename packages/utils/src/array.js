@@ -18,17 +18,3 @@ export const asyncFilter = async (array, predicate) =>
 // https://advancedweb.hu/how-to-use-async-functions-with-array-some-and-every-in-javascript/
 export const asyncEvery = async (array, predicate) =>
   (await asyncFilter(array, predicate)).length === array.length;
-
-/**
- *
- * @template T
- * @param {T} array
- * @param {number} index
- * @returns {T}
- */
-export const removeAt = (array, index) => {
-  if (typeof index !== 'number' || index < 0 || !Number.isFinite(index)) {
-    throw new Error(`Index '${index}' is not a positive integer`);
-  }
-  return [...array.slice(0, index), ...array.slice(index + 1)];
-};
