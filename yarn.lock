@@ -6731,7 +6731,6 @@ __metadata:
   dependencies:
     "@babel/core": "npm:^7.26.10"
     "@babel/eslint-parser": "npm:^7.27.5"
-    bson-objectid: "npm:^1.2.2"
     case: "npm:^1.6.3"
     chance: "npm:^1.1.13"
     countrynames: "npm:^0.1.1"

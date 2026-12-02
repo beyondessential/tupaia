@@ -49,7 +49,6 @@ export { stripTimezoneFromDate, reformatDateStringWithoutTz } from './stripTimez
 export { VALUE_TYPES, formatDataValueByType } from './formatDataValueByType';
 export { fetchPatiently } from './fetchPatiently';
 export { sleep } from './sleep';
-export { getUniqueSurveyQuestionFileName } from './getUniqueSurveyQuestionFileName';
 export { RRULE_FREQUENCIES, generateRRule, getNextOccurrence } from './rrule';
 export { getOffsetForTimezone } from './timezone';
 export {

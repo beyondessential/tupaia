@@ -1,7 +1,8 @@
 import { describe, it, expect, beforeAll, afterAll, vi } from 'vitest';
 import { QuestionType } from '@tupaia/types';
-import { getUniqueSurveyQuestionFileName, randomString } from '@tupaia/utils';
+import { randomString } from '@tupaia/utils';
 import { SurveyResponseModel } from '../../../core/modelClasses/SurveyResponse';
+import { getUniqueSurveyQuestionFileName } from '../../../core/modelClasses/SurveyResponse/getUniqueSurveyQuestionFileName';
 import { generateId } from '../../../core/utilities';
 
 const mockFindEntityById = async (_id: string) => ({
@@ -26,8 +27,7 @@ vi.mock('@tupaia/database', () => ({
   generateId: vi.fn(() => 'theEntityId'),
 }));
 
-vi.mock('@tupaia/utils', async importOriginal => ({
-  ...(await importOriginal<typeof import('@tupaia/utils')>()),
+vi.mock('../../../core/modelClasses/SurveyResponse/getUniqueSurveyQuestionFileName', () => ({
   getUniqueSurveyQuestionFileName: vi.fn(() => 'theUniqueId'),
 }));
 

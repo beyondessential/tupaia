@@ -27,7 +27,6 @@
     "node 26"
   ],
   "dependencies": {
-    "bson-objectid": "^1.2.2",
     "case": "^1.6.3",
     "countrynames": "^0.1.1",
     "date-fns": "^2.30.0",
