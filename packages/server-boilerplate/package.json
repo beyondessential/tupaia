@@ -23,6 +23,9 @@
     "test:coverage": "yarn test --coverage",
     "test:watch": "yarn test --watch"
   },
+  "browserslist": [
+    "node 26"
+  ],
   "dependencies": {
     "@tupaia/access-policy": "workspace:*",
     "@tupaia/api-client": "workspace:*",

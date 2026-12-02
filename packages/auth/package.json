@@ -20,6 +20,10 @@
     "test": "yarn package:test:withdb",
     "test:coverage": "yarn test --coverage"
   },
+  "browserslist": [
+    "baseline widely available",
+    "node 26"
+  ],
   "dependencies": {
     "@node-rs/argon2": "^2.0.2",
     "@tupaia/server-utils": "workspace:*",

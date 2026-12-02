@@ -38,6 +38,10 @@
     "check-test-database-exists": "DB_NAME=tupaia_test scripts/checkTestDatabaseExists.sh",
     "setup-new-database": "./scripts/setupNewDatabase.sh"
   },
+  "browserslist": [
+    "baseline widely available",
+    "node 26"
+  ],
   "dependencies": {
     "@node-rs/argon2": "^2.0.2",
     "@tupaia/access-policy": "workspace:*",

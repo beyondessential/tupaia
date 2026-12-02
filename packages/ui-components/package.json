@@ -21,6 +21,9 @@
     "start-storybook": "yarn package:storybook:start",
     "build-storybook": "yarn package:storybook:build"
   },
+  "browserslist": [
+    "baseline widely available"
+  ],
   "dependencies": {
     "@date-io/date-fns": "1.x",
     "@material-ui/core": "^4.12.0",

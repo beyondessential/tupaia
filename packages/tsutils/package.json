@@ -20,6 +20,10 @@
     "test": "yarn package:test --passWithNoTests",
     "test:coverage": "yarn test --coverage"
   },
+  "browserslist": [
+    "baseline widely available",
+    "node 26"
+  ],
   "dependencies": {
     "@tupaia/types": "workspace:*",
     "@tupaia/utils": "workspace:*",

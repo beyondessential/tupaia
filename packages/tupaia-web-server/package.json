@@ -25,6 +25,9 @@
     "setup-test": "yarn workspace @tupaia/database setup-test-database",
     "test": "yarn package:test:withdb"
   },
+  "browserslist": [
+    "node 26"
+  ],
   "dependencies": {
     "@tupaia/access-policy": "workspace:*",
     "@tupaia/api-client": "workspace:*",

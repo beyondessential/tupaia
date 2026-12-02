@@ -21,6 +21,9 @@
     "test:coverage": "yarn test --coverage",
     "test:debug": "yarn test --debug"
   },
+  "browserslist": [
+    "node 26"
+  ],
   "dependencies": {
     "@tupaia/access-policy": "workspace:*",
     "@tupaia/data-api": "workspace:*",

@@ -16,6 +16,9 @@
     "test": "echo \"No tests specified\" && exit 0",
     "test-lambda": "lambda-local -l CreateThumbnail.mjs -h handler -e ./testEvent.json -t 20"
   },
+  "browserslist": [
+    "node 26"
+  ],
   "dependencies": {
     "aws-sdk": "^2.1693.0",
     "sharp": "~0.35.5"

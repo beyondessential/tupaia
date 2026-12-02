@@ -21,7 +21,7 @@
     "start-dev": "yarn start"
   },
   "browserslist": [
-    "defaults"
+    "baseline widely available"
   ],
   "dependencies": {
     "@material-ui/core": "^4.12.0",
