@@ -1,7 +1,8 @@
 /** @typedef {import('@tupaia/database').EntityRecord} EntityRecord */
 
 import { describe, it, beforeAll, afterAll, expect, assert } from 'vitest';
-import { sleep, randomIntBetween } from '@tupaia/utils';
+import { randomIntBetween } from '@tupaia/test-utils';
+import { sleep } from '@tupaia/utils';
 import {
   generateId,
   generateValueOfType,

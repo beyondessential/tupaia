@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 
-import { UnprocessableContentError, randomEmail } from '@tupaia/utils';
+import { randomEmail } from '@tupaia/test-utils';
+import { UnprocessableContentError } from '@tupaia/utils';
 
 import { createUser } from '../../dataAccessors';
 import { getModels } from '../testUtilities/database/getModels';

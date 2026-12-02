@@ -1,6 +1,7 @@
 import { describe, it, beforeAll, afterAll, expect } from 'vitest';
 
-import { sleep, randomIntBetween } from '@tupaia/utils';
+import { randomIntBetween } from '@tupaia/test-utils';
+import { sleep } from '@tupaia/utils';
 import { generateId } from '@tupaia/database';
 import { MeditrakSyncQueue, createPermissionsBasedMeditrakSyncQueue } from '../../../database';
 import {

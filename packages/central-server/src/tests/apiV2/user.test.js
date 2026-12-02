@@ -1,5 +1,5 @@
 import { describe, it, beforeAll, expect } from 'vitest';
-import { randomEmail } from '@tupaia/utils';
+import { randomEmail } from '@tupaia/test-utils';
 import { getAuthorizationHeader, TestableApp } from '../testUtilities';
 
 describe('/user', () => {

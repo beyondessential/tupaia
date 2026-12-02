@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeAll, afterAll, vi } from 'vitest';
 import { QuestionType } from '@tupaia/types';
-import { randomString } from '@tupaia/utils';
+import { randomString } from '@tupaia/test-utils';
 import { SurveyResponseModel } from '../../../core/modelClasses/SurveyResponse';
 import { getUniqueSurveyQuestionFileName } from '../../../core/modelClasses/SurveyResponse/getUniqueSurveyQuestionFileName';
 import { generateId } from '../../../core/utilities';

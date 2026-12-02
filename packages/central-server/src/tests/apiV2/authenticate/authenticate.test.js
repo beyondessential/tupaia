@@ -8,7 +8,8 @@ import {
   verifyPassword,
 } from '@tupaia/auth';
 import { findOrCreateDummyCountryEntity, findOrCreateDummyRecord } from '@tupaia/database';
-import { createBasicHeader, randomEmail, randomString } from '@tupaia/utils';
+import { randomEmail, randomString } from '@tupaia/test-utils';
+import { createBasicHeader } from '@tupaia/utils';
 import { BruteForceRateLimiter } from '../../../apiV2/authenticate/BruteForceRateLimiter';
 import { ConsecutiveFailsRateLimiter } from '../../../apiV2/authenticate/ConsecutiveFailsRateLimiter';
 import { configureEnv } from '../../../configureEnv';

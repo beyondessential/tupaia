@@ -7,7 +7,6 @@ export * from './legacyDhis';
 export * from './errors';
 export { Multilock } from './Multilock';
 export * from './period';
-export * from './testUtilities';
 export * from './featureFlags';
 export { getUniqueFileNameParts } from './getUniqueFileNameParts';
 export { readJsonFile } from './readJsonFile';

@@ -1,6 +1,7 @@
 import { describe, it, beforeAll, expect } from 'vitest';
 
-import { createBearerHeader, randomEmail, randomString } from '@tupaia/utils';
+import { randomEmail, randomString } from '@tupaia/test-utils';
+import { createBearerHeader } from '@tupaia/utils';
 
 import { configureEnv } from '../../configureEnv';
 import { getAuthorizationHeader, TestableApp } from '../testUtilities';

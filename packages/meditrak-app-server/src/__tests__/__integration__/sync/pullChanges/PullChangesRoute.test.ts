@@ -9,7 +9,8 @@ import {
   buildAndInsertSurvey,
 } from '@tupaia/database';
 import type { TestableServer } from '@tupaia/server-boilerplate';
-import { sleep, randomIntBetween, createBearerHeader } from '@tupaia/utils';
+import { randomIntBetween } from '@tupaia/test-utils';
+import { sleep, createBearerHeader } from '@tupaia/utils';
 import {
   SyncableChangeEnqueuer,
   createPermissionsBasedMeditrakSyncQueue,
