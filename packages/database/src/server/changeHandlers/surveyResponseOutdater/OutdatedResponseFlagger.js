@@ -1,5 +1,5 @@
 import assert from 'assert';
-import { isEqual, uniq, uniqWith } from 'es-toolkit';
+import { uniq, uniqBy } from 'es-toolkit';
 import { groupBy, orderBy } from 'es-toolkit/compat';
 
 import { getDateRangeForGranularity, max, min } from '@tupaia/utils';
@@ -57,7 +57,11 @@ export class OutdatedResponseFlagger {
     }
 
     const combos = changedResponses.map(sr => getDimensionCombo(sr, survey));
-    const uniques = uniqWith(combos, isEqual);
+    /**
+     * Equivalent to `uniqWith(combos, isEqual)`, but as of commit this is more performant.
+     * Trade-off: doesn’t handle undefined or NaN, but nor did the `getUniqueObjects` this replaces.
+     */
+    const uniques = uniqBy(combos, JSON.stringify);
     const surveyResponses = await this.findResponsesAcrossDimensionCombos(uniques);
     const responsesGroupedByCombo = groupResponsesForSurveyByDimensionCombo(
       surveyResponses,
