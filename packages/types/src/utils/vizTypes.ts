@@ -82,32 +82,3 @@ export const VizGroupNiceName: Record<string, string> = {
   view: 'View',
   component: 'Component',
 };
-
-/**
- * We want a single flat list of viz types, so we have this helper function which converts our 3 properties into a single key
- */
-export const getVizTypeName = ({
-  type,
-  chartType,
-  viewType,
-}: {
-  type?: string;
-  chartType?: string;
-  viewType?: string;
-}) => {
-  if (!type) {
-    return '';
-  }
-  if (type === 'chart' && chartType) {
-    return `${upperFirst(chartType)}Chart`;
-  }
-  if (type === 'view' && viewType) {
-    return `${upperFirst(viewType)}View`;
-  }
-  if (!chartType && !viewType) {
-    return `${upperFirst(type)}`;
-  }
-  return '';
-};
-
-const upperFirst = (text: string) => `${text.charAt(0).toUpperCase()}${text.slice(1)}`;
