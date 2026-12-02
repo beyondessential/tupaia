@@ -23,10 +23,7 @@ const createDhisApiStub = () => {
     return DHIS_RESOURCES[type][code] || null;
   });
 
-  return createStubInstance(DhisApi, {
-    getRecord: getRecordStub,
-    post: params => params,
-  });
+  return createStubInstance(DhisApi, { getRecord: getRecordStub });
 };
 
 describe('EventBuilder', () => {

@@ -28,10 +28,7 @@ const getDhisApi = () => {
     })
     .thenReturn(enrollments);
 
-  return createStubInstance(DhisApi, {
-    getRecords: getRecordsStub,
-    post: args => args,
-  });
+  return createStubInstance(DhisApi, { getRecords: getRecordsStub });
 };
 
 const assertCorrectInvocationOfEnrollmentCreationApi = (
