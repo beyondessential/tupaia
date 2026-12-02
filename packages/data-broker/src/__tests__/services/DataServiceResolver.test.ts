@@ -1,3 +1,4 @@
+import { describe, it, expect, beforeEach } from 'vitest';
 import { DataServiceResolver } from '../../services/DataServiceResolver';
 import {
   createModelsStub,
@@ -16,7 +17,7 @@ describe('DataServiceResolver', () => {
   it('throws if multiple mappings found', () =>
     expect(
       resolver.getMapping([DATA_ELEMENTS.DE_4_MAPPED_INVALID], ENTITIES.FJ_Facility_1),
-    ).toBeRejectedWith(
+    ).rejects.toThrow(
       'Multiple mappings found for Data Element DE_4_MAPPED_INVALID for country FJ',
     ));
 

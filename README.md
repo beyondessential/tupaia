@@ -151,7 +151,6 @@ We use a combination of [ESLint configs](https://eslint.org/docs/user-guide/conf
 
 - [@beyondessential/eslint-config-js](https://www.npmjs.com/package/@beyondessential/eslint-config-js) for JavaScript packages
 - [@beyondessential/eslint-config-ts](https://www.npmjs.com/package/@beyondessential/eslint-config-ts) for TypeScript packages
-- [@beyondessential/eslint-config-jest](https://www.npmjs.com/package/@beyondessential/eslint-config-jest) for packages using [Jest](https://jestjs.io)
 
 The config for this repository is defined in `.eslintrc` under the root folder. Additional rules/overrides per package are specified in this file.
 

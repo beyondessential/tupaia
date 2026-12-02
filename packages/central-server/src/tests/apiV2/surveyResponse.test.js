@@ -3,7 +3,7 @@
  * @typedef {import('@tupaia/types').Entity} Entity
  */
 
-import chai from 'chai';
+import { describe, it, beforeAll, afterAll, expect } from 'vitest';
 import moment from 'moment';
 
 import { buildAndInsertSurveys, generateId, upsertDummyRecord } from '@tupaia/database';
@@ -18,8 +18,6 @@ import {
   upsertFacility,
   upsertQuestion,
 } from '../testUtilities';
-
-const { expect } = chai;
 
 /** @returns {Promise<SurveyResponseRecord | null>} */
 const getRandomSurveyResponse = async models => {
@@ -57,7 +55,7 @@ describe('surveyResponse endpoint', () => {
   const app = new TestableApp();
   const { models } = app;
 
-  before(async () => {
+  beforeAll(async () => {
     await app.grantFullAccess();
 
     const publicUser = await upsertDummyRecord(models.user, { email: 'public@tupaia.org' });
@@ -114,7 +112,7 @@ describe('surveyResponse endpoint', () => {
     surveyId = survey.id;
   });
 
-  after(() => {
+  afterAll(() => {
     app.revokeAccess();
   });
 
@@ -510,7 +508,7 @@ describe('surveyResponse endpoint', () => {
     let newEntityId;
     let numberOfAnswersInSurveyResponse;
 
-    before(async () => {
+    beforeAll(async () => {
       syncQueue = setupDummySyncQueue(models);
       syncQueue.clear();
       previousNumberOfSurveyResponses = await models.surveyResponse.count();
@@ -548,14 +546,17 @@ describe('surveyResponse endpoint', () => {
       expect(surveyResponse.entity_id).to.equal(newEntityId);
     });
 
-    it('should add the survey response and all answers to the sync queue after it is submitted', async function () {
-      this.retries(10);
-      await oneSecondSleep(1000);
-      expect(syncQueue.count(models.surveyResponse.databaseRecord)).to.equal(1);
-      expect(syncQueue.count(models.answer.databaseRecord)).to.equal(
-        numberOfAnswersInSurveyResponse,
-      );
-    });
+    it(
+      'should add the survey response and all answers to the sync queue after it is submitted',
+      { retry: 10 },
+      async () => {
+        await oneSecondSleep(1000);
+        expect(syncQueue.count(models.surveyResponse.databaseRecord)).to.equal(1);
+        expect(syncQueue.count(models.answer.databaseRecord)).to.equal(
+          numberOfAnswersInSurveyResponse,
+        );
+      },
+    );
   });
 
   describe('Type checking', () => {

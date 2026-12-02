@@ -1,3 +1,4 @@
+import { describe, it, expect } from 'vitest';
 import { getArticle, upperFirst } from '../string';
 
 describe('string utilities', () => {

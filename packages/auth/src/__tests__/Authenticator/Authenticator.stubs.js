@@ -1,3 +1,4 @@
+import { vi } from 'vitest';
 import {
   accessPolicy,
   verifiedUser,
@@ -5,7 +6,7 @@ import {
   MEDITRAK_DEVICE_BY_REFRESH_TOKEN,
 } from './Authenticator.fixtures';
 
-export const getPolicyForUserStub = jest.fn().mockResolvedValue(accessPolicy);
+export const getPolicyForUserStub = vi.fn().mockResolvedValue(accessPolicy);
 
 export class AccessPolicyBuilderStub {
   getPolicyForUser = getPolicyForUserStub;
@@ -42,7 +43,7 @@ const findRefreshTokenStub = ({ token }) => {
 };
 
 const createUpsertStub = idField =>
-  jest.fn(async (criteria, upsertedFields) => ({
+  vi.fn(async (criteria, upsertedFields) => ({
     ...criteria,
     ...upsertedFields,
     id: upsertedFields[idField],

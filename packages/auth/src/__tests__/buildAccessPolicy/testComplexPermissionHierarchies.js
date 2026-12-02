@@ -1,3 +1,4 @@
+import { describe, it, expect, beforeAll } from 'vitest';
 import { findOrCreateDummyRecord, upsertDummyRecord } from '@tupaia/database';
 import { buildAccessPolicy } from '../../buildAccessPolicy';
 import { setUp } from './helpers';
@@ -286,9 +287,7 @@ export const testComplexPermissionHierarchies = () => {
 
       const accessPolicy = await buildAccessPolicy(models, user.id);
 
-      expect(accessPolicy.OVERLAP).toEqual(
-        expect.arrayContaining(['Admin', 'Donor', 'Public']),
-      );
+      expect(accessPolicy.OVERLAP).toEqual(expect.arrayContaining(['Admin', 'Donor', 'Public']));
       expect(accessPolicy.OVERLAP).toHaveLength(3);
     });
 

@@ -1,3 +1,4 @@
+import { describe, it, expect } from 'vitest';
 describe('initialiseApiClient', () => {
   it.skip('creates when there are no records', () => {
     expect(1).toBe(1);

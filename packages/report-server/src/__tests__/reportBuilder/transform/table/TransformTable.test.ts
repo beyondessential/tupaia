@@ -1,3 +1,4 @@
+import { describe, it, expect } from 'vitest';
 import { TransformTable } from '../../../../reportBuilder/transform';
 
 const TEST_TABLE = new TransformTable(

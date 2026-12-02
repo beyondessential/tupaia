@@ -1,3 +1,4 @@
+import { vi } from 'vitest';
 import type { DhisApi } from '@tupaia/dhis-api';
 import { createModelsStub as baseCreateModelsStub } from '@tupaia/database';
 import { DhisCodeToIdTranslator } from '../../../../services/dhis/translators/DhisCodeToIdTranslator';
@@ -31,43 +32,45 @@ const createModelsStub = () => {
 };
 
 export const createApiStub = () => {
-  return ({
-    getAnalytics: jest.fn().mockReturnValue({ SOME_ANALYTICS_RESPONSE: 1 }),
-    getEventAnalytics: jest.fn().mockImplementation(() => ({
-      headers: [
-        {
-          name: 'oucode',
-          column: 'Organisation unit code',
-          valueType: 'TEXT',
-          type: 'java.lang.String',
-          hidden: false,
-          meta: true,
-        },
-        {
-          name: 'ou',
-          column: 'Organisation unit',
-          valueType: 'TEXT',
-          type: 'java.lang.String',
-          hidden: false,
-          meta: true,
-        },
-        {
-          name: 'Dyq13cMGMzT',
-          column: 'NCLE: Disease name',
-          valueType: 'TEXT',
-          type: 'java.lang.String',
-          hidden: false,
-          meta: true,
-          optionSet: 'kMe7B54S9VH',
-        },
-      ],
-      rows: [['dhisCode_ou1-Not-Mapped', 'dhisId_ou1', '7.1']],
-      metadata: {},
-      width: 3,
-      height: 1,
-      headerWidth: 3,
-    })),
-  } as unknown) as DhisApi;
+  return {
+    getAnalytics: vi.fn().mockReturnValue({ SOME_ANALYTICS_RESPONSE: 1 }),
+    getEventAnalytics: vi.fn().mockImplementation(function () {
+      return {
+        headers: [
+          {
+            name: 'oucode',
+            column: 'Organisation unit code',
+            valueType: 'TEXT',
+            type: 'java.lang.String',
+            hidden: false,
+            meta: true,
+          },
+          {
+            name: 'ou',
+            column: 'Organisation unit',
+            valueType: 'TEXT',
+            type: 'java.lang.String',
+            hidden: false,
+            meta: true,
+          },
+          {
+            name: 'Dyq13cMGMzT',
+            column: 'NCLE: Disease name',
+            valueType: 'TEXT',
+            type: 'java.lang.String',
+            hidden: false,
+            meta: true,
+            optionSet: 'kMe7B54S9VH',
+          },
+        ],
+        rows: [['dhisCode_ou1-Not-Mapped', 'dhisId_ou1', '7.1']],
+        metadata: {},
+        width: 3,
+        height: 1,
+        headerWidth: 3,
+      };
+    }),
+  } as unknown as DhisApi;
 };
 
 export const createApiProxyStub = (api: DhisApi) => {

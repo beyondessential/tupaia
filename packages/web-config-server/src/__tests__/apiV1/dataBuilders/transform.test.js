@@ -1,3 +1,4 @@
+import { describe, it, expect } from 'vitest';
 import { transformValue, transformObject } from '../../../apiV1/dataBuilders/transform';
 
 const ORG_UNITS = {
@@ -20,9 +21,7 @@ const models = {
 describe('transform', () => {
   describe('transformValue()', () => {
     it('should throw an error for an invalid transformation type', async () => {
-      await expect(transformValue(models, 'invalidType')).toBeRejectedWith(
-        'Invalid transformation',
-      );
+      await expect(transformValue(models, 'invalidType')).rejects.toThrow('Invalid transformation');
     });
 
     describe('transformation: orgUnitCodeToName', () => {

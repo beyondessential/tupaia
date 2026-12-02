@@ -1,3 +1,4 @@
+import { describe, it } from 'vitest';
 import { ANSWER_TYPES } from '../../../../../database/models/Answer';
 import { assertCanProcessAndBuild, assertThrowsWhenBuilding } from './utilities';
 

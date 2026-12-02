@@ -1,12 +1,10 @@
-import chai from 'chai';
+import { describe, it, beforeAll, afterAll, afterEach, expect } from 'vitest';
 import {
   findOrCreateDummyRecord,
   buildAndInsertProjectsAndHierarchies,
   clearTestData,
 } from '@tupaia/database';
 import { TestableApp, resetTestData, setupDashboardTestData } from '../../testUtilities';
-
-const { expect } = chai;
 
 describe('Permissions checker for GETDashboardMailingLists', async () => {
   const NO_ACCESS_POLICY = {
@@ -20,7 +18,7 @@ describe('Permissions checker for GETDashboardMailingLists', async () => {
   let nationalDashboard1MailingList;
   let nationalDashboard2MailingList;
 
-  before(async () => {
+  beforeAll(async () => {
     await resetTestData();
 
     const [{ project, entities }] = await buildAndInsertProjectsAndHierarchies(models, [
@@ -56,7 +54,7 @@ describe('Permissions checker for GETDashboardMailingLists', async () => {
     app.revokeAccess();
   });
 
-  after(async () => {
+  afterAll(async () => {
     await clearTestData(models.database);
   });
 

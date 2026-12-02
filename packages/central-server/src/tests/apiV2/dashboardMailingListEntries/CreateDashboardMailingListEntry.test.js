@@ -1,4 +1,4 @@
-import chai from 'chai';
+import { describe, it, beforeAll, afterAll, afterEach, expect } from 'vitest';
 import {
   buildAndInsertProjectsAndHierarchies,
   clearTestData,
@@ -11,8 +11,6 @@ import {
   resetTestData,
   setupDashboardTestData,
 } from '../../testUtilities';
-
-const { expect } = chai;
 
 describe('Permissions checker for CreateDashboardMailingListEntry', async () => {
   const DEFAULT_POLICY = {
@@ -29,7 +27,7 @@ describe('Permissions checker for CreateDashboardMailingListEntry', async () => 
   let nationalDashboard1MailingList;
   let nationalDashboard2MailingList;
 
-  before(async () => {
+  beforeAll(async () => {
     await resetTestData();
 
     const [{ project, entities }] = await buildAndInsertProjectsAndHierarchies(models, [
@@ -63,7 +61,7 @@ describe('Permissions checker for CreateDashboardMailingListEntry', async () => 
     app.revokeAccess();
   });
 
-  after(async () => {
+  afterAll(async () => {
     await clearTestData(models.database);
   });
 

@@ -1,10 +1,8 @@
-import chai from 'chai';
+import { describe, it, beforeAll, afterEach, expect } from 'vitest';
 
 import { buildAndInsertSurveys, findOrCreateDummyRecord } from '@tupaia/database';
 import { BES_ADMIN_PERMISSION_GROUP, TUPAIA_ADMIN_PANEL_PERMISSION_GROUP } from '../../permissions';
 import { TestableApp, resetTestData } from '../testUtilities';
-
-const { expect } = chai;
 
 describe('Permissions checker for GETSurveyGroups', async () => {
   const DEFAULT_POLICY = {
@@ -25,7 +23,7 @@ describe('Permissions checker for GETSurveyGroups', async () => {
   let surveyGroup2;
   let filterString;
 
-  before(async () => {
+  beforeAll(async () => {
     await resetTestData();
 
     // Set up the survey groups and their surveys

@@ -1,15 +1,15 @@
+import { describe, it, expect, afterAll, vi } from 'vitest';
 const ENV_VAR = 'ANALYTICS_QUERY_CONCURRENCY';
 
-const loadLimitQueryConcurrency = (envValue: string | undefined) => {
+/** Loads a fresh copy of the module, which reads the env var when loaded. */
+const loadLimitQueryConcurrency = async (envValue: string | undefined) => {
   if (envValue === undefined) {
     delete process.env[ENV_VAR];
   } else {
     process.env[ENV_VAR] = envValue;
   }
-  let limitQueryConcurrency!: typeof import('../limitQueryConcurrency').limitQueryConcurrency;
-  jest.isolateModules(() => {
-    ({ limitQueryConcurrency } = require('../limitQueryConcurrency'));
-  });
+  vi.resetModules();
+  const { limitQueryConcurrency } = await import('../limitQueryConcurrency.js');
   return limitQueryConcurrency;
 };
 
@@ -44,7 +44,7 @@ describe('limitQueryConcurrency', () => {
   });
 
   it('runs every query at once when the env var is unset', async () => {
-    const limitQueryConcurrency = loadLimitQueryConcurrency(undefined);
+    const limitQueryConcurrency = await loadLimitQueryConcurrency(undefined);
     const { tasks, settleAll, getMaxInFlight } = createDeferredTasks(10);
 
     const results = Promise.all(tasks.map(task => limitQueryConcurrency(task)));
@@ -55,7 +55,7 @@ describe('limitQueryConcurrency', () => {
   });
 
   it('caps in-flight queries across separate callers', async () => {
-    const limitQueryConcurrency = loadLimitQueryConcurrency('3');
+    const limitQueryConcurrency = await loadLimitQueryConcurrency('3');
     const { tasks, settleAll, getMaxInFlight } = createDeferredTasks(10);
 
     // Two independent batches, as two concurrent report requests would issue
@@ -71,7 +71,7 @@ describe('limitQueryConcurrency', () => {
   });
 
   it('frees the slot when a query fails', async () => {
-    const limitQueryConcurrency = loadLimitQueryConcurrency('1');
+    const limitQueryConcurrency = await loadLimitQueryConcurrency('1');
 
     await expect(
       limitQueryConcurrency(() => Promise.reject(new Error('query failed'))),
@@ -82,7 +82,7 @@ describe('limitQueryConcurrency', () => {
   it.each(['0', '-2', '1.5', 'six', '1e2', '0x10', ' 3 ', '+3'])(
     'rejects an invalid value of "%s"',
     async value => {
-      const limitQueryConcurrency = loadLimitQueryConcurrency(value);
+      const limitQueryConcurrency = await loadLimitQueryConcurrency(value);
 
       await expect(limitQueryConcurrency(() => Promise.resolve())).rejects.toThrow(
         'ANALYTICS_QUERY_CONCURRENCY must be a positive integer',
@@ -91,7 +91,7 @@ describe('limitQueryConcurrency', () => {
   );
 
   it('rejects rather than throwing synchronously when the query throws', async () => {
-    const limitQueryConcurrency = loadLimitQueryConcurrency(undefined);
+    const limitQueryConcurrency = await loadLimitQueryConcurrency(undefined);
 
     // Reaching the next line at all proves the call didn't throw synchronously
     const result = limitQueryConcurrency(() => {

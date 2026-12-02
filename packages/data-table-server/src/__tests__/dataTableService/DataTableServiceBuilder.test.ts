@@ -1,3 +1,4 @@
+import { describe, it, expect } from 'vitest';
 import { AccessPolicy } from '@tupaia/access-policy';
 import type { DataTable } from '@tupaia/types';
 import type { TupaiaApiClient } from '@tupaia/api-client';

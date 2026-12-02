@@ -1,3 +1,4 @@
+import { describe, it, expect, beforeAll, vi } from 'vitest';
 import * as BuildAnalytics from '../../../../services/dhis/builders/buildAnalyticsFromDhisEventAnalytics';
 import { AnalyticsPuller } from '../../../../services/dhis/pullers/AnalyticsPuller';
 import { DATA_ELEMENTS, EVENT_ANALYTICS } from '../DhisService.fixtures';
@@ -27,14 +28,14 @@ describe('AnalyticsPuller', () => {
 
       it('single data element', async () => {
         await analyticsPuller.pull([dhisApi], [DATA_ELEMENTS.POP01], { dataServiceMapping });
-        expect(dhisApi.getAnalytics).toHaveBeenCalledOnceWith(
+        expect(dhisApi.getAnalytics).toHaveBeenCalledExactlyOnceWith(
           expect.objectContaining({ dataElementCodes: ['POP01'] }),
         );
       });
 
       it('single data element with different DHIS code', async () => {
         await analyticsPuller.pull([dhisApi], [DATA_ELEMENTS.DIF01], { dataServiceMapping });
-        expect(dhisApi.getAnalytics).toHaveBeenCalledOnceWith(
+        expect(dhisApi.getAnalytics).toHaveBeenCalledExactlyOnceWith(
           expect.objectContaining({ dataElementCodes: ['DIF01_DHIS'] }),
         );
       });
@@ -43,7 +44,7 @@ describe('AnalyticsPuller', () => {
         await analyticsPuller.pull([dhisApi], [DATA_ELEMENTS.POP01, DATA_ELEMENTS.POP02], {
           dataServiceMapping,
         });
-        expect(dhisApi.getAnalytics).toHaveBeenCalledOnceWith(
+        expect(dhisApi.getAnalytics).toHaveBeenCalledExactlyOnceWith(
           expect.objectContaining({ dataElementCodes: ['POP01', 'POP02'] }),
         );
       });
@@ -62,7 +63,7 @@ describe('AnalyticsPuller', () => {
           ...apiOptions,
           dataServiceMapping,
         });
-        expect(dhisApi.getAnalytics).toHaveBeenCalledOnceWith(
+        expect(dhisApi.getAnalytics).toHaveBeenCalledExactlyOnceWith(
           expect.objectContaining({ dataElementCodes: ['POP01'], ...apiOptions }),
         );
       });
@@ -135,7 +136,7 @@ describe('AnalyticsPuller', () => {
       dataServiceMapping,
       programCodes: ['POP01'],
     };
-    const buildAnalyticsMock = jest.spyOn(BuildAnalytics, 'buildAnalyticsFromDhisEventAnalytics');
+    const buildAnalyticsMock = vi.spyOn(BuildAnalytics, 'buildAnalyticsFromDhisEventAnalytics');
 
     describe('DHIS API invocation', () => {
       const dhisApi = createMockDhisApi();
@@ -199,7 +200,7 @@ describe('AnalyticsPuller', () => {
           [DATA_ELEMENTS.POP01, DATA_ELEMENTS.POP02],
           basicOptions,
         );
-        expect(dhisApi.getEventAnalytics).toHaveBeenCalledOnceWith(
+        expect(dhisApi.getEventAnalytics).toHaveBeenCalledExactlyOnceWith(
           expect.objectContaining({ dataElementCodes: ['POP01', 'POP02'] }),
         );
       });
@@ -210,7 +211,7 @@ describe('AnalyticsPuller', () => {
           [DATA_ELEMENTS.POP01, DATA_ELEMENTS.DIF01],
           basicOptions,
         );
-        expect(dhisApi.getEventAnalytics).toHaveBeenCalledOnceWith(
+        expect(dhisApi.getEventAnalytics).toHaveBeenCalledExactlyOnceWith(
           expect.objectContaining({ dataElementCodes: ['POP01', 'DIF01_DHIS'] }),
         );
       });
@@ -220,7 +221,7 @@ describe('AnalyticsPuller', () => {
           ...basicOptions,
           dataElementIdScheme: 'id',
         } as PullAnalyticsOptions);
-        expect(dhisApi.getEventAnalytics).toHaveBeenCalledOnceWith(
+        expect(dhisApi.getEventAnalytics).toHaveBeenCalledExactlyOnceWith(
           expect.objectContaining({ dataElementIdScheme: 'code' }),
         );
       });
@@ -236,7 +237,7 @@ describe('AnalyticsPuller', () => {
           ...basicOptions,
           ...options,
         });
-        expect(dhisApi.getEventAnalytics).toHaveBeenCalledOnceWith(
+        expect(dhisApi.getEventAnalytics).toHaveBeenCalledExactlyOnceWith(
           expect.objectContaining(options),
         );
       });
@@ -265,7 +266,7 @@ describe('AnalyticsPuller', () => {
             dataServiceMapping,
             programCodes: [],
           });
-          expect(buildAnalyticsMock).toHaveBeenCalledOnceWith(
+          expect(buildAnalyticsMock).toHaveBeenCalledExactlyOnceWith(
             models,
             expect.objectContaining(emptyEventAnalytics),
             ['POP01'],
@@ -283,7 +284,7 @@ describe('AnalyticsPuller', () => {
             [DATA_ELEMENTS.POP01, DATA_ELEMENTS.POP02],
             basicOptions,
           );
-          expect(buildAnalyticsMock).toHaveBeenCalledOnceWith(models, dhisEventAnalytics, [
+          expect(buildAnalyticsMock).toHaveBeenCalledExactlyOnceWith(models, dhisEventAnalytics, [
             'POP01',
             'POP02',
           ]);
@@ -315,9 +316,11 @@ describe('AnalyticsPuller', () => {
           });
 
           await analyticsPuller.pull([dhisApi], [DATA_ELEMENTS.DIF01], basicOptions);
-          expect(buildAnalyticsMock).toHaveBeenCalledOnceWith(models, translatedEventAnalytics, [
-            'DIF01',
-          ]);
+          expect(buildAnalyticsMock).toHaveBeenCalledExactlyOnceWith(
+            models,
+            translatedEventAnalytics,
+            ['DIF01'],
+          );
         });
       });
 

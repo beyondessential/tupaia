@@ -1,3 +1,4 @@
+import { describe, it, expect, beforeEach } from 'vitest';
 import { WeatherService } from '../../../services/weather';
 import {
   createMockEntity,
@@ -120,7 +121,7 @@ describe('WeatherService', () => {
           }),
         );
 
-      await expect(functionCall()).toBeRejectedWith('Empty date range not supported');
+      await expect(functionCall()).rejects.toThrow('Empty date range not supported');
     });
   });
 

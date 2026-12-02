@@ -1,8 +1,11 @@
-import { createJestMockInstance } from '@tupaia/utils';
+import { describe, it, expect } from 'vitest';
+import { createMockInstance } from '@tupaia/test-utils';
+import { EntityRecord } from '@tupaia/database';
+import { DatabaseModel } from '@tupaia/database';
 import { basicDataVillage } from '../../../../../apiV1/dataBuilders/generic/orgUnit/basicDataVillage';
 
 const createEntity = parents =>
-  createJestMockInstance('@tupaia/database', 'EntityRecord', {
+  createMockInstance(EntityRecord, {
     getParent: async hierarchyId => parents.find(parent => parent?.hierarchy === hierarchyId),
   });
 
@@ -10,7 +13,7 @@ const projects = {
   explore: { entity_hierarchy_id: 'explore_hierarchy' },
   lily: { entity_hierarchy_id: 'lily_hierarchy' },
 };
-const projectModel = createJestMockInstance('@tupaia/database', 'DatabaseModel', {
+const projectModel = createMockInstance(DatabaseModel, {
   findOne: ({ code: projectCode }) => projects[projectCode],
 });
 
@@ -24,7 +27,7 @@ const assertResultDataIncludeMembers = async ({
   const entity = createEntity(parentFacilities);
   const results = await basicDataVillage({ entity, models, query: { projectCode } });
   expect(results).toHaveProperty('data');
-  expect(results.data).toIncludeAllMembers(members);
+  expect(results.data).toEqual(expect.arrayContaining(members));
 };
 
 describe('basicDataVillage', () => {

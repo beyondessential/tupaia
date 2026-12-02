@@ -1,3 +1,4 @@
+import { describe, it, expect } from 'vitest';
 import { getEntityQuestionAncestorAnswers } from '../../../features/Survey/utils/usePrimaryEntityQuestionAutoFill';
 
 describe('getEntityQuestionAncestorAnswers', () => {

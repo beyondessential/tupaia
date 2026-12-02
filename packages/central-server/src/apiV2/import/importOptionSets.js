@@ -1,4 +1,3 @@
-import xlsx from 'xlsx';
 import {
   respond,
   DatabaseError,
@@ -7,6 +6,7 @@ import {
   ValidationError,
   TypeValidationError,
 } from '@tupaia/utils';
+import xlsx from '../../utilities/xlsx';
 import { extractTabNameFromQuery, getArrayQueryParameter } from '../utilities';
 import { convertCellToJson } from './importSurveys/utilities';
 import {

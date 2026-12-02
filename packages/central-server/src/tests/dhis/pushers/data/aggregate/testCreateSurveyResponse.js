@@ -1,5 +1,4 @@
-import chai from 'chai';
-import sinon from 'sinon';
+import { it, expect, vi } from 'vitest';
 import { generateId, populateTestData } from '@tupaia/database';
 import { AggregateDataPusher } from '../../../../../dhis/pushers/data/aggregate/AggregateDataPusher';
 import {
@@ -11,14 +10,12 @@ import {
   DATA_SET_COMPLETION,
 } from './AggregateDataPusher.fixtures';
 
-const { expect } = chai;
-
 export const testCreateSurveyResponse = (dhisApi, models, dataBroker) => {
   it('should throw an error if the changed record was not found', async () => {
     const change = await models.dhisSyncQueue.findById(SURVEY_RESPONSE_CHANGE.id);
     change.record_id = 'does_not_exist_xxxxxxxxx';
     const pusher = new AggregateDataPusher(models, change, dhisApi, dataBroker);
-    await expect(pusher.push()).to.eventually.equal(false);
+    await expect(pusher.push()).resolves.toBe(false);
     expect(dataBroker.push).not.to.have.been.called;
     expect(dataBroker.delete).not.to.have.been.called;
   });
@@ -53,7 +50,7 @@ export const testCreateSurveyResponse = (dhisApi, models, dataBroker) => {
 
   it('should create a data set complete registration if survey has a matching set', async () => {
     try {
-      dhisApi.getDataSetByCode = sinon.stub().returns(DATA_SET); // change to return valid data set
+      dhisApi.getDataSetByCode = vi.fn().mockReturnValue(DATA_SET); // change to return valid data set
       const change = await models.dhisSyncQueue.findById(SURVEY_RESPONSE_CHANGE.id);
       const pusher = new AggregateDataPusher(models, change, dhisApi, dataBroker);
 
@@ -62,7 +59,7 @@ export const testCreateSurveyResponse = (dhisApi, models, dataBroker) => {
       expect(dhisApi.getDataSetByCode).to.have.been.calledOnceWith(SURVEY.code);
       expect(dhisApi.postDataSetCompletion).to.have.been.calledOnceWith(DATA_SET_COMPLETION);
     } finally {
-      dhisApi.getDataSetByCode = sinon.stub().returns(null); // switch back to returning null
+      dhisApi.getDataSetByCode = vi.fn().mockReturnValue(null); // switch back to returning null
     }
   });
 

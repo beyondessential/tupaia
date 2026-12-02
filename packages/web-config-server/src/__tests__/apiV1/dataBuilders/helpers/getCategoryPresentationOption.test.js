@@ -1,3 +1,4 @@
+import { describe, it, expect } from 'vitest';
 import { getCategoryPresentationOption } from '../../../../apiV1/dataBuilders/helpers/getCategoryPresentationOption';
 
 describe('getCategoryPresentationOption()', () => {

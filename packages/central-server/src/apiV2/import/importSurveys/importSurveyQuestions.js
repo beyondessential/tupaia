@@ -1,5 +1,4 @@
 import { isEqual } from 'es-toolkit/compat';
-import xlsx from 'xlsx';
 
 import { QuestionType } from '@tupaia/types';
 import {
@@ -9,6 +8,7 @@ import {
   ObjectValidator,
   UploadError,
 } from '@tupaia/utils';
+import xlsx from '../../../utilities/xlsx';
 import { deleteOrphanQuestions, deleteScreensForSurvey } from '../../../dataAccessors';
 import { ANSWER_TYPES, NON_DATA_ELEMENT_ANSWER_TYPES } from '../../../database/models/Answer';
 import { splitOnNewLinesOrCommas, splitStringOnComma } from '../../utilities';

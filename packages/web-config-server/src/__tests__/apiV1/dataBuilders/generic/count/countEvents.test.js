@@ -1,4 +1,7 @@
-import { createJestMockInstance } from '@tupaia/utils';
+import { describe, it, expect } from 'vitest';
+import { createMockInstance } from '@tupaia/test-utils';
+import { Aggregator } from '@tupaia/aggregator';
+import { DhisApi } from '@tupaia/dhis-api';
 import { CountEventsBuilder } from '../../../../../apiV1/dataBuilders/generic/count/countEvents';
 
 const MOCK_EVENTS = [
@@ -24,8 +27,8 @@ const models = {
 };
 
 const fetchEvents = async () => MOCK_EVENTS;
-const aggregator = createJestMockInstance('@tupaia/aggregator', 'Aggregator', { fetchEvents });
-const dhisApi = createJestMockInstance('@tupaia/dhis-api', 'DhisApi');
+const aggregator = createMockInstance(Aggregator, { fetchEvents });
+const dhisApi = createMockInstance(DhisApi);
 
 describe('CountEventsBuilder', () => {
   it('counts events', async () => {

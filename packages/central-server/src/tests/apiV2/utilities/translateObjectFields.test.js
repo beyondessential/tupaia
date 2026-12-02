@@ -1,8 +1,6 @@
-import chai from 'chai';
+import { describe, it, expect } from 'vitest';
 
 import { translateObjectFields } from '../../../apiV2/utilities/translateObjectFields';
-
-const { expect } = chai;
 
 describe('translateObjectFields', () => {
   const translators = {

@@ -1,3 +1,4 @@
+import { vi } from 'vitest';
 import { reduceToDictionary } from '@tupaia/utils';
 import { createModelsStub as baseCreateModelsStub } from '@tupaia/database';
 import * as CreateService from '../../services/createService';
@@ -12,7 +13,7 @@ import {
 } from './DataBroker.fixtures';
 
 export const stubCreateService = (services: Record<string, Service>) =>
-  jest.spyOn(CreateService, 'createService').mockImplementation((_, type) => {
+  vi.spyOn(CreateService, 'createService').mockImplementation((_, type) => {
     const service = services[type];
     if (!service) {
       throw new Error(`Invalid service type: ${type}`);
@@ -36,7 +37,7 @@ export class MockService extends Service {
     return this;
   }
 
-  public pullAnalytics = jest
+  public pullAnalytics = vi
     .fn()
     .mockImplementation(
       (dataElements: DataElement[], options: { organisationUnitCodes?: string[] }) => {
@@ -64,7 +65,7 @@ export class MockService extends Service {
       },
     );
 
-  public pullEvents = jest.fn().mockImplementation((dataGroups: DataGroup[]) => {
+  public pullEvents = vi.fn().mockImplementation((dataGroups: DataGroup[]) => {
     const { eventsByProgram } = this.mockData;
     const dataGroupCodes = dataGroups.map(({ code }) => code);
 
@@ -73,11 +74,11 @@ export class MockService extends Service {
       .flatMap(([, events]) => events);
   });
 
-  public push = jest.fn();
+  public push = vi.fn();
 
-  public delete = jest.fn();
+  public delete = vi.fn();
 
-  public pullMetadata = jest.fn();
+  public pullMetadata = vi.fn();
 }
 
 export const createModelsStub = () => {

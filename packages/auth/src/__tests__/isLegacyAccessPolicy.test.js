@@ -1,3 +1,4 @@
+import { describe, it, expect } from 'vitest';
 import { isLegacyAccessPolicy } from '../isLegacyAccessPolicy';
 
 describe('isLegacyAccessPolicy', () => {

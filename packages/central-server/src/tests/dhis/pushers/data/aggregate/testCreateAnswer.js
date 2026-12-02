@@ -1,4 +1,4 @@
-import chai from 'chai';
+import { it, expect } from 'vitest';
 import { generateId, populateTestData } from '@tupaia/database';
 import { AggregateDataPusher } from '../../../../../dhis/pushers/data/aggregate/AggregateDataPusher';
 import {
@@ -8,14 +8,12 @@ import {
   SURVEY_RESPONSE,
 } from './AggregateDataPusher.fixtures';
 
-const { expect } = chai;
-
 export const testCreateAnswer = (dhisApi, models, dataBroker) => {
   it('should throw an error if the changed record was not found', async () => {
     const change = await models.dhisSyncQueue.findById(ANSWER_CHANGE.id);
     change.record_id = 'does_not_exist_xxxxxxxxx';
     const pusher = new AggregateDataPusher(models, change, dhisApi, dataBroker);
-    await expect(pusher.push()).to.eventually.equal(false);
+    await expect(pusher.push()).resolves.toBe(false);
     expect(dataBroker.push).not.to.have.been.called;
     expect(dataBroker.delete).not.to.have.been.called;
   });

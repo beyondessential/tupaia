@@ -1,97 +1,103 @@
-import '../mocks/matchMedia.mock'; // Import before components under test
-
-import { fireEvent, screen } from '@testing-library/react';
-import { rest } from 'msw';
-import { setupServer } from 'msw/node';
+import { describe, it, expect, beforeAll, afterEach, afterAll } from 'vitest';
+import { page, userEvent } from 'vitest/browser';
+import { http, HttpResponse } from 'msw';
+import { setupWorker } from 'msw/browser';
+import { getElementsWithOwnText, getFieldsWithDisplayValue } from '../helpers/queries';
 import { renderSurveyPage } from '../helpers/render';
 import { handlers } from '../mocks/handlers';
 
-const server = setupServer(
+const worker = setupWorker(
   ...handlers,
-  rest.get('*/v1/getUser', (_, res, ctx) => {
-    return res(
-      ctx.status(200),
-      ctx.json({
-        name: 'John Smith',
-        email: 'john@gmail.com',
-        id: '0'.repeat(24),
-      }),
-    );
-  }),
-  rest.get('*/v1/*', (_, res, ctx) => {
-    return res(ctx.status(200), ctx.json([]));
-  }),
+  http.get('*/v1/getUser', () =>
+    HttpResponse.json({
+      name: 'John Smith',
+      email: 'john@gmail.com',
+      id: '0'.repeat(24),
+    }),
+  ),
+  http.get('*/v1/*', () => HttpResponse.json([])),
 );
 
-beforeAll(() => server.listen());
-afterEach(() => server.resetHandlers());
-afterAll(() => server.close());
+beforeAll(() => worker.start({ quiet: true, onUnhandledRequest: 'bypass' }));
+afterEach(() => worker.resetHandlers());
+afterAll(() => worker.stop());
+
+const countText = (text: string) => getElementsWithOwnText(text).length;
+const countRole = (role: Parameters<typeof page.getByRole>[0]) =>
+  page.getByRole(role).elements().length;
 
 describe('Survey', () => {
   it('displays a survey screen', async () => {
     renderSurveyPage('/survey/DL/test/1');
-    expect(await screen.findByRole('heading', { level: 1 })).toHaveTextContent(
-      'Demo Land Sections 1-3',
-    );
-    expect((await screen.findAllByText('Select Kiribati Archipelago')).length).toBeGreaterThan(0);
-    fireEvent.click(screen.getByRole('button', { name: /next*/i }));
-    expect((await screen.findAllByText('Select Kiribati Council')).length).toBeGreaterThan(0);
+    await expect
+      .element(page.getByRole('heading', { level: 1 }))
+      .toMatchTextContent('Demo Land Sections 1-3');
+    await expect.poll(() => countText('Select Kiribati Archipelago')).toBeGreaterThan(0);
+    await userEvent.click(page.getByRole('button', { name: /next*/i }));
+    await expect.poll(() => countText('Select Kiribati Council')).toBeGreaterThan(0);
   });
 
   it('renders only visible questions when visibility criteria is applicable', async () => {
     renderSurveyPage('/survey/DL/test/7');
     // has 1 question to start with
-    const radioGroup = await screen.findAllByRole('radiogroup');
-    expect(radioGroup.length).toBe(1);
-    expect(screen.getAllByText('Is the facility open?').length).toBeGreaterThan(0);
+    await expect.poll(() => countRole('radiogroup')).toBe(1);
+    expect(countText('Is the facility open?')).toBeGreaterThan(0);
 
     // after selecting 'permanently closed' option, the next question, 'why is the facility closed?' should appear
-    fireEvent.click(screen.getByRole('radio', { name: /permanently closed*/i }));
-    expect(screen.getAllByRole('radiogroup').length).toBe(2);
-    expect(screen.getByText('Why is the facility closed?')).toBeInTheDocument();
+    await userEvent.click(page.getByRole('radio', { name: /permanently closed*/i }));
+    await expect.poll(() => countRole('radiogroup')).toBe(2);
+    await expect.poll(() => countText('Why is the facility closed?')).toBeGreaterThan(0);
 
     // after selecting 'permanently closed' option, the next question, 'why is the facility closed?' should appear
-    fireEvent.click(screen.getByRole('radio', { name: /temporarily closed*/i }));
-    expect(screen.getAllByRole('radiogroup').length).toBe(2);
-    expect(screen.getByText('Why is the facility closed?')).toBeInTheDocument();
+    await userEvent.click(page.getByRole('radio', { name: /temporarily closed*/i }));
+    await expect.poll(() => countRole('radiogroup')).toBe(2);
+    await expect.poll(() => countText('Why is the facility closed?')).toBeGreaterThan(0);
 
     // after selecting 'lack of staff' option, 2 more questions should appear
-    fireEvent.click(screen.getByRole('radio', { name: /lack of staff*/i }));
-    expect(screen.getByLabelText('How many staff do you have? *')).toBeInTheDocument();
-    expect(screen.getByLabelText('How many staff do you need? *')).toBeInTheDocument();
+    await userEvent.click(page.getByRole('radio', { name: /lack of staff*/i }));
+    await expect
+      .element(page.getByLabelText('How many staff do you have? *', { exact: true }))
+      .toBeInTheDocument();
+    await expect
+      .element(page.getByLabelText('How many staff do you need? *', { exact: true }))
+      .toBeInTheDocument();
 
     // change the answer to 'open' and the other 3 questions should disappear
-    fireEvent.click(screen.getByRole('radio', { name: /open*/i }));
-    expect(screen.getAllByRole('radiogroup').length).toBe(1);
+    await userEvent.click(page.getByRole('radio', { name: /open*/i }));
+    await expect.poll(() => countRole('radiogroup')).toBe(1);
   });
 
   it('updates the sidebar page list based on visible questions on a screen', async () => {
     renderSurveyPage('/survey/DL/test/7');
     // after selecting the 'open' option, the next page, 'does the facility have staff housing?' should appear in the menu and the submit button should be the 'next' button
-    fireEvent.click(await screen.findByRole('radio', { name: /open*/i }));
-    expect(screen.queryByText('Does the facility have staff housing?')).toBeInTheDocument();
+    await userEvent.click(page.getByRole('radio', { name: /open*/i }));
+    await expect.poll(() => countText('Does the facility have staff housing?')).toBeGreaterThan(0);
 
-    fireEvent.click(await screen.findByRole('radio', { name: /temporarily*/i }));
-    expect(screen.queryByText('Does the facility have staff housing?')).not.toBeInTheDocument();
+    await userEvent.click(page.getByRole('radio', { name: /temporarily*/i }));
+    await expect.poll(() => countText('Does the facility have staff housing?')).toBe(0);
   });
 
   it('Updates the condition question answer when the associated question is updated', async () => {
     renderSurveyPage('/survey/DL/test/8');
-    const input = await screen.findByLabelText('Enter a number');
-    fireEvent.change(input, { target: { value: '4' } });
-    expect(screen.queryByDisplayValue('Result for > 3')).toBeInTheDocument();
+    const input = page.getByLabelText('Enter a number', { exact: true });
+    await userEvent.fill(input, '4');
+    await expect.poll(() => getFieldsWithDisplayValue('Result for > 3')).toHaveLength(1);
 
-    fireEvent.change(input, { target: { value: '2' } });
-    expect(screen.queryByDisplayValue('Result for < 3')).toBeInTheDocument();
+    await userEvent.fill(input, '2');
+    await expect.poll(() => getFieldsWithDisplayValue('Result for < 3')).toHaveLength(1);
   });
 
   it('Updates the arithmetic question answer when the associated question is updated', async () => {
     renderSurveyPage('/survey/DL/test/8');
-    const input = await screen.findByLabelText('Enter a number');
-    fireEvent.change(input, { target: { value: '4' } });
-    expect(screen.queryByDisplayValue('This is an answer, from (4 + 2): 6')).toBeInTheDocument();
+    const input = page.getByLabelText('Enter a number', { exact: true });
+    await userEvent.fill(input, '4');
+    await expect
+      .poll(() => getFieldsWithDisplayValue('This is an answer, from (4 + 2): 6'))
+      .toHaveLength(1);
 
-    fireEvent.change(input, { target: { value: '' } });
-    expect(screen.queryByDisplayValue('This is an answer, from (0 + 1): 1')).toBeInTheDocument();
+    await userEvent.fill(input, '');
+    await expect
+      .poll(() => getFieldsWithDisplayValue('This is an answer, from (0 + 1): 1'))
+      .toHaveLength(1);
   });
 });

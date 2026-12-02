@@ -1,4 +1,4 @@
-import chai from 'chai';
+import { describe, it, beforeAll, afterAll, expect } from 'vitest';
 
 import { oneSecondSleep, randomIntBetween } from '@tupaia/utils';
 import { generateId } from '@tupaia/database';
@@ -14,14 +14,12 @@ import {
   upsertCountry,
 } from '../../testUtilities';
 
-const { expect } = chai;
-
 describe('GET /changes/*', async () => {
   const app = new TestableApp();
   const { models } = app;
   const meditrakSyncQueue = new MeditrakSyncQueue(models);
 
-  before(async () => {
+  beforeAll(async () => {
     await app.grantFullAccess();
 
     // Set up real sync queue for testing the /changes endpoint
@@ -30,7 +28,7 @@ describe('GET /changes/*', async () => {
     meditrakSyncQueue.listenForChanges();
   });
 
-  after(() => {
+  afterAll(() => {
     meditrakSyncQueue.stopListeningForChanges();
     app.revokeAccess();
   });

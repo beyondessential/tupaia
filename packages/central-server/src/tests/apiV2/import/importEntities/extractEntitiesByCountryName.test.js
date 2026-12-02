@@ -1,18 +1,18 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { expect } from 'chai';
-import xlsx from 'xlsx';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { extractEntitiesByCountryName } from '../../../../apiV2/import/importEntities/extractEntitiesByCountryName';
+import xlsx from '../../../../utilities/xlsx';
 
 describe('extractEntitiesByCountryName()', () => {
   let tempDir;
 
-  before(() => {
+  beforeAll(() => {
     tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'extractEntitiesByCountryName-'));
   });
 
-  after(() => {
+  afterAll(() => {
     fs.rmSync(tempDir, { recursive: true, force: true });
   });
 

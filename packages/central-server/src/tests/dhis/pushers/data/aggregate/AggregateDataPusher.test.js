@@ -1,4 +1,4 @@
-import sinon from 'sinon';
+import { describe, beforeAll, afterAll, beforeEach, afterEach, vi } from 'vitest';
 
 import { buildAndInsertSurveys, populateTestData } from '@tupaia/database';
 import { getModels, resetTestData } from '../../../../testUtilities';
@@ -20,12 +20,12 @@ describe('AggregateDataPusher', () => {
   const dataBroker = createDataBrokerStub();
 
   describe('push()', () => {
-    before(async () => {
-      sinon.stub(Pusher.prototype, 'logResults');
+    beforeAll(async () => {
+      vi.spyOn(Pusher.prototype, 'logResults').mockReturnValue(undefined);
     });
 
-    after(() => {
-      Pusher.prototype.logResults.restore();
+    afterAll(() => {
+      Pusher.prototype.logResults.mockRestore();
     });
 
     beforeEach(async () => {

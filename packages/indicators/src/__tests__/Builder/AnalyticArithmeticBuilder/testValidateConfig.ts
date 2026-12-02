@@ -1,9 +1,11 @@
-import { createJestMockInstance } from '@tupaia/utils';
+import { describe, it, expect } from 'vitest';
+import { createMockInstance } from '@tupaia/test-utils';
+import { IndicatorApi } from '../../../IndicatorApi';
 import { AnalyticArithmeticBuilder } from '../../../Builder/AnalyticArithmeticBuilder/AnalyticArithmeticBuilder';
 import type { DbRecord } from '../../../types';
 
 export const testConfigValidation = () => {
-  const mockApi = createJestMockInstance('@tupaia/indicators', 'IndicatorApi');
+  const mockApi = createMockInstance(IndicatorApi);
 
   describe('invalid config', () => {
     const testData: [string, DbRecord, RegExp | string][] = [

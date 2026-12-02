@@ -17,7 +17,7 @@
     "lint": "yarn package:lint",
     "lint:fix": "yarn lint --fix",
     "setup-test": "yarn workspace @tupaia/database setup-test-database",
-    "test": "yarn package:test:withdb",
+    "test": "yarn run package:test:withdb",
     "test:coverage": "yarn test --coverage"
   },
   "browserslist": [
@@ -39,6 +39,7 @@
     "@tupaia/access-policy": "workspace:*",
     "@tupaia/database": "workspace:*",
     "rimraf": "^6.1.4",
-    "typescript": "~6.0.3"
+    "typescript": "~6.0.3",
+    "vitest": "^5.1.1"
   }
 }

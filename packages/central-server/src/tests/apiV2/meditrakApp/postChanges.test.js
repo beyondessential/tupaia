@@ -1,4 +1,4 @@
-import { expect } from 'chai';
+import { describe, it, beforeAll, afterAll, expect } from 'vitest';
 import {
   buildAndInsertSurveys,
   findOrCreateDummyCountryEntity,
@@ -51,7 +51,7 @@ describe('POST /changes', () => {
     expect(record).to.not.exist;
   };
 
-  before(async () => {
+  beforeAll(async () => {
     timezone = await models.database.getTimezone();
     await app.grantAccess({ DL: [PERMISSION_GROUP] });
 
@@ -74,7 +74,7 @@ describe('POST /changes', () => {
     userId = user.id;
   });
 
-  after(() => {
+  afterAll(() => {
     app.revokeAccess();
   });
 
@@ -165,13 +165,13 @@ describe('POST /changes', () => {
   });
 
   describe('Permissions', () => {
-    before(async () => {
+    beforeAll(async () => {
       // Swap to a policy without access to the survey’s permission group
       app.revokeAccess();
       await app.grantAccess({ DL: ['Public'] });
     });
 
-    after(async () => {
+    afterAll(async () => {
       app.revokeAccess();
       await app.grantAccess({ DL: [PERMISSION_GROUP] });
     });

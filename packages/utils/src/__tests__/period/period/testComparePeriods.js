@@ -1,3 +1,4 @@
+import { it, expect } from 'vitest';
 import { comparePeriods } from '../../../period/period';
 
 export const testComparePeriods = () => {

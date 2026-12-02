@@ -1,4 +1,4 @@
-import { when } from 'jest-when';
+import { describe, it, expect, beforeAll, vi } from 'vitest';
 
 import * as BuildAnalyticsQuery from '../../buildAnalyticsQuery';
 import { createDhisApi } from './helpers';
@@ -11,8 +11,8 @@ import {
 } from './testGetEventAnalytics.fixtures';
 
 const createFetchStub = () => {
-  const fetchStub = jest.fn();
-  when(fetchStub)
+  const fetchStub = vi.fn();
+  vi.when(fetchStub)
     .calledWith(
       'programs',
       {
@@ -21,7 +21,7 @@ const createFetchStub = () => {
       },
       undefined,
     )
-    .mockResolvedValue({ programs: [{ id: PROGRAM.id }] })
+    .thenResolve({ programs: [{ id: PROGRAM.id }] })
     .calledWith(
       'dataElements',
       {
@@ -36,7 +36,7 @@ const createFetchStub = () => {
       },
       undefined,
     )
-    .mockResolvedValue({ dataElements: DATA_ELEMENTS })
+    .thenResolve({ dataElements: DATA_ELEMENTS })
     .calledWith(
       'organisationUnits',
       {
@@ -48,9 +48,9 @@ const createFetchStub = () => {
       },
       undefined,
     )
-    .mockResolvedValue({ organisationUnits: ORGANISATION_UNITS.map(({ id }) => ({ id })) })
+    .thenResolve({ organisationUnits: ORGANISATION_UNITS.map(({ id }) => ({ id })) })
     .calledWith(`analytics/events/query/${PROGRAM.id}`, QUERY.fetch, undefined)
-    .mockResolvedValue(ANALYTICS_RESULTS.raw);
+    .thenResolve(ANALYTICS_RESULTS.raw);
 
   return fetchStub;
 };
@@ -61,12 +61,12 @@ const dhisApi = createDhisApi({
 
 export const testGetEventAnalytics = () => {
   beforeAll(() => {
-    jest.spyOn(BuildAnalyticsQuery, 'buildEventAnalyticsQueries').mockResolvedValue([QUERY.fetch]);
+    vi.spyOn(BuildAnalyticsQuery, 'buildEventAnalyticsQueries').mockResolvedValue([QUERY.fetch]);
   });
 
   it('translates codes to ids in the provided query', async () => {
     await dhisApi.getEventAnalytics(QUERY.originalInput);
-    return expect(BuildAnalyticsQuery.buildEventAnalyticsQueries).toHaveBeenCalledOnceWith(
+    return expect(BuildAnalyticsQuery.buildEventAnalyticsQueries).toHaveBeenCalledExactlyOnceWith(
       QUERY.idsReplacedWithCodes,
     );
   });
@@ -85,7 +85,7 @@ export const testGetEventAnalytics = () => {
       },
     });
     // fetcher being called once means fetch(dataElements), fetch(orgUnits) has not been called
-    return expect(dhisApi.fetcher.fetch).toHaveBeenCalledOnceWith(
+    return expect(dhisApi.fetcher.fetch).toHaveBeenCalledExactlyOnceWith(
       'analytics/events/query/program_dhisId',
       QUERY.fetch,
       undefined,

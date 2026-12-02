@@ -1,10 +1,8 @@
-import chai from 'chai';
+import { describe, it, beforeAll, expect } from 'vitest';
 
 import { buildAndInsertSurveys, generateId, upsertDummyRecord } from '@tupaia/database';
 import { TestableApp } from '../testUtilities';
 import { registerHook } from '../../hooks';
-
-const { expect } = chai;
 
 const ENTITY_ID = generateId();
 const ENTITY2_ID = generateId();
@@ -55,7 +53,7 @@ describe('Question hooks', () => {
     return spy;
   };
 
-  before(async () => {
+  beforeAll(async () => {
     await app.authenticate();
     await app.grantFullAccess();
 

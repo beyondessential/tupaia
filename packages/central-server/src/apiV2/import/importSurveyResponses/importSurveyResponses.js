@@ -1,5 +1,4 @@
 import moment from 'moment';
-import xlsx from 'xlsx';
 
 import { AnswerModel, generateId } from '@tupaia/database';
 import {
@@ -16,6 +15,7 @@ import {
   takesIdForm,
   UploadError,
 } from '@tupaia/utils';
+import xlsx from '../../../utilities/xlsx';
 import { ANSWER_TYPES } from '../../../database/models/Answer';
 import { assertAnyPermissions, assertBESAdminAccess } from '../../../permissions';
 import {

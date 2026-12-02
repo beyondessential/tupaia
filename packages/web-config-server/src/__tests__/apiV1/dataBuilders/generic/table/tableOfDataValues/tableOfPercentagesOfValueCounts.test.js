@@ -1,3 +1,4 @@
+import { describe, it } from 'vitest';
 import { createAssertTableResults } from './helpers';
 import { DATA_VALUES } from './tableOfPercentagesOfValueCounts.fixtures';
 import { tableOfPercentagesOfValueCounts } from '../../../../../../apiV1/dataBuilders';

@@ -1,15 +1,15 @@
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import moment from 'moment';
-import sinon from 'sinon';
 import { roundStartEndDates, getDefaultDates, getLimits } from '../../period/periodGranularities';
 
 const DEFAULT_NOW_TIMESTAMP = 1549360800000; // 2019-02-05T10:00:00.000Z
 
 const mockNow = (whenIsNow = DEFAULT_NOW_TIMESTAMP) => {
-  sinon.useFakeTimers(whenIsNow);
+  vi.useFakeTimers({ now: whenIsNow });
 };
 
 const resetMocks = () => {
-  sinon.restore();
+  vi.useRealTimers();
 };
 
 describe('chartGranularities', () => {

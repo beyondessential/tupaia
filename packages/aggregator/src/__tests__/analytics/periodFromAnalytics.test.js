@@ -1,3 +1,4 @@
+import { describe, it, expect } from 'vitest';
 import { periodFromAnalytics } from '../../analytics/periodFromAnalytics';
 
 const analytics = [

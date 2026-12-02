@@ -1,3 +1,4 @@
+import { describe, it, expect } from 'vitest';
 import { filterEntities } from '../filterEntities';
 
 describe('filterEntities', () => {

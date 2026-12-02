@@ -1,20 +1,20 @@
+import { describe, it, expect, beforeAll, afterAll, afterEach, vi } from 'vitest';
 import React, { Ref } from 'react';
-import { screen } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
-import { rest } from 'msw';
-import { setupServer } from 'msw/node';
+import { page, userEvent } from 'vitest/browser';
+import { http, HttpResponse } from 'msw';
+import { setupWorker } from 'msw/browser';
 import { renderComponent } from '../../helpers/render';
 import { UserQuestion } from '../../../features/Questions';
 
-jest.mock('../../../features/Survey/SurveyContext/SurveyContext.tsx', () => ({
+vi.mock('../../../features/Survey/SurveyContext/SurveyContext.tsx', () => ({
   useSurveyForm: () => ({
     countryCode: 'DL',
   }),
 }));
 
-jest.mock('../../../api/queries/useUser', () => {
+vi.mock('../../../api/queries/useUser', () => {
   return {
-    useUser: jest.fn().mockReturnValue({}),
+    useUser: vi.fn().mockReturnValue({}),
   };
 });
 
@@ -40,18 +40,16 @@ const users = [
     id: '5',
   },
 ];
-const server = setupServer(
-  rest.get('*/v1/users/DL', (_, res, ctx) => {
-    return res(ctx.status(200), ctx.json(users));
-  }),
-);
+const worker = setupWorker(http.get('*/v1/users/DL', () => HttpResponse.json(users)));
 
-beforeAll(() => server.listen());
-afterEach(() => server.resetHandlers());
-afterAll(() => server.close());
+beforeAll(() => worker.start({ quiet: true, onUnhandledRequest: 'bypass' }));
+afterEach(() => worker.resetHandlers());
+afterAll(() => worker.stop());
+
+const getOptions = () => page.getByRole('option').elements();
 
 describe('User Question', () => {
-  const onChange = jest.fn();
+  const onChange = vi.fn();
   const props = {
     id: 'theId',
     label: 'Who should the task be assigned to?',
@@ -77,25 +75,22 @@ describe('User Question', () => {
   it('renders all the options', async () => {
     await renderComponent(<UserQuestion {...props} />);
 
-    const openButton = screen.getByTitle('Open');
-    openButton.click();
+    await userEvent.click(page.getByTitle('Open', { exact: true }));
 
-    const displayOptions = await screen.findAllByRole('option');
-    expect(displayOptions.length).toBe(users.length);
+    await expect.poll(() => getOptions().length).toBe(users.length);
+    const displayOptions = getOptions();
     displayOptions.forEach((option, index) => {
       const text = users[index].name;
-      expect(option).toHaveTextContent(text);
+      expect(option.textContent).toContain(text);
     });
   });
 
   it('Calls the onChange method with the option value', async () => {
     await renderComponent(<UserQuestion {...props} />);
 
-    const openButton = screen.getByTitle('Open');
-    openButton.click();
+    await userEvent.click(page.getByTitle('Open', { exact: true }));
 
-    const displayOption = await screen.findByRole('option', { name: users[0].name });
-    userEvent.click(displayOption);
+    await userEvent.click(page.getByRole('option', { name: users[0].name, exact: true }));
 
     expect(onChange).toHaveBeenCalledWith({
       ...users[0],

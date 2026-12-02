@@ -1,3 +1,4 @@
+import { describe, it, expect } from 'vitest';
 import { removeArrayValue, replaceArrayValue, updateValues } from '../../core/utilities/migration';
 
 const dbStub = {
@@ -7,10 +8,10 @@ const dbStub = {
 describe('migrationUtilities', () => {
   describe('updateValues', () => {
     it('required params', async () => {
-      await expect(updateValues()).toBeRejectedWith(/db .* required/);
-      await expect(updateValues('db')).toBeRejectedWith(/table .* required/);
-      await expect(updateValues('db', 'table')).toBeRejectedWith(/newValues .* required/);
-      await expect(updateValues('db', 'table', 'newValues')).toBeRejectedWith(
+      await expect(updateValues()).rejects.toThrow(/db .* required/);
+      await expect(updateValues('db')).rejects.toThrow(/table .* required/);
+      await expect(updateValues('db', 'table')).rejects.toThrow(/newValues .* required/);
+      await expect(updateValues('db', 'table', 'newValues')).rejects.toThrow(
         /condition .* required/,
       );
     });
@@ -88,11 +89,11 @@ describe('migrationUtilities', () => {
 
   describe('removeArrayValue', () => {
     it('required params', async () => {
-      await expect(removeArrayValue()).toBeRejectedWith(/db .* required/);
-      await expect(removeArrayValue('db')).toBeRejectedWith(/table .* required/);
-      await expect(removeArrayValue('db', 'table')).toBeRejectedWith(/column .* required/);
-      await expect(removeArrayValue('db', 'table', 'column')).toBeRejectedWith(/value .* required/);
-      await expect(removeArrayValue('db', 'table', 'column', 'value')).toBeRejectedWith(
+      await expect(removeArrayValue()).rejects.toThrow(/db .* required/);
+      await expect(removeArrayValue('db')).rejects.toThrow(/table .* required/);
+      await expect(removeArrayValue('db', 'table')).rejects.toThrow(/column .* required/);
+      await expect(removeArrayValue('db', 'table', 'column')).rejects.toThrow(/value .* required/);
+      await expect(removeArrayValue('db', 'table', 'column', 'value')).rejects.toThrow(
         /condition .* required/,
       );
     });
@@ -137,28 +138,28 @@ describe('migrationUtilities', () => {
 
   describe('replaceArrayValue', () => {
     it('requires a db parameter', async () =>
-      expect(replaceArrayValue()).toBeRejectedWith('db is a required parameter'));
+      expect(replaceArrayValue()).rejects.toThrow('db is a required parameter'));
 
     it('requires a table parameter', async () =>
-      expect(replaceArrayValue('db')).toBeRejectedWith('table is a required parameter'));
+      expect(replaceArrayValue('db')).rejects.toThrow('table is a required parameter'));
 
     it('requires a column parameter', async () =>
-      expect(replaceArrayValue('db', 'table')).toBeRejectedWith('column is a required parameter'));
+      expect(replaceArrayValue('db', 'table')).rejects.toThrow('column is a required parameter'));
 
     it('requires a oldValue parameter', async () =>
-      expect(replaceArrayValue('db', 'table', 'column')).toBeRejectedWith(
+      expect(replaceArrayValue('db', 'table', 'column')).rejects.toThrow(
         'oldValue is a required parameter',
       ));
 
     it('requires a newValueInput parameter', async () =>
-      expect(replaceArrayValue('db', 'table', 'column', 'oldValue')).toBeRejectedWith(
+      expect(replaceArrayValue('db', 'table', 'column', 'oldValue')).rejects.toThrow(
         'newValueInput is a required parameter',
       ));
 
     it('requires a condition parameter', async () =>
       expect(
         replaceArrayValue('db', 'table', 'column', 'oldValue', 'newValueInput'),
-      ).toBeRejectedWith('condition is a required parameter'));
+      ).rejects.toThrow('condition is a required parameter'));
 
     it('allows a single value to be provided as newValueInput', async () =>
       expect(

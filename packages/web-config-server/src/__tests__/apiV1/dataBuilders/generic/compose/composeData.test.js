@@ -1,12 +1,15 @@
-import { createJestMockInstance } from '@tupaia/utils';
+import { describe, it, expect, vi } from 'vitest';
+import { createMockInstance } from '@tupaia/test-utils';
+import { Aggregator } from '@tupaia/aggregator';
+import { DhisApi } from '@tupaia/dhis-api';
 import * as FetchComposedData from '../../../../../apiV1/dataBuilders/helpers/fetchComposedData';
 import { composeData } from '../../../../../apiV1/dataBuilders/generic/compose';
 
-const aggregator = createJestMockInstance('@tupaia/aggregator', 'Aggregator');
-const dhisApi = createJestMockInstance('@tupaia/dhis-api', 'DhisApi');
+const aggregator = createMockInstance(Aggregator);
+const dhisApi = createMockInstance(DhisApi);
 
 const stubFetchComposedData = expectedResults => {
-  jest.spyOn(FetchComposedData, 'fetchComposedData').mockResolvedValue(expectedResults);
+  vi.spyOn(FetchComposedData, 'fetchComposedData').mockResolvedValue(expectedResults);
 };
 
 describe('composeData', () => {

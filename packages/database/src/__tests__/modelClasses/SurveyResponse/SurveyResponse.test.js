@@ -1,3 +1,4 @@
+import { describe, it, expect } from 'vitest';
 import { getLeaderboardQuery } from '../../../core/modelClasses/SurveyResponse/leaderboard';
 
 const USERS_EXCLUDED_FROM_LEADER_BOARD = [

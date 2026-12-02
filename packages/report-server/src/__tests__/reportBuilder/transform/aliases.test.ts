@@ -1,3 +1,4 @@
+import { describe, it, expect } from 'vitest';
 import {
   MERGEABLE_ANALYTICS,
   MULTIPLE_ANALYTICS,

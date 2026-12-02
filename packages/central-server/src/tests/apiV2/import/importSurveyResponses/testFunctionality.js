@@ -1,4 +1,4 @@
-import chai from 'chai';
+import { describe, it, beforeAll, afterAll, expect } from 'vitest';
 import { groupBy, pick } from 'es-toolkit/compat';
 import moment from 'moment';
 
@@ -19,8 +19,6 @@ import {
   WEEKLY_SURVEY,
   YEARLY_SURVEY,
 } from './importSurveyResponses.fixtures';
-
-const { expect } = chai;
 
 const DATA_TIME_FORMAT = 'YYYY-MM-DD HH:mm:ss';
 
@@ -103,7 +101,7 @@ export const testFunctionality = async () => {
   const app = new TestableApp();
   const { models } = app;
 
-  before(async () => {
+  beforeAll(async () => {
     await app.grantFullAccess();
 
     await findOrCreateDummyRecord(models.user, {
@@ -133,7 +131,7 @@ export const testFunctionality = async () => {
     await findOrCreateRecords(models, { entity: entities });
   });
 
-  after(async () => {
+  afterAll(async () => {
     await resetTestData(models.database);
     app.revokeAccess();
   });
@@ -141,7 +139,7 @@ export const testFunctionality = async () => {
   describe('non periodic surveys', () => {
     const surveys = [CLINIC_DATA_SURVEY, FACILITY_FUNDAMENTALS_SURVEY];
 
-    before(async () => {
+    beforeAll(async () => {
       await buildAndInsertSurveys(models, surveys);
       await createSurveyResponses(
         models,
@@ -213,7 +211,7 @@ export const testFunctionality = async () => {
   describe('periodic surveys', () => {
     const surveys = [YEARLY_SURVEY, WEEKLY_SURVEY];
 
-    before(async () => {
+    beforeAll(async () => {
       await buildAndInsertSurveys(models, surveys);
       await createSurveyResponses(
         models,

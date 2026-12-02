@@ -1,4 +1,4 @@
-import MockDate from 'mockdate';
+import { describe, it, expect, beforeAll, afterAll, vi } from 'vitest';
 import { AccessPolicy } from '@tupaia/access-policy';
 import { Aggregator } from '@tupaia/aggregator';
 import { MockTupaiaApiClient, MockEntityApi } from '@tupaia/api-client';
@@ -50,11 +50,11 @@ describe('tongaCovidRawData', () => {
   };
 
   beforeAll(() => {
-    MockDate.set(CURRENT_DATE_STUB);
+    vi.setSystemTime(CURRENT_DATE_STUB);
   });
 
   afterAll(() => {
-    MockDate.reset();
+    vi.useRealTimers();
   });
 
   it('builds the tongaCovidRawData report', async () => {

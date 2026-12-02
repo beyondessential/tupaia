@@ -1,3 +1,4 @@
+import { describe, it, expect } from 'vitest';
 import { createModelsStub as baseCreateModelsStub } from '@tupaia/database';
 import {
   getApiForDataSource,
@@ -93,7 +94,7 @@ describe('getDhisApi', () => {
     it('throws if instance does not exist with given serverName', async () => {
       return expect(
         getApiFromServerName(mockModels, 'SOME_SERVER_NAME_THAT_DOESNT_EXIST'),
-      ).toBeRejectedWith('Could not find DHIS Instance with serverName');
+      ).rejects.toThrow('Could not find DHIS Instance with serverName');
     });
   });
 });

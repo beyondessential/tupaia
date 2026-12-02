@@ -16,9 +16,10 @@
     "lint": "yarn package:lint",
     "lint:fix": "yarn lint --fix",
     "start-stack": "yarn package:start-stack lesmis",
-    "test": "yarn package:test",
+    "test": "yarn run package:test",
     "start": "yarn package:start:vite --port 3003",
-    "start-dev": "yarn start"
+    "start-dev": "yarn start",
+    "setup-test": "yarn package:test:install-browser"
   },
   "browserslist": [
     "baseline widely available"
@@ -55,7 +56,8 @@
     "styled-components": "^5.1.0"
   },
   "devDependencies": {
-    "jest": "^29.7.0",
-    "vite": "^8.3.8"
+    "@tupaia/test-utils": "workspace:*",
+    "vite": "^8.3.8",
+    "vitest": "^5.1.1"
   }
 }

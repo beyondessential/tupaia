@@ -9,7 +9,7 @@ import type { AuthHandler, QueryParameters } from '../types';
 export type RequestBody = Record<string, unknown> | Record<string, unknown>[];
 
 interface FetchConfig extends RequestInit {
-  headers: HeadersInit & {
+  headers: {
     Authorization: string;
     'Content-Type'?: string;
     'X-Client-Version'?: string;
@@ -45,28 +45,28 @@ export class ApiConnection {
     this.timeout = options.timeout ?? DEFAULT_MAX_WAIT_TIME;
   }
 
-  public async get(endpoint: string, queryParameters?: QueryParameters | null) {
-    return this.request('GET', endpoint, queryParameters);
+  public async get<T = any>(endpoint: string, queryParameters?: QueryParameters | null) {
+    return this.request<T>('GET', endpoint, queryParameters);
   }
 
-  public async post(
+  public async post<T = any>(
     endpoint: string,
     queryParameters?: QueryParameters | null,
     body?: RequestBody | null,
   ) {
-    return this.request('POST', endpoint, queryParameters, body);
+    return this.request<T>('POST', endpoint, queryParameters, body);
   }
 
-  public async put(
+  public async put<T = any>(
     endpoint: string,
     queryParameters?: QueryParameters | null,
     body?: RequestBody | null,
   ) {
-    return this.request('PUT', endpoint, queryParameters, body);
+    return this.request<T>('PUT', endpoint, queryParameters, body);
   }
 
-  public async delete(endpoint: string, queryParameters?: QueryParameters | null) {
-    return this.request('DELETE', endpoint, queryParameters);
+  public async delete<T = any>(endpoint: string, queryParameters?: QueryParameters | null) {
+    return this.request<T>('DELETE', endpoint, queryParameters);
   }
 
   public async pipeStream(
@@ -103,23 +103,23 @@ export class ApiConnection {
     return this.fetchWithTimeout(queryUrl, fetchConfig);
   }
 
-  private async request(
+  private async request<T = any>(
     requestMethod: string,
     endpoint: string,
     queryParameters?: QueryParameters | null,
     body?: RequestBody | null,
-  ) {
+  ): Promise<T> {
     const response = await this.fetchResponse(requestMethod, endpoint, queryParameters, body);
 
     await this.verifyResponse(response);
 
     const contentType = response.headers.get('content-type');
     if (contentType?.startsWith('application/json')) {
-      return response.json();
+      return response.json() as Promise<T>;
     }
     // If the content isn't json we expect the receiving code to parse it
 
-    return response;
+    return response as T;
   }
 
   private async fetchWithTimeout(url: string, config: RequestInit): Promise<Response> {
@@ -149,7 +149,7 @@ export class ApiConnection {
 
     const contentType = response.headers.get('content-type');
     if (contentType?.startsWith('application/json')) {
-      const responseJson = await response.json();
+      const responseJson = (await response.json()) as { error?: string; message?: string };
       throw new CustomError(
         {
           responseText: `API error ${response.status}: ${

@@ -1,3 +1,4 @@
+import { describe, it, expect } from 'vitest';
 import { arrayToAnalytics, PERIOD_TYPES } from '@tupaia/tsutils';
 
 import {
@@ -20,7 +21,7 @@ describe('sumPreviousPerPeriod()', () => {
       ['BCD1', 'TO', '20200102', 3],
       ['BCD1', 'TO', '20200103', 6],
     ]);
-    expect(sumPreviousPerPeriod(analytics, { sumTillLatestData: true }, DAY)).toIncludeSameMembers(
+    expect(sumPreviousPerPeriod(analytics, { sumTillLatestData: true }, DAY)).to.have.deep.members(
       expected,
     );
   });
@@ -48,7 +49,7 @@ describe('sumPreviousPerPeriod()', () => {
       ['BCD1', 'PG', '20200102', 10],
       ['BCD2', 'PG', '20200102', 12],
     ]);
-    expect(sumPreviousPerPeriod(analytics, { sumTillLatestData: true }, DAY)).toIncludeSameMembers(
+    expect(sumPreviousPerPeriod(analytics, { sumTillLatestData: true }, DAY)).to.have.deep.members(
       expected,
     );
   });
@@ -64,7 +65,7 @@ describe('sumPreviousPerPeriod()', () => {
       ['BCD1', 'TO', '20200102', 1],
       ['BCD1', 'TO', '20200103', 4],
     ]);
-    expect(sumPreviousPerPeriod(analytics, { sumTillLatestData: true }, DAY)).toIncludeSameMembers(
+    expect(sumPreviousPerPeriod(analytics, { sumTillLatestData: true }, DAY)).to.have.deep.members(
       expected,
     );
   });
@@ -72,7 +73,7 @@ describe('sumPreviousPerPeriod()', () => {
   it('sums with no analytics', () => {
     const analytics = [];
     const expected = [];
-    expect(sumPreviousPerPeriod(analytics, { sumTillLatestData: true }, DAY)).toIncludeSameMembers(
+    expect(sumPreviousPerPeriod(analytics, { sumTillLatestData: true }, DAY)).to.have.deep.members(
       expected,
     );
   });
@@ -88,7 +89,7 @@ describe('sumPreviousPerPeriod()', () => {
       ['BCD1', 'TO', '20200102', 3],
       ['BCD1', 'TO', '20200103', 6],
     ]);
-    expect(sumPreviousPerPeriod(analytics, config, DAY)).toIncludeSameMembers(expected);
+    expect(sumPreviousPerPeriod(analytics, config, DAY)).to.have.deep.members(expected);
   });
 
   it('only returns results within requestedPeriod if latest request period < newest data', () => {
@@ -102,7 +103,7 @@ describe('sumPreviousPerPeriod()', () => {
       ['BCD1', 'TO', '20200101', 1],
       ['BCD1', 'TO', '20200102', 3],
     ]);
-    expect(sumPreviousPerPeriod(analytics, config, DAY)).toIncludeSameMembers(expected);
+    expect(sumPreviousPerPeriod(analytics, config, DAY)).to.have.deep.members(expected);
   });
 
   it('works if there is no data for the first period', () => {
@@ -116,7 +117,7 @@ describe('sumPreviousPerPeriod()', () => {
       ['BCD1', 'TO', '20200102', 1],
       ['BCD1', 'TO', '20200103', 4],
     ]);
-    expect(sumPreviousPerPeriod(analytics, config, DAY)).toIncludeSameMembers(expected);
+    expect(sumPreviousPerPeriod(analytics, config, DAY)).to.have.deep.members(expected);
   });
 
   it('sum till latest period when sumTillLatestData is disable', () => {
@@ -130,7 +131,7 @@ describe('sumPreviousPerPeriod()', () => {
       ['BCD1', 'TO', '20200105', 6],
       ['BCD1', 'TO', '20200106', 6],
     ]);
-    expect(sumPreviousPerPeriod(analytics, config, DAY)).toIncludeSameMembers(expected);
+    expect(sumPreviousPerPeriod(analytics, config, DAY)).to.have.deep.members(expected);
   });
 
   // It won't work with non numeric periods. eg: 2020W2
@@ -158,7 +159,7 @@ describe('sumPreviousPerPeriod()', () => {
       ['BCD2', 'TO', '2020', 10],
       ['BCD1', 'PG', '2020', 11],
     ]);
-    expect(sumPreviousPerPeriod(analytics, config, YEAR)).toIncludeSameMembers(expected);
+    expect(sumPreviousPerPeriod(analytics, config, YEAR)).to.have.deep.members(expected);
   });
 });
 

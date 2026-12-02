@@ -1,4 +1,4 @@
-import chai from 'chai';
+import { describe, it, beforeAll, afterEach, expect } from 'vitest';
 import {
   buildAndInsertSurvey,
   findOrCreateDummyRecord,
@@ -16,8 +16,6 @@ import {
   BES_ADMIN_PERMISSION_GROUP,
 } from '../../../permissions';
 import { expectPermissionError } from '../../testUtilities/expectResponseError';
-
-const { expect } = chai;
 
 const DEFAULT_POLICY = {
   DL: ['Public'],
@@ -64,7 +62,7 @@ describe('Create and Edit Surveys', () => {
   let project1;
   let project2;
 
-  before(async () => {
+  beforeAll(async () => {
     await resetTestData();
 
     adminPermissionGroup = await findOrCreateDummyRecord(models.permissionGroup, {

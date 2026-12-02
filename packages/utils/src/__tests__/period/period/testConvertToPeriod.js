@@ -1,3 +1,4 @@
+import { it, expect } from 'vitest';
 import { convertToPeriod, PERIOD_TYPES } from '../../../period/period';
 
 const { DAY, WEEK, MONTH, YEAR } = PERIOD_TYPES;

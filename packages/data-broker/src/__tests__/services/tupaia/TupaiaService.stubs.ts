@@ -1,6 +1,7 @@
+import { vi } from 'vitest';
+import { createMockInstance } from '@tupaia/test-utils';
 import { createModelsStub as baseCreateModelsStub } from '@tupaia/database';
-import type { TupaiaDataApi } from '@tupaia/data-api';
-import { createJestMockInstance } from '@tupaia/utils';
+import { TupaiaDataApi } from '@tupaia/data-api';
 import type { Analytic, Event } from '../../../types';
 import { DATA_ELEMENT_METADATA } from './TupaiaService.fixtures';
 
@@ -22,10 +23,10 @@ export const createTupaiaDataApiStub = ({
   fetchAnalyticsResponse: { analytics: Analytic[] };
   fetchEventsResponse: Event[];
 }): TupaiaDataApi =>
-  createJestMockInstance('@tupaia/data-api', 'TupaiaDataApi', {
-    fetchAnalytics: jest.fn().mockResolvedValue(fetchAnalyticsResponse),
-    fetchEvents: jest.fn().mockResolvedValue(fetchEventsResponse),
-    fetchDataElements: jest
+  createMockInstance(TupaiaDataApi, {
+    fetchAnalytics: vi.fn().mockResolvedValue(fetchAnalyticsResponse),
+    fetchEvents: vi.fn().mockResolvedValue(fetchEventsResponse),
+    fetchDataElements: vi
       .fn()
       .mockImplementation(async (dataElementCodes: (keyof typeof DATA_ELEMENT_METADATA)[]) =>
         dataElementCodes.map(code => DATA_ELEMENT_METADATA[code]).filter(de => de),

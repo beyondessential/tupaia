@@ -1,3 +1,4 @@
+import { describe, it, expect } from 'vitest';
 import { countDistinct, min, max, removeAt, toArray, hasIntersection } from '../array';
 
 describe('countDistinct', () => {

@@ -1,10 +1,12 @@
-import { createJestMockInstance } from '@tupaia/utils';
+import { vi } from 'vitest';
+import { createMockInstance } from '@tupaia/test-utils';
+import { DhisFetcher } from '@tupaia/dhis-api/src/DhisFetcher';
 import { DhisApi } from '../../DhisApi';
 
 export const createDhisApi = ({ fetch } = {}) => {
   const dhisApi = new DhisApi();
-  dhisApi.fetcher = createJestMockInstance('@tupaia/dhis-api/src/DhisFetcher', 'DhisFetcher', {
-    fetch: fetch || jest.fn(async input => input),
+  dhisApi.fetcher = createMockInstance(DhisFetcher, {
+    fetch: fetch || vi.fn(async input => input),
   });
 
   return dhisApi;

@@ -66,7 +66,7 @@ Common packages used across the system:
 - **Framework**: Express.js
 - **Language**: TypeScript and JavaScript
 - **Database**: PostgreSQL with custom materialised views (mvrefresh)
-- **Testing**: Jest (with coverage), Mocha for some packages
+- **Testing**: Vitest (with coverage)
 
 ### Frontend
 
@@ -75,7 +75,7 @@ Common packages used across the system:
 - **Styling**: styled-components
 - **State Management**: React Query (@tanstack/react-query), Redux (in some apps, moving off)
 - **Build Tool**: Vite
-- **Testing**: Jest with jsdom
+- **Testing**: Vitest in browser mode (Chromium, through Playwright)
 
 ### Database & Data
 
