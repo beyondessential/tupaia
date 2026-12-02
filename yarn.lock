@@ -5786,6 +5786,7 @@ __metadata:
     chance: "npm:^1.1.13"
     compare-versions: "npm:^6.1.0"
     cors: "npm:^2.8.5"
+    countrynames: "npm:^0.1.1"
     es-toolkit: "npm:^1.46.0"
     express: "npm:^4.22.3"
     format-link-header: "npm:^2.1.0"

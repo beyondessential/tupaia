@@ -1,5 +1,5 @@
-import { getCountryCode } from '@tupaia/utils';
 import { TUPAIA_ADMIN_PANEL_PERMISSION_GROUP } from '../../../permissions';
+import { getCountryCode } from './getCountryCode';
 
 export const assertCanImportEntities = async (accessPolicy, countryNames) => {
   const countryCodes = countryNames.map(countryName => getCountryCode(countryName));

@@ -17,7 +17,6 @@ export { writeJsonFile } from './writeJsonFile';
 export { writeStreamToFile } from './writeStreamToFile';
 export { filterEntities } from './filterEntities';
 export { calculateOuterBounds, translateBounds, translatePoint, translateRegion } from './geoJson';
-export { getCountryCode } from './getCountryCode';
 export { getIsProductionEnvironment } from './getIsProductionEnvironment';
 export { requireEnv, getEnvVarOrDefault } from './requireEnv';
 export { getTokenExpiry } from './getTokenExpiry';
