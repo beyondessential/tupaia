@@ -41,6 +41,7 @@
   "devDependencies": {
     "@tupaia/test-utils": "workspace:*",
     "typescript": "~6.0.3",
+    "vite": "^8.3.8",
     "vitest": "^5.1.1"
   }
 }
