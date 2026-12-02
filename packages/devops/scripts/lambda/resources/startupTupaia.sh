@@ -77,7 +77,8 @@ schedule_preaggregation_job() {
 
 fetch_latest_code() {
   cd "$tupaia_dir"
-  if sudo -Hu ubuntu git ls-remote --exit-code --heads origin "$branch" &>/dev/null; then
+  # Commands that reach GitHub go through gitWithDeployKey.sh, in case the repo isn’t public
+  if sudo -Hu ubuntu "$deployment_scripts"/gitWithDeployKey.sh ls-remote --exit-code --heads origin "$branch" &>/dev/null; then
     echo "Fetching latest code from branch $branch..."
     local branch_to_use=$branch
   else
@@ -86,7 +87,7 @@ fetch_latest_code() {
   fi
   set -x
   sudo -Hu ubuntu git remote set-branches --add origin "$branch_to_use"
-  sudo -Hu ubuntu git fetch --all --prune
+  sudo -Hu ubuntu "$deployment_scripts"/gitWithDeployKey.sh fetch --all --prune
   sudo -Hu ubuntu git reset --hard # clear out any manual changes that have been made, which would cause checkout to fail
   sudo -Hu ubuntu git switch "$branch_to_use"
   sudo -Hu ubuntu git reset --hard origin/"$branch_to_use"
