@@ -41,7 +41,7 @@
     "compression": "^1.8.2",
     "cookie-parser": "^1.4.7",
     "cors": "^2.8.5",
-    "es-toolkit": "^1.46.0",
+    "es-toolkit": "^1.53.2",
     "express": "^4.22.3",
     "moment": "^2.24.0",
     "moment-timezone": "^0.5.45",

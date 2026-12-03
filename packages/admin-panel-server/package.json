@@ -40,7 +40,7 @@
     "@tupaia/types": "workspace:*",
     "@tupaia/utils": "workspace:*",
     "camelcase-keys": "^7.0.0",
-    "es-toolkit": "^1.46.0",
+    "es-toolkit": "^1.53.2",
     "express": "^4.22.3",
     "langchain": "^1.6.6",
     "multer": "^2.5.0",
