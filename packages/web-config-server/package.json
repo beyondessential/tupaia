@@ -12,8 +12,8 @@
   "main": "dist/index.js",
   "scripts": {
     "build": "rimraf dist && tsc",
-    "lint": "yarn package:lint",
-    "lint:fix": "yarn lint --fix",
+    "lint": "yarn run package:lint",
+    "lint:fix": "yarn run lint --fix",
     "start": "node dist",
     "start-dev": "yarn package:start:backend-start-dev 9997",
     "start-verbose": "LOG_LEVEL=debug yarn start-dev",

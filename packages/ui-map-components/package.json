@@ -13,8 +13,8 @@
   "types": "src/index.ts",
   "sideEffects": false,
   "scripts": {
-    "lint": "yarn package:lint",
-    "lint:fix": "yarn lint --fix",
+    "lint": "yarn run package:lint",
+    "lint:fix": "yarn run lint --fix",
     "test": "yarn run package:test",
     "test:coverage": "yarn test --coverage",
     "test:watch": "vitest",

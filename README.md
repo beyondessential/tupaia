@@ -150,7 +150,7 @@ This project is also tested with [BrowserStack](https://www.browserstack.com).
 We use [Oxlint](https://oxc.rs/docs/guide/usage/linter.html) to detect quality issues in code, and [Prettier](https://prettier.io) for formatting. To lint the whole repository, or a single package:
 
 ```sh
-yarn lint
+yarn run lint
 yarn workspace @tupaia/<package-name> lint
 ```
 

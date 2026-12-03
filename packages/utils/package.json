@@ -17,8 +17,8 @@
     "build:types": "tsc",
     "build-dev": "yarn run build",
     "build-watch": "rimraf dist && yarn run build:types && yarn run package:build:js-watch",
-    "lint": "yarn package:lint",
-    "lint:fix": "yarn lint --fix",
+    "lint": "yarn run package:lint",
+    "lint:fix": "yarn run lint --fix",
     "test": "yarn run package:test",
     "test:coverage": "yarn test --coverage"
   },

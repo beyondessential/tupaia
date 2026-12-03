@@ -9,8 +9,8 @@
     "build": "rimraf dist && tsc --project tsconfig.build.json",
     "build-dev": "yarn run build",
     "build-watch": "rimraf dist && tsc --project tsconfig.build.json --watch",
-    "lint": "yarn package:lint",
-    "lint:fix": "yarn lint --fix",
+    "lint": "yarn run package:lint",
+    "lint:fix": "yarn run lint --fix",
     "test": "yarn run package:test",
     "test:coverage": "yarn test --coverage"
   },

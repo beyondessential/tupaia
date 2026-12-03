@@ -81,8 +81,8 @@
   "scripts": {
     "build:worker": "esbuild --outfile=dist/sw.js --bundle service-worker.ts && workbox injectManifest workbox-config.js",
     "build": "tsc && yarn package:build:vite && yarn build:worker",
-    "lint": "yarn package:lint",
-    "lint:fix": "yarn lint --fix",
+    "lint": "yarn run package:lint",
+    "lint:fix": "yarn run lint --fix",
     "preview": "vite preview",
     "start-dev": "yarn run package:start:vite",
     "start-stack": "yarn package:start-stack datatrak",

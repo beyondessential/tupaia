@@ -15,8 +15,8 @@
     "copy-templates": "copyfiles -u 1 src/email/templates/**/**/* ./dist",
     "build": "rimraf dist && tsc --project tsconfig.build.json && yarn run copy-templates",
     "build-dev": "yarn run build",
-    "lint": "yarn package:lint",
-    "lint:fix": "yarn lint --fix",
+    "lint": "yarn run package:lint",
+    "lint:fix": "yarn run lint --fix",
     "test": "yarn run package:test --passWithNoTests",
     "test:coverage": "yarn test --coverage"
   },

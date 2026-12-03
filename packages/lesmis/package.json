@@ -13,8 +13,8 @@
   "scripts": {
     "build": "yarn run package:build:vite",
     "preview": "vite preview",
-    "lint": "yarn package:lint",
-    "lint:fix": "yarn lint --fix",
+    "lint": "yarn run package:lint",
+    "lint:fix": "yarn run lint --fix",
     "start-stack": "yarn package:start-stack lesmis",
     "test": "yarn run package:test",
     "start": "yarn package:start:vite --port 3003",

@@ -5,11 +5,13 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Commands
 
 ### Install dependencies
+
 ```sh
 yarn
 ```
 
 ### Build
+
 ```sh
 # Build all packages
 yarn build
@@ -25,6 +27,7 @@ yarn workspace @tupaia/<package-name> build-watch
 ```
 
 ### Run dev servers
+
 ```sh
 # Start a full stack (options: admin-panel, datatrak, lesmis, psss, tupaia-web)
 yarn start-stack tupaia-web
@@ -37,6 +40,7 @@ yarn workspace @tupaia/central-server start-dev -i
 ```
 
 ### Tests
+
 ```sh
 # Test a specific package
 yarn workspace @tupaia/<package-name> test
@@ -52,15 +56,17 @@ yarn workspace @tupaia/<package-name> setup-test
 ```
 
 ### Lint
+
 ```sh
 # Lint the whole repo
-yarn lint
+yarn run lint
 
 yarn workspace @tupaia/<package-name> lint
 yarn workspace @tupaia/<package-name> lint:fix
 ```
 
 ### Database
+
 ```sh
 # Run migrations
 yarn migrate
@@ -78,6 +84,7 @@ yarn workspace @tupaia/<package-name> setup-test
 ### Types generation
 
 **Always run this after any database schema change** (adding/removing columns, creating/dropping tables, or modifying migrations):
+
 ```sh
 yarn workspace @tupaia/types generate
 ```
@@ -91,21 +98,25 @@ Tupaia is a **yarn workspaces monorepo** with 30+ packages in three categories:
 ### Package categories
 
 **Platform interfaces** – React (Vite) web apps:
+
 - `tupaia-web` – Main data visualisation platform (tupaia.org)
 - `datatrak-web` – Offline-first data collection app
 - `admin-panel` – Administrative interface
 
 **Orchestration servers** – Express backends dedicated to each frontend (use `@tupaia/server-boilerplate`):
+
 - `tupaia-web-server`, `datatrak-web-server`, `admin-panel-server`
 - `web-config-server` – Legacy orchestration server, still has some active functionality
 
 **Micro servers** – Shared system services:
+
 - `central-server` – Primary CRUD/auth server; talks directly to PostgreSQL
 - `entity-server` – Entity and hierarchy management
 - `report-server` – Report building and data transformation
 - `data-table-server` – Data table operations
 
 **Libraries** – Used across the system:
+
 - `database` – PostgreSQL models, migrations (db-migrate + knex). Models live in `src/modelClasses/`
 - `server-boilerplate` – Base `Route` class, orchestration/micro-server scaffolding, shared model TypeScript types
 - `types` – Auto-generated TypeScript types from DB schema + hand-written request/response types

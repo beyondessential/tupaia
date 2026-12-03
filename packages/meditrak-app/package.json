@@ -6,8 +6,8 @@
     "android": "react-native run-android",
     "ios": "react-native run-ios",
     "build:android": "cd android && ./gradlew app:assembleRelease && ls -R app/build/outputs/apk",
-    "lint": "yarn package:lint",
-    "lint:fix": "yarn lint --fix",
+    "lint": "yarn run package:lint",
+    "lint:fix": "yarn run lint --fix",
     "start": "react-native start",
     "reset-cache": "echo Run me and exit to reset cache && react-native start --reset-cache"
   },
