@@ -7556,6 +7556,7 @@ __metadata:
     vite-plugin-node-polyfills: "npm:^0.28.0"
     workbox-cli: "npm:^7.1.0"
     workbox-precaching: "npm:^7.1.0"
+    workbox-routing: "npm:7.3.0"
     workbox-sw: "npm:^7.1.0"
     workbox-window: "npm:^7.3.0"
     yup: "npm:^1.3.2"
