@@ -25,7 +25,16 @@ export class TupaiaDatabase extends BaseDatabase {
 
    */
   constructor(transactingConnection, transactingChangeChannel) {
-    super(transactingConnection, transactingChangeChannel, 'pg', getConnectionConfig);
+    super(
+      transactingConnection,
+      transactingChangeChannel,
+      'pg',
+      getConnectionConfig,
+      // Knex defaults to { min: 2, max: 10 }. With several pools per server process, the min-2
+      // floor holds dozens of idle connections open per app server (including old servers
+      // mid-redeploy), so let idle pools drain to zero.
+      { min: 0, max: 10 },
+    );
 
     autobind(this);
 

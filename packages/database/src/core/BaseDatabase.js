@@ -107,7 +107,21 @@ export class BaseDatabase {
   /** @type {Promise<true>} */
   connectionPromise;
 
-  constructor(transactingConnection, transactingChangeChannel, clientType, getConnectionConfigFn) {
+  /**
+   * @param {Knex.Transaction | undefined} transactingConnection
+   * @param {*} transactingChangeChannel
+   * @param {Knex.Config['client']} clientType
+   * @param {() => Knex.Config['connection']} getConnectionConfigFn
+   * @param {Knex.PoolConfig} [poolConfig] Omit for clients which manage their own pool. (knex-pglite
+   * throws if given one, because PGlite supports only a single connection.)
+   */
+  constructor(
+    transactingConnection,
+    transactingChangeChannel,
+    clientType,
+    getConnectionConfigFn,
+    poolConfig,
+  ) {
     if (this.constructor === BaseDatabase) {
       throw new Error('Cannot instantiate abstract BaseDatabase class');
     }
@@ -128,10 +142,7 @@ export class BaseDatabase {
         this.connection = knex({
           client: clientType,
           connection: getConnectionConfigFn(),
-          // Knex defaults to { min: 2, max: 10 }. With several pools per server process, the
-          // min-2 floor holds dozens of idle connections open per app server (including old
-          // servers mid-redeploy), so let idle pools drain to zero.
-          pool: { min: 0, max: 10 },
+          ...(poolConfig && { pool: poolConfig }),
         });
         return true;
       };
