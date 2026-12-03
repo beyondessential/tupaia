@@ -61,8 +61,8 @@ yarn workspace @tupaia/<package-name> setup-test
 # Lint the whole repo
 yarn run lint
 
-yarn workspace @tupaia/<package-name> lint
-yarn workspace @tupaia/<package-name> lint:fix
+yarn workspace @tupaia/<package-name> run lint
+yarn workspace @tupaia/<package-name> run lint:fix
 ```
 
 ### Database

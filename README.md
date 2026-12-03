@@ -151,7 +151,7 @@ We use [Oxlint](https://oxc.rs/docs/guide/usage/linter.html) to detect quality i
 
 ```sh
 yarn run lint
-yarn workspace @tupaia/<package-name> lint
+yarn workspace @tupaia/<package-name> run lint
 ```
 
 The config for this repository is defined in `.oxlintrc.json` under the root folder. Additional rules/overrides per package are specified in this file.
