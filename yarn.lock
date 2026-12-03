@@ -5555,6 +5555,62 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@tsrs/darwin-arm64@npm:7.1.0-beta.tsrs5":
+  version: 7.1.0-beta.tsrs5
+  resolution: "@tsrs/darwin-arm64@npm:7.1.0-beta.tsrs5"
+  conditions: os=darwin & cpu=arm64
+  languageName: node
+  linkType: hard
+
+"@tsrs/darwin-x64@npm:7.1.0-beta.tsrs5":
+  version: 7.1.0-beta.tsrs5
+  resolution: "@tsrs/darwin-x64@npm:7.1.0-beta.tsrs5"
+  conditions: os=darwin & cpu=x64
+  languageName: node
+  linkType: hard
+
+"@tsrs/linux-arm64-gnu@npm:7.1.0-beta.tsrs5":
+  version: 7.1.0-beta.tsrs5
+  resolution: "@tsrs/linux-arm64-gnu@npm:7.1.0-beta.tsrs5"
+  conditions: os=linux & cpu=arm64 & libc=glibc
+  languageName: node
+  linkType: hard
+
+"@tsrs/linux-arm64-musl@npm:7.1.0-beta.tsrs5":
+  version: 7.1.0-beta.tsrs5
+  resolution: "@tsrs/linux-arm64-musl@npm:7.1.0-beta.tsrs5"
+  conditions: os=linux & cpu=arm64 & libc=musl
+  languageName: node
+  linkType: hard
+
+"@tsrs/linux-x64-gnu@npm:7.1.0-beta.tsrs5":
+  version: 7.1.0-beta.tsrs5
+  resolution: "@tsrs/linux-x64-gnu@npm:7.1.0-beta.tsrs5"
+  conditions: os=linux & cpu=x64 & libc=glibc
+  languageName: node
+  linkType: hard
+
+"@tsrs/linux-x64-musl@npm:7.1.0-beta.tsrs5":
+  version: 7.1.0-beta.tsrs5
+  resolution: "@tsrs/linux-x64-musl@npm:7.1.0-beta.tsrs5"
+  conditions: os=linux & cpu=x64 & libc=musl
+  languageName: node
+  linkType: hard
+
+"@tsrs/win32-arm64@npm:7.1.0-beta.tsrs5":
+  version: 7.1.0-beta.tsrs5
+  resolution: "@tsrs/win32-arm64@npm:7.1.0-beta.tsrs5"
+  conditions: os=win32 & cpu=arm64
+  languageName: node
+  linkType: hard
+
+"@tsrs/win32-x64@npm:7.1.0-beta.tsrs5":
+  version: 7.1.0-beta.tsrs5
+  resolution: "@tsrs/win32-x64@npm:7.1.0-beta.tsrs5"
+  conditions: os=win32 & cpu=x64
+  languageName: node
+  linkType: hard
+
 "@tupaia/access-policy@workspace:*, @tupaia/access-policy@workspace:packages/access-policy":
   version: 0.0.0-use.local
   resolution: "@tupaia/access-policy@workspace:packages/access-policy"
@@ -22189,6 +22245,42 @@ __metadata:
   languageName: node
   linkType: hard
 
+"tsrs@npm:^7.1.0-beta.tsrs5":
+  version: 7.1.0-beta.tsrs5
+  resolution: "tsrs@npm:7.1.0-beta.tsrs5"
+  dependencies:
+    "@tsrs/darwin-arm64": "npm:7.1.0-beta.tsrs5"
+    "@tsrs/darwin-x64": "npm:7.1.0-beta.tsrs5"
+    "@tsrs/linux-arm64-gnu": "npm:7.1.0-beta.tsrs5"
+    "@tsrs/linux-arm64-musl": "npm:7.1.0-beta.tsrs5"
+    "@tsrs/linux-x64-gnu": "npm:7.1.0-beta.tsrs5"
+    "@tsrs/linux-x64-musl": "npm:7.1.0-beta.tsrs5"
+    "@tsrs/win32-arm64": "npm:7.1.0-beta.tsrs5"
+    "@tsrs/win32-x64": "npm:7.1.0-beta.tsrs5"
+  dependenciesMeta:
+    "@tsrs/darwin-arm64":
+      optional: true
+    "@tsrs/darwin-x64":
+      optional: true
+    "@tsrs/linux-arm64-gnu":
+      optional: true
+    "@tsrs/linux-arm64-musl":
+      optional: true
+    "@tsrs/linux-x64-gnu":
+      optional: true
+    "@tsrs/linux-x64-musl":
+      optional: true
+    "@tsrs/win32-arm64":
+      optional: true
+    "@tsrs/win32-x64":
+      optional: true
+  bin:
+    tsrs: ./bin/tsrs
+    tsrs-lint: ./bin/tsrs-lint
+  checksum: 10c0/e785e8e60e1256185e9b64f89246745b9246b2518bb1d849848fb6638dccf100818e823280caba780ca21836033b0312d39c1fdd36c46d91cbcc42060bab0b18
+  languageName: node
+  linkType: hard
+
 "tsscmp@npm:1.0.6":
   version: 1.0.6
   resolution: "tsscmp@npm:1.0.6"
@@ -22254,6 +22346,7 @@ __metadata:
     react-docgen-typescript-plugin: "npm:^1.0.8"
     storybook: "npm:^10.6.7"
     ts-node: "npm:^10.9.2"
+    tsrs: "npm:^7.1.0-beta.tsrs5"
     typescript: "npm:~6.0.3"
     vite: "npm:^8.3.8"
     vite-plugin-compression: "npm:^0.5.1"

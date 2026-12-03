@@ -15,6 +15,9 @@
   "categories": {
     "correctness": "error"
   },
+  "options": {
+    "typeAware": true
+  },
   "rules": {
     "import/namespace": "warn",
     "import/no-cycle": "warn",
@@ -44,8 +47,19 @@
     "react/set-state-in-effect": "warn",
     "react/static-components": "warn",
     "react/use-memo": "warn",
+    "typescript/await-thenable": "warn",
+    "typescript/no-base-to-string": "warn",
+    "typescript/no-duplicate-type-constituents": "warn",
+    "typescript/no-floating-promises": "warn",
+    "typescript/no-meaningless-void-operator": "warn",
+    "typescript/no-misused-spread": "warn",
     "typescript/no-non-null-asserted-optional-chain": "warn",
+    "typescript/no-redundant-type-constituents": "warn",
+    "typescript/no-useless-default-assignment": "warn",
+    "typescript/require-array-sort-compare": "warn",
+    "typescript/restrict-template-expressions": "warn",
     "typescript/triple-slash-reference": "warn",
+    "typescript/unbound-method": "warn",
     "unicorn/no-array-for-each": "warn",
     "unicorn/no-empty-file": "warn",
     "unicorn/no-new-array": "warn",

@@ -103,6 +103,15 @@ const validateDateString = date => {
   }
 };
 
+/**
+ * @typedef {{ unit?: string, offset?: number, modifier?: string, modifierUnit?: string | null }} DateOffset
+ */
+
+/**
+ * @param {*} granularity
+ * @param {*} startDate
+ * @param {DateOffset | null} [dateOffset]
+ */
 export const roundStartDate = (granularity, startDate, dateOffset = null) => {
   const { momentUnit } = GRANULARITY_CONFIG[granularity];
   const momentStartDate = moment.isMoment(startDate) ? startDate : moment(startDate);
@@ -113,6 +122,11 @@ export const roundStartDate = (granularity, startDate, dateOffset = null) => {
   return startOf;
 };
 
+/**
+ * @param {*} granularity
+ * @param {*} endDate
+ * @param {DateOffset | null} [dateOffset]
+ */
 export const roundEndDate = (granularity, endDate, dateOffset = null) => {
   const { momentUnit } = GRANULARITY_CONFIG[granularity];
   const momentEndDate = moment.isMoment(endDate) ? endDate : moment(endDate);
@@ -123,6 +137,12 @@ export const roundEndDate = (granularity, endDate, dateOffset = null) => {
   return endOf;
 };
 
+/**
+ * @param {*} granularity
+ * @param {*} startDate
+ * @param {*} endDate
+ * @param {DateOffset | null} [dateOffset]
+ */
 export const roundStartEndDates = (granularity, startDate, endDate, dateOffset = null) => ({
   startDate: roundStartDate(granularity, startDate, dateOffset),
   endDate: roundEndDate(granularity, endDate, dateOffset),
@@ -362,6 +382,11 @@ export const formatDateForApi = (date, timezone) => {
   return dateAsMoment.format(DATE_FORMAT);
 };
 
+/**
+ * @template T
+ * @param {T} date
+ * @returns {T extends null | undefined | '' | 0 | false ? undefined : string}
+ */
 export const toStandardDateString = date => {
   if (!date) return undefined;
   const dateAsMoment = moment.isMoment(date) ? date : moment(date);

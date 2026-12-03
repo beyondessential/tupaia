@@ -78,13 +78,12 @@ export class DatabaseModel {
       throw new Error(`syncDirection must be set by the model: ${this.databaseRecord}`);
     }
 
-    // These do nothing meaningful at runtime, but provide type hints to TypeScript
     /** @type {undefined | IncomingSyncHook} */
-    this.incomingSyncHook;
+    this.incomingSyncHook; // oxlint-disable-line no-unused-expressions - Type declaration
     /** @type {undefined | RecordsPermissionFilterCreator} */
-    this.createRecordsPermissionFilter;
+    this.createRecordsPermissionFilter; // oxlint-disable-line no-unused-expressions - Type declaration
     /** @type {undefined | SyncLookupQueryDetailsBuilder} */
-    this.buildSyncLookupQueryDetails;
+    this.buildSyncLookupQueryDetails; // oxlint-disable-line no-unused-expressions - Type declaration
   }
 
   // cache disabled by default. If enabling remember to update the TABLES_REQUIRING_TRIGGER_CREATION to include this table in @tupaia/database/src/runPostMigration.js.
