@@ -2,7 +2,10 @@
 
 ## Project Purpose
 
-Tupaia is an open-source health data platform focused on mapping and analysing health data across the Pacific region. Developed by BES International (BES), Tupaia's mission is to bridge cultural differences and empower decision-making within health systems worldwide, particularly in remote and underserved areas.
+Tupaia is an open-source health data platform focused on mapping and analysing health data across
+the Pacific region. Developed by BES International (BES), Tupaia's mission is to bridge cultural
+differences and empower decision-making within health systems worldwide, particularly in remote and
+underserved areas.
 
 **Key Focus Areas:**
 
@@ -14,7 +17,8 @@ Tupaia is an open-source health data platform focused on mapping and analysing h
 
 ## Architecture Overview
 
-Tupaia follows a **microservices architecture** built as a **yarn workspaces monorepo** with 30+ packages organised into three main categories:
+Tupaia follows a **microservices architecture** built as a **yarn workspaces monorepo** with 30+
+packages organised into three main categories:
 
 ### 1. Platform Interfaces (Frontend Applications)
 
@@ -23,7 +27,8 @@ React-based web applications that users interact with:
 - **Tupaia Web** - Main data visualisation platform (tupaia.org)
 - **Tupaia DataTrak** - Offline-first web app for data collection
 - **Admin Panel** - Administrative interface for system management
-- **MediTrak** - React Native mobile app for field data collection (maintenance only - replaced by DataTrak)
+- **MediTrak** - React Native mobile app for field data collection (maintenance only - replaced by
+  DataTrak)
 - **LESMIS** - Lao PDR Education and Sports Management Information System (no longer maintained)
 - **PSSS** - Pacific Syndromic Surveillance System (no longer maintained)
 
@@ -97,7 +102,8 @@ Common packages used across the system:
 
 Core concept representing fixed geographical locations arranged in hierarchies:
 
-- **Types**: world, project, country, district, sub_district, facility, village, household, individual, school, etc.
+- **Types**: world, project, country, district, sub_district, facility, village, household,
+  individual, school, etc.
 - **Hierarchies**: Countries contain districts, districts contain facilities, etc.
 - **Project-specific**: Different projects can have different entity hierarchies
 
@@ -107,12 +113,14 @@ Core concept representing fixed geographical locations arranged in hierarchies:
 - **Data Group**: Grouped set of data elements (e.g., survey)
 - **Analytic**: Data point for a data element (e.g., answer to question)
 - **Event**: Set of data points for each data element in a group (e.g., survey response)
-- **Analytics Table**: Materialised view containing all non-outdated analytics for efficient reporting
+- **Analytics Table**: Materialised view containing all non-outdated analytics for efficient
+  reporting
 
 ### Reports & Visualisations
 
 - **Reports**: Config-driven data transformations using transformation functions
-- **Transformation Functions**: Operations like `insertColumns`, `excludeRows` for table manipulation
+- **Transformation Functions**: Operations like `insertColumns`, `excludeRows` for table
+  manipulation
 - **Map Overlays**: Geographic data visualisations
 - **Dashboards**: Collections of reports and visualisations
 
@@ -129,8 +137,10 @@ Centralised gateway supporting multiple external data sources:
 
 ### Git Workflow
 
-- **Conventional Commits**: Standard commit message format. This is enforced by CI: [/.github/workflows/check-pr-title.yaml](/.github/workflows/check-pr-title.yaml)
-- **Feature Branches**: Develop on feature branches, merge to dev, then dev is merged to master fortnightly as a "release"
+- **Conventional Commits**: Standard commit message format. This is enforced by CI:
+  [/.github/workflows/check-pr-title.yaml](/.github/workflows/check-pr-title.yaml)
+- **Feature Branches**: Develop on feature branches, merge to dev, then dev is merged to master
+  fortnightly as a "release"
 - **Pull Requests**: Required for all changes with code review
 - **Issue Tracking**: Linear for project management
 

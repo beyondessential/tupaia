@@ -6,11 +6,13 @@
 
 In the monorepo root, you can run:
 
-| :------------------------------------ | :--------------------------------------------------------------------------- |
-| `yarn start-stack lesmis   `            | Run the app and the backend servers in development mode                     |
-| `yarn workspace @tupaia/lesmis start`                          | Run the app in development mode                                             |
-| `yarn workspace @tupaia/lesmis test`  | Run the tests, with [Vitest](https://vitest.dev) in browser mode            |
-| `yarn workspace @tupaia/lesmis build` | Build the app for production to the `build/` folder                         |
+| :------------------------------------ |
+:--------------------------------------------------------------------------- | |
+`yarn start-stack lesmis   ` | Run the app and the backend servers in development mode | |
+`yarn workspace @tupaia/lesmis start` | Run the app in development mode | |
+`yarn workspace @tupaia/lesmis test` | Run the tests, with [Vitest](https://vitest.dev) in browser
+mode | | `yarn workspace @tupaia/lesmis build` | Build the app for production to the `build/` folder
+|
 
 ## High-level overview
 
@@ -18,9 +20,13 @@ In the monorepo root, you can run:
 
 The **lesmis** frontend talks to two APIs:
 
-- [**lesmis-server**](../lesmis-server/README.md) for LESMIS-specific routes needed to run the LESMIS custom frontend.
-- [**admin-panel-server**](../admin-panel-server/README.md) for running the LESMIS Admin Panel, including everything from auth, CRUD and all special routes e.g. [Viz Builder](../admin-panel/README.md#viz-builder-app).
-	- Some routes like the CRUD routes are forwarded on to [central-server](../central-server/README.md).
+- [**lesmis-server**](../lesmis-server/README.md) for LESMIS-specific routes needed to run the
+  LESMIS custom frontend.
+- [**admin-panel-server**](../admin-panel-server/README.md) for running the LESMIS Admin Panel,
+  including everything from auth, CRUD and all special routes e.g.
+  [Viz Builder](../admin-panel/README.md#viz-builder-app).
+  - Some routes like the CRUD routes are forwarded on to
+    [central-server](../central-server/README.md).
 
 ## Coding conventions
 
@@ -30,7 +36,8 @@ A view is a component that connects to a route (i.e. react-router Route).
 
 ## Environment variables
 
-You need to set your environment variables in the .env file for the app to work. Go to the [.env.example](.env.example) file to see a list of the required variables.
+You need to set your environment variables in the .env file for the app to work. Go to the
+[.env.example](.env.example) file to see a list of the required variables.
 
 ## URL pattern
 
