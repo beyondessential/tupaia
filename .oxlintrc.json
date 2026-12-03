@@ -1,6 +1,17 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["typescript", "unicorn", "oxc", "react", "jsx-a11y", "import", "vitest"],
+  "plugins": [
+    "typescript",
+    "unicorn",
+    "react",
+    "react-perf",
+    "oxc",
+    "import",
+    "jsx-a11y",
+    "node",
+    "promise",
+    "vitest"
+  ],
   "categories": {
     "correctness": "error"
   },
@@ -20,6 +31,7 @@
     "no-useless-catch": "warn",
     "no-useless-escape": "warn",
     "oxc/const-comparisons": "warn",
+    "promise/no-callback-in-promise": "warn",
     "react-hooks/exhaustive-deps": "warn",
     "react/error-boundaries": "warn",
     "react/immutability": "warn",
