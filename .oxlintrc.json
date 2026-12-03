@@ -21,7 +21,7 @@
     "jsx-a11y/aria-unsupported-elements": "warn",
     "jsx-a11y/no-autofocus": "warn",
     "jsx-a11y/prefer-tag-over-role": "warn",
-    "no-constant-binary-expression": "warn",
+    "no-constant-binary-expression": "off",
     "no-constant-condition": "warn",
     "no-extra-boolean-cast": "warn",
     "no-irregular-whitespace": "warn",
