@@ -135,7 +135,6 @@ describe('POST /import/striveLabResults', async () => {
     const answersPerLabResult = await Promise.all(
       surveyResponses.map(async ({ id: surveyResponseId }) => {
         const newAnswers = await fetchCreatedAnswerRecords(models, surveyResponseId);
-        // eslint-disable-next-line camelcase
         return newAnswers.map(({ question_id, text }) => ({ question_id, text }));
       }),
     );

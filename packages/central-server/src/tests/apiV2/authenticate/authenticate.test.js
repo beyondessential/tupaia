@@ -273,7 +273,7 @@ describe('Authenticate', function () {
     }
   });
 
-  it('limit fails by ip address ', async () => {
+  it('limit fails by ip address', async () => {
     const times = 3;
     vi.spyOn(BruteForceRateLimiter.prototype, 'getMaxAttempts').mockReturnValue(times);
 
@@ -303,7 +303,7 @@ describe('Authenticate', function () {
     }
   });
 
-  it('limit refresh token fails ', async () => {
+  it('limit refresh token fails', async () => {
     const times = 3;
     vi.spyOn(BruteForceRateLimiter.prototype, 'getMaxAttempts').mockReturnValue(times);
     // Make sure that it doesn't rate limit based on email address
@@ -333,7 +333,7 @@ describe('Authenticate', function () {
     }
   });
 
-  it('limit one time login fails ', async () => {
+  it('limit one time login fails', async () => {
     const times = 3;
     vi.spyOn(BruteForceRateLimiter.prototype, 'getMaxAttempts').mockReturnValue(times);
 

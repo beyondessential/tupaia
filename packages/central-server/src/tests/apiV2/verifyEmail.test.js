@@ -65,7 +65,7 @@ describe('Verify Email', () => {
   };
 
   describe('Create Login and test email verification', () => {
-    it('Should not be able to login without first verifying email ', async () => {
+    it('Should not be able to login without first verifying email', async () => {
       const emailAddress = randomEmail();
       const userId = await createUser(emailAddress);
 
@@ -96,7 +96,7 @@ describe('Verify Email', () => {
       expect(await assertUserStatus(userId)).to.equal(VERIFIED);
     });
 
-    it('Existing users should be able to login with unverified status ', async () => {
+    it('Existing users should be able to login with unverified status', async () => {
       const emailAddress = randomEmail();
       const userId = await createUser(emailAddress);
 

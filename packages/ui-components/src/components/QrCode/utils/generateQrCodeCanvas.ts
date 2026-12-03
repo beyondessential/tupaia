@@ -52,7 +52,6 @@ export const generateQrCodeCanvas = async (
 
   // Add qr code
 
-  // eslint-disable-next-line @typescript-eslint/ban-ts-comment
   // @ts-ignore
   const qrDataUrl = await toDataURL(qrCodeContents, {
     width: QR_CODE_WIDTH,
@@ -61,7 +60,6 @@ export const generateQrCodeCanvas = async (
   const img = new Image();
   const codeX = humanReadableId ? TEXT_BOX_WIDTH : 0;
   const codeY = 0; // Make sure to avoid the QR code "quiet zone"
-  // eslint-disable-next-line @typescript-eslint/ban-ts-comment
   // @ts-ignore
   img.src = qrDataUrl;
   await img.decode();

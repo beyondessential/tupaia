@@ -23,10 +23,8 @@ const translateObjectFields = async <T extends RawSurveyResponseObject>(
         : undefined;
       if (translator) {
         const newFields = await translator(value);
-        // eslint-disable-next-line no-param-reassign
         delete object[field];
         for (const [newField, newValue] of Object.entries(newFields)) {
-          // eslint-disable-next-line no-param-reassign
           object[newField as keyof T] = newValue as T[keyof T];
         }
       }

@@ -29,7 +29,7 @@ export const DataTypeTabs = ({ dataTypes, dataType, onChange }) => (
     {dataTypes.length > 1 &&
       dataTypes.map((d, index) => (
         <DataTypeTab
-          key={index} // eslint-disable-line react/no-array-index-key
+          key={index}
           onClick={event => onChange(event, d)}
           className={d === dataType ? 'selected' : ''}
         >

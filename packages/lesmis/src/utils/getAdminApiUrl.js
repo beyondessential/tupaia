@@ -5,7 +5,7 @@ export const getAdminApiUrl = () => {
   }
 
   // if no env var, use sensible defaults based on the front end url
-  const { hostname } = window.location; // eslint-disable-line no-undef
+  const { hostname } = window.location;
 
   const version = 'v1';
 

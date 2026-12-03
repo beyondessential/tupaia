@@ -66,7 +66,6 @@ exports.up = async function (db) {
   for (const overlayObject of overlaysToCopy) {
     const id = `Samoa_${overlayObject.id}`;
 
-    // eslint-disable-next-line no-param-reassign
     delete overlayObject.linkedMeasures;
     await insertObject(db, 'mapOverlay', {
       ...overlayObject,

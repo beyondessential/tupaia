@@ -126,7 +126,6 @@ export const CartesianChart = ({
     'chartConfig' in config && config.chartConfig ? config.chartConfig : {};
   const [chartConfig, setChartConfig] = useState(initialChartConfig);
   const [activeDataKeys, setActiveDataKeys] = useState<string[]>([]);
-  // eslint-disable-next-line no-unused-vars
   const [_, setLoaded] = useState(false);
 
   // Trigger rendering of the chart to fix an issue with the legend overlapping the chart.

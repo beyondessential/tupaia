@@ -184,13 +184,13 @@ export class WeatherService extends Service {
   }
 
   private async getEntityPoint(entity: EntityRecord) {
-    try {
-      return entity.pointLatLon();
-    } catch (error) {
+    const point = await entity.pointLatLon();
+    if (!point) {
       throw new Error(
         `Cannot fetch weather data for ${entity.code} as it does not have a point location recorded`,
       );
     }
+    return point;
   }
 
   /**

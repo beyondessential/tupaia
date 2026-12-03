@@ -12,8 +12,8 @@
   "scripts": {
     "preview": "vite preview",
     "build": "yarn run package:build:vite",
-    "lint": "yarn package:lint",
-    "lint:fix": "yarn lint --fix",
+    "lint": "yarn run package:lint",
+    "lint:fix": "yarn run lint --fix",
     "start-stack": "yarn package:start-stack psss",
     "test": "yarn run package:test",
     "start-dev": "yarn package:start:vite",

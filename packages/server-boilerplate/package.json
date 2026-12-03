@@ -17,8 +17,8 @@
   "scripts": {
     "build": "rimraf dist && tsc --project tsconfig.build.json",
     "build-dev": "yarn run build",
-    "lint": "yarn package:lint",
-    "lint:fix": "yarn lint --fix",
+    "lint": "yarn run package:lint",
+    "lint:fix": "yarn run lint --fix",
     "test": "yarn run package:test",
     "test:coverage": "yarn test --coverage",
     "test:watch": "yarn test --watch"

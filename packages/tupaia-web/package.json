@@ -11,8 +11,8 @@
   "author": "BES International Limited <admin@tupaia.org> (https://bes.au)",
   "scripts": {
     "build": "tsc && yarn package:build:vite",
-    "lint": "yarn package:lint",
-    "lint:fix": "yarn lint --fix",
+    "lint": "yarn run package:lint",
+    "lint:fix": "yarn run lint --fix",
     "preview": "vite preview",
     "start-dev": "yarn run package:start:vite --port=8088",
     "start-stack": "yarn package:start-stack tupaia-web",

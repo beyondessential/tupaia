@@ -65,19 +65,16 @@ export const testBuildAnalytics = () => {
       [
         'complex expression - comparisons',
         '((Two + One) / (Five)) > ((One + One) / (Three))',
-        // eslint-disable-next-line no-constant-condition
         [(2 + 1) / 5 > (1 + 1) / 3 ? 1 : 0],
       ],
       [
         'complex expression - boolean operators',
         '(Three < Two) or ((Two > One) and not (Two > Five))',
-        // eslint-disable-next-line no-constant-condition
         [3 < 2 || (2 > 1 && !(2 > 5)) ? 1 : 0],
       ],
       [
         'complex expression - boolean operators',
         '(Three < 4 / 2) or ((Two > 1) and not (Two > (2 + 3)))',
-        // eslint-disable-next-line no-constant-condition, yoda
         [3 < 4 / 2 || (2 > 1 && !(2 > 2 + 3)) ? 1 : 0],
       ],
     ];

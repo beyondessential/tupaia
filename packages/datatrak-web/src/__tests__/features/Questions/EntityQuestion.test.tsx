@@ -144,7 +144,7 @@ describe('Entity Question', () => {
     expect(queryParams.get('filter[attributes->>code]')).toBe('blue');
   });
 
-  it('Does not crash if there is legacy config ', async () => {
+  it('Does not crash if there is legacy config', async () => {
     await renderComponent(
       <EntityQuestion
         {...props}

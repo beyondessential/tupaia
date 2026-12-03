@@ -15,6 +15,6 @@ export async function deduplicateQuestion({ answer }) {
     throw new Error('This question has not had a master question id defined');
   }
 
-  answer.question_id = masterQuestionId; // eslint-disable-line no-param-reassign
+  answer.question_id = masterQuestionId;
   await answer.save();
 }

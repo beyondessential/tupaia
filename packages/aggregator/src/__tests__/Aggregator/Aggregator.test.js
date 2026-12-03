@@ -78,7 +78,7 @@ describe('Aggregator', () => {
       expect(dataBroker.pullAnalytics).toHaveBeenCalledExactlyOnceWith([code], fetchOptions);
     });
 
-    it('supports array code input ', async () => {
+    it('supports array code input', async () => {
       const codes = ['POP01', 'POP02'];
 
       await aggregator.fetchAnalytics(codes, fetchOptions);

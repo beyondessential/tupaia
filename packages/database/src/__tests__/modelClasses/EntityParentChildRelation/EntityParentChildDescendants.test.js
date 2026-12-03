@@ -6,7 +6,7 @@ import { getHierarchyByName, getEntityByCode, removeEmptyFields } from './utils'
 
 const { getEntitiesWithFields } = entityHierarchyFixtures;
 
-describe('EntityParentChildDescendants ', () => {
+describe('EntityParentChildDescendants', () => {
   let models;
   beforeAll(async () => {
     models = getTestModels();

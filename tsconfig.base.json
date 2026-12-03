@@ -4,6 +4,7 @@
     "esModuleInterop": true,
     "resolveJsonModule": true,
     "skipLibCheck": true,
+    "strictNullChecks": true,
     "types": ["*"],
 
     // Uncomment when we can wholesale enforce use of `import type`

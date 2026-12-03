@@ -18,7 +18,7 @@ describe('user', () => {
   });
 
   describe('/user (register user)', () => {
-    it('it invokes registerUser() on the CentralApi', async () => {
+    it('invokes registerUser() on the CentralApi', async () => {
       const userId = '1234';
       const user = { id: userId };
       const response = await app.post('user', {

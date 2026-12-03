@@ -70,7 +70,6 @@ const groupRows = (table: TransformTable, params: MergeRowsParams) => {
 
 const addRowToGroup = (groupsByKey: Record<string, Group>, groupKey: string, row: Row) => {
   if (!groupsByKey[groupKey]) {
-    // eslint-disable-next-line no-param-reassign
     groupsByKey[groupKey] = {};
   }
 
@@ -78,7 +77,6 @@ const addRowToGroup = (groupsByKey: Record<string, Group>, groupKey: string, row
 
   Object.entries(row).forEach(([columnName, value]) => {
     if (!group[columnName]) {
-      // eslint-disable-next-line no-param-reassign
       group[columnName] = [];
     }
     group[columnName].push(value);

@@ -26,7 +26,6 @@ export const checkIsOfType = (value, type) => {
     case VALIDATION_TYPES.STRING:
     case VALIDATION_TYPES.BOOLEAN:
     case VALIDATION_TYPES.UNDEFINED:
-      // eslint-disable-next-line valid-typeof
       return typeof value === type;
     default:
       throw new Error(`Non supported type: ${type}`);

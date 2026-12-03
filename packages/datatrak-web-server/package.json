@@ -17,8 +17,8 @@
   "scripts": {
     "build": "rimraf dist && tsc --project tsconfig.build.json",
     "build-dev": "yarn run build",
-    "lint": "yarn package:lint:ts",
-    "lint:fix": "yarn lint --fix",
+    "lint": "yarn run package:lint",
+    "lint:fix": "yarn run lint --fix",
     "start": "node dist",
     "start-dev": "yarn package:start:backend-start-dev 9998 -ts -i",
     "start-verbose": "LOG_LEVEL=debug yarn start-dev",

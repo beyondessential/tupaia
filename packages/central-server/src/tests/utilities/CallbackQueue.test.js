@@ -1,5 +1,3 @@
-/* eslint-disable no-return-assign */
-
 import { describe, it, expect } from 'vitest';
 import { CallbackQueue } from '../../utilities/CallbackQueue';
 

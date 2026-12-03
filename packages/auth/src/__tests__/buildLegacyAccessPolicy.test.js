@@ -1,5 +1,3 @@
-/* eslint-disable no-underscore-dangle */
-
 import { describe, it, expect, beforeAll } from 'vitest';
 import { hasAccess } from '@beyondessential/tupaia-access-policy';
 import { getTestModels, upsertDummyRecord, findOrCreateDummyRecord } from '@tupaia/database';

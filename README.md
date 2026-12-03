@@ -147,15 +147,17 @@ This project is also tested with [BrowserStack](https://www.browserstack.com).
 
 ## Style guide
 
-We use a combination of [ESLint configs](https://eslint.org/docs/user-guide/configuring) to detect quality and formatting issues in code:
+We use [Oxlint](https://oxc.rs/docs/guide/usage/linter.html) to detect quality issues in code, and [Prettier](https://prettier.io) for formatting. To lint the whole repository, or a single package:
 
-- [@beyondessential/eslint-config-js](https://www.npmjs.com/package/@beyondessential/eslint-config-js) for JavaScript packages
-- [@beyondessential/eslint-config-ts](https://www.npmjs.com/package/@beyondessential/eslint-config-ts) for TypeScript packages
+```sh
+yarn run lint
+yarn workspace @tupaia/<package-name> run lint
+```
 
-The config for this repository is defined in `.eslintrc` under the root folder. Additional rules/overrides per package are specified in this file.
+The config for this repository is defined in `.oxlintrc.json` under the root folder. Additional rules/overrides per package are specified in this file.
 
 > [!IMPORTANT]
-> Please do not use individual ESLint configs. Update the main configuration file instead.
+> Please do not use individual Oxlint configs. Update the main configuration file instead.
 
 ### Auto-formatting in Visual Studio Code
 

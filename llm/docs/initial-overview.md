@@ -85,7 +85,7 @@ Common packages used across the system:
 
 ### Development Tools
 
-- **Linting**: ESLint with BES custom configs
+- **Linting**: Oxlint
 - **Formatting**: Prettier
 - **CI/CD**: GitHub Actions
 - **Documentation**: Storybook for component documentation

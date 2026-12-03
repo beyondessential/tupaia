@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-unused-vars */
 import { isEqual } from 'es-toolkit/compat';
 import type { ReportApiInterface } from '..';
 import type { RequestBody } from '../ApiConnection';

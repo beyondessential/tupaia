@@ -144,6 +144,10 @@ export class UploadError extends RespondingError {
 }
 
 export class ValidationError extends RespondingError {
+  /**
+   * @param {string} message
+   * @param {unknown} [details]
+   */
   constructor(message, details = null) {
     const extraFields = details ? { details } : null;
     super(message, 400, extraFields);

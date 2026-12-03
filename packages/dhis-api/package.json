@@ -14,8 +14,8 @@
   "scripts": {
     "build": "rimraf dist && tsc",
     "build-dev": "yarn run build",
-    "lint": "yarn package:lint",
-    "lint:fix": "yarn lint --fix",
+    "lint": "yarn run package:lint",
+    "lint:fix": "yarn run lint --fix",
     "test": "yarn run package:test",
     "test:coverage": "yarn test --coverage"
   },
@@ -32,7 +32,6 @@
     "winston": "^3.17.0"
   },
   "devDependencies": {
-    "@babel/eslint-parser": "^7.27.5",
     "@tupaia/test-utils": "workspace:*",
     "rimraf": "^6.1.4",
     "typescript": "~6.0.3",

@@ -14,8 +14,8 @@
   "scripts": {
     "build": "rimraf dist && tsc",
     "build-dev": "yarn run build",
-    "lint": "yarn package:lint",
-    "lint:fix": "yarn lint --fix",
+    "lint": "yarn run package:lint",
+    "lint:fix": "yarn run lint --fix",
     "setup-test": "yarn workspace @tupaia/database setup-test-database",
     "test": "yarn run package:test:withdb",
     "test:coverage": "yarn test --coverage"
@@ -34,7 +34,6 @@
     "sha256": "^0.2.0"
   },
   "devDependencies": {
-    "@babel/eslint-parser": "^7.27.5",
     "@beyondessential/tupaia-access-policy": "^2.5.1",
     "@tupaia/access-policy": "workspace:*",
     "@tupaia/database": "workspace:*",

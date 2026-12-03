@@ -31,7 +31,6 @@ import type { VerifyEmailRequest } from '../routes/VerifyEmailRoute';
 import type { RegisterRequest } from '../routes/RegisterRoute';
 import type { PDFExportRequest } from '../routes/PDFExportRoute';
 
-// eslint-disable-next-line @typescript-eslint/no-var-requires
 const path = require('path');
 
 const authHandlerProvider = (req: Request) => new SessionSwitchingAuthHandler(req);

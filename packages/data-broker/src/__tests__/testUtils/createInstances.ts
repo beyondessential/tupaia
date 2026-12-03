@@ -1,5 +1,3 @@
-/* eslint-disable @typescript-eslint/naming-convention */
-
 import { EntityModel, EntityRecord as BaseEntityRecord, RECORDS } from '@tupaia/database';
 import type { DataElement, DataGroup, Entity, EntityRecord } from '../../types';
 

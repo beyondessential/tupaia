@@ -93,11 +93,7 @@ export default defineConfig(({ command, mode }) => {
           ]
         : []),
     ],
-    define: {
-      ...(isDatatrakWeb
-        ? { __dirname: JSON.stringify('/') }
-        : { 'process.env': env }),
-    },
+    define: isDatatrakWeb ? { __dirname: JSON.stringify('/') } : { 'process.env': env },
     server: {
       open: true,
       headers: {

@@ -21,7 +21,6 @@ export type ResBody = {
     templateVariables: MarkdownTemplateVariables;
   };
 };
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
 export type ReqBody = Record<string, any>;
 export type ReqQuery = {
   projectId: string;

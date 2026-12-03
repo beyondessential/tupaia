@@ -66,7 +66,6 @@ export const DashboardView = React.memo(({ isOpen, setIsOpen }) => {
   const isFetching = useIsFetching(['dashboardReport']);
   const { entityCode } = useUrlParams();
   const { data: entityData } = useEntityData(entityCode);
-  // eslint-disable-next-line no-unused-vars
   const [params, setParams] = useUrlSearchParams();
   const [selectedYear, setSelectedYear] = useUrlSearchParam('year', DEFAULT_DATA_YEAR);
 

@@ -31,7 +31,6 @@ const BasicPolygon = styled(BasePolygon)`
   stroke: ${props => props.theme.palette.primary.main};
 `;
 
-/* eslint-disable react/prop-types */
 const CountryMask = ({ countryData }) => {
   return <InversePolygonMask region={countryData?.region} />;
 };
@@ -45,7 +44,6 @@ const RegionPolygon = ({ entityData }) => {
 
 const PointMarker = ({ entityData }) =>
   entityData?.point && <IconMarker coordinates={entityData?.point} color={RED} scale={1.5} />;
-/* eslint-enable react/prop-types */
 
 export const MiniMap = ({ entityCode }) => {
   const { data: countryData } = useEntityData(COUNTRY_CODE);

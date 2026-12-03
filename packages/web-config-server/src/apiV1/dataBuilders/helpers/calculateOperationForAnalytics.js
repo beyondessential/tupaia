@@ -20,7 +20,6 @@ const formatString = (value, config) => replaceValues(config.format, { value });
 
 const valueToGroup = (value, config) => {
   const { groups, defaultValue } = config;
-  // eslint-disable-next-line no-restricted-syntax
   for (const [groupName, groupCondition] of Object.entries(groups)) {
     if (checkValueSatisfiesCondition(value, groupCondition)) return groupName;
   }

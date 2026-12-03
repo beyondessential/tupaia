@@ -192,7 +192,7 @@ const YAxis = ({
             value,
             metadata: {
               presentationOptions: {
-                ...(presentationOptions || {}),
+                ...presentationOptions,
                 valueFormat:
                   (presentationOptions &&
                     'valueFormat' in presentationOptions &&

@@ -150,7 +150,6 @@ export const SqlEditor = ({
       },
     };
 
-    // eslint-disable-next-line no-param-reassign
     editor.view.ace.edit(editorName).completers = [wordCompleter];
   };
 

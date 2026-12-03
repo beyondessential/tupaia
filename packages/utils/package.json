@@ -17,8 +17,8 @@
     "build:types": "tsc",
     "build-dev": "yarn run build",
     "build-watch": "rimraf dist && yarn run build:types && yarn run package:build:js-watch",
-    "lint": "yarn package:lint",
-    "lint:fix": "yarn lint --fix",
+    "lint": "yarn run package:lint",
+    "lint:fix": "yarn run lint --fix",
     "test": "yarn run package:test",
     "test:coverage": "yarn test --coverage"
   },
@@ -47,7 +47,6 @@
   },
   "devDependencies": {
     "@babel/core": "^7.26.10",
-    "@babel/eslint-parser": "^7.27.5",
     "npm-run-all2": "^9.1.0",
     "rimraf": "^6.1.4",
     "typescript": "~6.0.3",

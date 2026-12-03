@@ -66,7 +66,7 @@ describe('fetchComposedData()', () => {
     );
   });
 
-  it('should return a map of builder keys to data responses per builder ', async () => {
+  it('should return a map of builder keys to data responses per builder', async () => {
     const response = await fetchComposedData({ dataBuilderConfig, query }, aggregator, dhisApi);
 
     expect(response).toStrictEqual({

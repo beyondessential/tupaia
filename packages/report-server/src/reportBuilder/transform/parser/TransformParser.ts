@@ -42,7 +42,6 @@ export class TransformParser extends ExpressionParser {
   private currentRow = 0;
   private rows: Row[];
   private lookups: Lookups;
-  // eslint-disable-next-line react/static-property-placement
   private context?: Context;
 
   public constructor(table: TransformTable = new TransformTable(), context?: Context) {
@@ -196,7 +195,6 @@ const addRowToLookup = (row: Row, lookup: RowLookup) => {
   Object.entries(row).forEach(([field, value]) => {
     if (value !== undefined && value !== null) {
       if (!(field in lookup)) {
-        // eslint-disable-next-line no-param-reassign
         lookup[field] = [];
       }
       lookup[field].push(value);

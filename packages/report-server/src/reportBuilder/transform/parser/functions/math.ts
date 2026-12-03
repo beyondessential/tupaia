@@ -1,5 +1,4 @@
 // @ts-nocheck
-/* eslint-disable @typescript-eslint/no-unused-vars */
 
 import { typed, mean as mathjsMean } from 'mathjs';
 

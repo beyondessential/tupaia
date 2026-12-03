@@ -492,7 +492,7 @@ describe('matrix', () => {
       );
     });
 
-    it('throws error if rowField not provided ', async () => {
+    it('throws error if rowField not provided', async () => {
       const output = buildOutput(
         {
           type: 'matrix',

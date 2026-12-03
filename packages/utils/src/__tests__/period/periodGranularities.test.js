@@ -194,7 +194,7 @@ describe('chartGranularities', () => {
         expect(endDate.format()).toEqual('2020-01-31T23:59:59+11:00');
       });
 
-      it('calculates current period if negative offset is provided ', () => {
+      it('calculates current period if negative offset is provided', () => {
         // e.g. if we are in feb 2019, and we want to see march-feb
         const { startDate, endDate } = getDefaultDates({
           periodGranularity: 'one_year_at_a_time',
