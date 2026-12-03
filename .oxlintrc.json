@@ -17,6 +17,7 @@
   },
   "rules": {
     "import/namespace": "warn",
+    "import/no-cycle": "warn",
     "jsx-a11y/alt-text": "warn",
     "jsx-a11y/aria-unsupported-elements": "warn",
     "jsx-a11y/no-autofocus": "warn",
