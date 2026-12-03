@@ -8,7 +8,13 @@ import {
   ExportSurveyResponsesHandler,
   exportChartHandler,
 } from '../export';
-import { exportRateLimiter, oneTimeLoginRateLimiter, verifyEmailRateLimiter } from '../utils';
+import {
+  exportRateLimiter,
+  oneTimeLoginRateLimiter,
+  requestCountryAccessRateLimiter,
+  resendEmailRateLimiter,
+  verifyEmailRateLimiter,
+} from '../utils';
 import DashboardsHandler from './dashboards';
 import { getUser } from './getUser';
 import { getLandingPage } from './landingPages';
@@ -25,9 +31,13 @@ export const getRoutesForApiV1 = () => {
   // mount the routes
   api.get('/getUser', catchAsyncErrors(getUser()));
   api.post('/login/oneTimeLogin', oneTimeLoginRateLimiter, catchAsyncErrors(oneTimeLogin));
-  api.post('/requestCountryAccess', catchAsyncErrors(appRequestCountryAccess()));
+  api.post(
+    '/requestCountryAccess',
+    requestCountryAccessRateLimiter,
+    catchAsyncErrors(appRequestCountryAccess()),
+  );
   api.get('/verifyEmail', verifyEmailRateLimiter, catchAsyncErrors(appVerifyEmail()));
-  api.post('/resendEmail', catchAsyncErrors(appResendEmail()));
+  api.post('/resendEmail', resendEmailRateLimiter, catchAsyncErrors(appResendEmail()));
   api.get('/export/chart', exportRateLimiter, catchAsyncErrors(exportChartHandler));
   api.get(
     '/export/surveyDataDownload',

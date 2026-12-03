@@ -1,7 +1,11 @@
 import express from 'express';
 import { afterEach, describe, expect, it } from 'vitest';
 
-import { createRateLimiter, oneTimeLoginRateLimiter } from '../../utils/rateLimiters';
+import {
+  createRateLimiter,
+  oneTimeLoginRateLimiter,
+  resendEmailRateLimiter,
+} from '../../utils/rateLimiters';
 
 const startServer = (limiter, handler = (req, res) => res.sendStatus(200)) =>
   new Promise(resolve => {
@@ -69,6 +73,22 @@ describe('oneTimeLoginRateLimiter', () => {
     status = 401;
     for (let i = 0; i < 10; i++) {
       expect((await fetch(url)).status).toBe(401);
+    }
+    expect((await fetch(url)).status).toBe(429);
+  });
+});
+
+describe('resendEmailRateLimiter', () => {
+  let server;
+
+  afterEach(() => new Promise(resolve => server.close(resolve)));
+
+  it('counts successful requests', async () => {
+    let url;
+    ({ server, url } = await startServer(resendEmailRateLimiter));
+
+    for (let i = 0; i < 10; i++) {
+      expect((await fetch(url)).status).toBe(200);
     }
     expect((await fetch(url)).status).toBe(429);
   });

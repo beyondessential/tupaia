@@ -5,5 +5,7 @@ export {
   createRateLimiter,
   exportRateLimiter,
   oneTimeLoginRateLimiter,
+  requestCountryAccessRateLimiter,
+  resendEmailRateLimiter,
   verifyEmailRateLimiter,
 } from './rateLimiters';

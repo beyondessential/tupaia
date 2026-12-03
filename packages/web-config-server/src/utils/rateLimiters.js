@@ -43,3 +43,15 @@ const createFailedAttemptRateLimiter = () =>
 export const oneTimeLoginRateLimiter = createFailedAttemptRateLimiter();
 
 export const verifyEmailRateLimiter = createFailedAttemptRateLimiter();
+
+/**
+ * These endpoints send an email on success, so unlike the failed attempt limiters every request
+ * counts: successes to cap how many emails one client can trigger, and failures because the
+ * response to /resendEmail reveals whether an address belongs to an unverified account.
+ */
+const createEmailSendingRateLimiter = () =>
+  createRateLimiter({ windowMs: FIFTEEN_MINUTES_MS, limit: 10 });
+
+export const resendEmailRateLimiter = createEmailSendingRateLimiter();
+
+export const requestCountryAccessRateLimiter = createEmailSendingRateLimiter();
