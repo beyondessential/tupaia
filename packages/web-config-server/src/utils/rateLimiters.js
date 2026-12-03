@@ -45,12 +45,21 @@ export const oneTimeLoginRateLimiter = createFailedAttemptRateLimiter();
 export const verifyEmailRateLimiter = createFailedAttemptRateLimiter();
 
 /**
- * These endpoints send an email on success, so unlike the failed attempt limiters every request
- * counts: successes to cap how many emails one client can trigger, and failures because the
- * response to /resendEmail reveals whether an address belongs to an unverified account.
+ * These endpoints send an email on success, so unlike the failed attempt limiters successes count
+ * (to cap how many emails one client can trigger), as do rejected requests (4xx), because the
+ * response to /resendEmail reveals whether an address belongs to an unverified account. Server
+ * errors (5xx) aren’t counted, for the same reason as above.
+ *
+ * Not `skipFailedRequests`: it also stops counting requests the client aborts, which would let a
+ * caller trigger emails without using up its budget.
  */
 const createEmailSendingRateLimiter = () =>
-  createRateLimiter({ windowMs: FIFTEEN_MINUTES_MS, limit: 10 });
+  createRateLimiter({
+    windowMs: FIFTEEN_MINUTES_MS,
+    limit: 10,
+    skipSuccessfulRequests: true,
+    requestWasSuccessful: (_req, res) => res.statusCode >= 500,
+  });
 
 export const resendEmailRateLimiter = createEmailSendingRateLimiter();
 

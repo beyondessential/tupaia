@@ -83,10 +83,18 @@ describe('resendEmailRateLimiter', () => {
 
   afterEach(() => new Promise(resolve => server.close(resolve)));
 
-  it('counts successful requests', async () => {
+  it('counts successful requests but not server errors', async () => {
+    let status = 500;
     let url;
-    ({ server, url } = await startServer(resendEmailRateLimiter));
+    ({ server, url } = await startServer(resendEmailRateLimiter, (req, res) =>
+      res.sendStatus(status),
+    ));
 
+    for (let i = 0; i < 15; i++) {
+      expect((await fetch(url)).status).toBe(500);
+    }
+
+    status = 200;
     for (let i = 0; i < 10; i++) {
       expect((await fetch(url)).status).toBe(200);
     }
