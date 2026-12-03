@@ -227,7 +227,7 @@ const SURVEY_COLUMNS = [
     actionConfig: {
       title: `Edit ${RESOURCE_NAME.singular}`,
       editEndpoint: 'surveys',
-      link: "/surveys/:id/edit",
+      link: '/surveys/:id/edit',
       fields: Object.values(SURVEY_FIELDS),
     },
   },

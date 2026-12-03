@@ -23,7 +23,7 @@ async function onApproveCreateUserCountryPermission({ type, new_record: newRecor
   if (approved) {
     const userEntityPermission = await models.userEntityPermission.findOne(data);
     if (userEntityPermission !== null) {
-      throw new Error("User already has this permission");
+      throw new Error('User already has this permission');
     }
 
     await models.userEntityPermission.create(data);

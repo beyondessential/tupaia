@@ -49,7 +49,7 @@ const COLUMNS = [
     Header: 'Delete',
     type: 'delete',
     actionConfig: {
-      endpoint: "dataElementDataServices",
+      endpoint: 'dataElementDataServices',
     },
   },
 ];

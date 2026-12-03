@@ -19,7 +19,7 @@ export class MapOverlayGroupRelationRecord extends DatabaseRecord {
       joinType: JOIN_TYPES.LEFT,
       joinWith: RECORDS.MAP_OVERLAY,
       joinAs: 'child_map_overlay',
-      joinCondition: [`${RECORDS.MAP_OVERLAY_GROUP_RELATION}.child_id`, "child_map_overlay.id"],
+      joinCondition: [`${RECORDS.MAP_OVERLAY_GROUP_RELATION}.child_id`, 'child_map_overlay.id'],
       fields: { code: 'code' },
     },
     {
@@ -28,7 +28,7 @@ export class MapOverlayGroupRelationRecord extends DatabaseRecord {
       joinAs: 'child_map_overlay_group',
       joinCondition: [
         `${RECORDS.MAP_OVERLAY_GROUP_RELATION}.child_id`,
-        "child_map_overlay_group.id",
+        'child_map_overlay_group.id',
       ],
       fields: { code: 'code' },
     },

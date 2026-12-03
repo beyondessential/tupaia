@@ -297,7 +297,7 @@ const getDefaultDatesForRangeGranularities = (periodGranularity, defaultTimePeri
       endDate = moment(defaultTimePeriod.end);
     }
     if (moment(startDate).isAfter(endDate)) {
-      throw new Error("Start date must be earlier than the end date");
+      throw new Error('Start date must be earlier than the end date');
     }
 
     return roundStartEndDates(periodGranularity, startDate, endDate, dateOffset);

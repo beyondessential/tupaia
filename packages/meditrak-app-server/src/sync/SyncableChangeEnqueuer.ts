@@ -26,7 +26,7 @@ export class SyncableChangeEnqueuer extends ChangeHandler {
 
   private async refreshPermissionsBasedView(database: TupaiaDatabase) {
     await database.executeSql(
-      "REFRESH MATERIALIZED VIEW CONCURRENTLY permissions_based_meditrak_sync_queue;",
+      'REFRESH MATERIALIZED VIEW CONCURRENTLY permissions_based_meditrak_sync_queue;',
     );
   }
 

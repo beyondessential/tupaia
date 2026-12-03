@@ -52,7 +52,7 @@ export const getTasks = async ({
     const hasActiveFilter = nonProjectFilters.length > 0;
     // If no sort or search is provided, default to sorting completed and cancelled tasks to the bottom and by due date
     params.rawSort = hasActiveFilter
-      ? "due_date ASC"
+      ? 'due_date ASC'
       : `CASE status WHEN 'completed' THEN 1 WHEN 'cancelled' THEN 2 ELSE 0 END ASC, due_date ASC`;
   }
 

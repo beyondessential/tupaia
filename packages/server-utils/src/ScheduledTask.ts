@@ -65,7 +65,7 @@ export abstract class ScheduledTask {
 
   constructor(models: DatabaseInterface, name: string, schedule: string) {
     if (!name) {
-      throw new Error("ScheduledTask has no name");
+      throw new Error('ScheduledTask has no name');
     }
 
     if (!schedule) {

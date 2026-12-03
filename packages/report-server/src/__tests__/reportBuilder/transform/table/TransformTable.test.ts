@@ -24,7 +24,7 @@ describe('TransformTable', () => {
 
       const insertRowAtNegativeIndex = () => TEST_TABLE.insertRows([{ row, index: -1 }]);
 
-      expect(insertRowOutOfRange).toThrow("Error inserting row");
+      expect(insertRowOutOfRange).toThrow('Error inserting row');
       expect(insertRowAtNegativeIndex).toThrow('Error inserting row');
     });
 
@@ -125,7 +125,7 @@ describe('TransformTable', () => {
           { columnName: 'too_long', values: new Array(TEST_TABLE.length() + 1).fill(undefined) },
         ]);
 
-      expect(upsertColumnTooShort).toThrow("Error upserting column");
+      expect(upsertColumnTooShort).toThrow('Error upserting column');
       expect(upsertColumnTooLong).toThrow('Error upserting column');
     });
 

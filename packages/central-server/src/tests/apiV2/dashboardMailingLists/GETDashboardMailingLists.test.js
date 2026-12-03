@@ -72,7 +72,7 @@ describe('Permissions checker for GETDashboardMailingLists', async () => {
   describe('GET /dashboardMailingLists', async () => {
     it('Sufficient permissions: Anyone can view all dashboard mailing lists', async () => {
       await app.grantAccess(NO_ACCESS_POLICY);
-      const { body: results } = await app.get("dashboardMailingLists");
+      const { body: results } = await app.get('dashboardMailingLists');
 
       expect(results.map(r => r.id)).to.deep.equal([
         nationalDashboard1MailingList.id,

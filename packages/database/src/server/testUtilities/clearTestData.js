@@ -56,7 +56,7 @@ const TABLES_TO_CLEAR = [
 
 export async function clearTestData(db) {
   // Safety check
-  const [row] = await db.executeSql("SELECT current_database();");
+  const [row] = await db.executeSql('SELECT current_database();');
   const { current_database } = row;
   if (current_database !== 'tupaia_test') {
     throw new Error(

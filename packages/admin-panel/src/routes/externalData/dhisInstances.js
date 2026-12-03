@@ -43,7 +43,7 @@ const COLUMNS = [
     Header: 'Delete',
     type: 'delete',
     actionConfig: {
-      endpoint: "dhisInstances",
+      endpoint: 'dhisInstances',
     },
   },
 ];

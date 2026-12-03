@@ -49,7 +49,7 @@ export class CentralConnection {
     pageSize?: string | undefined,
   ) {
     const [startDate, endDate] = convertPeriodStringToDateRange(period);
-    return this.centralApi.fetchResources("surveyResponses", {
+    return this.centralApi.fetchResources('surveyResponses', {
       page: '0',
       pageSize,
       columns: ['entity.code', 'survey.code', 'data_time', 'id'],
@@ -78,7 +78,7 @@ export class CentralConnection {
   }
 
   private async findSurvey(surveyCode: string): Promise<Pick<Survey, 'code' | 'id'> | undefined> {
-    const surveys = await this.centralApi.fetchResources("surveys", {
+    const surveys = await this.centralApi.fetchResources('surveys', {
       filter: {
         code: { comparisonValue: surveyCode },
       },
@@ -88,7 +88,7 @@ export class CentralConnection {
   }
 
   private async findEntity(entityCode: string): Promise<Pick<Entity, 'code' | 'id'> | undefined> {
-    const entities = await this.centralApi.fetchResources("entities", {
+    const entities = await this.centralApi.fetchResources('entities', {
       filter: {
         code: { comparisonValue: entityCode },
       },
@@ -151,7 +151,7 @@ export class CentralConnection {
     const date = new Date().toISOString();
     const surveyResponseId = generateId();
     const response = await this.centralApi.createResource(
-      "surveyResponse",
+      'surveyResponse',
       {
         waitForAnalyticsRebuild: 'true',
       },

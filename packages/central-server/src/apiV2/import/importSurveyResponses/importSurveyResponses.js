@@ -114,7 +114,7 @@ export async function importSurveyResponses(req, res) {
 
     const { timeZone } = query;
     if (!timeZone) {
-      throw new Error("Timezone is required");
+      throw new Error('Timezone is required');
     }
     const updatePersistor = new SurveyResponseUpdatePersistor(models);
 

@@ -76,7 +76,7 @@ describe('buildAnalyticsQuery', () => {
     it('period provided', () =>
       expect(
         buildEventAnalyticsQuery({ organisationUnitIds: ['to_dhisId'], period: '202004' }),
-      ).toHaveProperty('dimension', ['ou:to_dhisId', "pe:202004"]));
+      ).toHaveProperty('dimension', ['ou:to_dhisId', 'pe:202004']));
 
     it('period not provided', () => {
       const startDate = '20200422';

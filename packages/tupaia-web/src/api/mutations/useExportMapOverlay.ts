@@ -32,7 +32,7 @@ const buildExportBody = (body: ExportDashboardBody, format: 'pdf' | 'png') => {
 
   if (!projectCode || !entityCode || !mapOverlayCode) {
     throw new Error(
-      "Cannot export map overlay: missing required params (projectCode, entityCode, mapOverlayCode)",
+      'Cannot export map overlay: missing required params (projectCode, entityCode, mapOverlayCode)',
     );
   }
 

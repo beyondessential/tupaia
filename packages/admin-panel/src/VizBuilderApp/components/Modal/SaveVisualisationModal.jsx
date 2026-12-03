@@ -110,7 +110,7 @@ export const SaveVisualisationModal = ({ isOpen, onClose }) => {
         <Typography>
           {visualisation.id
             ? 'The previous version of this visualisation will be overwritten'
-            : "Visualisation will be created"}
+            : 'Visualisation will be created'}
         </Typography>
       </ModalCenteredContent>
     </Modal>

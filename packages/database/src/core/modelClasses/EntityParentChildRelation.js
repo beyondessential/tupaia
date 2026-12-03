@@ -19,7 +19,7 @@ export class EntityParentChildRelationModel extends DatabaseModel {
   async buildSyncLookupQueryDetails() {
     return {
       select: await buildSyncLookupSelect(this, {
-        projectIds: "ARRAY[project.id]",
+        projectIds: 'ARRAY[project.id]',
       }),
       joins: `
         LEFT JOIN project ON project.entity_hierarchy_id = entity_parent_child_relation.entity_hierarchy_id

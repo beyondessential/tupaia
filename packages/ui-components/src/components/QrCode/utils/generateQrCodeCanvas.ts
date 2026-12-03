@@ -28,7 +28,7 @@ export const generateQrCodeCanvas = async (
   // Add text
   if (humanReadableId) {
     ctx.fillStyle = 'black';
-    ctx.font = "105px monospace";
+    ctx.font = '105px monospace';
     ctx.textBaseline = 'middle';
     const wrappedTextLines = wrapText(humanReadableId as string);
     if (wrappedTextLines.length === 1) {
