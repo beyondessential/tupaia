@@ -46,6 +46,7 @@
     "react/use-memo": "warn",
     "typescript/no-non-null-asserted-optional-chain": "warn",
     "typescript/triple-slash-reference": "warn",
+    "unicorn/no-array-for-each": "warn",
     "unicorn/no-empty-file": "warn",
     "unicorn/no-new-array": "warn",
     "unicorn/no-single-promise-in-promise-methods": "warn",
