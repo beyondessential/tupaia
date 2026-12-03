@@ -1,10 +1,12 @@
 Stop tomcat
+
 ```
 sudo service tomcat stop
 ```
 
 Clear coordinates from database (the column types are migrated in the latest dhis2, and it breaks
 due to the way we stored them in reverse) and clear the oauth tables (which get out of sync)
+
 ```
 sudo su postgres
 psql dhis2
@@ -18,6 +20,7 @@ exit
 ```
 
 Install dhis2 2.32
+
 ```
 sudo su
 cd /home/tomcat/webapps
@@ -30,6 +33,7 @@ sudo service tomcat start
 ```
 
 Monitor output
+
 ```
 sudo tail -f /home/tomcat/logs/catalina.out
 ```

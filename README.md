@@ -8,11 +8,13 @@
 
 ### Mission statement
 
-> By engaging and collaborating with our community we can deliver a more robust product that bridges cultural differences and empowers decision making within health systems worldwide.
+> By engaging and collaborating with our community we can deliver a more robust product that bridges
+> cultural differences and empowers decision making within health systems worldwide.
 
 ### Community
 
-The [Tupaia Contributing Guidelines](/.github/CONTRIBUTING.md) and [BES Contributor Code of Conduct](/.github/CODE_OF_CONDUCT.md) are published in this repo.
+The [Tupaia Contributing Guidelines](/.github/CONTRIBUTING.md) and
+[BES Contributor Code of Conduct](/.github/CODE_OF_CONDUCT.md) are published in this repo.
 
 ## LLM Agent Usage
 
@@ -20,24 +22,38 @@ For LLM agent setup and usage, see the [LLM Agent System documentation](./llm/RE
 
 ## Packages
 
-> [!NOTE]
+> [!NOTE]\
 > This is a [monorepo](https://github.com/babel/babel/blob/master/doc/design/monorepo.md).
 
-It is set up using [Yarn workspaces](https://yarnpkg.com/features/workspaces), meaning any command you would normally run inside a package can be run from the root directory using `yarn workspace @tupaia/package-name command`. For example, `yarn workspace @tupaia/central-server start-dev`.
+It is set up using [Yarn workspaces](https://yarnpkg.com/features/workspaces), meaning any command
+you would normally run inside a package can be run from the root directory using
+`yarn workspace @tupaia/package-name command`. For example,
+`yarn workspace @tupaia/central-server start-dev`.
 
-If you want to watch internal dependencies while running a server, run `yarn workspace @tupaia/package-name start-dev -i`. The `-i` command will listen to changes in the internal dependencies' `dist` folders and restart on changes.
-You can also run `build-watch` on these internal dependencies to watch changes and rebuild the package on change. This, combined with `-i` on the server start script will mean anytime you change something in your chosen package, the servers will restart. For example, you could run `yarn workspace @tupaia/central-server start-dev` and also `yarn workspace @tupaia/utils build-watch` which would mean the `central-server` would restart anytime you make a change in `utils`. By default, `central-server`, `datatrak-web-server`, and `tupaia-web-server` have `-i` enabled, for convenience.
+If you want to watch internal dependencies while running a server, run
+`yarn workspace @tupaia/package-name start-dev -i`. The `-i` command will listen to changes in the
+internal dependencies' `dist` folders and restart on changes. You can also run `build-watch` on
+these internal dependencies to watch changes and rebuild the package on change. This, combined with
+`-i` on the server start script will mean anytime you change something in your chosen package, the
+servers will restart. For example, you could run `yarn workspace @tupaia/central-server start-dev`
+and also `yarn workspace @tupaia/utils build-watch` which would mean the `central-server` would
+restart anytime you make a change in `utils`. By default, `central-server`, `datatrak-web-server`,
+and `tupaia-web-server` have `-i` enabled, for convenience.
 
-Use the `start-stack` command to start all servers needed to run a stack. Available for `admin-panel`, `datatrak`, `lesmis`, `psss` and `tupaia-web`. For example, `yarn start-stack tupaia-web`.
+Use the `start-stack` command to start all servers needed to run a stack. Available for
+`admin-panel`, `datatrak`, `lesmis`, `psss` and `tupaia-web`. For example,
+`yarn start-stack tupaia-web`.
 
 ### Package structure
 
 The Tupaia monorepo has three types of packages:
 
-1. **Platform interfaces.** Front-end [React](https://react.dev) applications that the user interacts with.
+1. **Platform interfaces.** Front-end [React](https://react.dev) applications that the user
+   interacts with.
 2. **Servers.**
    - _Orchestration servers._ Dedicated backend applications for each platform interface.
-   - _Micro servers._ Applications which are used by the orchestration servers to perform common system functions.
+   - _Micro servers._ Applications which are used by the orchestration servers to perform common
+     system functions.
 3. **Libraries.** Various utility and common libraries that are used throughout the monorepo.
 
 While each package type has their own structure, there are a few common standards:
@@ -69,7 +85,8 @@ While each package type has their own structure, there are a few common standard
 - [meditrak-app-server](/packages/meditrak-app-server/README.md)
 - [psss-server](/packages/psss-server/README.md)
 - [tupaia-web-server](/packages/tupaia-web-server/README.md)
-- [web-config-server](/packages/web-config-server/README.md) (Tupaia’s orchestration server, referred to as web-config-server for legacy reasons)
+- [web-config-server](/packages/web-config-server/README.md) (Tupaia’s orchestration server,
+  referred to as web-config-server for legacy reasons)
 
 #### Micro servers
 
@@ -79,9 +96,11 @@ While each package type has their own structure, there are a few common standard
 - [data-table-server](/packages/data-table-server/README.md)
 - [sync-server](/packages/sync-server/README.md)
 
-Server packages can be built by running `yarn workspace @tupaia/package-name build`. Server packages can then be started by running `yarn workspace @tupaia/package-name start`.
+Server packages can be built by running `yarn workspace @tupaia/package-name run build`. Server
+packages can then be started by running `yarn workspace @tupaia/package-name run start`.
 
-All servers are [Node.js](https://nodejs.org)–[Express](https://expressjs.com) applications, and the packages follow the same basic structure:
+All servers are [Node.js](https://nodejs.org)–[Express](https://expressjs.com) applications, and the
+packages follow the same basic structure:
 
 | File                             | Purpose                                      |
 | :------------------------------- | :------------------------------------------- |
@@ -116,19 +135,27 @@ All servers are [Node.js](https://nodejs.org)–[Express](https://expressjs.com)
 
 ## Getting started
 
-Comprehensive setup instructions are available in the [Tupaia dev onboarding](https://beyond-essential.slab.com/posts/tupaia-system-architecture-bx4yroqt) series.
+Comprehensive setup instructions are available in the
+[Tupaia dev onboarding](https://beyond-essential.slab.com/posts/tupaia-system-architecture-bx4yroqt)
+series.
 
 ### Secrets
 
-Most packages will require a `.env` file. `.env.example` files indicate the required variables per package. More instructions for setting environment variables are in the [Tupaia monorepo setup](https://beyond-essential.slab.com/posts/tupaia-monorepo-setup-v5egpdpq#hvfnz-set-environment-variables) documentation.
+Most packages will require a `.env` file. `.env.example` files indicate the required variables per
+package. More instructions for setting environment variables are in the
+[Tupaia monorepo setup](https://beyond-essential.slab.com/posts/tupaia-monorepo-setup-v5egpdpq#hvfnz-set-environment-variables)
+documentation.
 
 ### Development database
 
-Development database setup instructions are in the [Tupaia monorepo setup](https://beyond-essential.slab.com/posts/tupaia-monorepo-setup-v5egpdpq#hs8ne-set-up-database) documentation.
+Development database setup instructions are in the
+[Tupaia monorepo setup](https://beyond-essential.slab.com/posts/tupaia-monorepo-setup-v5egpdpq#hs8ne-set-up-database)
+documentation.
 
 ### Dependencies
 
-We use [Yarn Workspaces](https://yarnpkg.com/features/workspaces) to manage our packages, which allows us to run `yarn` once at the project root, and it will install dependencies everywhere.
+We use [Yarn Workspaces](https://yarnpkg.com/features/workspaces) to manage our packages, which
+allows us to run `yarn` once at the project root, and it will install dependencies everywhere.
 
 ## CI/CD
 
@@ -139,31 +166,34 @@ We use [GitHub Actions](https://docs.github.com/en/actions) for CI/CD.
 Most of the packages support the following scripts for testing:
 
 ```sh
-yarn test
-yarn test:coverage  # Also displays code coverage
+yarn run test
+yarn run test:coverage  # Also displays code coverage
 ```
 
 This project is also tested with [BrowserStack](https://www.browserstack.com).
 
 ## Style guide
 
-We use [Oxlint](https://oxc.rs/docs/guide/usage/linter.html) to detect quality issues in code, and [Prettier](https://prettier.io) for formatting. To lint the whole repository, or a single package:
+We use [Oxlint](https://oxc.rs/docs/guide/usage/linter.html) to detect quality issues in code, and
+[Prettier](https://prettier.io) for formatting. To lint the whole repository, or a single package:
 
 ```sh
 yarn run lint
 yarn workspace @tupaia/<package-name> run lint
 ```
 
-The config for this repository is defined in `.oxlintrc.json` under the root folder. Additional rules/overrides per package are specified in this file.
+The config for this repository is defined in `.oxlintrc.json` under the root folder. Additional
+rules/overrides per package are specified in this file.
 
-> [!IMPORTANT]
+> [!IMPORTANT]\
 > Please do not use individual Oxlint configs. Update the main configuration file instead.
 
 ### Auto-formatting in Visual Studio Code
 
 In order to automatically format code in VS Code according to our style guide:
 
-1. Install [Prettier for VS Code](https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode).
+1. Install
+   [Prettier for VS Code](https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode).
 2. Enable the **Editor: Format on Save** setting: `"editor.formatOnSave": true`.
 
 Your files will now be formatted automatically when you save them
