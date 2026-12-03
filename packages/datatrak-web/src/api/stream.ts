@@ -203,7 +203,7 @@ export async function* stream(
     ({ endpoint, options } = endpointFn());
     if (!endpoint) {
       // expected to only be a developer error
-      throw new Error(`Stream: endpoint became undefined`);
+      throw new Error("Stream: endpoint became undefined");
     }
   }
 

@@ -5,7 +5,7 @@ export const useEditSurveyResponse = (surveyResponseId, updatedSurveyResponse, o
   const queryClient = useQueryClient();
   const api = useApiContext();
   return useMutation(
-    [`surveyResponseEdit`, surveyResponseId, updatedSurveyResponse],
+    ["surveyResponseEdit", surveyResponseId, updatedSurveyResponse],
     () => {
       return api.put(`surveyResponses/${surveyResponseId}`, null, updatedSurveyResponse);
     },

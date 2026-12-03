@@ -45,7 +45,7 @@ export class TaskCompletionHandler extends ChangeHandler {
       },
       [QUERY_CONJUNCTIONS.RAW]: {
         sql: `${surveyIdAndEntityIdPairs
-          .map(() => `(task.survey_id = ? AND task.entity_id = ? AND created_at <= ?)`)
+          .map(() => "(task.survey_id = ? AND task.entity_id = ? AND created_at <= ?)")
           .join(' OR ')}`,
         parameters: surveyIdAndEntityIdPairs.flatMap(({ surveyId, entityId, endTime }) => [
           surveyId,

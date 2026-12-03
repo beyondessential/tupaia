@@ -105,7 +105,7 @@ describe('GET entity relations', () => {
 
     it('Returns an error if resource id is invalid', async () => {
       await app.grantAccess(FIJI_POLICY);
-      const { body: result } = await app.get(`entityRelations/invalid`);
+      const { body: result } = await app.get("entityRelations/invalid");
 
       expect(result.error).to.include('No entity relation exists');
     });

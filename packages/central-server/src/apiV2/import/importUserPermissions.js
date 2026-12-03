@@ -106,6 +106,6 @@ export async function importUserPermissions(req, res) {
 
   await models.wrapInTransaction(async transactingModels => {
     await create(req, transactingModels, items);
-    respond(res, { message: `Imported User Permissions` });
+    respond(res, { message: "Imported User Permissions" });
   });
 }

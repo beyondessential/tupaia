@@ -61,7 +61,7 @@ describe('Permissions checker for CreateDashboardMailingList', async () => {
           LA: ['Public'],
         });
 
-        const { body: result } = await app.post(`dashboardMailingLists`, {
+        const { body: result } = await app.post("dashboardMailingLists", {
           body: {
             dashboard_id: nationalDashboard2.id,
             project_id: project.id,
@@ -76,7 +76,7 @@ describe('Permissions checker for CreateDashboardMailingList', async () => {
     describe('Sufficient permission', async () => {
       it('Allow creation of a dashboard mailing list entry for a dashboard we have permission for', async () => {
         await app.grantAccess(DEFAULT_POLICY);
-        await app.post(`dashboardMailingLists`, {
+        await app.post("dashboardMailingLists", {
           body: {
             dashboard_id: nationalDashboard1.id,
             project_id: project.id,
@@ -93,7 +93,7 @@ describe('Permissions checker for CreateDashboardMailingList', async () => {
 
       it('Allow creation of a dashboard mailing list by Tupaia Admin user', async () => {
         await app.grantAccess(BES_ADMIN_POLICY);
-        await app.post(`dashboardMailingLists`, {
+        await app.post("dashboardMailingLists", {
           body: {
             dashboard_id: nationalDashboard2.id,
             project_id: project.id,
@@ -112,7 +112,7 @@ describe('Permissions checker for CreateDashboardMailingList', async () => {
     describe('Invalid input', async () => {
       it('Throw a input validation error if we do not have dashboard_id', async () => {
         await app.grantAccess(DEFAULT_POLICY);
-        const { body: result } = await app.post(`dashboardMailingLists`, {
+        const { body: result } = await app.post("dashboardMailingLists", {
           body: {
             project_id: project.id,
             entity_id: entities.find(({ code }) => code === 'KI').id,
@@ -124,7 +124,7 @@ describe('Permissions checker for CreateDashboardMailingList', async () => {
 
       it('Throw a input validation error if we do not have project_id', async () => {
         await app.grantAccess(DEFAULT_POLICY);
-        const { body: result } = await app.post(`dashboardMailingLists`, {
+        const { body: result } = await app.post("dashboardMailingLists", {
           body: {
             dashboard_id: nationalDashboard1.id,
             entity_id: entities.find(({ code }) => code === 'KI').id,
@@ -136,7 +136,7 @@ describe('Permissions checker for CreateDashboardMailingList', async () => {
 
       it('Throw a input validation error if we do not have entity_id', async () => {
         await app.grantAccess(DEFAULT_POLICY);
-        const { body: result } = await app.post(`dashboardMailingLists`, {
+        const { body: result } = await app.post("dashboardMailingLists", {
           body: {
             dashboard_id: nationalDashboard1.id,
             project_id: project.id,

@@ -89,7 +89,7 @@ export class ReportFetchQueue {
 
   private done() {
     if (!this.runningPromiseResolve) {
-      throw new Error(`Cannot call done() before starting run`);
+      throw new Error("Cannot call done() before starting run");
     }
 
     this.runningPromiseResolve();

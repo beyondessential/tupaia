@@ -3,12 +3,12 @@ import { generateId } from '../../utilities/generateId';
 export const newCountries = [
   {
     code: 'TL',
-    name: `Timor-Leste`,
+    name: "Timor-Leste",
     id: generateId(),
   },
   {
     code: 'KH',
-    name: `Cambodia`,
+    name: "Cambodia",
     id: generateId(),
   },
 ];

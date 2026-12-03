@@ -118,14 +118,14 @@ describe('Authenticate', function () {
   afterEach(async () => {
     vi.restoreAllMocks();
     const db = models.database;
-    const [row] = await db.executeSql(`SELECT current_database();`);
+    const [row] = await db.executeSql("SELECT current_database();");
     const { current_database } = row;
     if (current_database !== 'tupaia_test') {
       throw new Error(
         `Safety check failed: clearTestData can only be run against a database named tupaia_test, found ${current_database}.`,
       );
     }
-    await db.executeSql(`DELETE FROM login_attempts;`);
+    await db.executeSql("DELETE FROM login_attempts;");
   });
 
   it('should return user details with apiClient and access policy', async function () {

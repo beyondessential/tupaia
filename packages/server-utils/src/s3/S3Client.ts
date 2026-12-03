@@ -93,7 +93,7 @@ export class S3Client {
       return result.Location;
     }
 
-    throw new Error(`S3 upload failed`);
+    throw new Error("S3 upload failed");
   }
 
   private async download(filePath: string, config?: Partial<GetObjectCommandInput>) {

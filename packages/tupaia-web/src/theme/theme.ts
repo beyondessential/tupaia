@@ -191,7 +191,7 @@ theme.overrides = {
     },
     head: {
       ['.flippa-table &']: {
-        borderBottom: `1px solid #DEDEE0`,
+        borderBottom: "1px solid #DEDEE0",
       },
     },
   },

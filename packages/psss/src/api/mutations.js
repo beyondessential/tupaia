@@ -16,10 +16,10 @@ export const useConfirmWeeklyReport = (countryCode, period) => {
         queryClient.invalidateQueries(['confirmedWeeklyReport', { exact: true }]);
 
         if (response?.alertData?.createdAlerts?.length > 0) {
-          queryClient.invalidateQueries([`alerts/active`]);
+          queryClient.invalidateQueries(["alerts/active"]);
         }
         if (response?.alertData?.alertsArchived) {
-          queryClient.invalidateQueries([`alerts/archive`]);
+          queryClient.invalidateQueries(["alerts/archive"]);
         }
       },
     },

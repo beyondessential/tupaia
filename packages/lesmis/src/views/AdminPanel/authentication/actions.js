@@ -68,8 +68,8 @@ export const logout =
 export const updateProfile =
   payload =>
   async (dispatch, getState, { api }) => {
-    await api.put(`me`, null, payload);
-    const { body: user } = await api.get(`me`);
+    await api.put("me", null, payload);
+    const { body: user } = await api.get("me");
     dispatch({
       type: PROFILE_SUCCESS,
       ...user,
@@ -80,4 +80,4 @@ export const updateProfile =
 export const updatePassword =
   payload =>
   async (dispatch, getState, { api }) =>
-    api.post(`me/changePassword`, null, payload);
+    api.post("me/changePassword", null, payload);

@@ -39,7 +39,7 @@ export class BaseValidator {
       const question = this.findOtherQuestion(questionCode, rowIndex, this.questions.length);
 
       if (!question) {
-        throw new ValidationError(`Should reference another question in the survey`);
+        throw new ValidationError("Should reference another question in the survey");
       }
 
       return true;

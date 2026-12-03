@@ -50,7 +50,7 @@ export class VizTestToolScript extends Script {
     const authHandler = this.getAuthHandler();
     const { compareInstance, baselineInstance = LOCAL_INSTANCE, notify } = this.args;
     if (!compareInstance) {
-      throw new Error(`Must specify <compare-instance> to compare with`);
+      throw new Error("Must specify <compare-instance> to compare with");
     }
 
     const baselineUrls =
@@ -90,7 +90,7 @@ export class VizTestToolScript extends Script {
     const logFilePath = writeLogFile(result);
 
     if (notify) {
-      await messageSlack(`Health check result:`, result, logFilePath);
+      await messageSlack("Health check result:", result, logFilePath);
     }
 
     this.logCompleteMessage(logFilePath);

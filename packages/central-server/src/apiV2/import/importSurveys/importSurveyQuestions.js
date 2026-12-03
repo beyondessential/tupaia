@@ -208,7 +208,7 @@ export async function importSurveysQuestions({ models, file, survey, dataGroup, 
     throw new UploadError();
   }
   if (!survey) {
-    throw new DatabaseError(`Survey required`);
+    throw new DatabaseError("Survey required");
   }
 
   const workbook = xlsx.readFile(file.path);

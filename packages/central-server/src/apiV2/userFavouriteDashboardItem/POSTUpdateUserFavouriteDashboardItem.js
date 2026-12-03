@@ -27,7 +27,7 @@ export class POSTUpdateUserFavouriteDashboardItem extends CRUDHandler {
     const dashboardItemCodeToId = await models.dashboardItem.findIdByCode(dashboardItemCode);
     const dashboardItemId = dashboardItemCodeToId[dashboardItemCode];
     if (!user || !dashboardItemId) {
-      throw new Error(`user or dashboard item not found`);
+      throw new Error("user or dashboard item not found");
     }
 
     if (state === 'favourite') {

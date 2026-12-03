@@ -139,8 +139,8 @@ export const SqlEditor = ({
       meta: 'keyword',
     }));
     const tableList = tables.map(key => ({
-      caption: `${key}`,
-      value: `${key}`,
+      caption: key,
+      value: key,
       meta: 'table',
     }));
     const wordCompleter = {

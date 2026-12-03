@@ -176,6 +176,6 @@ export class ApiConnection {
 
     const queryString = stringify(queryParams);
 
-    return queryString ? `${urlAndEndpoint}?${queryString}` : `${urlAndEndpoint}`;
+    return queryString ? `${urlAndEndpoint}?${queryString}` : urlAndEndpoint;
   }
 }

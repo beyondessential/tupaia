@@ -367,7 +367,7 @@ describe('DataBroker', () => {
           ['TUPAIA_01', 'RESTRICTED_01'],
           { organisationUnitCodes: ['TO'] },
         ),
-      ).rejects.toThrow(`Missing permissions to the following data elements:\nRESTRICTED_01`);
+      ).rejects.toThrow("Missing permissions to the following data elements:\nRESTRICTED_01");
     });
 
     it("doesn't throw if the user has BES Admin access", async () => {

@@ -28,7 +28,7 @@ export class DownloadFiles extends RouteHandler {
       uniqueFileNames.map(uniqueFileName => s3Client.downloadFile(uniqueFileName)),
     );
 
-    const tempDir = getTempDirectory(`downloads/`);
+    const tempDir = getTempDirectory("downloads/");
 
     const writeFileToTempDir = async (uniqueFilename, file) => {
       const filePath = `${tempDir}/${uniqueFilename}`;

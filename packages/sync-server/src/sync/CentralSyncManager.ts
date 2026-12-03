@@ -249,7 +249,7 @@ export class CentralSyncManager {
       const syncLookupUpToTick =
         await this.models.localSystemFact.get(SyncFact.LOOKUP_UP_TO_TICK);
       if (isNullish(syncLookupUpToTick)) {
-        throw new Error(`Sync lookup table has not yet built. Cannot initiate sync.`);
+        throw new Error("Sync lookup table has not yet built. Cannot initiate sync.");
       }
 
       await createSnapshotTable(this.models.database, sessionId);
