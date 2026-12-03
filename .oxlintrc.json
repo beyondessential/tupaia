@@ -31,7 +31,6 @@
     "no-useless-catch": "warn",
     "no-useless-escape": "warn",
     "oxc/const-comparisons": "warn",
-    "promise/no-callback-in-promise": "warn",
     "react-hooks/exhaustive-deps": "warn",
     "react/error-boundaries": "warn",
     "react/immutability": "warn",
