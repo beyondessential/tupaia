@@ -32,7 +32,7 @@ describe('Permissions checker for creating Map Overlay Groups', async () => {
     describe('Insufficient permission', async () => {
       it('Throw a permissions gate error if we do not have BES admin or Tupaia Admin panel access anywhere', async () => {
         await app.grantAccess(INSUFFICIENT_POLICY);
-        const { body: result } = await app.post(`mapOverlayGroups`, {
+        const { body: result } = await app.post('mapOverlayGroups', {
           body: {
             name: 'No access anywhere',
             code: 'no_access_anywhere',
@@ -47,7 +47,7 @@ describe('Permissions checker for creating Map Overlay Groups', async () => {
           await app.grantAccess(SUFFICIENT_BES_ADMIN_POLICY);
           const code = 'sufficient_permissions';
           const name = 'Sufficient Permissions';
-          await app.post(`mapOverlayGroups`, {
+          await app.post('mapOverlayGroups', {
             body: {
               name,
               code,
@@ -65,7 +65,7 @@ describe('Permissions checker for creating Map Overlay Groups', async () => {
           await app.grantAccess(SUFFICIENT_TUPAIA_ADMIN_PANEL_PERMISSION_GROUP_POLICY);
           const code = 'tupaia_admin_panel_permission_group_user';
           const name = 'Tupaia Admin Panel Permission Group User';
-          await app.post(`mapOverlayGroups`, {
+          await app.post('mapOverlayGroups', {
             body: {
               name,
               code,
@@ -83,7 +83,7 @@ describe('Permissions checker for creating Map Overlay Groups', async () => {
       describe('Invalid input', async () => {
         it('Throw a input validation error if we do not have code', async () => {
           await app.grantAccess(SUFFICIENT_BES_ADMIN_POLICY);
-          const { body: result } = await app.post(`mapOverlayGroups`, {
+          const { body: result } = await app.post('mapOverlayGroups', {
             body: {
               name: 'No code',
             },
@@ -94,7 +94,7 @@ describe('Permissions checker for creating Map Overlay Groups', async () => {
 
         it('Throw a input validation error if we do not have name', async () => {
           await app.grantAccess(SUFFICIENT_BES_ADMIN_POLICY);
-          const { body: result } = await app.post(`mapOverlayGroups`, {
+          const { body: result } = await app.post('mapOverlayGroups', {
             body: {
               code: 'no_name',
             },
@@ -107,7 +107,7 @@ describe('Permissions checker for creating Map Overlay Groups', async () => {
           await app.grantAccess(SUFFICIENT_BES_ADMIN_POLICY);
           const code = 'same_code_twice';
           const firstName = 'First';
-          await app.post(`mapOverlayGroups`, {
+          await app.post('mapOverlayGroups', {
             body: {
               name: firstName,
               code,
@@ -120,7 +120,7 @@ describe('Permissions checker for creating Map Overlay Groups', async () => {
           expect(result.length).to.equal(1);
           expect(result[0].name).to.equal(firstName);
 
-          const { body: secondResult } = await app.post(`mapOverlayGroups`, {
+          const { body: secondResult } = await app.post('mapOverlayGroups', {
             body: {
               name: 'Second',
               code,

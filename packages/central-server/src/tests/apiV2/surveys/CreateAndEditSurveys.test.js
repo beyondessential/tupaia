@@ -369,7 +369,7 @@ describe('Create and Edit Surveys', () => {
         await app.grantAccess(DEFAULT_POLICY);
 
         const response = await app.multipartPost({
-          endpoint: `surveys`,
+          endpoint: 'surveys',
           payload: {
             ...BASIC_SURVEY_CREATE_PAYLOAD,
             name: 'NEW_TEST_SURVEY_1', // must be unique
@@ -389,7 +389,7 @@ describe('Create and Edit Surveys', () => {
         await app.grantAccess(BES_ADMIN_POLICY);
 
         const response = await app.multipartPost({
-          endpoint: `surveys`,
+          endpoint: 'surveys',
           payload: {
             ...BASIC_SURVEY_CREATE_PAYLOAD,
             name: 'NEW_TEST_SURVEY_2', // must be unique
@@ -417,7 +417,7 @@ describe('Create and Edit Surveys', () => {
         await app.grantAccess(policy);
 
         const response = await app.multipartPost({
-          endpoint: `surveys`,
+          endpoint: 'surveys',
           payload: {
             ...BASIC_SURVEY_CREATE_PAYLOAD,
             name: 'NEW_TEST_SURVEY_3', // must be unique
@@ -435,7 +435,7 @@ describe('Create and Edit Surveys', () => {
         await app.grantAccess(DEFAULT_POLICY);
 
         const response = await app.multipartPost({
-          endpoint: `surveys`,
+          endpoint: 'surveys',
           payload: {
             ...BASIC_SURVEY_CREATE_PAYLOAD,
             name: 'NEW_TEST_SURVEY_3', // must be unique
@@ -460,7 +460,7 @@ describe('Create and Edit Surveys', () => {
       await app.grantAccess(DEFAULT_POLICY);
 
       const response = await app.multipartPost({
-        endpoint: `surveys`,
+        endpoint: 'surveys',
         payload: {
           ...BASIC_SURVEY_CREATE_PAYLOAD,
           name: 'new_survey_import_1_test', // must be unique

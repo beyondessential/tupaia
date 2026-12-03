@@ -168,7 +168,7 @@ export class DhisService extends Service {
         dataServiceMapping,
       );
       if (otherServerName !== serverName) {
-        throw new Error(`All data being pushed must be for the same DHIS2 instance`);
+        throw new Error('All data being pushed must be for the same DHIS2 instance');
       }
     }
   }
