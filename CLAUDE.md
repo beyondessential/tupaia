@@ -59,10 +59,10 @@ yarn workspace @tupaia/<package-name> setup-test
 
 ```sh
 # Lint the whole repo
-yarn run lint
+yarn run lint --format=agent
 
-yarn workspace @tupaia/<package-name> run lint
-yarn workspace @tupaia/<package-name> run lint:fix
+yarn workspace @tupaia/<package-name> run lint --format=agent
+yarn workspace @tupaia/<package-name> run lint:fix --format=agent
 ```
 
 ### Database
