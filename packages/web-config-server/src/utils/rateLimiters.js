@@ -28,16 +28,18 @@ export const createRateLimiter = ({ windowMs, limit, ...overrides }) =>
 export const exportRateLimiter = createRateLimiter({ windowMs: ONE_MINUTE_MS, limit: 30 });
 
 /**
- * Only failed attempts count, so guessing tokens is throttled without affecting genuine users.
+ * Only rejected attempts (4xx) count, so guessing tokens is throttled without affecting genuine
+ * users. Server errors (5xx) aren’t counted: otherwise a brief database or central-server outage
+ * would use up the budget of everyone sharing an IP address, locking them out after it clears.
  */
-export const oneTimeLoginRateLimiter = createRateLimiter({
-  windowMs: FIFTEEN_MINUTES_MS,
-  limit: 10,
-  skipSuccessfulRequests: true,
-});
+const createFailedAttemptRateLimiter = () =>
+  createRateLimiter({
+    windowMs: FIFTEEN_MINUTES_MS,
+    limit: 10,
+    skipSuccessfulRequests: true,
+    requestWasSuccessful: (_req, res) => res.statusCode < 400 || res.statusCode >= 500,
+  });
 
-export const verifyEmailRateLimiter = createRateLimiter({
-  windowMs: FIFTEEN_MINUTES_MS,
-  limit: 10,
-  skipSuccessfulRequests: true,
-});
+export const oneTimeLoginRateLimiter = createFailedAttemptRateLimiter();
+
+export const verifyEmailRateLimiter = createFailedAttemptRateLimiter();
