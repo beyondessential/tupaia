@@ -1,8 +1,9 @@
+import { describe, it, expect } from 'vitest';
 import { AccessPolicy } from '@tupaia/access-policy';
 import { MockEntityApi, MockTupaiaApiClient } from '@tupaia/api-client';
-import { Transform } from '@tupaia/types';
-import { ReportServerAggregator } from '../../../aggregator';
-import { buildContext, ReqContext, updateContext } from '../../../reportBuilder/context';
+import type { Transform } from '@tupaia/types';
+import type { ReportServerAggregator } from '../../../aggregator';
+import { buildContext, type ReqContext, updateContext } from '../../../reportBuilder/context';
 
 describe('buildContext', () => {
   const HIERARCHY = 'test_hierarchy';

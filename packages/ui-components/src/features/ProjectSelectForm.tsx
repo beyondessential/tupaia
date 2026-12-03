@@ -3,12 +3,12 @@ import { WatchLater as ClockIcon, Lock as LockIcon } from '@material-ui/icons';
 import React, { useState } from 'react';
 import styled from 'styled-components';
 
-import { Entity, KeysToCamelCase, Project as ProjectT } from '@tupaia/types';
+import type { Entity, KeysToCamelCase, Project as ProjectT } from '@tupaia/types';
 import {
   SelectList,
   SpinningLoader,
   Button as UIButton,
-  ButtonProps as UIButtonProps,
+  type ButtonProps as UIButtonProps,
 } from '../components';
 import { OfflineErrorMessage } from '../components/OfflineErrorMessage';
 

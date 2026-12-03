@@ -1,7 +1,7 @@
-import { Request } from 'express';
+import type { Request } from 'express';
 import camelcaseKeys from 'camelcase-keys';
 import { Route } from '@tupaia/server-boilerplate';
-import { DatatrakWebSurveyResponsesRequest } from '@tupaia/types';
+import type { DatatrakWebSurveyResponsesRequest } from '@tupaia/types';
 
 export interface SurveyResponsesRequest
   extends Request<

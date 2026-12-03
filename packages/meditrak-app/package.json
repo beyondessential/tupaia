@@ -23,7 +23,7 @@
     "babel-polyfill": "^6.9.1",
     "bson-objectid": "^2.0.4",
     "moment": "^2.24.0",
-    "nanoid": "^3.3.11",
+    "nanoid": "^3.3.20",
     "react": "18.2.0",
     "react-native": "0.72.5",
     "react-native-config": "^1.5.1",
@@ -74,11 +74,10 @@
     "@react-native/metro-config": "^0.72.11",
     "@tsconfig/react-native": "^3.0.0",
     "@types/react": "^18.0.24",
-    "babel-jest": "^29.2.1",
     "eslint": "^7.32.0",
     "metro-react-native-babel-preset": "0.76.8",
     "prettier": "^3.5.1",
     "prop-types": "^15.8.1",
-    "typescript": "4.8.4"
+    "typescript": "~6.0.3"
   }
 }

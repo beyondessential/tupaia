@@ -3,8 +3,8 @@ import {
   MeasureMarker,
   LayerGroup,
   MeasurePopup,
-  MeasureData,
-  Series,
+  type MeasureData,
+  type Series,
 } from '@tupaia/ui-map-components';
 import { useNavigateToEntity } from '../utils';
 

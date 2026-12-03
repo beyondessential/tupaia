@@ -1,4 +1,4 @@
-import { BarChartConfig, ComposedChartConfig, LineChartConfig } from '@tupaia/types';
+import type { BarChartConfig, ComposedChartConfig, LineChartConfig } from '@tupaia/types';
 
 export type TableAccessor = Function | string;
 

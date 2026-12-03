@@ -1,4 +1,4 @@
-import chai from 'chai';
+import { describe, it, beforeAll, expect } from 'vitest';
 
 import { AccessPolicy } from '@tupaia/access-policy';
 import {
@@ -9,8 +9,6 @@ import {
 } from '@tupaia/database';
 import { TUPAIA_ADMIN_PANEL_PERMISSION_GROUP } from '../../../../permissions';
 import { getModels } from '../../../testUtilities';
-
-const { expect } = chai;
 
 const DEFAULT_POLICY = {
   DL: ['Public'],
@@ -32,7 +30,7 @@ describe('assertCanImportSurveyResponses(): Permissions checker for Importing Su
   let vanuatuCountry;
   let kiribatiCountry;
 
-  before(async () => {
+  beforeAll(async () => {
     await addBaselineTestCountries(models);
 
     await findOrCreateDummyRecord(models.entity, { code: 'KI_1_test', country_code: 'KI' });

@@ -1,3 +1,36 @@
 export { ObjectValidator } from './ObjectValidator';
-export * from './validatorFunctions';
+export { strictJsonParseValue } from './validationTypes';
+export {
+  constructAtMostOneItem,
+  constructEveryItem,
+  constructIsArrayOf,
+  constructIsEmptyOr,
+  constructIsEmptyOrSync,
+  constructIsNotPresentOr,
+  constructIsOneOf,
+  constructIsShorterThan,
+  constructIsValidEntityType,
+  constructIsValidEntityTypes,
+  constructRecordExistsWithCode,
+  constructRecordExistsWithField,
+  constructRecordExistsWithId,
+  constructRecordNotExistsWithField,
+  fieldHasContent,
+  hasContent,
+  hasNoAlphaLetters,
+  hasNoContent,
+  isAString,
+  isBoolean,
+  isEmail,
+  isHexColor,
+  isNotPresent,
+  isNumber,
+  isPlainObject,
+  isPresent,
+  isURL,
+  isURLPathSegment,
+  isValidPassword,
+  takesDateForm,
+  takesIdForm,
+} from './validatorFunctions';
 export * from './yup';

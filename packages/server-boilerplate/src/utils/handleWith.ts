@@ -1,5 +1,5 @@
-import { NextFunction } from 'express';
-import { Route } from '../routes';
+import type { NextFunction } from 'express';
+import type { Route } from '../routes';
 
 type ReqOfRoute<T> = T extends Route<infer Req> ? Req : never;
 // @ts-ignore

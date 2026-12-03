@@ -3,7 +3,7 @@ import React, { useContext } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import styled from 'styled-components';
 
-import { ViewReport } from '@tupaia/types';
+import type { ViewReport } from '@tupaia/types';
 import { Button } from '@tupaia/ui-components';
 import {
   DashboardItemVizTypes,

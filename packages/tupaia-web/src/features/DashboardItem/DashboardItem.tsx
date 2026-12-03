@@ -1,11 +1,11 @@
 import React from 'react';
 import styled from 'styled-components';
-import { Moment } from 'moment';
+import type { Moment } from 'moment';
 import { useParams } from 'react-router';
 import { Typography } from '@material-ui/core';
 import { getDefaultDates } from '@tupaia/utils';
-import { DashboardItemConfig, DashboardItemType } from '@tupaia/types';
-import { DashboardItem as DashboardItemT } from '../../types';
+import { type DashboardItemConfig, DashboardItemType } from '@tupaia/types';
+import type { DashboardItem as DashboardItemT } from '../../types';
 import { useReport } from '../../api/queries';
 import { useDashboardContext } from '../Dashboard';
 import { DashboardItemContent } from './DashboardItemContent';

@@ -36,6 +36,6 @@ Frontends use `@tanstack/react-query` v4. New code should not introduce Redux â€
 
 ## Testing conventions
 
-`central-server` uses Mocha + Chai. All other TS packages use Jest. Don't mix test frameworks within a package.
+Every package uses Vitest. Test APIs (`describe`, `it`, `expect`, `vi`) are imported from `vitest`; there are no globals. `central-server` keeps Chai-style assertions (`expect(x).to.equal(y)`), which Vitest supports. Frontend tests run in a real browser and query with Vitest's locators, not Testing Library.
 
 Ignore: high-level architecture, performance, generic security, generic bugs.

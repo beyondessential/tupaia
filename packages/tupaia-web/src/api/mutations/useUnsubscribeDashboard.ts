@@ -1,5 +1,5 @@
 import { useMutation } from '@tanstack/react-query';
-import { TupaiaWebUnsubscribeDashboardRequest } from '@tupaia/types';
+import type { TupaiaWebUnsubscribeDashboardRequest } from '@tupaia/types';
 import { put } from '../api';
 
 export const useUnsubscribeDashboard = (projectCode, entityCode, dashboardCode) => {

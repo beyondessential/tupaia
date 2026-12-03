@@ -1,5 +1,5 @@
 import React from 'react';
-import MuiAvatar, { AvatarProps as MuiAvatarProps } from '@material-ui/core/Avatar';
+import MuiAvatar, { type AvatarProps as MuiAvatarProps } from '@material-ui/core/Avatar';
 
 interface AvatarProps extends MuiAvatarProps {
   initial?: string;

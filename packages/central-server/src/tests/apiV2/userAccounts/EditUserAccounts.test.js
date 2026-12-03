@@ -1,4 +1,4 @@
-import chai from 'chai';
+import { describe, it, beforeAll, afterEach, expect } from 'vitest';
 
 import {
   findOrCreateDummyCountryEntity,
@@ -10,8 +10,6 @@ import {
   TUPAIA_ADMIN_PANEL_PERMISSION_GROUP,
 } from '../../../permissions';
 import { TestableApp } from '../../testUtilities';
-
-const { expect } = chai;
 
 describe('Permissions checker for EditUserAccounts', async () => {
   const DEFAULT_POLICY = /** @type {const} */ ({
@@ -32,7 +30,7 @@ describe('Permissions checker for EditUserAccounts', async () => {
   let userAccount1;
   let userAccount2;
 
-  before(async () => {
+  beforeAll(async () => {
     [userAccount1, userAccount2] = await Promise.all([
       findOrCreateDummyRecord(models.user, { first_name: 'Barry', last_name: 'EditUserAccounts' }),
       findOrCreateDummyRecord(models.user, { first_name: 'Hal', last_name: 'EditUserAccounts' }),

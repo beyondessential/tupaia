@@ -4,7 +4,7 @@ import { ScheduledTask } from '@tupaia/server-utils';
 import { completeSyncSession } from '@tupaia/sync';
 import { QUERY_CONJUNCTIONS } from '@tupaia/database';
 
-import { SyncServerModelRegistry } from '../types';
+import type { SyncServerModelRegistry } from '../types';
 
 const STALE_SESSION_SECONDS = 60 * 60;
 

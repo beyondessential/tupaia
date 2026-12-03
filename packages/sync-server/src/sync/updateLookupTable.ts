@@ -1,9 +1,9 @@
 import log from 'winston';
 
 import { SyncDirections, SyncTickFlags } from '@tupaia/constants';
-import { DatabaseModel, TupaiaDatabase, buildSyncLookupSelect } from '@tupaia/database';
+import { type DatabaseModel, type TupaiaDatabase, buildSyncLookupSelect } from '@tupaia/database';
 
-import { SyncServerConfig } from '../types';
+import type { SyncServerConfig } from '../types';
 
 const updateLookupTableForModel = async (
   model: DatabaseModel,

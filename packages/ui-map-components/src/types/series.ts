@@ -1,4 +1,4 @@
-import {
+import type {
   ColorMapOverlayConfig,
   IconMapOverlayConfig,
   InlineValue,
@@ -7,7 +7,7 @@ import {
   ShadingMapOverlayConfig,
   SpectrumMapOverlayConfig,
 } from '@tupaia/types';
-import { OrgUnitCode } from './types';
+import type { OrgUnitCode } from './types';
 
 export type SeriesValue = InlineValue & {
   label?: string;

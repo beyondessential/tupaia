@@ -1,4 +1,4 @@
-import React, { ChangeEvent, ReactNode } from 'react';
+import React, { type ChangeEvent, type ReactNode } from 'react';
 import { SelectField } from '../Inputs';
 
 export const DatePicker = ({

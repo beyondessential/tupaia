@@ -1,7 +1,7 @@
 import React from 'react';
 import { DataTable } from '@tupaia/ui-components';
 import { getMapTableData } from './getMapTableData';
-import { MeasureData, Series } from '../../types';
+import type { MeasureData, Series } from '../../types';
 
 interface MapTableProps {
   serieses: Series[];

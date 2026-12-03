@@ -1,4 +1,4 @@
-import { PermissionGroup } from '../../models';
+import type { PermissionGroup } from '../../models';
 
 export type Params = Record<string, string>;
 

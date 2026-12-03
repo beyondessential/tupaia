@@ -15,7 +15,7 @@ import {
   saveIncomingSnapshotChanges,
   insertSnapshotRecords,
   updateSnapshotRecords,
-  SyncSnapshotAttributes,
+  type SyncSnapshotAttributes,
   withDeferredSyncSafeguards,
   findLastSuccessfulSyncedProjects,
   incomingSyncHook,
@@ -24,11 +24,11 @@ import {
 import { objectIdToTimestamp } from '@tupaia/server-utils';
 import { SyncTickFlags, SyncFact } from '@tupaia/constants';
 import { generateId } from '@tupaia/database';
-import { SyncServerStartSessionRequest, SyncSession } from '@tupaia/types';
-import { AccessPolicy } from '@tupaia/access-policy';
+import { SyncServerStartSessionRequest, type SyncSession } from '@tupaia/types';
+import type { AccessPolicy } from '@tupaia/access-policy';
 
 import { updateLookupTable, updateSyncLookupPendingRecords } from './updateLookupTable';
-import {
+import type {
   GlobalClockResult,
   PrepareSessionResult,
   PullInitiationResult,

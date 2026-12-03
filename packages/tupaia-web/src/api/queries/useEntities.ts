@@ -1,7 +1,7 @@
-import { AxiosRequestConfig } from 'axios';
-import { useQuery, QueryObserverOptions } from '@tanstack/react-query';
+import type { AxiosRequestConfig } from 'axios';
+import { useQuery, type QueryObserverOptions } from '@tanstack/react-query';
 import { get } from '../api';
-import { Entity } from '../../types';
+import type { Entity } from '../../types';
 
 type QueryOptions = QueryObserverOptions<Entity[], Error, Entity[]>;
 

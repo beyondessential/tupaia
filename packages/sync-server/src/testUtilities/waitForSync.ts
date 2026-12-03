@@ -1,5 +1,5 @@
 import { sleep } from '@tupaia/utils';
-import { CentralSyncManager } from '../sync';
+import type { CentralSyncManager } from '../sync';
 
 const POLL_INTERVAL_MS = 100;
 const TIMEOUT_MS = 10_000;

@@ -1,7 +1,7 @@
-import { Request } from 'express';
+import type { Request } from 'express';
 
 import { Route } from '@tupaia/server-boilerplate';
-import { PresentationOptionsPromptRequest as PresentationOptionsPromptRequestType } from '@tupaia/types';
+import type { PresentationOptionsPromptRequest as PresentationOptionsPromptRequestType } from '@tupaia/types';
 
 export type PresentationOptionsPromptRequest = Request<
   PresentationOptionsPromptRequestType.Params,

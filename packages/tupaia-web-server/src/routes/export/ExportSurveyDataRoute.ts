@@ -1,7 +1,7 @@
-import { Request } from 'express';
+import type { Request } from 'express';
 import { Route } from '@tupaia/server-boilerplate';
-import { TupaiaWebExportSurveyDataRequest } from '@tupaia/types';
-import { QueryParams } from './types';
+import type { TupaiaWebExportSurveyDataRequest } from '@tupaia/types';
+import type { QueryParams } from './types';
 import { EMAIL_TIMEOUT_SETTINGS, handleExportResponse } from './utils';
 
 export type ExportSurveyDataRequest = Request<

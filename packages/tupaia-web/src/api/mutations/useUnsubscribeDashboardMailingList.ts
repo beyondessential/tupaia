@@ -1,5 +1,5 @@
 import { useMutation } from '@tanstack/react-query';
-import { TupaiaWebUnsubscribeDashboardMailingListRequest } from '@tupaia/types';
+import type { TupaiaWebUnsubscribeDashboardMailingListRequest } from '@tupaia/types';
 import { put } from '../api';
 
 type Args = TupaiaWebUnsubscribeDashboardMailingListRequest.Query &

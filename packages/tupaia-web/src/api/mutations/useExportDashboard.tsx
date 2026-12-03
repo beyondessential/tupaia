@@ -1,7 +1,7 @@
 import { useMutation } from '@tanstack/react-query';
-import { TupaiaWebExportDashboardRequest } from '@tupaia/types';
+import type { TupaiaWebExportDashboardRequest } from '@tupaia/types';
 import { API_URL, post } from '../api';
-import { DashboardName, EntityCode, ProjectCode } from '../../types';
+import type { DashboardName, EntityCode, ProjectCode } from '../../types';
 import { downloadPDF } from '../../utils';
 
 type ExportDashboardBody = {

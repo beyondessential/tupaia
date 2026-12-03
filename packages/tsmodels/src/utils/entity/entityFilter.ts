@@ -1,8 +1,8 @@
-import { Country, NumericKeys, Writable } from '@tupaia/types';
+import type { Country, NumericKeys, Writable } from '@tupaia/types';
 import {
-  AdvancedFilterValue,
-  EntityFilter,
-  EntityFilterFields,
+  type AdvancedFilterValue,
+  type EntityFilter,
+  type EntityFilterFields,
   QueryConjunctions,
 } from '../../models';
 

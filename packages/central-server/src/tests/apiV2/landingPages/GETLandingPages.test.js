@@ -1,13 +1,11 @@
+import { describe, it, beforeAll, afterAll, afterEach, expect } from 'vitest';
 import { generateId, findOrCreateRecords } from '@tupaia/database';
-import chai from 'chai';
 import {
   BES_ADMIN_PERMISSION_GROUP,
   TUPAIA_ADMIN_PANEL_PERMISSION_GROUP,
 } from '../../../permissions';
 import { TestableApp, resetTestData } from '../../testUtilities';
 import { setupProject } from './utils';
-
-const { expect } = chai;
 
 describe('GETLandingPages', async () => {
   const BES_ADMIN_POLICY = {
@@ -38,7 +36,7 @@ describe('GETLandingPages', async () => {
     },
   ];
 
-  before(async () => {
+  beforeAll(async () => {
     await setupProject(models);
     await findOrCreateRecords(models, {
       landingPage: LANDING_PAGES,
@@ -49,7 +47,7 @@ describe('GETLandingPages', async () => {
     app.revokeAccess();
   });
 
-  after(async () => {
+  afterAll(async () => {
     await Promise.all(
       LANDING_PAGES.map(landingPage => models.landingPage.delete({ id: landingPage.id })),
     );

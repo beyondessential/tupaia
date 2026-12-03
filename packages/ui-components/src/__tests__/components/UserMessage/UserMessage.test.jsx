@@ -1,6 +1,6 @@
+import { describe, it, expect } from 'vitest';
+import { page, userEvent } from 'vitest/browser';
 import React from 'react';
-import { screen, waitForElementToBeRemoved } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
 import { render } from '../../../../helpers/testingRenderer';
 import { UserMessage, UserMessageHeader } from '../../../components/UserMessage';
 
@@ -27,7 +27,7 @@ function renderUserMessage() {
 describe('user message', () => {
   it('renders', async () => {
     renderUserMessage();
-    expect(screen.getByText(/sarah de jones/i)).toBeInTheDocument();
+    await expect.element(page.getByText(/sarah de jones/i)).toBeInTheDocument();
   });
 
   it('is editable', async () => {
@@ -36,16 +36,15 @@ describe('user message', () => {
     const newMessage =
       'Lorem ipsum dolor sit amet, consectetur adipiscing elit Aliquam id enim id lorem porta rhoncus';
 
-    userEvent.click(screen.getByRole('button', { name: /open/i }));
-    userEvent.click(await screen.findByText(/edit/i));
+    await userEvent.click(page.getByRole('button', { name: /open/i }));
+    await userEvent.click(page.getByText(/edit/i));
 
-    const input = screen.getByRole('textbox');
+    const input = page.getByRole('textbox');
     await userEvent.type(input, newMessage);
-    userEvent.click(screen.getByRole('button', { name: /update/i }));
-    expect(input.value).toBe(newMessage);
+    await userEvent.click(page.getByRole('button', { name: /update/i }));
+    await expect.element(input).toHaveValue(newMessage);
 
-    // Fix the "not wrapped in act warning"
-    // see: https://github.com/testing-library/react-testing-library/issues/523
-    await waitForElementToBeRemoved(() => screen.getByText(/loading/i));
+    // Let the update finish before the test ends
+    await expect.element(page.getByText(/loading/i)).not.toBeInTheDocument();
   });
 });

@@ -1,5 +1,4 @@
 import { sub } from 'date-fns';
-import { isEmpty } from '../typeGuards';
 
 export interface FormattedFilters {
   [key: string]:
@@ -16,14 +15,19 @@ const FILTERS = {
   ASSIGNEE_ID: 'assignee_id',
   SURVEY_PROJECT_ID: 'survey.project_id',
   TASK_STATUS: 'task_status',
-};
-const EQUALITY_FILTERS = [FILTERS.ASSIGNEE_ID, FILTERS.SURVEY_PROJECT_ID, FILTERS.TASK_STATUS];
+} as const;
+
+const EQUALITY_FILTERS: string[] = [
+  FILTERS.ASSIGNEE_ID,
+  FILTERS.SURVEY_PROJECT_ID,
+  FILTERS.TASK_STATUS,
+];
 
 export const formatFilters = (filters: Record<string, string>[]) => {
   const formattedFilters: FormattedFilters = {};
 
   for (const { id, value } of filters) {
-    if (isEmpty(value)) {
+    if (value == null || value === '') {
       continue;
     }
 

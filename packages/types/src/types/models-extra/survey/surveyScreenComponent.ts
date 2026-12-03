@@ -1,5 +1,5 @@
-import { EntityType } from '../entityType';
-import { Entity, PermissionGroup, Question, Survey } from '../../models';
+import type { EntityType } from '../entityType';
+import type { Entity, PermissionGroup, Question, Survey } from '../../models';
 
 export type CodeGeneratorQuestionConfig = {
   type: 'shortid' | 'mongoid';

@@ -1,7 +1,7 @@
-import { Request } from 'express';
+import type { Request } from 'express';
 import { Route } from '@tupaia/server-boilerplate';
 import { generateUnsubscribeToken, sendEmail } from '@tupaia/server-utils';
-import {
+import type {
   Dashboard,
   DashboardMailingList,
   DashboardMailingListEntry,

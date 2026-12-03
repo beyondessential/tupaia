@@ -1,10 +1,10 @@
-import React, { ChangeEvent, useCallback } from 'react';
+import React, { type ChangeEvent, useCallback } from 'react';
 import MuiMenu from '@material-ui/icons/Menu';
 import MuiChevronRight from '@material-ui/icons/ChevronRight';
 import MuiChevronLeft from '@material-ui/icons/ChevronLeft';
 import {
-  SvgIconProps,
-  TextFieldProps,
+  type SvgIconProps,
+  type TextFieldProps,
   InputAdornment as MuiInputAdornment,
   MenuItem as MuiMenuItem,
 } from '@material-ui/core';

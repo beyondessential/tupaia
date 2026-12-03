@@ -2,7 +2,7 @@ import { useParams, useSearchParams } from 'react-router-dom';
 import { URL_SEARCH_PARAMS } from '../../../constants';
 import { useDashboards, useReport } from '../../../api/queries';
 import { useDateRanges } from '../../../utils';
-import { DashboardItem } from '../../../types';
+import type { DashboardItem } from '../../../types';
 import { useDashboardContext } from '../../Dashboard';
 
 /**

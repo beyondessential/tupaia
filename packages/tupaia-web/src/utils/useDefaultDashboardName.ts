@@ -1,5 +1,5 @@
 import { useDashboards, useProject } from '../api/queries';
-import { EntityCode, ProjectCode } from '../types';
+import type { EntityCode, ProjectCode } from '../types';
 
 export const useDefaultDashboardName = (
   projectCode?: ProjectCode,

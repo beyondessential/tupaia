@@ -1,4 +1,9 @@
-import { upsertDummyRecord, getTestModels, findOrCreateDummyRecord } from '../../server/testUtilities';
+import { describe, it, expect, beforeAll } from 'vitest';
+import {
+  upsertDummyRecord,
+  getTestModels,
+  findOrCreateDummyRecord,
+} from '../../server/testUtilities';
 
 describe('ReportModel', () => {
   const models = getTestModels();

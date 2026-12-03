@@ -1,7 +1,8 @@
+import { describe, it, expect } from 'vitest';
 import {
   countEventsThatSatisfyConditions,
   countAnalyticsThatSatisfyConditions,
-} from '/apiV1/dataBuilders/helpers';
+} from '../../../../apiV1/dataBuilders/helpers';
 
 describe('checkAgainstConditions', () => {
   describe('countEventsThatSatisfyConditions()', () => {

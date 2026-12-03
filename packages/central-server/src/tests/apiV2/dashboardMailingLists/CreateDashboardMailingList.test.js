@@ -1,12 +1,10 @@
-import chai from 'chai';
+import { describe, it, beforeAll, afterAll, afterEach, expect } from 'vitest';
 import { buildAndInsertProjectsAndHierarchies, clearTestData } from '@tupaia/database';
 import {
   BES_ADMIN_PERMISSION_GROUP,
   TUPAIA_ADMIN_PANEL_PERMISSION_GROUP,
 } from '../../../permissions';
 import { TestableApp, resetTestData, setupDashboardTestData } from '../../testUtilities';
-
-const { expect } = chai;
 
 describe('Permissions checker for CreateDashboardMailingList', async () => {
   const DEFAULT_POLICY = {
@@ -26,7 +24,7 @@ describe('Permissions checker for CreateDashboardMailingList', async () => {
   let nationalDashboard1;
   let nationalDashboard2;
 
-  before(async () => {
+  beforeAll(async () => {
     await resetTestData();
 
     [{ project, entities }] = await buildAndInsertProjectsAndHierarchies(models, [
@@ -50,7 +48,7 @@ describe('Permissions checker for CreateDashboardMailingList', async () => {
     app.revokeAccess();
   });
 
-  after(async () => {
+  afterAll(async () => {
     await clearTestData(models.database);
   });
 

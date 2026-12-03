@@ -1,9 +1,9 @@
 import { yup } from '@tupaia/utils';
 import { TransformParser } from '../parser';
 import { buildWhere } from './where';
-import { Context } from '../../context';
-import { TransformTable } from '../table';
-import { TransformBuilder } from '.';
+import type { Context } from '../../context';
+import type { TransformTable } from '../table';
+import type { TransformBuilder } from '.';
 
 type ExcludeRowsParams = {
   where: (parser: TransformParser) => boolean;

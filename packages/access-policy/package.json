@@ -14,19 +14,26 @@
   "scripts": {
     "build": "rimraf dist && run-p \"build:* {@}\" --",
     "build:src": "yarn run package:build:js",
-    "build:types": "yarn run package:build:types",
+    "build:types": "tsc",
     "build-dev": "yarn run build",
     "lint": "yarn package:lint",
     "lint:fix": "yarn lint --fix",
-    "test": "yarn package:test",
+    "test": "yarn run package:test",
     "test:coverage": "yarn test --coverage"
   },
+  "browserslist": [
+    "baseline widely available",
+    "node 26"
+  ],
   "devDependencies": {
     "@babel/core": "^7.26.10",
     "@babel/eslint-parser": "^7.27.5",
     "eslint": "^7.32.0",
-    "npm-run-all": "^4.1.5",
-    "rimraf": "^6.1.3"
+    "npm-run-all2": "^9.1.0",
+    "rimraf": "^6.1.4",
+    "typescript": "~6.0.3",
+    "vite": "^8.3.8",
+    "vitest": "^5.1.1"
   },
   "dependencies": {
     "@tupaia/constants": "workspace:*",

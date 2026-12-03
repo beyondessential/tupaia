@@ -1,3 +1,4 @@
+import { describe, it, expect, beforeAll, beforeEach, vi } from 'vitest';
 import {
   getTestModels,
   findOrCreateDummyRecord,
@@ -14,7 +15,7 @@ import {
 } from '@tupaia/sync';
 
 import { snapshotOutgoingChanges } from '../sync/snapshotOutgoingChanges';
-import { SyncLookupQueryDetails, TestSyncServerModelRegistry } from '../types';
+import type { SyncLookupQueryDetails, TestSyncServerModelRegistry } from '../types';
 
 const SYNC_CONFIG = {
   maxRecordsPerSnapshotChunk: 10_000,
@@ -95,7 +96,7 @@ describe('Sync Lookup data', () => {
       project_id: project.id,
       survey_group_id: surveyGroup.id,
     });
-      
+
     await findOrCreateDummyRecord(models.surveyResponseDraft, {
       survey_id: survey.id,
       user_id: userAccount.id,
@@ -170,8 +171,8 @@ describe('Sync Lookup data', () => {
     await models.syncSession.delete({});
     await models.syncQueuedDevice.delete({});
 
-    jest.resetModules();
-    jest.clearAllMocks();
+    vi.resetModules();
+    vi.clearAllMocks();
   });
 
   it('Snapshots project linked records when it is a newly selected project', async () => {
@@ -377,7 +378,7 @@ describe('Sync Lookup data', () => {
     const expectedTock = CURRENT_SYNC_TICK + 4; // + 4 because tickTocked twice
     const originalTickTockImplementation = centralSyncManager.tickTockGlobalClock;
 
-    const spy = jest
+    const spy = vi
       .spyOn(centralSyncManager, 'tickTockGlobalClock')
       .mockImplementationOnce(originalTickTockImplementation)
       .mockImplementationOnce(async () => ({

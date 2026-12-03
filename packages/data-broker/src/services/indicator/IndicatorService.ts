@@ -1,6 +1,6 @@
 import type { FetchOptions as IndicatorFetchOptions, IndicatorApi } from '@tupaia/indicators';
-import { DataBrokerModelRegistry, DataElement } from '../../types';
-import { DataServiceMapping } from '../DataServiceMapping';
+import type { DataBrokerModelRegistry, DataElement } from '../../types';
+import type { DataServiceMapping } from '../DataServiceMapping';
 import { Service } from '../Service';
 
 type PullOptions = {

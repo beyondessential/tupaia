@@ -1,6 +1,6 @@
-import { Request } from 'express';
+import type { Request } from 'express';
 import { Route } from '@tupaia/server-boilerplate';
-import { TupaiaWebReportRequest } from '@tupaia/types';
+import type { TupaiaWebReportRequest } from '@tupaia/types';
 
 export type ReportRequest = Request<
   TupaiaWebReportRequest.Params,

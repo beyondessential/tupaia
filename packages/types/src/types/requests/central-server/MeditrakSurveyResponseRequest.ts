@@ -1,7 +1,7 @@
 /**
  * @format id
  */
-import { Entity, Option, Survey, UserAccount } from '../../models';
+import type { Entity, Option, Survey, UserAccount } from '../../models';
 
 type Id = string;
 

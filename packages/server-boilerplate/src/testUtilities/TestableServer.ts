@@ -1,7 +1,5 @@
-// eslint-disable-next-line import/no-extraneous-dependencies
-import supertest, { Test } from 'supertest';
-
-import { Express } from 'express';
+import type { Express } from 'express';
+import { TestRequest } from './TestRequest';
 
 type RequestOptions = { headers?: Record<string, string>; query?: Record<string, any>; body?: any };
 
@@ -21,23 +19,19 @@ export class TestableServer {
   private getVersionedEndpoint = (endpoint: string) => `/v${this.version}/${endpoint}`;
 
   public get(endpoint: string, options: RequestOptions = {}) {
-    const versionedEndpoint = this.getVersionedEndpoint(endpoint);
-    return this.addOptionsToRequest(supertest(this.app).get(versionedEndpoint), options);
+    return this.request('GET', endpoint, options);
   }
 
   public post(endpoint: string, options: RequestOptions = {}) {
-    const versionedEndpoint = this.getVersionedEndpoint(endpoint);
-    return this.addOptionsToRequest(supertest(this.app).post(versionedEndpoint), options);
+    return this.request('POST', endpoint, options);
   }
 
   public put(endpoint: string, options: RequestOptions = {}) {
-    const versionedEndpoint = this.getVersionedEndpoint(endpoint);
-    return this.addOptionsToRequest(supertest(this.app).put(versionedEndpoint), options);
+    return this.request('PUT', endpoint, options);
   }
 
   public delete(endpoint: string, options: RequestOptions = {}) {
-    const versionedEndpoint = this.getVersionedEndpoint(endpoint);
-    return this.addOptionsToRequest(supertest(this.app).delete(versionedEndpoint), options);
+    return this.request('DELETE', endpoint, options);
   }
 
   public setDefaultHeader(name: string, value: string) {
@@ -48,20 +42,19 @@ export class TestableServer {
     this.defaultQuery[name] = value;
   }
 
-  private addOptionsToRequest(request: Test, options: RequestOptions = {}) {
+  private request(
+    method: ConstructorParameters<typeof TestRequest>[1],
+    endpoint: string,
+    options: RequestOptions,
+  ) {
     const { headers, query, body } = options;
+    const request = new TestRequest(this.app, method, this.getVersionedEndpoint(endpoint));
 
-    Object.entries(this.defaultHeaders).forEach(([key, value]) => request.set(key, value));
-
-    if (headers) {
-      Object.entries(headers).forEach(([key, value]) => request.set(key, value));
+    for (const [key, value] of Object.entries({ ...this.defaultHeaders, ...headers })) {
+      request.set(key, value);
     }
 
-    if (query) {
-      request.query({ ...this.defaultQuery, ...query });
-    } else {
-      request.query(this.defaultQuery);
-    }
+    request.query({ ...this.defaultQuery, ...query });
 
     if (body) {
       request.send(body);

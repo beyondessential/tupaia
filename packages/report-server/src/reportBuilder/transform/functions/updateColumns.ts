@@ -1,13 +1,13 @@
 import { yup } from '@tupaia/utils';
 
-import { Context } from '../../context';
-import { FieldValue, Row } from '../../types';
+import type { Context } from '../../context';
+import type { FieldValue, Row } from '../../types';
 import { TransformParser } from '../parser';
 import { buildWhere } from './where';
 import { mapStringToStringValidator, starSingleOrMultipleColumnsValidator } from './utils';
 import { getColumnMatcher } from './helpers';
-import { TransformTable } from '../table';
-import { TransformBuilder } from '.';
+import type { TransformTable } from '../table';
+import type { TransformBuilder } from '.';
 
 type UpdateColumnsParams = {
   insert: { [key: string]: string };

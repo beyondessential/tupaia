@@ -1,3 +1,4 @@
+import { describe, it, expect, vi } from 'vitest';
 import { AccessPolicy } from '@tupaia/access-policy';
 import { DataTableServiceBuilder } from '../../../dataTableService';
 
@@ -28,14 +29,18 @@ const fetchFakeDataElements = (dataElementCodes: string[]) => {
   return TEST_DATA_ELEMENT_METADATA.filter(({ code }) => dataElementCodes.includes(code));
 };
 
-jest.mock('@tupaia/aggregator', () => ({
-  Aggregator: jest.fn().mockImplementation(() => ({
-    fetchDataElements: fetchFakeDataElements,
-  })),
+vi.mock('@tupaia/aggregator', () => ({
+  Aggregator: vi.fn().mockImplementation(function () {
+    return {
+      fetchDataElements: fetchFakeDataElements,
+    };
+  }),
 }));
 
-jest.mock('@tupaia/data-broker', () => ({
-  DataBroker: jest.fn().mockImplementation(() => ({})),
+vi.mock('@tupaia/data-broker', () => ({
+  DataBroker: vi.fn().mockImplementation(function () {
+    return {};
+  }),
 }));
 const accessPolicy = new AccessPolicy({ DL: ['Public'] });
 const dataElementMetaDataDataTableService = new DataTableServiceBuilder()

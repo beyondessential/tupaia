@@ -1,4 +1,4 @@
-import { Resolved } from '@tupaia/types';
+import type { Resolved } from '@tupaia/types';
 import { buildRows } from './rows';
 import { buildRowsAndColumns } from './rowsAndColumns';
 import { buildMatrix } from './matrix';

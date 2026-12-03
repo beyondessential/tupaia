@@ -1,5 +1,10 @@
+import { describe, it, beforeAll, afterAll } from 'vitest';
 import { setupTest } from '@tupaia/database';
-import { camelKeys, stripUpdatedAtSyncTickFromArray, stripUpdatedAtSyncTickFromObject } from '@tupaia/utils';
+import {
+  camelKeys,
+  stripUpdatedAtSyncTickFromArray,
+  stripUpdatedAtSyncTickFromObject,
+} from '@tupaia/utils';
 
 import { expectError, expectSuccess, resetTestData, TestableApp } from '../../testUtilities';
 import { findTestRecordByCode, TEST_SETUP } from './dashboardVisualisations.fixtures';
@@ -47,13 +52,13 @@ describe('GET dashboard visualisations', () => {
     DL: [BES_ADMIN_PERMISSION_GROUP],
   };
 
-  before(async () => {
+  beforeAll(async () => {
     await resetTestData();
     await app.grantAccess(policy);
     await setupTest(models, TEST_SETUP);
   });
 
-  after(() => {
+  afterAll(() => {
     app.revokeAccess();
   });
 

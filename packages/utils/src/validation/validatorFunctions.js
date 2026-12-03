@@ -113,20 +113,6 @@ export const isPlainObject = value => {
   }
 };
 
-const constructAllValuesAreOfType = type => object => {
-  Object.entries(object).forEach(([key, value]) => {
-    // eslint-disable-next-line valid-typeof
-    if (typeof value !== type) {
-      const typeDescription = getTypeWithArticle(type);
-      throw new ValidationError(
-        `Value '${key}' is not ${typeDescription}: ${stringifyValue(value)}`,
-      );
-    }
-  });
-};
-
-export const allValuesAreNumbers = constructAllValuesAreOfType('number');
-
 export const fieldHasContent = value => {
   if (value === undefined || value === null || value.length === 0) {
     throw new ValidationError('Please complete all fields.');
@@ -155,37 +141,6 @@ export const constructIsOneOf = options => value => {
       `${value} is not an accepted value.`,
       `Accepted values: "${options.join('", "')}"`,
     );
-  }
-};
-
-export const constructIsOneOfType = types => {
-  if (!Array.isArray(types)) {
-    throw new Error('constructIsOneOfType expects an array of types');
-  }
-  if (types.length === 0) {
-    throw new Error('constructIsOneOfType expects at least one type');
-  }
-
-  return value => {
-    if (!types.some(type => checkIsOfType(value, type))) {
-      throw new Error(`Must be one of ${types.join(' | ')}`);
-    }
-  };
-};
-
-export const constructIsSubSetOf = options => arrayValue => {
-  if (!Array.isArray(arrayValue)) {
-    throw new Error('constructIsSubSetOf expects an array of values');
-  }
-
-  if (!Array.isArray(options)) {
-    throw new Error('constructIsSubSetOf expects an array of options');
-  }
-
-  const isSubSet = arrayValue.every(v => options.includes(v));
-
-  if (!isSubSet) {
-    throw new Error(`Some values of '${arrayValue.toString}' are not included in '${options}'`);
   }
 };
 
@@ -283,7 +238,7 @@ export const constructIsNotPresentOr = validatorFunction => (value, object, key)
   return !object.hasOwnProperty(key) || validatorFunction(value, object, key);
 };
 
-export const constructIsLongerThan = minLength => value => {
+const constructIsLongerThan = minLength => value => {
   if (value.length <= minLength) {
     throw new ValidationError(`Must be longer than ${minLength} characters`);
   }
@@ -295,29 +250,12 @@ export const constructIsShorterThan = maxLength => value => {
   }
 };
 
-export const constructIsValidJson = () => value => {
-  try {
-    JSON.parse(value);
-  } catch {
-    throw new ValidationError(`${value} is not valid JSON`);
-  }
-};
-
 export const constructEveryItem = validatorFunction => async value => {
   if (!Array.isArray(value)) {
     throw new Error('Must be an array');
   }
 
   await Promise.all(value.map(validatorFunction));
-  return true;
-};
-
-export const constructEveryItemSync = validatorFunction => value => {
-  if (!Array.isArray(value)) {
-    throw new Error('Must be an array');
-  }
-
-  value.forEach(validatorFunction);
   return true;
 };
 
@@ -338,14 +276,6 @@ export const constructAtMostOneItem = booleanTest => async value => {
     }
   }
 
-  return true;
-};
-
-export const constructThisOrThatHasContent = otherFieldKey => (value, object) => {
-  if (checkIsEmpty(value) && checkIsEmpty(object[otherFieldKey])) {
-    // neither have content, throw error
-    throw new Error(`Either this field or ${otherFieldKey} must be defined`);
-  }
   return true;
 };
 

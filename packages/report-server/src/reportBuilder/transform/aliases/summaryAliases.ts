@@ -1,5 +1,5 @@
-import { TransformTable } from '../table';
-import { Row } from '../../types';
+import type { TransformTable } from '../table';
+import type { Row } from '../../types';
 
 /**
  * Inserts a new column with a value that is the calculation of the percentage of 1s out of 1s and 0s in a row.

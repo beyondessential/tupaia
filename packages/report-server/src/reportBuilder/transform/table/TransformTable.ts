@@ -1,4 +1,4 @@
-import { FieldValue, Row } from '../../types';
+import type { FieldValue, Row } from '../../types';
 
 /**
  * Data structure for managing tabular data during report building process.

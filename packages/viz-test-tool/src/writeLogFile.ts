@@ -1,5 +1,5 @@
 import fs from 'fs';
-import { TestResult } from './types';
+import type { TestResult } from './types';
 
 export const LOGS_DIR = 'logs';
 

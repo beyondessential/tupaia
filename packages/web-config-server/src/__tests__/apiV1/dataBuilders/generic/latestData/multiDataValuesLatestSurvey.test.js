@@ -1,4 +1,5 @@
-import { multiDataValuesLatestSurvey } from '/apiV1/dataBuilders/generic/latestData/multiDataValuesLatestSurvey';
+import { describe, it, expect } from 'vitest';
+import { multiDataValuesLatestSurvey } from '../../../../../apiV1/dataBuilders/generic/latestData/multiDataValuesLatestSurvey';
 
 const query = {};
 const getDataValues = [

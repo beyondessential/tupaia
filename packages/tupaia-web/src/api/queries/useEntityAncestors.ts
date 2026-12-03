@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import { Entity, EntityCode, ProjectCode } from '../../types';
+import type { Entity, EntityCode, ProjectCode } from '../../types';
 import { get } from '../api';
 
 export const useEntityAncestors = (projectCode?: ProjectCode, entityCode?: EntityCode) => {

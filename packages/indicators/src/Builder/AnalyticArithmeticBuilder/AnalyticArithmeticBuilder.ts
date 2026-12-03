@@ -2,7 +2,7 @@ import { groupBy } from 'es-toolkit/compat';
 
 import { stripFields } from '@tupaia/utils';
 import { getExpressionParserInstance } from '../../getExpressionParserInstance';
-import { AggregationList, Analytic, AnalyticCluster, FetchOptions, Indicator } from '../../types';
+import type { AggregationList, Analytic, AnalyticCluster, FetchOptions, Indicator } from '../../types';
 import { analyticsToAnalyticClusters } from '../../utils';
 import { Builder } from '../Builder';
 import { createBuilder } from '../createBuilder';
@@ -14,9 +14,9 @@ import {
   isValidIndicatorValue,
 } from '../helpers';
 import {
-  AnalyticArithmeticConfig,
+  type AnalyticArithmeticConfig,
   configValidators,
-  DefaultValue,
+  type DefaultValue,
   getAggregationListByCode,
 } from './config';
 

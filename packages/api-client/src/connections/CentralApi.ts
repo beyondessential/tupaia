@@ -1,9 +1,9 @@
 import type { MeditrakSurveyResponseRequest } from '@tupaia/types';
-import { ProjectCountryAccessListRequest } from '@tupaia/types';
-import { QueryParameters, SurveyResponseCreatedResponse } from '../types';
-import { RequestBody } from './ApiConnection';
+import type { ProjectCountryAccessListRequest } from '@tupaia/types';
+import type { QueryParameters, SurveyResponseCreatedResponse } from '../types';
+import type { RequestBody } from './ApiConnection';
 import { BaseApi } from './BaseApi';
-import { PublicInterface } from './types';
+import type { PublicInterface } from './types';
 
 const stringifyParams = (queryParameters: Record<string, unknown> = {}) => {
   const { filter, columns, sort, ...restOfParameters } = queryParameters;

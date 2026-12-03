@@ -1,8 +1,8 @@
 import { ExpressionParser } from '@tupaia/expression-parser';
 
-import { Context } from '../../context';
+import type { Context } from '../../context';
 import { TransformTable } from '../table';
-import { Row, FieldValue } from '../../types';
+import type { Row, FieldValue } from '../../types';
 import {
   customFunctions,
   contextFunctions,

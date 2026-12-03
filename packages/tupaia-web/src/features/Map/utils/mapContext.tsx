@@ -1,4 +1,4 @@
-import { Map } from 'leaflet';
+import type { Map } from 'leaflet';
 import React, { createContext, useContext, useState } from 'react';
 
 const MapContext = createContext<{

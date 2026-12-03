@@ -1,5 +1,5 @@
 import { isDefined, isNotNullish } from '@tupaia/tsutils';
-import { FieldValue } from '../../../types';
+import type { FieldValue } from '../../../types';
 import { uniq } from 'es-toolkit';
 
 // checkIsNum([1, 2, 3, null, undefined]) = 1, 2, 3]

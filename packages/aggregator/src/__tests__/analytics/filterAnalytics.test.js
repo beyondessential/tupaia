@@ -1,3 +1,4 @@
+import { describe, it, expect } from 'vitest';
 import { filterAnalytics } from '../../analytics/filterAnalytics';
 
 const analytics = [{ value: 1 }, { value: 2 }, { value: 3 }];

@@ -1,5 +1,5 @@
 import React from 'react';
-import { ViewReport } from '@tupaia/types';
+import type { ViewReport } from '@tupaia/types';
 import { MultiQRCodes } from './MultiQRCodes';
 import { SingleQRCode } from './SingleQRCode';
 

@@ -1,7 +1,7 @@
-import { ChangeHandler, TupaiaDatabase } from '@tupaia/database';
-import { MeditrakAppServerModelRegistry } from '../types';
+import { ChangeHandler, type TupaiaDatabase } from '@tupaia/database';
+import type { MeditrakAppServerModelRegistry } from '../types';
 import { getSupportedModels } from './appSupportedModels';
-import { Change } from './types';
+import type { Change } from './types';
 import { MeditrakSyncRecordUpdater } from './MeditrakSyncRecordUpdater';
 
 /**

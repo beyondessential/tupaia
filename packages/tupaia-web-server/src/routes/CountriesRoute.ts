@@ -1,6 +1,6 @@
-import { Request } from 'express';
+import type { Request } from 'express';
 import { Route } from '@tupaia/server-boilerplate';
-import { EntityTypeEnum, TupaiaWebCountriesRequest } from '@tupaia/types';
+import { EntityTypeEnum, type TupaiaWebCountriesRequest } from '@tupaia/types';
 
 export interface CountriesRequest
   extends Request<

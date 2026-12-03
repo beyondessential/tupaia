@@ -1,3 +1,4 @@
+import { it, expect, beforeAll } from 'vitest';
 import { upsertDummyRecord } from '@tupaia/database';
 import { buildAccessPolicy } from '../../buildAccessPolicy';
 import { setUp } from './helpers';

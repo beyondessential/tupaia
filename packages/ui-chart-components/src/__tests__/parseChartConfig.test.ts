@@ -1,4 +1,5 @@
-import { BarChartConfig, ChartConfigT, ChartReport } from '@tupaia/types';
+import { describe, it, expect } from 'vitest';
+import type { BarChartConfig, ChartConfigT, ChartReport } from '@tupaia/types';
 import { ADD_TO_ALL_KEY, parseChartConfig } from '../utils';
 import { CHART_COLOR_PALETTE } from '../constants';
 

@@ -1,3 +1,4 @@
+import { describe } from 'vitest';
 import { testAccessPolicyHandler } from './testAccessPolicyHandler';
 import { testAsAdminUser } from './testAsAdminUser';
 import { testAsPublicUser } from './testAsPublicUser';

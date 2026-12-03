@@ -1,6 +1,6 @@
-import { ReportServerAggregator } from '../../../../aggregator';
-import { TransformTable } from '../../../transform';
-import { RawDataExport } from './types';
+import type { ReportServerAggregator } from '../../../../aggregator';
+import type { TransformTable } from '../../../transform';
+import type { RawDataExport } from './types';
 
 export class RawDataExportBuilder {
   private table: TransformTable;

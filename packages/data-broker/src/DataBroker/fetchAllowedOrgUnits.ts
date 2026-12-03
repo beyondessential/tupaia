@@ -1,5 +1,5 @@
-import { AccessPolicy } from '@tupaia/access-policy';
-import { DataBrokerModelRegistry, DataElement, DataGroup } from '../types';
+import type { AccessPolicy } from '@tupaia/access-policy';
+import type { DataBrokerModelRegistry, DataElement, DataGroup } from '../types';
 import { fetchOrgUnitsByCountry } from './fetchOrgUnitsByCountry';
 
 const BES_ADMIN_PERMISSION_GROUP = 'BES Admin';

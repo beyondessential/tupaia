@@ -1,9 +1,9 @@
-import {
+import type {
   DashboardItemModel as BaseDashboardItemModel,
   DashboardItemRecord as BaseDashboardItemRecord,
 } from '@tupaia/database';
-import { DashboardItem } from '@tupaia/types';
-import { Model } from './types';
+import type { DashboardItem } from '@tupaia/types';
+import type { Model } from './types';
 
 export interface DashboardItemRecord extends DashboardItem, BaseDashboardItemRecord {}
 

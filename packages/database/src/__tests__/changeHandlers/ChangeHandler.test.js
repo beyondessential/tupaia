@@ -1,3 +1,4 @@
+import { describe, it, expect, beforeAll, beforeEach, afterAll, vi } from 'vitest';
 import winston from 'winston';
 
 import { sleep } from '@tupaia/utils';
@@ -22,15 +23,15 @@ describe('ChangeHandler', () => {
     };
 
     handleChanges() {
-      jest.fn().mockResolvedValue();
+      vi.fn().mockResolvedValue();
     }
 
     resetMocks = () => {
       this.changeTranslators = {
-        project: jest.fn(changeDetails => [changeDetails.new_record?.id]),
-        user: jest.fn(changeDetails => [changeDetails.new_record?.id]),
+        project: vi.fn(changeDetails => [changeDetails.new_record?.id]),
+        user: vi.fn(changeDetails => [changeDetails.new_record?.id]),
       };
-      this.handleChanges = jest.fn().mockResolvedValue();
+      this.handleChanges = vi.fn().mockResolvedValue();
     };
   }
 
@@ -69,7 +70,9 @@ describe('ChangeHandler', () => {
   it('translates changes before handling them', async () => {
     const record = await upsertDummyRecord(models.project);
     await models.database.waitForAllChangeHandlers();
-    expect(changeHandler.handleChanges).toHaveBeenCalledOnceWith(expect.any(Object), [record.id]);
+    expect(changeHandler.handleChanges).toHaveBeenCalledExactlyOnceWith(expect.any(Object), [
+      record.id,
+    ]);
   });
 
   it('handles multiple changes in batches', async () => {
@@ -108,12 +111,18 @@ describe('ChangeHandler', () => {
 
     const projectIds1 = await submitProjectBatch();
     await models.database.waitForAllChangeHandlers();
-    expect(changeHandler.handleChanges).toHaveBeenCalledOnceWith(expect.any(Object), projectIds1);
+    expect(changeHandler.handleChanges).toHaveBeenCalledExactlyOnceWith(
+      expect.any(Object),
+      projectIds1,
+    );
     changeHandler.resetMocks();
 
     const projectIds2 = await submitProjectBatch();
     await models.database.waitForAllChangeHandlers();
-    expect(changeHandler.handleChanges).toHaveBeenCalledOnceWith(expect.any(Object), projectIds2);
+    expect(changeHandler.handleChanges).toHaveBeenCalledExactlyOnceWith(
+      expect.any(Object),
+      projectIds2,
+    );
   });
 
   it('only runs one queue handler at a time', async () => {
@@ -121,7 +130,7 @@ describe('ChangeHandler', () => {
     let isQueueHandlerRunning = false;
     let queueHandlingCount = 0;
 
-    changeHandler.handleChanges = jest.fn(async () => {
+    changeHandler.handleChanges = vi.fn(async () => {
       if (resolveOnQueueHandlerStart) {
         resolveOnQueueHandlerStart();
       }
@@ -184,12 +193,12 @@ describe('ChangeHandler', () => {
     let processedIds = [];
 
     beforeAll(() => {
-      jest.spyOn(winston, 'error').mockClear().mockImplementation();
+      vi.spyOn(winston, 'error').mockClear().mockImplementation();
     });
 
     beforeEach(() => {
       processedIds = [];
-      changeHandler.handleChanges = jest.fn((transactingModels, changeIds) => {
+      changeHandler.handleChanges = vi.fn((transactingModels, changeIds) => {
         if (changeIds.includes(rejectedId)) {
           throw new Error(`Rejected id found: ${rejectedId}`);
         }
@@ -208,7 +217,7 @@ describe('ChangeHandler', () => {
 
       expect(changeHandler.handleChanges).toHaveBeenCalledTimes(3);
       expect(changeHandler.changeQueue).toHaveLength(0);
-      expect(winston.error).toHaveBeenCalledOnceWith(
+      expect(winston.error).toHaveBeenCalledExactlyOnceWith(
         expect.objectContaining(new RegExp(`Failed ids: ${rejectedId}`)),
       );
       expect(processedIds).toStrictEqual([]);
@@ -221,7 +230,7 @@ describe('ChangeHandler', () => {
 
       expect(changeHandler.handleChanges).toHaveBeenCalledTimes(3); // 3 retry attempts
       expect(changeHandler.changeQueue).toHaveLength(0);
-      expect(winston.error).toHaveBeenCalledOnceWith(
+      expect(winston.error).toHaveBeenCalledExactlyOnceWith(
         expect.objectContaining(new RegExp(`Failed ids: ${[rejectedId, acceptedId]}`)),
       );
       expect(processedIds).toStrictEqual([]);
@@ -236,7 +245,7 @@ describe('ChangeHandler', () => {
       // 3 failed attempts for the rejected project + 1 successful for the accepted project
       expect(changeHandler.handleChanges).toHaveBeenCalledTimes(4);
       expect(changeHandler.changeQueue).toHaveLength(0);
-      expect(winston.error).toHaveBeenCalledOnceWith(
+      expect(winston.error).toHaveBeenCalledExactlyOnceWith(
         expect.objectContaining(new RegExp(`Failed ids: ${rejectedId}`)),
       );
       expect(processedIds).toStrictEqual([acceptedId]);

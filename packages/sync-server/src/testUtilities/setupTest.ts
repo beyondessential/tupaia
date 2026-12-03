@@ -1,11 +1,11 @@
-import { findOrCreateDummyRecord, getTestDatabase, getTestModels, ModelRegistry } from '@tupaia/database';
+import { findOrCreateDummyRecord, getTestDatabase, getTestModels, type ModelRegistry } from '@tupaia/database';
 import { TestableServer } from '@tupaia/server-boilerplate';
 import { createBasicHeader } from '@tupaia/utils';
 import { encryptPassword } from '@tupaia/auth';
 
 import { createApp } from '../app';
 import { CentralSyncManager } from '../sync';
-import { SyncServerModelRegistry } from '../types';
+import type { SyncServerModelRegistry } from '../types';
 
 const models = getTestModels() as ModelRegistry & { user: any };
 

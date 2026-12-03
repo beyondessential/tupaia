@@ -1,9 +1,9 @@
 import React from 'react';
 import styled from 'styled-components';
-import { SubmitHandler, useForm } from 'react-hook-form';
+import { type SubmitHandler, useForm } from 'react-hook-form';
 import { DialogActions, FormControl as BaseFormControl, FormGroup } from '@material-ui/core';
 
-import { ProjectCountryAccessListRequest, WebServerProjectRequest } from '@tupaia/types';
+import type { ProjectCountryAccessListRequest, WebServerProjectRequest } from '@tupaia/types';
 
 import {
   Checkbox as BaseCheckbox,

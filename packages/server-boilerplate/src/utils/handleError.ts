@@ -1,5 +1,5 @@
-import { InternalServerError, RespondingError } from '@tupaia/utils';
-import { Request, Response, NextFunction } from 'express';
+import { InternalServerError, type RespondingError } from '@tupaia/utils';
+import type { Request, Response, NextFunction } from 'express';
 import winston from 'winston';
 
 export const handleError = (

@@ -1,4 +1,4 @@
-import MockDate from 'mockdate';
+import { describe, it, expect, beforeAll, vi } from 'vitest';
 
 import { arrayToAnalytics } from '@tupaia/tsutils';
 import { sumAcrossPeriods } from '../../../../analytics/aggregateAnalytics/aggregations/sumAcrossPeriods';
@@ -26,7 +26,7 @@ describe('sumAcrossPeriods', () => {
   };
 
   beforeAll(() => {
-    MockDate.set(CURRENT_DATE_STUB);
+    vi.setSystemTime(CURRENT_DATE_STUB);
   });
 
   it('single analytic', () => {

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://www.schemastore.org/tsconfig",
+  "compilerOptions": {
+    "esModuleInterop": true,
+    "resolveJsonModule": true,
+    "skipLibCheck": true,
+    "types": ["*"],
+
+    // Uncomment when we can wholesale enforce use of `import type`
+    // "verbatimModuleSyntax": true,
+
+    /* Linting */
+    "noUnusedLocals": true,
+    "noUnusedParameters": true
+  }
+}

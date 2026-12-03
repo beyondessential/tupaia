@@ -1,4 +1,8 @@
-import { groupEvents, getAllDataElementCodes } from '/apiV1/dataBuilders/helpers/groupEvents';
+import { describe, it, expect } from 'vitest';
+import {
+  groupEvents,
+  getAllDataElementCodes,
+} from '../../../../apiV1/dataBuilders/helpers/groupEvents';
 
 const EVENTS = [
   {
@@ -134,7 +138,7 @@ describe('groupEvents()', () => {
   it('rejects unknown groupBy type', async () => {
     await Promise.all(
       [{ type: 'unknownType' }, { type: '' }, {}].map(groupBySpecs =>
-        expect(groupEvents(models, EVENTS, groupBySpecs)).toBeRejectedWith(
+        expect(groupEvents(models, EVENTS, groupBySpecs)).rejects.toThrow(
           'not a supported groupBy type',
         ),
       ),

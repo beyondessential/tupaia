@@ -1,6 +1,6 @@
-import { Request } from 'express';
+import type { Request } from 'express';
 import { Route } from '@tupaia/server-boilerplate';
-import { WebServerEntityRequest, Entity } from '@tupaia/types';
+import type { WebServerEntityRequest, Entity } from '@tupaia/types';
 import { camelcaseKeys } from '@tupaia/tsutils';
 import { getTypesToExclude } from '../utils';
 import { PermissionsError } from '@tupaia/utils';

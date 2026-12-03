@@ -1,12 +1,12 @@
 import { TupaiaDataApi } from '@tupaia/data-api';
-import { TupaiaDatabase } from '@tupaia/database';
+import type { TupaiaDatabase } from '@tupaia/database';
 import { IndicatorApi } from '@tupaia/indicators';
 import { WeatherApi } from '@tupaia/weather-api';
-import { DataBroker } from '../DataBroker';
-import { DataBrokerModelRegistry, ServiceType } from '../types';
+import type { DataBroker } from '../DataBroker';
+import type { DataBrokerModelRegistry, ServiceType } from '../types';
 import { DhisService } from './dhis';
 import { IndicatorService } from './indicator';
-import { Service } from './Service';
+import type { Service } from './Service';
 import { TupaiaService } from './tupaia';
 import { WeatherService } from './weather';
 

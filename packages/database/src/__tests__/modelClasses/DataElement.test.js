@@ -1,3 +1,4 @@
+import { describe, it, expect } from 'vitest';
 import { DataElementModel, DataElementRecord } from '../../core/modelClasses/DataElement';
 
 describe('DataElement', () => {

@@ -1,5 +1,5 @@
-import chai from 'chai';
-import sinon from 'sinon';
+import { describe, it, beforeAll, afterAll, beforeEach, expect, vi } from 'vitest';
+import { createStubInstance } from '../testUtilities/createStubInstance';
 
 import {
   buildAndInsertSurveyResponses,
@@ -13,30 +13,27 @@ import { EventBuilder } from '../../dhis/pushers/data/event/EventBuilder';
 import { getModels, upsertEntity } from '../testUtilities';
 import { DHIS_RESOURCES, ENTITIES, SURVEYS } from './EventBuilder.fixtures';
 
-const { expect } = chai;
-
 const models = getModels();
 
 const createDhisApiStub = () => {
-  const getRecordStub = sinon.stub().callsFake(async ({ type, code }) => {
+  const getRecordStub = vi.fn().mockImplementation(async ({ type, code }) => {
     if (!DHIS_RESOURCES[type]) {
       throw new Error(`DHIS2 resource type is invalid or not stubbed: ${type}`);
     }
     return DHIS_RESOURCES[type][code] || null;
   });
 
-  return sinon.createStubInstance(DhisApi, {
-    getRecord: getRecordStub,
-    post: params => params,
-  });
+  return createStubInstance(DhisApi, { getRecord: getRecordStub });
 };
 
 describe('EventBuilder', () => {
   let enrollmentSpy;
   const dhisApi = createDhisApiStub();
 
-  before(async () => {
-    enrollmentSpy = sinon.stub(Enrollments, 'enrollTrackedEntityInProgramIfNotEnrolled');
+  beforeAll(async () => {
+    enrollmentSpy = vi
+      .spyOn(Enrollments, 'enrollTrackedEntityInProgramIfNotEnrolled')
+      .mockReturnValue(undefined);
     await buildAndInsertSurveys(models, Object.values(SURVEYS));
     const entities = Object.values(ENTITIES);
     const exploreHierarchy = await findOrCreateDummyRecord(models.entityHierarchy, {
@@ -57,11 +54,11 @@ describe('EventBuilder', () => {
   });
 
   beforeEach(() => {
-    enrollmentSpy.resetHistory();
+    enrollmentSpy.mockClear();
   });
 
-  after(() => {
-    Enrollments.enrollTrackedEntityInProgramIfNotEnrolled.restore();
+  afterAll(() => {
+    Enrollments.enrollTrackedEntityInProgramIfNotEnrolled.mockRestore();
   });
 
   describe('Event building', () => {
@@ -75,10 +72,12 @@ describe('EventBuilder', () => {
       ]);
 
       const event = await new EventBuilder(dhisApi, models, surveyResponse).build();
-      expect(event).to.containSubset({
+      expect(event).toMatchObject({
         program: 'DEFAULT_OU',
         orgUnit: 'ORG_UNIT',
-        dataValues: [{ code: 'DEFAULT_OU1', value: 'Leprosy' }],
+        dataValues: expect.arrayContaining([
+          expect.objectContaining({ code: 'DEFAULT_OU1', value: 'Leprosy' }),
+        ]),
       });
     });
 
@@ -92,11 +91,11 @@ describe('EventBuilder', () => {
       ]);
 
       const event = await new EventBuilder(dhisApi, models, surveyResponse).build();
-      expect(event).to.containSubset({
+      expect(event).toMatchObject({
         trackedEntityInstance: 'trackedEntity_dhisId',
         programStage: 'DEFAULT_OU_STAGE1_dhisId',
       });
-      expect(enrollmentSpy).to.have.been.calledOnceWithExactly(sinon.match.instanceOf(DhisApi), {
+      expect(enrollmentSpy).to.have.been.calledOnceWith(expect.any(DhisApi), {
         trackedEntityId: 'trackedEntity_dhisId',
         programId: 'DEFAULT_OU_dhisId',
         orgUnitId: 'ORG_UNIT_dhisId',
@@ -116,7 +115,7 @@ describe('EventBuilder', () => {
       expect(event).to.have.property('orgUnit', 'CUSTOM_EVENT_ORG_UNIT');
       // Even when an event is against a different org unit, the tracked entity should still be enrolled in the
       // program within its "home" (i.e. closest parent) org unit
-      expect(enrollmentSpy).to.have.been.calledOnceWithExactly(sinon.match.instanceOf(DhisApi), {
+      expect(enrollmentSpy).to.have.been.calledOnceWith(expect.any(DhisApi), {
         trackedEntityId: 'trackedEntity_dhisId',
         programId: 'CUSTOM_OU_dhisId',
         orgUnitId: 'ORG_UNIT_dhisId',

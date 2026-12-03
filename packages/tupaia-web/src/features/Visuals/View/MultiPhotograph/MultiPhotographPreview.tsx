@@ -1,6 +1,6 @@
 import React from 'react';
 import styled from 'styled-components';
-import { ViewConfig, ViewReport } from '@tupaia/types';
+import type { ViewConfig, ViewReport } from '@tupaia/types';
 import { Typography } from '@material-ui/core';
 
 const Wrapper = styled.div`

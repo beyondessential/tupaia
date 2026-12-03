@@ -1,14 +1,14 @@
 import { useEffect, useRef } from 'react';
-import { LegendProps, Series } from '@tupaia/ui-map-components';
+import type { LegendProps, Series } from '@tupaia/ui-map-components';
 import { useParams } from 'react-router';
-import { TupaiaWebMapOverlaysRequest } from '@tupaia/types';
+import type { TupaiaWebMapOverlaysRequest } from '@tupaia/types';
 import {
   useEntitiesWithLocation,
   useEntity,
   useMapOverlayReport,
   useMapOverlays,
 } from '../../../api/queries';
-import { Entity, EntityCode, ProjectCode } from '../../../types';
+import type { Entity, EntityCode, ProjectCode } from '../../../types';
 import { useDateRanges } from '../../../utils';
 import { URL_SEARCH_PARAMS } from '../../../constants';
 import { processMeasureData } from './processMeasureData';

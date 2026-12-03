@@ -1,5 +1,5 @@
-import baseCamelFunction, { Options } from 'camelcase-keys';
-import { KeysToCamelCase } from '@tupaia/types';
+import baseCamelFunction, { type Options } from 'camelcase-keys';
+import type { KeysToCamelCase } from '@tupaia/types';
 import { isObject } from './typeGuards';
 
 /**

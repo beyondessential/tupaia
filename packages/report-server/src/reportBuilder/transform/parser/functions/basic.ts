@@ -1,5 +1,5 @@
 import { uniq } from 'es-toolkit';
-import { FieldValue } from '../../../types';
+import type { FieldValue } from '../../../types';
 
 export const value = <T extends FieldValue>(valueGiven: T): T => {
   return valueGiven;

@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
-import { DataTablePreviewRequest } from '@tupaia/types';
-import { DataTableApiInterface } from '..';
+import type { DataTablePreviewRequest } from '@tupaia/types';
+import type { DataTableApiInterface } from '..';
 
 type Parameters = Record<string, unknown>;
 type DataTableRow = Record<string, unknown>;

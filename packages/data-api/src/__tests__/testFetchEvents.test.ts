@@ -1,8 +1,9 @@
+import { describe, it, expect } from 'vitest';
 import { getTestDatabase } from '@tupaia/database';
 
 import { TupaiaDataApi } from '../TupaiaDataApi';
 import {
-  SurveyResponse,
+  type SurveyResponse,
   BCD_RESPONSE_AUCKLAND,
   BCD_RESPONSE_WELLINGTON,
   CROP_RESPONSE_AUCKLAND_2019,
@@ -75,7 +76,7 @@ describe('fetchEvents()', () => {
     ];
 
     for (const [options, expectedRegexp] of testData) {
-      await expect(api.fetchEvents(options)).toBeRejectedWith(expectedRegexp);
+      await expect(api.fetchEvents(options)).rejects.toThrow(expectedRegexp);
     }
   });
 

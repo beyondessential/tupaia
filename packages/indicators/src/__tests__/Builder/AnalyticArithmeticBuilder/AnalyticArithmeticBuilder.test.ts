@@ -1,9 +1,10 @@
-import { Indicator } from '../../../types';
+import { describe, vi } from 'vitest';
+import type { Indicator } from '../../../types';
 import { testBuildAnalytics } from './testBuildAnalytics';
 import { testConfigValidation } from './testValidateConfig';
 
-jest.mock('../../../Builder/createBuilder', () => ({
-  createBuilder: jest.fn().mockImplementation((indicator: Indicator) => ({
+vi.mock('../../../Builder/createBuilder', () => ({
+  createBuilder: vi.fn().mockImplementation((indicator: Indicator) => ({
     getElementCodes: () => indicator.config.elementCodes,
   })),
 }));

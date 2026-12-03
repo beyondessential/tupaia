@@ -1,4 +1,4 @@
-import { Request } from 'express';
+import type { Request } from 'express';
 import { Route } from '@tupaia/server-boilerplate';
 import { ValidationError, yup } from '@tupaia/utils';
 import { addSurveyImage } from './addSurveyImage';
@@ -44,7 +44,7 @@ export class PushChangesRoute extends Route<PushChangesRequest> {
     for (const { action, payload } of changes) {
       switch (action) {
         case ACTIONS.SubmitSurveyResponse: {
-          const translatedPayload = await translateSurveyResponseObject(this.req.models, payload);
+          const translatedPayload = await translateSurveyResponseObject(payload);
           const validatedSurveyResponse = validateSurveyResponseObject(translatedPayload);
           const surveyResponseWithPopulatedData = await populateData(
             this.req.models,

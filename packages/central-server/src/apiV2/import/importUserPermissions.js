@@ -1,4 +1,3 @@
-import xlsx from 'xlsx';
 import {
   respond,
   ImportValidationError,
@@ -7,6 +6,7 @@ import {
   constructRecordExistsWithCode,
   constructRecordExistsWithField,
 } from '@tupaia/utils';
+import xlsx from '../../utilities/xlsx';
 import { assertAnyPermissions, assertBESAdminAccess } from '../../permissions';
 import { assertUserEntityPermissionUpsertPermissions } from '../userEntityPermissions/assertUserEntityPermissionPermissions';
 

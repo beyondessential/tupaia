@@ -1,3 +1,4 @@
+import { it, expect } from 'vitest';
 import { periodToDisplayString, PERIOD_TYPES } from '../../../period/period';
 
 const { DAY, WEEK, MONTH, QUARTER, YEAR } = PERIOD_TYPES;

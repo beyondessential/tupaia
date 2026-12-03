@@ -1,4 +1,4 @@
-import chai from 'chai';
+import { describe, it, beforeAll, afterEach, expect } from 'vitest';
 
 import {
   buildAndInsertSurveyResponses,
@@ -8,8 +8,6 @@ import {
 import { BES_ADMIN_PERMISSION_GROUP, TUPAIA_ADMIN_PANEL_PERMISSION_GROUP } from '../../permissions';
 import { getRewardsForUser } from '../../social/getRewardsForUser';
 import { TestableApp, resetTestData } from '../testUtilities';
-
-const { expect } = chai;
 
 describe('Permissions checker for GETSurveyResponses', async () => {
   const DEFAULT_POLICY = {
@@ -34,7 +32,7 @@ describe('Permissions checker for GETSurveyResponses', async () => {
   let vanuatuCountry;
   let laosCountry;
 
-  before(async () => {
+  beforeAll(async () => {
     await resetTestData();
 
     const adminPermissionGroup = await findOrCreateDummyRecord(models.permissionGroup, {

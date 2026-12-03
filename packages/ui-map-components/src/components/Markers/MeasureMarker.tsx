@@ -1,7 +1,7 @@
 import React from 'react';
 import { IconMarker } from './IconMarker';
 import { CircleProportionMarker } from './CircleProportionMarker';
-import { MarkerProps } from '../../types';
+import type { MarkerProps } from '../../types';
 
 export const MeasureMarker = React.memo((props: MarkerProps) => {
   const { icon, radius = 0 } = props;

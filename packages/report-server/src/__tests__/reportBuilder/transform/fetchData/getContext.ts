@@ -1,9 +1,9 @@
 import { AccessPolicy } from '@tupaia/access-policy';
 import { MockDataTableApi, MockEntityApi, MockTupaiaApiClient } from '@tupaia/api-client';
-import { RecursivePartial } from '@tupaia/types';
-import { ReportServerAggregator } from '../../../../aggregator';
-import { Context, ReqContext } from '../../../../reportBuilder/context';
-import { FetchReportQuery } from '../../../../types';
+import type { RecursivePartial } from '@tupaia/types';
+import type { ReportServerAggregator } from '../../../../aggregator';
+import type { Context, ReqContext } from '../../../../reportBuilder/context';
+import type { FetchReportQuery } from '../../../../types';
 import { eventsDataTable } from '../../../fixtures';
 import { analyticsDataTable, ENTITIES, HIERARCHY, RELATIONS } from './fixtures';
 

@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import { TupaiaWebUserRequest } from '@tupaia/types';
+import type { TupaiaWebUserRequest } from '@tupaia/types';
 import { get } from '../api';
 
 export const useUser = () => {

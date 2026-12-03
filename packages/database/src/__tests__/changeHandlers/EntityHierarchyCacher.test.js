@@ -1,3 +1,4 @@
+import { describe, it, expect, beforeEach, afterEach } from 'vitest';
 import {
   getTestModels,
   populateTestData,
@@ -64,14 +65,14 @@ describe('EntityHierarchyCacher', () => {
         parent_id: r.parent_id,
         child_id: r.child_id,
       })),
-    ).toIncludeSameMembers(expectedParentChildRelations);
+    ).to.have.deep.members(expectedParentChildRelations);
     expect(
       ancestorDescendantRelationsForProject.map(r => ({
         ancestor_id: r.ancestor_id,
         descendant_id: r.descendant_id,
         generational_distance: r.generational_distance,
       })),
-    ).toIncludeSameMembers(expectedAncestorDescendantRelations);
+    ).to.have.deep.members(expectedAncestorDescendantRelations);
   };
 
   beforeEach(async () => {

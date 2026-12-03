@@ -1,12 +1,9 @@
-import chai from 'chai';
-import sinon from 'sinon';
+import { describe, it, beforeAll, afterAll, afterEach, expect, vi } from 'vitest';
 
 import { DHIS2_RESOURCE_TYPES } from '@tupaia/dhis-api';
 import { TrackedEntityPusher } from '../../../../dhis/pushers/entity/TrackedEntityPusher';
 import { Pusher } from '../../../../dhis/pushers/Pusher';
 import { createDhisApiStub, createEntityStub, createModelsStub } from './helpers';
-
-const { expect } = chai;
 
 const { TRACKED_ENTITY_INSTANCE } = DHIS2_RESOURCE_TYPES;
 
@@ -50,24 +47,24 @@ const getDhisApiStub = () => createDhisApiStub(DEFAULT_DHIS_API_STUB_PROPS);
 
 describe('TrackedEntityPusher', () => {
   describe('push()', () => {
-    before(() => {
-      sinon.stub(Pusher.prototype, 'logResults');
+    beforeAll(() => {
+      vi.spyOn(Pusher.prototype, 'logResults').mockReturnValue(undefined);
     });
 
-    after(() => {
-      Pusher.prototype.logResults.restore();
+    afterAll(() => {
+      Pusher.prototype.logResults.mockRestore();
     });
 
     afterEach(() => {
-      Pusher.prototype.logResults.resetHistory();
+      Pusher.prototype.logResults.mockClear();
     });
 
     describe('create/update an entity', () => {
       it('should log an error and return false if the changed record was not found', async () => {
         const pusher = new TrackedEntityPusher(createModelsStub(), { type: 'update' }, {});
-        await expect(pusher.push()).to.eventually.be.false;
-        return expect(pusher.logResults).to.have.been.calledWithMatch(
-          sinon.match({ errors: [sinon.match(/entity .*not found/i)] }),
+        await expect(pusher.push()).resolves.toBe(false);
+        return expect(pusher.logResults).to.have.been.calledWith(
+          expect.objectContaining({ errors: [expect.stringMatching(/entity .*not found/i)] }),
         );
       });
 
@@ -83,9 +80,10 @@ describe('TrackedEntityPusher', () => {
           orgUnit: ORGANISATION_UNIT_ID,
           attributes: [],
         });
-        expect(entity.setDhisTrackedEntityId).to.always.have.been.calledWith(
-          DHIS_TRACKED_ENTITY_ID,
-        );
+        expect(entity.setDhisTrackedEntityId).to.have.been.called;
+        for (const [firstArgument] of entity.setDhisTrackedEntityId.mock.calls) {
+          expect(firstArgument).to.equal(DHIS_TRACKED_ENTITY_ID);
+        }
         expect(result).to.equal(true);
       });
 
@@ -126,10 +124,12 @@ describe('TrackedEntityPusher', () => {
         await pusher.push();
         expect(dhisApiStub.updateRecord).to.have.been.calledOnceWith(
           TRACKED_ENTITY_INSTANCE,
-          sinon.match.has('attributes', [
-            { attribute: NAME_ATTRIBUTE_ID, value: ENTITY_NAME },
-            { attribute: CODE_ATTRIBUTE_ID, value: ENTITY_CODE },
-          ]),
+          expect.objectContaining({
+            attributes: [
+              { attribute: NAME_ATTRIBUTE_ID, value: ENTITY_NAME },
+              { attribute: CODE_ATTRIBUTE_ID, value: ENTITY_CODE },
+            ],
+          }),
         );
       });
 
@@ -138,7 +138,7 @@ describe('TrackedEntityPusher', () => {
         const models = createModelsStub({ entityRecords: [entity] });
         const pusher = new TrackedEntityPusher(models, getChange(), {});
         await pusher.push();
-        return expect(pusher.logResults).to.have.been.calledWithExactly({
+        return expect(pusher.logResults).to.have.been.calledWith({
           errors: ['Tracked entity type is required'],
         });
       });
@@ -168,8 +168,8 @@ describe('TrackedEntityPusher', () => {
         const pusher = new TrackedEntityPusher(modelsStub, change, getDhisApiStub());
         await pusher.push();
 
-        return expect(pusher.logResults).to.have.been.calledWithMatch(
-          sinon.match({ errors: [sinon.match(/sync log .*not found/i)] }),
+        return expect(pusher.logResults).to.have.been.calledWith(
+          expect.objectContaining({ errors: [expect.stringMatching(/sync log .*not found/i)] }),
         );
       });
     });

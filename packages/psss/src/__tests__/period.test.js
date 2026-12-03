@@ -1,4 +1,4 @@
-import MockDate from 'mockdate';
+import { describe, it, expect, vi } from 'vitest';
 
 import {
   getDisplayDatesByPeriod,
@@ -39,18 +39,18 @@ describe('period', () => {
     const tuesday = '2020-12-01';
     const wednesday = '2020-12-02';
 
-    MockDate.set(sunday);
+    vi.setSystemTime(sunday);
     expect(getDaysTillDueDay()).toEqual(-4);
 
-    MockDate.set(monday);
+    vi.setSystemTime(monday);
     expect(getDaysTillDueDay()).toEqual(2);
 
-    MockDate.set(tuesday);
+    vi.setSystemTime(tuesday);
     expect(getDaysTillDueDay()).toEqual(1);
 
-    MockDate.set(wednesday);
+    vi.setSystemTime(wednesday);
     expect(getDaysTillDueDay()).toEqual(0);
 
-    MockDate.reset();
+    vi.useRealTimers();
   });
 });

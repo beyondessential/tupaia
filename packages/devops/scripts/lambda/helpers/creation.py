@@ -8,8 +8,10 @@ from helpers.networking import (
 from helpers.rds import (
     get_db_instance_parameter_group_name,
     get_latest_db_snapshot,
+    set_db_instance_master_password,
     wait_for_db_instance,
 )
+from helpers.secrets import get_db_master_password
 from helpers.utilities import get_account_ids, get_instance_by_id
 
 ec2 = boto3.resource("ec2")
@@ -303,6 +305,11 @@ def create_db_instance_from_snapshot(
 
     waiter = rds.get_waiter("db_instance_available")
     waiter.wait(DBInstanceIdentifier=db_instance_id)
+
+    set_db_instance_master_password(
+        db_instance_id, get_db_master_password(deployment_name)
+    )
+
     instance = rds.describe_db_instances(DBInstanceIdentifier=db_instance_id)[
         "DBInstances"
     ][0]
@@ -332,6 +339,11 @@ async def create_db_instance_from_snapshot_async(
     )
 
     await wait_for_db_instance(db_instance_id, "available")
+
+    set_db_instance_master_password(
+        db_instance_id, get_db_master_password(deployment_name)
+    )
+
     instance = rds.describe_db_instances(DBInstanceIdentifier=db_instance_id)[
         "DBInstances"
     ][0]

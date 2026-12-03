@@ -1,4 +1,4 @@
-import chai from 'chai';
+import { describe, it, beforeAll, afterEach, expect } from 'vitest';
 
 import { findOrCreateDummyCountryEntity, findOrCreateDummyRecord } from '@tupaia/database';
 import {
@@ -7,8 +7,6 @@ import {
   VIZ_BUILDER_PERMISSION_GROUP,
 } from '../../../permissions';
 import { TestableApp } from '../../testUtilities';
-
-const { expect } = chai;
 
 describe('EditDashboardItems', async () => {
   const DEFAULT_POLICY = {
@@ -37,7 +35,7 @@ describe('EditDashboardItems', async () => {
   let reportKIAdmin;
   let legacyDashboardItemKIAdmin;
 
-  before(async () => {
+  beforeAll(async () => {
     const publicPermissionGroup = await findOrCreateDummyRecord(models.permissionGroup, {
       name: 'Public',
     });

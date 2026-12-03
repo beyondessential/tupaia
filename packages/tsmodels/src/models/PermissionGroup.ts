@@ -1,9 +1,9 @@
-import {
+import type {
   PermissionGroupModel as BasePermissionGroupModel,
   PermissionGroupRecord as BasePermissionGroupRecord,
 } from '@tupaia/database';
-import { PermissionGroup } from '@tupaia/types';
-import { Model } from './types';
+import type { PermissionGroup } from '@tupaia/types';
+import type { Model } from './types';
 
 export interface PermissionGroupRecord extends PermissionGroup, BasePermissionGroupRecord {}
 

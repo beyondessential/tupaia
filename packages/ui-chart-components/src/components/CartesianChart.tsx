@@ -8,11 +8,11 @@ import {
   Legend,
   ResponsiveContainer,
   Tooltip,
-  LegendProps,
+  type LegendProps,
 } from 'recharts';
-import { ChartReport, ChartType, isComposedChartConfig } from '@tupaia/types';
+import { type ChartReport, ChartType, isComposedChartConfig } from '@tupaia/types';
 import { DEFAULT_DATA_KEY } from '../constants';
-import { LegendPosition, CartesianChartConfig } from '../types';
+import type { LegendPosition, CartesianChartConfig } from '../types';
 import { isMobile } from '../utils';
 import {
   BarChart as BarChartComponent,

@@ -1,4 +1,4 @@
-import chai from 'chai';
+import { describe, it, beforeAll, afterAll, afterEach, expect } from 'vitest';
 import {
   buildAndInsertSurvey,
   findOrCreateDummyCountryEntity,
@@ -7,8 +7,6 @@ import {
 } from '@tupaia/database';
 import { TestableApp, resetTestData } from '../../testUtilities';
 import { BES_ADMIN_PERMISSION_GROUP } from '../../../permissions';
-
-const { expect } = chai;
 
 describe('Permissions checker for GETTaskComments', async () => {
   const BES_ADMIN_POLICY = {
@@ -105,7 +103,7 @@ describe('Permissions checker for GETTaskComments', async () => {
   let task;
   let comment;
 
-  before(async () => {
+  beforeAll(async () => {
     const { task: createdTask, comment: createdComment } = await generateData();
     task = createdTask;
     comment = createdComment;
@@ -115,7 +113,7 @@ describe('Permissions checker for GETTaskComments', async () => {
     app.revokeAccess();
   });
 
-  after(async () => {
+  afterAll(async () => {
     await resetTestData();
   });
 

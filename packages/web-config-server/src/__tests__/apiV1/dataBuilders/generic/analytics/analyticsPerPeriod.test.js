@@ -1,5 +1,7 @@
-import { createJestMockInstance } from '@tupaia/utils';
-import { analyticsPerPeriod } from '/apiV1/dataBuilders/generic/analytics/analyticsPerPeriod';
+import { describe, it, expect, vi } from 'vitest';
+import { createMockInstance } from '@tupaia/test-utils';
+import { Aggregator } from '@tupaia/aggregator';
+import { analyticsPerPeriod } from '../../../../../apiV1/dataBuilders/generic/analytics/analyticsPerPeriod';
 
 describe('analyticsPerPeriod', () => {
   // Define the results in non-ascending period order to assert that they are sorted correctly
@@ -17,8 +19,8 @@ describe('analyticsPerPeriod', () => {
     '2020-01-01T00:00:00Z': 1577836800000,
   };
 
-  const aggregator = createJestMockInstance('@tupaia/aggregator', 'Aggregator', {
-    fetchAnalytics: jest.fn(async dataElementCodes => ({
+  const aggregator = createMockInstance(Aggregator, {
+    fetchAnalytics: vi.fn(async dataElementCodes => ({
       results: ANALYTICS.filter(({ dataElement }) => dataElementCodes.includes(dataElement)),
     })),
   });
@@ -29,7 +31,7 @@ describe('analyticsPerPeriod', () => {
       { dataBuilderConfig: { dataElementCode: 'CASES', aggregationType } },
       aggregator,
     );
-    expect(aggregator.fetchAnalytics).toHaveBeenCalledOnceWith(
+    expect(aggregator.fetchAnalytics).toHaveBeenCalledExactlyOnceWith(
       expect.anything(),
       expect.anything(),
       undefined,
@@ -47,7 +49,7 @@ describe('analyticsPerPeriod', () => {
 
     it('fetches analytics using data element codes specified in config `series`', async () => {
       await analyticsPerPeriod({ dataBuilderConfig }, aggregator);
-      expect(aggregator.fetchAnalytics).toHaveBeenCalledOnceWith(
+      expect(aggregator.fetchAnalytics).toHaveBeenCalledExactlyOnceWith(
         ['CASES', 'POP'],
         expect.anything(),
         undefined,
@@ -70,7 +72,7 @@ describe('analyticsPerPeriod', () => {
     it('fetches analytics using the `dataElementCode` specified in the config', async () => {
       const dataElementCode = 'CASES';
       await analyticsPerPeriod({ dataBuilderConfig: { dataElementCode } }, aggregator);
-      expect(aggregator.fetchAnalytics).toHaveBeenCalledOnceWith(
+      expect(aggregator.fetchAnalytics).toHaveBeenCalledExactlyOnceWith(
         [dataElementCode],
         expect.anything(),
         undefined,

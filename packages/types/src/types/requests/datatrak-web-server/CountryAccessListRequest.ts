@@ -1,4 +1,4 @@
-import { Entity, Project } from '../../models';
+import type { Entity, Project } from '../../models';
 
 export type Params = Record<string, never>;
 

@@ -1,4 +1,3 @@
-import xlsx from 'xlsx';
 import {
   respond,
   ImportValidationError,
@@ -8,6 +7,7 @@ import {
   constructIsOneOf,
   constructRecordExistsWithCode,
 } from '@tupaia/utils';
+import xlsx from '../../utilities/xlsx';
 import { assertBESAdminAccess } from '../../permissions';
 import { DATA_SOURCE_SERVICE_TYPES } from '../../database/models/DataElement';
 

@@ -1,4 +1,5 @@
-import { TestableServer } from '@tupaia/server-boilerplate';
+import { describe, it, expect, beforeAll } from 'vitest';
+import type { TestableServer } from '@tupaia/server-boilerplate';
 import { setupTestApp } from '../utilities';
 
 const mockResponseMsg = 'Successfully created user';

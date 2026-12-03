@@ -1,6 +1,6 @@
 import {
   LoginRoute as BaseLoginRoute,
-  LoginRequest as BaseLoginRequest,
+  type LoginRequest as BaseLoginRequest,
 } from '@tupaia/server-boilerplate';
 import { getProjectById } from '../utils';
 

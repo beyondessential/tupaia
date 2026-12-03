@@ -1,4 +1,5 @@
-import { TestableServer } from '@tupaia/server-boilerplate';
+import { describe, it, expect, beforeAll, afterAll } from 'vitest';
+import type { TestableServer } from '@tupaia/server-boilerplate';
 import { grantAccessToCountries, revokeCountryAccess, setupTestApp } from '../testUtilities';
 import { getEntitiesWithFields, COUNTRIES } from './fixtures';
 
@@ -20,8 +21,8 @@ describe('ancestors', () => {
         query: { fields: 'code,name,type', includeRootEntity: 'true' },
       });
 
-      expect(entities).toBeArray();
-      expect(entities).toIncludeSameMembers(
+      expect(entities).toBeInstanceOf(Array);
+      expect(entities).to.have.deep.members(
         getEntitiesWithFields(['LAVENDER', 'KANTO'], ['code', 'name', 'type']),
       );
     });
@@ -31,8 +32,8 @@ describe('ancestors', () => {
         query: { fields: 'code,name,type' },
       });
 
-      expect(entities).toBeArray();
-      expect(entities).toIncludeSameMembers(getEntitiesWithFields([], ['code', 'name', 'type']));
+      expect(entities).toBeInstanceOf(Array);
+      expect(entities).to.have.deep.members(getEntitiesWithFields([], ['code', 'name', 'type']));
     });
 
     it('can fetch ancestors of a city entity', async () => {
@@ -40,8 +41,8 @@ describe('ancestors', () => {
         query: { fields: 'code,name,type' },
       });
 
-      expect(entities).toBeArray();
-      expect(entities).toIncludeSameMembers(
+      expect(entities).toBeInstanceOf(Array);
+      expect(entities).to.have.deep.members(
         getEntitiesWithFields(['KANTO'], ['code', 'name', 'type']),
       );
     });
@@ -51,8 +52,8 @@ describe('ancestors', () => {
         query: { fields: 'code,name,type' },
       });
 
-      expect(entities).toBeArray();
-      expect(entities).toIncludeSameMembers(
+      expect(entities).toBeInstanceOf(Array);
+      expect(entities).to.have.deep.members(
         getEntitiesWithFields(['CELADON', 'KANTO'], ['code', 'name', 'type']),
       );
     });
@@ -65,8 +66,8 @@ describe('ancestors', () => {
         body: { entities: ['CELADON_GAME', 'PKMN_MANSION', 'PKMN_TOWER'] },
       });
 
-      expect(entities).toBeArray();
-      expect(entities).toIncludeSameMembers(
+      expect(entities).toBeInstanceOf(Array);
+      expect(entities).to.have.deep.members(
         getEntitiesWithFields(
           ['CINNABAR', 'CELADON', 'LAVENDER', 'KANTO'],
           ['code', 'name', 'type'],
@@ -80,7 +81,7 @@ describe('ancestors', () => {
         body: { entities: [] },
       });
 
-      expect(entities).toBeArray();
+      expect(entities).toBeInstanceOf(Array);
       expect(entities.length).toBe(0);
     });
 
@@ -90,8 +91,8 @@ describe('ancestors', () => {
         body: { entities: ['CELADON_GAME', 'LAVENDER_RADIO_TOWER', 'BELL_TOWER', 'BURNED_TOWER'] },
       });
 
-      expect(entities).toBeArray();
-      expect(entities).toIncludeSameMembers(
+      expect(entities).toBeInstanceOf(Array);
+      expect(entities).to.have.deep.members(
         getEntitiesWithFields(
           ['CELADON', 'LAVENDER', 'ECRUTEAK', 'JOHTO', 'KANTO'],
           ['code', 'name', 'type'],

@@ -1,7 +1,5 @@
-import chai from 'chai';
+import { describe, it, expect } from 'vitest';
 import { getStandardisedImageName } from '../../utilities/getStandardisedImageName';
-
-const { expect } = chai;
 
 describe('getStandardisedImageName()', () => {
   it('should return the correct image name', () => {

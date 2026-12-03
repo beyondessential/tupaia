@@ -1,7 +1,7 @@
 import {
-  CompleteMultipartUploadOutput,
-  GetObjectCommandInput,
-  PutObjectCommandInput,
+  type CompleteMultipartUploadOutput,
+  type GetObjectCommandInput,
+  type PutObjectCommandInput,
   S3,
 } from '@aws-sdk/client-s3';
 import { Upload } from '@aws-sdk/lib-storage';

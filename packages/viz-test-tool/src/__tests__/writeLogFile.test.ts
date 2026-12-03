@@ -1,15 +1,19 @@
+import { describe, it, expect, vi } from 'vitest';
 import { LOGS_DIR, writeLogFile } from '../writeLogFile';
 
 const mockFileSystem: Record<string, string> = {};
 
-jest.mock('fs', () => ({
-  writeFileSync: (filePath: string, fileContents: string) =>
-    (mockFileSystem[filePath] = fileContents),
-  existsSync: () => true,
-}));
+vi.mock('fs', () => {
+  const fs = {
+    writeFileSync: (filePath: string, fileContents: string) =>
+      (mockFileSystem[filePath] = fileContents),
+    existsSync: () => true,
+  };
+  return { ...fs, default: fs };
+});
 
 const date = new Date('2020-01-01');
-jest.useFakeTimers().setSystemTime(date);
+vi.useFakeTimers().setSystemTime(date);
 
 describe('writeLogFile', () => {
   it('writes the log file', () => {

@@ -1,4 +1,4 @@
-import React, { ReactNode } from 'react';
+import React, { type ReactNode } from 'react';
 import moment from 'moment';
 import styled from 'styled-components';
 import { useParams } from 'react-router';

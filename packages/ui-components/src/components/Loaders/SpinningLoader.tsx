@@ -1,4 +1,4 @@
-import React, { ComponentPropsWithoutRef } from 'react';
+import React, { type ComponentPropsWithoutRef } from 'react';
 import styled from 'styled-components';
 import { CircularProgress } from '@material-ui/core';
 import { FlexCenter } from '../Layout';

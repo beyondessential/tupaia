@@ -3,8 +3,8 @@ import { get } from 'es-toolkit/compat';
 import styled from 'styled-components';
 import Typography from '@material-ui/core/Typography';
 import { formatDataValueByType } from '@tupaia/utils';
-import { CartesianChartConfig, ChartType, ValueType } from '@tupaia/types';
-import { LooseObject } from '../../types';
+import { type CartesianChartConfig, ChartType, type ValueType } from '@tupaia/types';
+import type { LooseObject } from '../../types';
 import { formatTimestampForChart, getIsTimeSeries } from '../../utils';
 import { TooltipContainer } from './TooltipContainer';
 

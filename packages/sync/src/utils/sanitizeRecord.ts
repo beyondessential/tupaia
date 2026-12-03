@@ -1,7 +1,7 @@
 import { COLUMNS_EXCLUDED_FROM_SYNC } from '@tupaia/constants';
-import { DatabaseModel } from '@tupaia/database';
+import type { DatabaseModel } from '@tupaia/database';
 
-import { SyncSnapshotData } from '../types';
+import type { SyncSnapshotData } from '../types';
 
 const EXCLUDED_PROPERTIES = new Set(['model', ...COLUMNS_EXCLUDED_FROM_SYNC]);
 

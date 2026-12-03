@@ -1,9 +1,9 @@
-import {
+import type {
   MeditrakSyncQueueModel as BaseMeditrakSyncQueueModel,
   MeditrakSyncQueueRecord as BaseMeditrakSyncQueueRecord,
 } from '@tupaia/database';
-import { MeditrakSyncQueue } from '@tupaia/types';
-import { Model } from './types';
+import type { MeditrakSyncQueue } from '@tupaia/types';
+import type { Model } from './types';
 
 export interface MeditrakSyncQueueRecord extends MeditrakSyncQueue, BaseMeditrakSyncQueueRecord {}
 

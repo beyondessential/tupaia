@@ -1,5 +1,5 @@
 import { ajvValidate } from '@tupaia/tsutils';
-import { EntityType, SurveyScreenComponent, SurveyScreenComponentSchema } from '@tupaia/types';
+import { type EntityType, type SurveyScreenComponent, SurveyScreenComponentSchema } from '@tupaia/types';
 import semverCompare from 'semver-compare';
 
 export const SURVEY_SCREEN_COMPONENT_SCHEMA_CHANGE_ENTITY_UPSERT_VERSION = '1.13.129';

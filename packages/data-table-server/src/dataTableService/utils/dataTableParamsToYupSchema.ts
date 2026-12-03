@@ -1,5 +1,5 @@
 import { yup } from '@tupaia/utils';
-import { DataTableParameter, DataTableParameterConfig } from '../types';
+import type { DataTableParameter, DataTableParameterConfig } from '../types';
 
 const attachQualifiersToSchema = (
   schema: yup.AnySchema,

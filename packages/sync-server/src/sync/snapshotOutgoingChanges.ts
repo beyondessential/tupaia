@@ -1,9 +1,9 @@
 import log from 'winston';
 
 import { getSnapshotTableName, SYNC_SESSION_DIRECTION } from '@tupaia/sync';
-import { DatabaseModel, SqlQuery, TupaiaDatabase } from '@tupaia/database';
+import { type DatabaseModel, SqlQuery, type TupaiaDatabase } from '@tupaia/database';
 
-import { SyncServerConfig } from '../types';
+import type { SyncServerConfig } from '../types';
 
 type SnapshotOutgoingChangesResult = {
   maxId: string;

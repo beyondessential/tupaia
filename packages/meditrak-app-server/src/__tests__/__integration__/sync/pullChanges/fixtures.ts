@@ -1,7 +1,7 @@
 import { AccessPolicy } from '@tupaia/access-policy';
 
 import { buildAndInsertSurvey } from '@tupaia/database';
-import { TestModelRegistry } from '../../../types';
+import type { TestModelRegistry } from '../../../types';
 import { upsertCountry, upsertEntity, upsertPermissionGroup } from '../../../utilities/database';
 
 export const PERM_SYNC_COUNTRY_1 = {

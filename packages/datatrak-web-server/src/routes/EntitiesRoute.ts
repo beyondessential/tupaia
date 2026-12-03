@@ -1,5 +1,5 @@
-import { Request } from 'express';
-import { DatatrakWebEntitiesRequest } from '@tupaia/types';
+import type { Request } from 'express';
+import type { DatatrakWebEntitiesRequest } from '@tupaia/types';
 import { Route } from '@tupaia/server-boilerplate';
 import { camelcaseKeys } from '@tupaia/tsutils';
 

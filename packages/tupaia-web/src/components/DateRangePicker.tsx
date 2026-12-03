@@ -1,6 +1,6 @@
 import React from 'react';
-import { Moment } from 'moment';
-import { DatePickerOffsetSpec, VizPeriodGranularity } from '@tupaia/types';
+import type { Moment } from 'moment';
+import type { DatePickerOffsetSpec, VizPeriodGranularity } from '@tupaia/types';
 import { DateRangePicker as DateRangePickerComponent, TextButton } from '@tupaia/ui-components';
 import styled from 'styled-components';
 

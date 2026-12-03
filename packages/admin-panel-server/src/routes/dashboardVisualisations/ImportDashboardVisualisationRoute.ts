@@ -1,23 +1,23 @@
 import assert from 'assert';
-import { Request } from 'express';
+import type { Request } from 'express';
 
 import { Route } from '@tupaia/server-boilerplate';
 import { reduceToDictionary, snakeKeys, UploadError, yup } from '@tupaia/utils';
 
 import { readFileContent } from '../../utils';
 import {
-  DashboardRecord,
+  type DashboardRecord,
   dashboardRelationObjectValidator,
-  DashboardRelationRecord,
+  type DashboardRelationRecord,
   dashboardValidator,
   DashboardVisualisationExtractor,
-  DashboardVizResource,
+  type DashboardVizResource,
   draftDashboardItemValidator,
   draftReportValidator,
   legacyDashboardItemValidator,
   legacyReportValidator,
-  UpsertDashboard,
-  UpsertDashboardRelation,
+  type UpsertDashboard,
+  type UpsertDashboardRelation,
 } from '../../viz-builder';
 
 const importFileSchema = yup.object().shape(

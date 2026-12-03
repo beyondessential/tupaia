@@ -1,8 +1,8 @@
-import { Request } from 'express';
+import type { Request } from 'express';
 
 import { Route } from '@tupaia/server-boilerplate';
 
-import { combineMapOverlayVisualisation, MapOverlayViz } from '../../viz-builder';
+import { combineMapOverlayVisualisation, type MapOverlayViz } from '../../viz-builder';
 
 export type FetchMapOverlayVisualisationRequest = Request<
   { mapOverlayVisualisationId: string },

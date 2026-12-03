@@ -1,6 +1,6 @@
-import { DataTablePreviewRequest } from '@tupaia/types';
+import type { DataTablePreviewRequest } from '@tupaia/types';
 import { BaseApi } from './BaseApi';
-import { PublicInterface } from './types';
+import type { PublicInterface } from './types';
 
 export class DataTableApi extends BaseApi {
   public async fetchData(

@@ -1,7 +1,7 @@
-import moment, { Moment } from 'moment';
+import moment, { type Moment } from 'moment';
 import { useQuery } from '@tanstack/react-query';
 import { momentToDateString } from '@tupaia/utils';
-import { TupaiaWebMapOverlaysRequest } from '@tupaia/types';
+import type { TupaiaWebMapOverlaysRequest } from '@tupaia/types';
 import {
   autoAssignColors,
   createValueMapping,
@@ -9,7 +9,7 @@ import {
   SPECTRUM_MEASURE_TYPES,
 } from '@tupaia/ui-map-components';
 import { get } from '../api';
-import { EntityCode, ProjectCode } from '../../types';
+import type { EntityCode, ProjectCode } from '../../types';
 
 type SingleMapOverlayItem = TupaiaWebMapOverlaysRequest.TranslatedMapOverlay;
 

@@ -1,6 +1,6 @@
-import React, { useState, useCallback, ChangeEvent } from 'react';
+import React, { useState, useCallback, type ChangeEvent } from 'react';
 import MuiMenuItem from '@material-ui/core/MenuItem';
-import { ListSubheader, SvgIconProps, TextFieldProps } from '@material-ui/core';
+import { ListSubheader, type SvgIconProps, type TextFieldProps } from '@material-ui/core';
 import { KeyboardArrowDown as MuiKeyboardArrowDown } from '@material-ui/icons';
 import styled from 'styled-components';
 import { TextField } from './TextField';

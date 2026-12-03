@@ -1,4 +1,4 @@
-import { AccessPolicy } from '@tupaia/access-policy';
+import type { AccessPolicy } from '@tupaia/access-policy';
 import { PermissionsError } from '@tupaia/utils';
 
 import { TUPAIA_ADMIN_PANEL_PERMISSION_GROUP } from '../constants';
