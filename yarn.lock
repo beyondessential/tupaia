@@ -5987,7 +5987,7 @@ __metadata:
     "@types/react": "npm:16.9.17"
     "@types/react-table": "npm:^7.7.14"
     axios: "npm:^1.20.0"
-    bson-objectid: "npm:^1.2.2"
+    bson-objectid: "npm:^2.0.4"
     case: "npm:^1.6.3"
     csstype: "npm:^3.1.3"
     date-fns: "npm:^2.30.0"
@@ -9377,13 +9377,6 @@ __metadata:
   dependencies:
     node-int64: "npm:^0.4.0"
   checksum: 10c0/24d8dfb7b6d457d73f32744e678a60cc553e4ec0e9e1a01cf614b44d85c3c87e188d3cc78ef0442ce5032ee6818de20a0162ba1074725c0d08908f62ea979227
-  languageName: node
-  linkType: hard
-
-"bson-objectid@npm:^1.2.2":
-  version: 1.2.2
-  resolution: "bson-objectid@npm:1.2.2"
-  checksum: 10c0/626fcef0b203601791b02933871ff80a86ca8ce07f8d8d5b8a1ea2ecc50edc32eca5505be750f254c18c20733944667af018b4f483de51aac6e0d5c6be28ec40
   languageName: node
   linkType: hard
 
