@@ -9,7 +9,6 @@ const BASE_IMG_HEIGHT = 500;
 const BASE_FONT_SIZE = 90;
 const CODE_PADDING_PERCENT = 0.1;
 
-// eslint-disable-next-line react/prop-types,consistent-return
 const renderLabel = ({ scale, humanReadableId, textBoxWidth, textBoxHeight }) => {
   const fontSize = scale * BASE_FONT_SIZE;
 

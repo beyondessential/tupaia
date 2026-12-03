@@ -20,7 +20,7 @@ describe('layerYearOnYear()', () => {
     expect(layerYearOnYear(analytics)).toStrictEqual(expected);
   });
 
-  it('it works with different period types', () => {
+  it('works with different period types', () => {
     //  (!) When testing iso weeks, be aware that iso weeks in years differ. eg. iso week 1 in 2019 begins on dec 31, iso week 1 in 2021 begins on jan 4. See comparision with these two resources. https://www.epochconverter.com/weeks/2019 and https://www.epochconverter.com/weeks/2021
 
     const analytics = arrayToAnalytics([
@@ -38,7 +38,7 @@ describe('layerYearOnYear()', () => {
     expect(layerYearOnYear(analytics)).toStrictEqual(expected);
   });
 
-  it('it can handle empty input', () => {
+  it('can handle empty input', () => {
     //   'YYYYW01' eg
     const analytics = arrayToAnalytics([]);
     const expected = arrayToAnalytics([]);

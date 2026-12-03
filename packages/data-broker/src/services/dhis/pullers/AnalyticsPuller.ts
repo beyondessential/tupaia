@@ -102,8 +102,8 @@ export class AnalyticsPuller {
       response.results = [...response.results].concat(results);
       response.metadata = {
         dataElementCodeToName: {
-          ...(response.metadata?.dataElementCodeToName || {}),
-          ...(metadata?.dataElementCodeToName || {}),
+          ...response.metadata?.dataElementCodeToName,
+          ...metadata?.dataElementCodeToName,
         },
       };
     };
@@ -274,8 +274,8 @@ export class AnalyticsPuller {
       response.results = [...response.results].concat(results);
       response.metadata = {
         dataElementCodeToName: {
-          ...(response.metadata?.dataElementCodeToName || {}),
-          ...(metadata?.dataElementCodeToName || {}),
+          ...response.metadata?.dataElementCodeToName,
+          ...metadata?.dataElementCodeToName,
         },
       };
     };

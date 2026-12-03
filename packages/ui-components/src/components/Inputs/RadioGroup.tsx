@@ -140,7 +140,7 @@ export const RadioGroup = ({
                 inputRef={inputRef}
                 inputProps={{
                   'aria-describedby': helperText ? `${name}-helperText` : undefined,
-                  ...(inputProps || {}),
+                  ...inputProps,
                   required: required && i === 0, // only the first radio button is required for a radio group if it is required
                 }}
               />

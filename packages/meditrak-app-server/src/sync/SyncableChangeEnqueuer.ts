@@ -12,7 +12,6 @@ export class SyncableChangeEnqueuer extends ChangeHandler {
     super(models, 'syncable-change-enqueuer');
 
     const stripDataFromChange = (change: Change) => {
-      // eslint-disable-next-line @typescript-eslint/naming-convention
       const { old_record, new_record, ...restOfRecord } = change;
       return [{ ...restOfRecord }];
     };

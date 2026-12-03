@@ -13,7 +13,6 @@ const COLUMNS = [
     source: 'ancestors',
     filterable: false,
     disableSortBy: true,
-    // eslint-disable-next-line react/prop-types
     Cell: ({ value: ancestors }) =>
       ancestors.length > 0 ? prettyArray(ancestors) : <ul>&mdash;</ul>,
     accessor: ({ ancestors }) => ancestors.map(a => a.name).reverse(),

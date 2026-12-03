@@ -283,7 +283,6 @@ export function populateEntityBounds(db) {
  * names etc. which make them liable to change over time.
  */
 
-/* eslint-disable no-unused-vars */
 
 /**
  * @deprecated

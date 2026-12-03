@@ -12,8 +12,6 @@ const modelValidator = model => {
 };
 
 const stripDataFromChange = change => {
-  // eslint-disable-next-line @typescript-eslint/naming-convention
-  // eslint-disable-next-line camelcase
   const { old_record, new_record, ...restOfRecord } = change;
   return { ...restOfRecord };
 };

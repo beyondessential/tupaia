@@ -28,7 +28,6 @@
     "es-toolkit": "^1.53.2"
   },
   "devDependencies": {
-    "@babel/eslint-parser": "^7.27.5",
     "rimraf": "^6.1.4",
     "typescript": "~6.0.3",
     "vite": "^8.3.8",

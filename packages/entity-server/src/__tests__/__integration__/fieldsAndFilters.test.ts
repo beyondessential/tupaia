@@ -193,7 +193,7 @@ describe('fieldsAndFilters', () => {
       expect(error.error).toContain('Unknown filter key ‘fake_field’');
     });
 
-    it('it can filter on equality', async () => {
+    it('can filter on equality', async () => {
       const { body: entities } = await app.get('hierarchy/redblue/redblue/descendants', {
         query: { field: 'code', filter: 'type==facility' },
       });
@@ -208,7 +208,7 @@ describe('fieldsAndFilters', () => {
       ]);
     });
 
-    it('it can filter on inequality', async () => {
+    it('can filter on inequality', async () => {
       const { body: entities } = await app.get('hierarchy/redblue/redblue/descendants', {
         query: { field: 'code', filter: 'type!=facility' },
       });
@@ -229,7 +229,7 @@ describe('fieldsAndFilters', () => {
       ]);
     });
 
-    it('it can filter on likeness', async () => {
+    it('can filter on likeness', async () => {
       const { body: entities } = await app.get('hierarchy/redblue/redblue/descendants', {
         query: { field: 'code', filter: 'name=@Pokemon' },
       });
@@ -237,7 +237,7 @@ describe('fieldsAndFilters', () => {
       expect(entities).to.have.deep.members(['PKMN_MANSION', 'PKMN_TOWER']);
     });
 
-    it('it can filter using <', async () => {
+    it('can filter using <', async () => {
       const { body: entities } = await app.get('hierarchy/redblue/redblue/descendants', {
         query: { field: 'code', filter: 'generational_distance<2' },
       });
@@ -245,7 +245,7 @@ describe('fieldsAndFilters', () => {
       expect(entities).to.have.deep.members(['KANTO']);
     });
 
-    it('it can filter using <=', async () => {
+    it('can filter using <=', async () => {
       const { body: entities } = await app.get('hierarchy/redblue/redblue/descendants', {
         query: { field: 'code', filter: 'generational_distance<=2' },
       });
@@ -265,7 +265,7 @@ describe('fieldsAndFilters', () => {
       ]);
     });
 
-    it('it can filter using >', async () => {
+    it('can filter using >', async () => {
       const { body: entities } = await app.get('hierarchy/redblue/redblue/descendants', {
         query: { field: 'code', filter: 'name>Saffron City' },
       });
@@ -273,7 +273,7 @@ describe('fieldsAndFilters', () => {
       expect(entities).to.have.deep.members(['BLUE', 'SILPH', 'VERMILLION', 'VIRIDIAN']);
     });
 
-    it('it can filter using >=', async () => {
+    it('can filter using >=', async () => {
       const { body: entities } = await app.get('hierarchy/redblue/redblue/descendants', {
         query: { field: 'code', filter: 'name>=Saffron City' },
       });
@@ -281,7 +281,7 @@ describe('fieldsAndFilters', () => {
       expect(entities).to.have.deep.members(['BLUE', 'SAFFRON', 'SILPH', 'VERMILLION', 'VIRIDIAN']);
     });
 
-    it('it can filter on deep properties of object properties', async () => {
+    it('can filter on deep properties of object properties', async () => {
       const { body: entities } = await app.get('hierarchy/redblue/redblue/descendants', {
         query: { field: 'code', filter: 'attributes->>type==gym' },
       });
@@ -298,7 +298,7 @@ describe('fieldsAndFilters', () => {
       ]);
     });
 
-    it('it can filter nested attributes', async () => {
+    it('can filter nested attributes', async () => {
       const { body: entities } = await app.get('hierarchy/redblue/redblue/descendants', {
         query: { field: 'code', filter: 'attributes->>gym->>type==fire' },
       });
@@ -306,7 +306,7 @@ describe('fieldsAndFilters', () => {
       expect(entities).to.have.deep.members(['VIRIDIAN']);
     });
 
-    it('it can filter for multiple properties', async () => {
+    it('can filter for multiple properties', async () => {
       const { body: entities } = await app.get('hierarchy/redblue/redblue/descendants', {
         query: { field: 'code', filter: 'type!=facility;name=@City' },
       });

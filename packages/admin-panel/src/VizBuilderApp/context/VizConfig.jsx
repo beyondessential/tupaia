@@ -187,7 +187,6 @@ const filterDisabledSteps = visualisation => {
 
 const VizBuilderConfigContext = createContext(initialConfigState);
 
-// eslint-disable-next-line react/prop-types
 const VizConfigProvider = ({ children }) => {
   const store = useConfigStore();
   const [{ visualisation }] = store;

@@ -1,5 +1,3 @@
-/* eslint-disable camelcase */
-
 import { describe, it, expect, beforeAll, beforeEach, afterEach } from 'vitest';
 import { SurveyResponseOutdater } from '../../server/changeHandlers';
 import {

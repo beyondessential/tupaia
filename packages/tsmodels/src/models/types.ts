@@ -90,7 +90,7 @@ export interface QueryOptions {
 }
 
 interface BaseModelOverrides<
-  Fields extends Object = Object,
+  Fields extends object = object,
   RecordT extends DatabaseRecord = DatabaseRecord,
 > {
   all: () => Promise<RecordT[]>;
@@ -123,6 +123,6 @@ interface BaseModelOverrides<
 
 export type Model<
   BaseModel extends DatabaseModel,
-  Fields extends Object,
+  Fields extends object,
   RecordT extends DatabaseRecord,
 > = Omit<BaseModel, keyof BaseModelOverrides> & BaseModelOverrides<Fields, RecordT>;

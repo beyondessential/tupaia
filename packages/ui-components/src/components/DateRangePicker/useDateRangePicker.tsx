@@ -146,7 +146,6 @@ export const useDateRangePicker = ({
 
     // calculate the difference between the min and max dates, and round up to the nearest whole number
     const differenceBetweenDates = Math.ceil(
-      // eslint-disable-next-line @typescript-eslint/ban-ts-comment
       // @ts-ignore - diff types are not compatible with our period momentShorthand type (which is inferred as a string)
       initialMaxDate.diff(minMomentDate, momentShorthand, true),
     );

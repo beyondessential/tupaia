@@ -55,7 +55,6 @@ export const CircleMeter = ({ value, total = 1 }: CircleMeterProps) => {
   const percent = Math.round(fraction * 100);
 
   if (value > total) {
-    // eslint-disable-next-line no-console
     console.warn('value should not be greater than total');
     fraction = 1; // this will show a full circle
   }

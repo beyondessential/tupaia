@@ -111,7 +111,6 @@ const DataFetchingTableComponent = memo(
         .filter(col => !col.isButtonColumn)
         .map(col => ({
           ...col,
-          // eslint-disable-next-line react/prop-types
           Cell: ({ value, ...props }) => (
             <DisplayCell
               {...props}
@@ -139,7 +138,6 @@ const DataFetchingTableComponent = memo(
         maxWidth: buttonWidths,
         width: buttonWidths,
         disableSortBy: true,
-        // eslint-disable-next-line react/prop-types
         Cell: ({ row }) => (
           <ButtonCell>
             {buttonColumns.map(({ Cell, accessor, ...col }) => (

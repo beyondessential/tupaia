@@ -21,7 +21,7 @@ export const DataTableCell = ({
   value,
   ...props
 }: TableCellProps & {
-  value: number | string | boolean | Object | Function;
+  value: number | string | boolean | object | Function;
 }) => {
   return (
     <TableCell {...props} className={`data-type-${getDataType(value)}`}>

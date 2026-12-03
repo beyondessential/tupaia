@@ -38,7 +38,6 @@ export const forwardRequest = (
       proxyRes: (proxyRes: IncomingMessage, _req: IncomingMessage, res: ServerResponse) => {
         // To get around CORS because Admin Panel has credentials: true in fetch for session cookies
         const cors = res.getHeader('Access-Control-Allow-Origin');
-        // eslint-disable-next-line no-param-reassign
         proxyRes.headers['Access-Control-Allow-Origin'] =
           typeof cors === 'number' ? undefined : cors;
       },

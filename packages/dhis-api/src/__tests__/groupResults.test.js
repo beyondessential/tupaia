@@ -1,5 +1,3 @@
-/* eslint-disable camelcase */
-
 import { describe, it, expect } from 'vitest';
 import { PERIOD_TYPES } from '@tupaia/tsutils';
 import { groupAnalyticsByPeriod, groupEventsByOrgUnit, groupEventsByPeriod } from '../groupResults';

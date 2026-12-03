@@ -13,7 +13,7 @@
   "types": "src/index.ts",
   "sideEffects": false,
   "scripts": {
-    "lint": "yarn package:lint:js",
+    "lint": "yarn package:lint",
     "lint:fix": "yarn lint --fix",
     "test": "yarn run package:test",
     "test:coverage": "yarn test --coverage",

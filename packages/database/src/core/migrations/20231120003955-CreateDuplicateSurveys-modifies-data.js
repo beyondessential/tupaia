@@ -1,5 +1,3 @@
-/* eslint-disable camelcase */
-
 'use strict';
 
 import surveys from './migrationData/20231120003955-CreateDuplicateSurveys/surveys.json';

@@ -70,7 +70,7 @@ export const useEntitiesWithLocation = (
           'attributes',
           'child_codes',
         ],
-        ...{ ...axiosConfig?.params },
+        ...axiosConfig?.params,
       },
     },
     {

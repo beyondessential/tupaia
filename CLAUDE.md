@@ -53,6 +53,9 @@ yarn workspace @tupaia/<package-name> setup-test
 
 ### Lint
 ```sh
+# Lint the whole repo
+yarn lint
+
 yarn workspace @tupaia/<package-name> lint
 yarn workspace @tupaia/<package-name> lint:fix
 ```
@@ -140,6 +143,6 @@ Tupaia is a **yarn workspaces monorepo** with 30+ packages in three categories:
   ```
   Allowed types: `ci`, `db`, `deps`, `doc`, `env`, `feat`, `fix`, `fmt`, `merge`, `refactor`, `repo`, `revert`, `style`, `test`, `tweak`
 
-## ESLint
+## Linting
 
-All ESLint config lives in the root `.eslintrc`. Do not add per-package ESLint config files — update the root config instead.
+Linting uses Oxlint. All config lives in the root `.oxlintrc.json`. Do not add per-package Oxlint config files — update the root config instead.

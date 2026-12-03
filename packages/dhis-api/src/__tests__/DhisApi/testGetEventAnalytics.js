@@ -77,12 +77,10 @@ export const testGetEventAnalytics = () => {
     // to retrieve ids from the codes we pass in (because they will be not be defined).
     await dhisApi.getEventAnalytics({
       ...QUERY.originalInput,
-      ...{
-        programId: ['program_dhisId'],
-        dataElementIds: ['femalePopulation_dhisId', 'malePopulation_dhisId'],
-        organisationUnitIds: ['to_dhisId', 'pg_dhisId'],
-        dataElementIdScheme: 'id', // prevent conversion after the main api call to allow for accurate test
-      },
+      programId: ['program_dhisId'],
+      dataElementIds: ['femalePopulation_dhisId', 'malePopulation_dhisId'],
+      organisationUnitIds: ['to_dhisId', 'pg_dhisId'],
+      dataElementIdScheme: 'id', // prevent conversion after the main api call to allow for accurate test
     });
     // fetcher being called once means fetch(dataElements), fetch(orgUnits) has not been called
     return expect(dhisApi.fetcher.fetch).toHaveBeenCalledExactlyOnceWith(

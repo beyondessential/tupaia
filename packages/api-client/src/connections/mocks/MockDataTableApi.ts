@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-unused-vars */
 import type { DataTablePreviewRequest } from '@tupaia/types';
 import type { DataTableApiInterface } from '..';
 

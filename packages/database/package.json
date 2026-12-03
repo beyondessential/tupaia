@@ -72,7 +72,6 @@
   },
   "devDependencies": {
     "@babel/core": "^7.26.10",
-    "@babel/eslint-parser": "^7.27.5",
     "@babel/node": "^7.10.5",
     "@tupaia/expression-parser": "workspace:*",
     "@tupaia/test-utils": "workspace:*",

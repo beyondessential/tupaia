@@ -72,7 +72,6 @@ const unique = (values: FieldValue[]): FieldValue => {
   return distinctValues.length === 1 ? distinctValues[0] : 'NO_UNIQUE_VALUE';
 };
 
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
 const exclude = (_values: FieldValue[]): FieldValue => {
   // Do nothing, don't add the field to the existing row
   return undefined;

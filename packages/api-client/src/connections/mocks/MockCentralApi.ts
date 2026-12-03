@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-unused-vars */
 import type { MeditrakSurveyResponseRequest } from '@tupaia/types';
 import type { ProjectCountryAccessListRequest } from '@tupaia/types';
 import type { CentralApiInterface } from '..';

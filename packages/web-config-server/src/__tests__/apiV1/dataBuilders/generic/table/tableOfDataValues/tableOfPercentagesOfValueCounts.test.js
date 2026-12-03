@@ -71,7 +71,7 @@ describe('tableOfPercentagesOfDataCounts', () => {
   });
 
   describe('categories', () => {
-    it('2 categories x 2 rows, 1 category x 2 columns, ', () =>
+    it('2 categories x 2 rows, 1 category x 2 columns,', () =>
       assertTableResults(
         {
           rows: [

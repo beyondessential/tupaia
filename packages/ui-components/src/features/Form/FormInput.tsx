@@ -4,7 +4,6 @@ import { type RegisterOptions, useFormContext } from 'react-hook-form';
 type HookFormInputWrapperProps = Record<string, unknown> & {
   options?: RegisterOptions;
   name: string;
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   Input: ComponentType<any>;
   required?: boolean;
   type?: React.InputHTMLAttributes<unknown>['type'];

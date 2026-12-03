@@ -3,7 +3,6 @@ import { StoreProvider } from './StoreProvider';
 import { TupaiaApi } from '../api';
 import { ApiProvider } from './ApiProvider';
 
-// eslint-disable-next-line react/prop-types
 export const AdminPanelProviders = ({ children }) => {
   const api = new TupaiaApi();
 
@@ -11,7 +10,6 @@ export const AdminPanelProviders = ({ children }) => {
 };
 
 // For use in external apps such as LESMIS
-// eslint-disable-next-line react/prop-types
 export const AdminPanelDataProviders = ({ children, config }) => {
   const api = new TupaiaApi(config);
 

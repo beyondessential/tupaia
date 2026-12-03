@@ -32,7 +32,6 @@
     "winston": "^3.17.0"
   },
   "devDependencies": {
-    "@babel/eslint-parser": "^7.27.5",
     "@tupaia/test-utils": "workspace:*",
     "rimraf": "^6.1.4",
     "typescript": "~6.0.3",

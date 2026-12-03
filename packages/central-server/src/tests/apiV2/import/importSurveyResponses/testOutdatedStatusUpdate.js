@@ -1,5 +1,3 @@
-/* eslint-disable camelcase */
-
 import { it, beforeAll, afterAll, beforeEach, afterEach, expect } from 'vitest';
 import {
   buildAndInsertSurveys,

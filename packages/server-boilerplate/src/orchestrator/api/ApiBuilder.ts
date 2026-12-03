@@ -22,7 +22,6 @@ import type { ServerBoilerplateModelRegistry } from '../../types';
 import { sessionCookie } from './sessionCookie';
 import { AccessPolicyBuilder } from '@tupaia/auth';
 
-// eslint-disable-next-line @typescript-eslint/no-var-requires
 const i18n = require('i18n');
 
 const TRUSTED_PROXIES_INTERVAL = 60000; // 1 minute
