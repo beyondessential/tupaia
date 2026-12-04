@@ -147,9 +147,7 @@ export class BaseDatabase {
       this.connectionPromise = connectToDatabase();
     }
 
-    this.setCustomTypeParsers().catch(error => {
-      winston.error('Couldn’t set custom type parsers', { error });
-    });
+    void this.setCustomTypeParsers();
   }
 
   maxBindingsPerQuery = MAX_BINDINGS_PER_QUERY;
