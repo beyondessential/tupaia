@@ -1,9 +1,10 @@
+import { describe, expect, it } from 'vitest';
 import { getIsAtEndOfList } from '../../views/LandingPage/ActivityFeedSection/InfiniteScroll';
 
 const rect = (top: number, height: number) =>
   ({ top, bottom: top + height, height, left: 0, right: 100, width: 100 }) as DOMRect;
 
-/** jsdom does no layout, so give each element the geometry and visibility a browser would */
+/** A detached element gets no layout, so give each one the geometry and visibility it would have */
 const element = ({
   top,
   height,
@@ -47,7 +48,7 @@ describe('getIsAtEndOfList', () => {
   it('falls back to client rects where checkVisibility isn’t available', () => {
     const container = document.createElement('div');
     container.getBoundingClientRect = () => rect(0, 600);
-    // jsdom has no layout, so an element has no client rects, as when hidden with display: none
+    // A detached element has no client rects, as when hidden with display: none
     const loader = element({ top: 550, height: 40 });
     Object.defineProperty(container, 'checkVisibility', { value: undefined });
     expect(getIsAtEndOfList(container, loader)).toBe(false);

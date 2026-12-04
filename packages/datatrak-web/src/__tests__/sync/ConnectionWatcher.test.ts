@@ -1,10 +1,11 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { EventEmitter } from 'events';
 
 import type { DatatrakDatabase } from '../../database/DatatrakDatabase';
 import { ConnectionWatcher } from '../../sync/ConnectionWatcher';
 
 // The built `sleep` holds on to core-js’s `setTimeout`, which fake timers can’t replace
-jest.mock('@tupaia/utils', () => ({
+vi.mock('@tupaia/utils', () => ({
   sleep: (ms: number) => new Promise(resolve => setTimeout(resolve, ms)),
 }));
 
@@ -14,7 +15,7 @@ const createWatcher = () => {
   const client = {
     pool,
     // Resolves when the test gives the connection
-    acquireConnection: jest.fn(
+    acquireConnection: vi.fn(
       () =>
         new Promise<string>(resolve => {
           giveConnection = () => resolve('connection');
@@ -28,8 +29,8 @@ const createWatcher = () => {
 };
 
 describe('ConnectionWatcher', () => {
-  beforeEach(() => jest.useFakeTimers());
-  afterEach(() => jest.useRealTimers());
+  beforeEach(() => vi.useFakeTimers());
+  afterEach(() => vi.useRealTimers());
 
   it('counts queries waiting for the connection', async () => {
     const { watcher, askForConnection, giveConnection } = createWatcher();
@@ -60,13 +61,13 @@ describe('ConnectionWatcher', () => {
       isIdle = true;
     });
 
-    await jest.advanceTimersByTimeAsync(2000);
+    await vi.advanceTimersByTimeAsync(2000);
     pool.emit('release'); // The app used the database again
 
-    await jest.advanceTimersByTimeAsync(2000);
+    await vi.advanceTimersByTimeAsync(2000);
     expect(isIdle).toBe(false);
 
-    await jest.advanceTimersByTimeAsync(1000);
+    await vi.advanceTimersByTimeAsync(1000);
     await waiting;
     expect(isIdle).toBe(true);
   });
@@ -82,12 +83,12 @@ describe('ConnectionWatcher', () => {
     });
 
     // Long enough to be idle, but the query still holds a place in the queue
-    await jest.advanceTimersByTimeAsync(10_000);
+    await vi.advanceTimersByTimeAsync(10_000);
     expect(isIdle).toBe(false);
 
     giveConnection();
     await query;
-    await jest.advanceTimersByTimeAsync(3000);
+    await vi.advanceTimersByTimeAsync(3000);
     await waiting;
     expect(isIdle).toBe(true);
   });
@@ -105,7 +106,7 @@ describe('ConnectionWatcher', () => {
     // The app keeps using the database every 2 seconds, so it is never idle for 3
     for (let i = 0; i < 4; i++) {
       pool.emit('release');
-      await jest.advanceTimersByTimeAsync(2000);
+      await vi.advanceTimersByTimeAsync(2000);
     }
     await waiting;
     expect(result).toBe(false);

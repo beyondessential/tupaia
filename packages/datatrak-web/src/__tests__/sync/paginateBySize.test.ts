@@ -1,3 +1,4 @@
+import { describe, expect, it } from 'vitest';
 import { paginateBySize } from '../../sync/paginateBySize';
 
 const rows = (...sizes: number[]) => sizes.map((bytes, id) => ({ id, bytes }));
