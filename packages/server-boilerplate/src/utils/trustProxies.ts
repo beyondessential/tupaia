@@ -9,6 +9,9 @@ const REFRESH_INTERVAL_MS = 60_000;
  * The server’s own interface addresses are trusted without a lookup, so requests that egress via
  * them (e.g. IPv6) aren't all attributed to one IP. A NATed public IPv4 address isn't on any
  * interface, so it relies on the lookup, or on `TRUSTED_PROXY_IPS` if the lookup can fail.
+ *
+ * This extends trust to no one new: only this host can connect from its own addresses, and it can
+ * already connect via loopback, which is trusted.
  */
 const getOwnInterfaceIPs = () =>
   Object.values(os.networkInterfaces())

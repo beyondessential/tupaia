@@ -8,8 +8,7 @@ const FIFTEEN_MINUTES_MS = 15 * ONE_MINUTE_MS;
  * not nginx or an orchestration server.
  *
  * Counts are per process, and pm2 runs several instances (see startBackEnds.sh), so the effective
- * limit is up to `limit` × instances and `RateLimit` headers are approximate. Accepted to avoid a
- * shared store.
+ * limit is up to `limit` × instances and `RateLimit` headers are approximate.
  */
 export const createRateLimiter = ({ windowMs, limit, ...overrides }) =>
   rateLimit({
@@ -29,13 +28,17 @@ export const exportRateLimiter = createRateLimiter({ windowMs: ONE_MINUTE_MS, li
 
 /**
  * Only rejected attempts (4xx) count, so guessing tokens is throttled without affecting genuine
- * users. Server errors (5xx) aren’t counted: otherwise a brief database or central-server outage
- * would use up the budget of everyone sharing an IP address, locking them out after it clears.
+ * users. Server errors (5xx) aren’t counted, otherwise a database or central-server blip would use
+ * up budget of everyone sharing an IP address.
+ *
+ * Kept generous because the budget is shared by everyone behind an IP address (e.g. network address
+ * translation), and exhausting it blocks valid tokens too. Tokens are too long to guess at any rate
+ *  this allows, so the limit only needs to stop bulk guessing from loading the servers.
  */
 const createFailedAttemptRateLimiter = () =>
   createRateLimiter({
     windowMs: FIFTEEN_MINUTES_MS,
-    limit: 10,
+    limit: 30,
     skipSuccessfulRequests: true,
     requestWasSuccessful: (_req, res) => res.statusCode < 400 || res.statusCode >= 500,
   });
@@ -45,10 +48,9 @@ export const oneTimeLoginRateLimiter = createFailedAttemptRateLimiter();
 export const verifyEmailRateLimiter = createFailedAttemptRateLimiter();
 
 /**
- * These endpoints send an email on success, so unlike the failed attempt limiters successes count
- * (to cap how many emails one client can trigger), as do rejected requests (4xx), because the
- * response to /resendEmail reveals whether an address belongs to an unverified account. Server
- * errors (5xx) aren’t counted, for the same reason as above.
+ * These endpoints send an email on success, so successes count (to cap how many emails one client
+ * can trigger). As do rejected requests (4xx), because the response to /resendEmail reveals whether
+ * an address belongs to an unverified account.
  *
  * Not `skipFailedRequests`: it also stops counting requests the client aborts, which would let a
  * caller trigger emails without using up its budget.

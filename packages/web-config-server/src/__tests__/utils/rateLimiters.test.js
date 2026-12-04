@@ -71,7 +71,7 @@ describe('oneTimeLoginRateLimiter', () => {
     }
 
     status = 401;
-    for (let i = 0; i < 10; i++) {
+    for (let i = 0; i < 30; i++) {
       expect((await fetch(url)).status).toBe(401);
     }
     expect((await fetch(url)).status).toBe(429);
