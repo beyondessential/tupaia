@@ -12,7 +12,7 @@ const Wrapper = styled.section`
 export const LeaderboardSection = () => {
   return (
     <Wrapper>
-      <SectionHeading>leader edit</SectionHeading>
+      <SectionHeading>leader edit2</SectionHeading>
       <Leaderboard />
     </Wrapper>
   );
