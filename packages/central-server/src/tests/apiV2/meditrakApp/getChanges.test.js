@@ -262,7 +262,7 @@ describe('GET /changes/*', async () => {
       // the canonical (lowest-id) row, with project_id & bounds stripped (per
       // ignorableFields) and point retained.
       const since = Date.now();
-      await oneSecondSleep();
+      await sleep(1000);
       await models.country.findOrCreate({ code: 'DL' }, { name: 'Demo Land' });
       const projectA = await upsertProject({ code: `cf_a_${Date.now()}` });
       const projectB = await upsertProject({ code: `cf_b_${Date.now()}` });
@@ -281,7 +281,7 @@ describe('GET /changes/*', async () => {
          VALUES (?, ?, 'B', 'facility', 'DL', ?, ST_GeomFromGeoJSON(?));`,
         [idB, code, projectB.id, point],
       );
-      await oneSecondSleep();
+      await sleep(1000);
       await models.database.waitForAllChangeHandlers();
 
       const response = await app.get(`changes?since=${since}&recordTypes=entity&appVersion=1.11.0`);
@@ -301,7 +301,7 @@ describe('GET /changes/*', async () => {
       // left for survey / user_entity_permission). getChanges must emit it as a
       // delete, not a record-less update (which crashes the app).
       const since = Date.now();
-      await oneSecondSleep();
+      await sleep(1000);
       const goneId = generateId();
       await models.database.executeSql(
         `INSERT INTO meditrak_sync_queue (id, type, record_type, record_id, change_time)
@@ -335,14 +335,14 @@ describe('GET /changes/*', async () => {
          VALUES (?, ?, 'X', 'facility', 'DL', ?), (?, ?, 'Y', 'facility', 'DL', ?);`,
         [idX, code, projectA.id, idY, code, projectB.id],
       );
-      await oneSecondSleep();
+      await sleep(1000);
       await models.database.waitForAllChangeHandlers();
 
       // Capture the tick after the initial inserts, then delete the canonical row.
       const since = Date.now();
-      await oneSecondSleep();
+      await sleep(1000);
       await models.entity.deleteById(idX);
-      await oneSecondSleep();
+      await sleep(1000);
       await models.database.waitForAllChangeHandlers();
 
       const response = await app.get(`changes?since=${since}&recordTypes=entity&appVersion=1.11.0`);
@@ -370,13 +370,13 @@ describe('GET /changes/*', async () => {
          VALUES (?, ?, 'C', 'facility', 'DL', ?), (?, ?, 'D', 'facility', 'DL', ?);`,
         [idCanonical, code, projectA.id, idDuplicate, code, projectB.id],
       );
-      await oneSecondSleep();
+      await sleep(1000);
       await models.database.waitForAllChangeHandlers();
 
       const since = Date.now();
-      await oneSecondSleep();
+      await sleep(1000);
       await models.entity.deleteById(idDuplicate);
-      await oneSecondSleep();
+      await sleep(1000);
       await models.database.waitForAllChangeHandlers();
 
       const response = await app.get(`changes?since=${since}&recordTypes=entity&appVersion=1.11.0`);

@@ -137,7 +137,7 @@ export class TupaiaApi {
     const projectCode = readSelectedProjectCode();
     const queryWithProject =
       projectCode && !queryParameters?.[PROJECT_CODE_PARAM]
-        ? { ...(queryParameters ?? {}), [PROJECT_CODE_PARAM]: projectCode }
+        ? { ...queryParameters, [PROJECT_CODE_PARAM]: projectCode }
         : queryParameters;
     const queryUrl = stringifyQuery(this.apiUrl, endpoint, queryWithProject);
     const response = await Promise.race([fetch(queryUrl, fetchConfig), createTimeoutPromise()]);

@@ -19,17 +19,8 @@ const BES_ADMIN_POLICY = {
 const ADMIN_PANEL_KI_ONLY = { KI: [TUPAIA_ADMIN_PANEL_PERMISSION_GROUP] };
 const NO_ADMIN_PANEL_ACCESS = { KI: ['Public'] };
 
-// Helper that issues a buffered GET and parses the response body as raw xlsx
-// bytes. Without the custom parser, supertest tries to JSON-decode the binary
-// body and `response.body` ends up as `{}` — writing that to disk fails.
 const downloadXlsx = async getRequest => {
-  const response = await getRequest
-    .buffer(true)
-    .parse((res, callback) => {
-      const chunks = [];
-      res.on('data', chunk => chunks.push(chunk));
-      res.on('end', () => callback(null, Buffer.concat(chunks)));
-    });
+  const response = await getRequest;
   return { response, workbook: xlsx.read(response.body, { type: 'buffer' }) };
 };
 

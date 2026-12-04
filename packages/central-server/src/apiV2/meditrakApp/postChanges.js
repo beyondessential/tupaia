@@ -112,7 +112,7 @@ async function partitionResolvableChanges(models, translatedChanges) {
     const createdEntityIds = new Set(
       [...processable].flatMap(c => (getSurveyResponse(c).entities_upserted || []).map(e => e.id)),
     );
-    for (const change of [...processable]) {
+    for (const change of processable) {
       if (!resolvesEntity(getSurveyResponse(change), existingEntityIds, existingClinicIds, createdEntityIds)) {
         processable.delete(change);
         settled = false;

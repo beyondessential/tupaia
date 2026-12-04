@@ -1,3 +1,4 @@
+import { describe, it, afterEach, expect } from 'vitest';
 import { clearTestData, getTestModels, generateId } from '@tupaia/database';
 import { TestModelRegistry } from '../../types';
 import { MeditrakAppServerModelRegistry } from '../../../types';

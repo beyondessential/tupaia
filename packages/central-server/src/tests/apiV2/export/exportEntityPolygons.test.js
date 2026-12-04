@@ -75,17 +75,13 @@ describe('exportEntityPolygons: GET /export/entityPolygons/:id', () => {
       dataSource: 'src1',
     });
 
-    const response = await app.get(`export/entityPolygons/${id}`).buffer().parse((res, cb) => {
-      const chunks = [];
-      res.on('data', c => chunks.push(c));
-      res.on('end', () => cb(null, Buffer.concat(chunks).toString('utf8')));
-    });
+    const response = await app.get(`export/entityPolygons/${id}`);
 
     expect(response.statusCode).to.equal(200);
     const contentDisposition = response.headers['content-disposition'] || '';
     expect(contentDisposition).to.match(/\.geojson/);
 
-    const featureCollection = JSON.parse(response.body);
+    const featureCollection = JSON.parse(response.text || response.body.toString('utf8'));
     expect(featureCollection.type).to.equal('FeatureCollection');
     expect(featureCollection.features).to.have.lengthOf(1);
     const [feature] = featureCollection.features;
