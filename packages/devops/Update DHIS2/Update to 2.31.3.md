@@ -1,9 +1,11 @@
 Stop tomcat
+
 ```
 sudo service tomcat stop
 ```
 
 Set up apt repo
+
 ```
 sudo vi /etc/apt/sources.list.d/pgdg.list
 deb http://apt.postgresql.org/pub/repos/apt/ xenial-pgdg main
@@ -12,6 +14,7 @@ sudo apt-get update
 ```
 
 Update postgis to 2.4, and make some required db change hacks
+
 ```
 sudo apt install postgresql-9.5-postgis-2.4
 sudo su postgres
@@ -25,6 +28,7 @@ exit
 ```
 
 Install and upgrade to postgres 10
+
 ```
 sudo apt install postgresql-10 postgresql-10-postgis-2.4 postgresql-10-postgis-scripts
 sudo pg_dropcluster 10 main --stop
@@ -35,6 +39,7 @@ sudo systemctl start postgresql
 ```
 
 Install dhis2 2.31
+
 ```
 sudo su
 cd /home/tomcat/webapps
@@ -47,6 +52,7 @@ sudo service tomcat start
 ```
 
 Monitor output
+
 ```
 sudo tail -f /home/tomcat/logs/catalina.out
 ```
