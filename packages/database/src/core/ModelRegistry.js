@@ -5,12 +5,10 @@
  * @typedef {import('./DatabaseModel').DatabaseModel} DatabaseModel
  */
 
+import { lowerFirst } from 'es-toolkit/string';
 import { modelClasses as baseModelClasses } from './modelClasses';
 
 const MAX_APP_VERSION = '999.999.999';
-
-// Converts e.g. PermissionGroup -> permissionGroup
-const getModelKey = modelName => `${modelName.charAt(0).toLowerCase()}${modelName.slice(1)}`;
 
 export class ModelRegistry {
   /**
@@ -38,28 +36,24 @@ export class ModelRegistry {
     }
   }
 
-  async getIsConnected() {
-    return this.database.connectionPromise;
-  }
-
   generateModels(schemata) {
     // Add models
-    Object.entries(this.modelClasses).forEach(([modelName, ModelClass]) => {
+    for (const [modelName, ModelClass] of Object.entries(this.modelClasses)) {
       // Create a singleton instance of each model, passing through the change handler if there is
       // one statically defined on the ModelClass and this is the singleton (non transacting)
       // database instance
-      const modelKey = getModelKey(modelName);
-      const schema = schemata && schemata[modelKey];
+      const modelKey = lowerFirst(modelName);
+      const schema = schemata?.[modelKey];
       this[modelKey] = new ModelClass(this.database, schema);
-    });
+    }
     // Inject other models into each model
-    Object.keys(this.modelClasses).forEach(modelName => {
-      const modelKey = getModelKey(modelName);
-      Object.keys(this.modelClasses).forEach(otherModelName => {
-        const otherModelKey = getModelKey(otherModelName);
+    for (const modelName of Object.keys(this.modelClasses)) {
+      const modelKey = lowerFirst(modelName);
+      for (const otherModelName of Object.keys(this.modelClasses)) {
+        const otherModelKey = lowerFirst(otherModelName);
         this[modelKey].otherModels[otherModelKey] = this[otherModelKey];
-      });
-    });
+      }
+    }
   }
 
   /**
@@ -85,11 +79,7 @@ export class ModelRegistry {
     const modelEntry = Object.entries(this).find(
       ([, model]) => model.databaseRecord === databaseRecord,
     );
-    if (!modelEntry) {
-      return undefined;
-    }
-
-    return modelEntry[0];
+    return modelEntry?.[0];
   }
 
   addChangeHandlerForCollection(...args) {
@@ -106,7 +96,7 @@ export class ModelRegistry {
       const schemata = {};
       await Promise.all(
         Object.keys(this.modelClasses).map(async modelName => {
-          const modelKey = getModelKey(modelName);
+          const modelKey = lowerFirst(modelName);
           schemata[modelKey] = await this[modelKey].fetchSchema();
         }),
       );
@@ -157,15 +147,15 @@ export class ModelRegistry {
   }
 
   initialiseNotifiers() {
-    Object.values(this).forEach(({ databaseRecord, notifiers = [] }) => {
-      notifiers.forEach(notifier => {
+    for (const { databaseRecord, notifiers = [] } of Object.values(this)) {
+      for (const notifier of notifiers) {
         this.addChangeHandlerForCollection(databaseRecord, (...args) => notifier(...args, this));
-      });
-    });
+      }
+    }
   }
 
   clearCache() {
     const models = this.getModels();
-    models.forEach(model => model.clearCache());
+    for (const model of models) model.clearCache();
   }
 }
