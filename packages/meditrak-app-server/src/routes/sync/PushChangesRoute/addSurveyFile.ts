@@ -1,6 +1,6 @@
 import winston from 'winston';
 import { S3Client } from '@tupaia/server-utils';
-import { MeditrakAppServerModelRegistry } from '../../../types';
+import type { MeditrakAppServerModelRegistry } from '../../../types';
 
 /**
  *  action object e.g.

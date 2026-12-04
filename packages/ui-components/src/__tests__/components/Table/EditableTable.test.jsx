@@ -1,7 +1,6 @@
+import { describe, it, expect } from 'vitest';
+import { page, userEvent } from 'vitest/browser';
 import React from 'react';
-import { screen, waitFor } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
-import '@testing-library/jest-dom';
 import { render } from '../../../../helpers/testingRenderer';
 import { EditableTable, EditableTableProvider } from '../../../components/Table';
 import { Button } from '../../../components/Button';
@@ -48,36 +47,33 @@ const EditableTableComponent = () => {
   );
 };
 
+const inputsWithValue = value =>
+  [...document.querySelectorAll('input')].filter(input => input.value === value);
+
 describe('editable table', () => {
   it('renders', async () => {
     render(<EditableTableComponent />);
-    expect(screen.getByRole('button', { name: /edit/i })).toBeInTheDocument();
-    expect(screen.getByText(/loading/i)).toBeInTheDocument();
+    await expect.element(page.getByRole('button', { name: /edit/i })).toBeInTheDocument();
+    await expect.element(page.getByText(/loading/i)).toBeInTheDocument();
 
-    await waitFor(() => {
-      expect(screen.queryByText(/loading/i)).not.toBeInTheDocument();
-    });
+    await expect.element(page.getByText(/loading/i)).not.toBeInTheDocument();
 
-    const rows = await screen.findAllByRole('row');
-    expect(rows.length).toEqual(31);
+    await expect.poll(() => page.getByRole('row').elements().length).toBe(31);
   });
 
   it('is editable', async () => {
     render(<EditableTableComponent />);
     const emailAddress = 'hello-world@gmail.com';
 
-    await waitFor(() => {
-      expect(screen.queryByText(/loading/i)).not.toBeInTheDocument();
-      expect(screen.queryByDisplayValue(emailAddress)).not.toBeInTheDocument();
-    });
+    await expect.element(page.getByText(/loading/i)).not.toBeInTheDocument();
+    expect(inputsWithValue(emailAddress)).toHaveLength(0);
 
     // start test
-    await userEvent.click(screen.getByRole('button', { name: /edit/i }));
-    const emailInputs = screen.getAllByLabelText(/email/i);
-    const input = emailInputs[0];
-    input.setSelectionRange(0, input.value.length);
-    await userEvent.type(input, emailAddress);
-    await userEvent.click(screen.getByRole('button', { name: /save/i }));
-    expect(input.value).toBe(emailAddress);
+    await userEvent.click(page.getByRole('button', { name: /edit/i }));
+    const input = page.getByLabelText(/email/i).first();
+    await userEvent.fill(input, emailAddress);
+    const inputElement = input.element();
+    await userEvent.click(page.getByRole('button', { name: /save/i }));
+    expect(inputElement.value).toBe(emailAddress);
   });
 });

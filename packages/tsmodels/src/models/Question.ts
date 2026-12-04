@@ -1,9 +1,9 @@
-import {
+import type {
   QuestionModel as BaseQuestionModel,
   QuestionRecord as BaseQuestionRecord,
 } from '@tupaia/database';
-import { Question } from '@tupaia/types';
-import { Model } from './types';
+import type { Question } from '@tupaia/types';
+import type { Model } from './types';
 
 export interface QuestionRecord extends Question, BaseQuestionRecord {}
 

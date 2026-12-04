@@ -1,7 +1,7 @@
 import { SingleBar } from 'cli-progress';
-import { TupaiaApiClient } from '@tupaia/api-client';
-import { Report } from '@tupaia/types';
-import { TestResult } from './types';
+import type { TupaiaApiClient } from '@tupaia/api-client';
+import type { Report } from '@tupaia/types';
+import type { TestResult } from './types';
 import { ReportFetchQueue } from './ReportFetchQueue';
 
 export const healthCheck = async (apiClient: TupaiaApiClient): Promise<TestResult> => {

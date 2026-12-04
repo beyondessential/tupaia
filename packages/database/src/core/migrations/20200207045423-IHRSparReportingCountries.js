@@ -14,7 +14,6 @@ exports.setup = function (options, seedLink) {
   seed = seedLink;
 };
 
-// eslint-disable-next-line func-names
 exports.up = function (db) {
   return db.runSql(`
   INSERT INTO public."dashboardReport" (id,"drillDownLevel","dataBuilder","dataBuilderConfig","viewJson","dataServices") VALUES

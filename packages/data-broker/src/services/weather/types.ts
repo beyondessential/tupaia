@@ -1,4 +1,4 @@
-import { DataElement as BaseDataElement } from '../../types';
+import type { DataElement as BaseDataElement } from '../../types';
 
 interface WeatherDataSourceConfig {
   weatherForecastData?: boolean;

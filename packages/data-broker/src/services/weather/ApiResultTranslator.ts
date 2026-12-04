@@ -1,5 +1,5 @@
-import { WeatherResult, WeatherSnapshot } from '@tupaia/weather-api';
-import { Analytic, EntityRecord, Event, EventResults, RawAnalyticResults } from '../../types';
+import type { WeatherResult, WeatherSnapshot } from '@tupaia/weather-api';
+import type { Analytic, EntityRecord, Event, EventResults, RawAnalyticResults } from '../../types';
 
 export type ResultFormat = 'analytics' | 'events';
 

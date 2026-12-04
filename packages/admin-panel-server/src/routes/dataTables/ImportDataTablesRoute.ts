@@ -1,9 +1,9 @@
-import { Request } from 'express';
+import type { Request } from 'express';
 
 import { Route } from '@tupaia/server-boilerplate';
 import { UploadError } from '@tupaia/utils';
 
-import { DataTable } from './types';
+import type { DataTable } from './types';
 import { readFileContent } from '../../utils';
 
 export type ImportDataTableRequest = Request<

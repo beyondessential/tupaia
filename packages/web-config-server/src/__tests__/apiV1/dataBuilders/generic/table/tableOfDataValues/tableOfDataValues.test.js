@@ -1,3 +1,4 @@
+import { describe } from 'vitest';
 import { testCategories } from './testCategories';
 import { testNoCategories } from './testNoCategories';
 import { testOrgUnitCategories } from './testOrgUnitCategories';

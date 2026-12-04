@@ -1,12 +1,10 @@
-import chai from 'chai';
+import { describe, it, beforeAll, afterEach, expect } from 'vitest';
 import { findOrCreateDummyCountryEntity, findOrCreateRecords, generateId } from '@tupaia/database';
 import {
   TUPAIA_ADMIN_PANEL_PERMISSION_GROUP,
   BES_ADMIN_PERMISSION_GROUP,
 } from '../../../permissions';
 import { TestableApp } from '../../testUtilities';
-
-const { expect } = chai;
 
 describe('Editing an entity hierarchy', async () => {
   const ALT_PERMISSION_GROUP = 'Alternative';
@@ -48,7 +46,7 @@ describe('Editing an entity hierarchy', async () => {
     permission_groups: `{${ALT_PERMISSION_GROUP}}`,
   }));
 
-  before(async () => {
+  beforeAll(async () => {
     const TO = await findOrCreateDummyCountryEntity(models, { code: 'TO' });
     const DL = await findOrCreateDummyCountryEntity(models, { code: 'DL' });
 

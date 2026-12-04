@@ -1,9 +1,9 @@
 import { yup } from '@tupaia/utils';
 import { TransformTable } from '../table';
-import { Row } from '../../types';
+import type { Row } from '../../types';
 import { getColumnMatcher } from './helpers';
 import { gatherColumnsValidator } from './utils';
-import { TransformBuilder } from '.';
+import type { TransformBuilder } from '.';
 
 type GatherColumnsParams = {
   shouldKeepColumn: (field: string) => boolean;

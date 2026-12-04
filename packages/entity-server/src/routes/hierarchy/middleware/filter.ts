@@ -1,9 +1,9 @@
-import { QueryConjunctions, EntityFilter, EntityFilterFields } from '@tupaia/server-boilerplate';
+import { QueryConjunctions, type EntityFilter, type EntityFilterFields } from '@tupaia/server-boilerplate';
 import {
   OPERATORS_THAT_TREAT_COMMA_AS_LITERAL,
   type EntityFilterOperator,
 } from '@tupaia/tsmodels';
-import { NumericKeys, Writable } from '@tupaia/types';
+import type { NumericKeys, Writable } from '@tupaia/types';
 import { getSortByKey } from '@tupaia/utils';
 
 const CLAUSE_DELIMITER = ';';

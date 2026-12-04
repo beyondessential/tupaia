@@ -1,4 +1,4 @@
-import { AccessPolicy } from '@tupaia/access-policy';
+import type { AccessPolicy } from '@tupaia/access-policy';
 import { Aggregator } from '@tupaia/aggregator';
 import { DataBroker } from '@tupaia/data-broker';
 import { yup } from '@tupaia/utils';

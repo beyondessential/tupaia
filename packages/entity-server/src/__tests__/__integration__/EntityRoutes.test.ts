@@ -1,4 +1,5 @@
-import { TestableServer } from '@tupaia/server-boilerplate';
+import { describe, it, expect, beforeAll, afterAll } from 'vitest';
+import type { TestableServer } from '@tupaia/server-boilerplate';
 import { grantAccessToCountries, revokeCountryAccess, setupTestApp } from '../testUtilities';
 import { getEntitiesWithFields, getEntityWithFields, COUNTRIES } from './fixtures';
 
@@ -55,8 +56,8 @@ describe('entity', () => {
         body: { entities: ['redblue', 'KANTO', 'VIRIDIAN', 'PKMN_TOWER'] },
       });
 
-      expect(entities).toBeArray();
-      expect(entities).toIncludeSameMembers(
+      expect(entities).toBeInstanceOf(Array);
+      expect(entities).to.have.deep.members(
         getEntitiesWithFields(
           ['redblue', 'KANTO', 'VIRIDIAN', 'PKMN_TOWER'],
           ['code', 'name', 'type'],
@@ -70,7 +71,7 @@ describe('entity', () => {
         body: { entities: [] },
       });
 
-      expect(entities).toBeArray();
+      expect(entities).toBeInstanceOf(Array);
       expect(entities.length).toBe(0);
     });
   });

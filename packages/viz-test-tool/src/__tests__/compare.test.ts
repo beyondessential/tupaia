@@ -1,3 +1,4 @@
+import { describe, it, expect, vi } from 'vitest';
 import { MockCentralApi, MockReportApi, MockTupaiaApiClient } from '@tupaia/api-client';
 import { compare } from '../compare';
 
@@ -28,7 +29,7 @@ const OTHER_DIFFERENT_REPORT = {
 };
 
 // Mock out progress bar
-jest.mock('cli-progress', () => ({
+vi.mock('cli-progress', () => ({
   MultiBar: class {
     public start() {}
     public stop() {}

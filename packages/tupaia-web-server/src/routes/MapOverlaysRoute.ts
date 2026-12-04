@@ -1,9 +1,9 @@
 import { uniq } from 'es-toolkit';
 import { groupBy, isEqual, keyBy } from 'es-toolkit/compat';
-import { Request } from 'express';
+import type { Request } from 'express';
 
 import { Route } from '@tupaia/server-boilerplate';
-import {
+import type {
   Entity,
   MapOverlay,
   MapOverlayGroup,

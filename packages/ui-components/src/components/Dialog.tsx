@@ -1,6 +1,6 @@
-import React, { ReactNode } from 'react';
-import MuiDialog, { DialogProps as MuiDialogProps } from '@material-ui/core/Dialog';
-import Typography, { TypographyProps } from '@material-ui/core/Typography';
+import React, { type ReactNode } from 'react';
+import MuiDialog, { type DialogProps as MuiDialogProps } from '@material-ui/core/Dialog';
+import Typography, { type TypographyProps } from '@material-ui/core/Typography';
 import CloseIcon from '@material-ui/icons/Close';
 import styled from 'styled-components';
 import { IconButton } from './IconButton';

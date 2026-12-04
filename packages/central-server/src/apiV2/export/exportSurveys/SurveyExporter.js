@@ -1,8 +1,7 @@
-import xlsx from 'xlsx';
-
 import { SurveyModel } from '@tupaia/database';
 import { getExportPathForUser } from '@tupaia/server-utils';
 import { DatabaseError } from '@tupaia/utils';
+import xlsx from '../../../utilities/xlsx';
 import winston from '../../../log';
 import { assertAnyPermissions, assertBESAdminAccess } from '../../../permissions';
 import { RowBuilder } from './RowBuilder';

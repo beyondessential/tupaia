@@ -1,8 +1,8 @@
-import { PascalCase } from '../../utils';
-import { CssColor } from '../css';
-import { EntityType } from './entityType';
-import { DateOffsetSpec, DefaultTimePeriod, ReferenceProps, VizPeriodGranularity } from './common';
-import { EntityTypeEnum } from '../models';
+import type { PascalCase } from '../../utils';
+import type { CssColor } from '../css';
+import type { EntityType } from './entityType';
+import type { DateOffsetSpec, DefaultTimePeriod, ReferenceProps, VizPeriodGranularity } from './common';
+import type { EntityTypeEnum } from '../models';
 
 /**
  * @description A key that can be used to reference a value in a measureConfig, or to reference all values

@@ -1,8 +1,9 @@
+import { describe, it, expect, vi } from 'vitest';
 import * as Dimensions from '../dimensions';
 import { stringifyDhisQuery } from '../stringifyDhisQuery';
 
 const DIMENSION = 'dimension';
-const isDimensionMock = jest.spyOn(Dimensions, 'isDimension');
+const isDimensionMock = vi.spyOn(Dimensions, 'isDimension');
 isDimensionMock.mockImplementation(key => key === DIMENSION);
 
 describe('stringifyDhisQuery', () => {

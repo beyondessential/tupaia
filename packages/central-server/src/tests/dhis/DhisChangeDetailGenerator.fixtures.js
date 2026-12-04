@@ -1,4 +1,4 @@
-import sinon from 'sinon';
+import { expect, vi } from 'vitest';
 
 export const REGIONAL_SURVEY_RESPONSE = {
   id: 'survey_response_is_regional',
@@ -67,22 +67,26 @@ export const MODELS = {
     find: stubFind('survey'),
   },
   database: {
-    find: sinon
-      .stub()
-      .withArgs('survey', sinon.match({ 'survey.id': sinon.match.array }), {
-        joinWith: 'data_group',
-        joinCondition: ['data_group.id', 'survey.data_group.id'],
-        columns: ['survey.id', 'data_group.config'],
-      })
-      .callsFake(async (t, { 'survey.id': surveyIds }) =>
-        surveyIds.map(surveyId => {
-          const find = (type, targetId) =>
-            STUBBED_MODEL_DATA[type].find(({ id }) => id === targetId);
+    find: vi.fn(async (...args) => {
+      // The only query this stub answers. Any other fails the test.
+      expect(args).toEqual([
+        'survey',
+        { 'survey.id': expect.any(Array) },
+        {
+          joinWith: 'data_group',
+          joinCondition: ['data_group.id', 'survey.data_group_id'],
+          columns: ['survey.id', 'data_group.config'],
+        },
+      ]);
 
-          const survey = find('survey', surveyId);
-          const dataSource = find('data_group', survey.data_group_id);
-          return { id: survey.id, config: dataSource.config };
-        }),
-      ),
+      const [, { 'survey.id': surveyIds }] = args;
+      return surveyIds.map(surveyId => {
+        const find = (type, targetId) => STUBBED_MODEL_DATA[type].find(({ id }) => id === targetId);
+
+        const survey = find('survey', surveyId);
+        const dataSource = find('data_group', survey.data_group_id);
+        return { id: survey.id, config: dataSource.config };
+      });
+    }),
   },
 };

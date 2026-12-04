@@ -5,9 +5,9 @@ import { DEFAULT_REACT_QUERY_OPTIONS } from '../constants';
 
 export const useSearchPermissionGroups = ({ search }) => {
   const result = useQuery(
-    [`permissionGroups`, search],
+    ['permissionGroups', search],
     async () => {
-      const endpoint = stringifyQuery(undefined, `permissionGroups`, {
+      const endpoint = stringifyQuery(undefined, 'permissionGroups', {
         columns: JSON.stringify(['name']),
         filter: JSON.stringify({
           name: { comparator: 'ilike', comparisonValue: `%${search}%`, castAs: 'text' },

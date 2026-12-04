@@ -88,19 +88,19 @@ export const LocaleMenu = ({ className }) => {
 
   const generateNewPath = newLocale => {
     if (entityCode && view) {
-      return generatePath(`/:locale/:entityCode/:view`, {
+      return generatePath('/:locale/:entityCode/:view', {
         locale: newLocale,
         entityCode,
         view,
       });
     }
     if (entityCode) {
-      return generatePath(`/:locale/:entityCode`, {
+      return generatePath('/:locale/:entityCode', {
         locale: newLocale,
         entityCode,
       });
     }
-    return generatePath(`/:locale`, {
+    return generatePath('/:locale', {
       locale: newLocale,
     });
   };

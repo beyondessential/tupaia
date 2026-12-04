@@ -1,6 +1,6 @@
-import { ModelRegistry, TupaiaDatabase } from '@tupaia/database';
+import type { ModelRegistry, TupaiaDatabase } from '@tupaia/database';
 import { SYNC_SESSION_DIRECTION } from '../constants';
-import { SyncSnapshotAttributes } from '../types';
+import type { SyncSnapshotAttributes } from '../types';
 import { countSyncSnapshotRecords } from './countSyncSnapshotRecords';
 import { findSyncSnapshotRecords } from './findSyncSnapshotRecords';
 import { getModelsForPush } from './getModelsForDirection';

@@ -46,7 +46,7 @@ const formatData = (data: ViewReport['data'], config: ViewConfig) => {
   return data?.map(datum => {
     const { value, value_metadata: valueMetadata } = datum;
     const metadata = {
-      ...(valueMetadata || config[`${datum.name}_metadata` as any] || config || {}),
+      ...(valueMetadata || config[`${datum.name}_metadata` as any] || config),
       ...datum,
     };
     return {

@@ -1,3 +1,4 @@
+import { describe, it, expect } from 'vitest';
 import { aggregateEvents } from '../../../events/aggregateEvents';
 import { AGGREGATION_TYPES } from '../../../aggregationTypes';
 

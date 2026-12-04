@@ -1,4 +1,4 @@
-import { DhisEventAnalytics } from '../../../../services/dhis/types';
+import type { DhisEventAnalytics } from '../../../../services/dhis/types';
 
 const EVENT_ANALYTICS_WITH_DATA_VALUES: DhisEventAnalytics = {
   headers: [

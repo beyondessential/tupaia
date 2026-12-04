@@ -1,4 +1,5 @@
-import { TestableServer } from '@tupaia/server-boilerplate';
+import { describe, it, expect, beforeAll, afterAll } from 'vitest';
+import type { TestableServer } from '@tupaia/server-boilerplate';
 import { grantAccessToCountries, revokeCountryAccess, setupTestApp } from '../testUtilities';
 import { getEntitiesWithFields, COUNTRIES } from './fixtures';
 
@@ -20,7 +21,7 @@ describe('entitySearch', () => {
         query: { fields: 'code,name' },
       });
 
-      expect(entities).toBeArray();
+      expect(entities).toBeInstanceOf(Array);
       expect(entities).toEqual(
         getEntitiesWithFields(['CELADON', 'CELADON_GAME'], ['code', 'name']),
       );
@@ -31,7 +32,7 @@ describe('entitySearch', () => {
         query: { fields: 'code,name' },
       });
 
-      expect(entities).toBeArray();
+      expect(entities).toBeInstanceOf(Array);
       expect(entities).toEqual(
         getEntitiesWithFields(
           // 'La'vender Town, 'La'vender Radio Tower, B'la'ckthorn City,
@@ -47,7 +48,7 @@ describe('entitySearch', () => {
         query: { fields: 'code,name', pageSize: 2 },
       });
 
-      expect(entities).toBeArray();
+      expect(entities).toBeInstanceOf(Array);
       expect(entities).toEqual(
         getEntitiesWithFields(
           // 'La'vender Town, 'La'vender Radio Tower
@@ -62,7 +63,7 @@ describe('entitySearch', () => {
         query: { fields: 'code,name', pageSize: 2, page: 1 },
       });
 
-      expect(entities).toBeArray();
+      expect(entities).toBeInstanceOf(Array);
       expect(entities).toEqual(
         getEntitiesWithFields(
           // B'la'ckthorn City, Ce'la'don City

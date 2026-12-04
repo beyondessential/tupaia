@@ -44,7 +44,6 @@ const HeaderCell = styled(Cell)`
   padding: 2rem 1rem;
 `;
 
-// eslint-disable-next-line react/prop-types
 export const HeaderRow = ({ label, children }) => (
   <Row>
     <HeaderCell>
@@ -54,7 +53,6 @@ export const HeaderRow = ({ label, children }) => (
   </Row>
 );
 
-// eslint-disable-next-line react/prop-types
 export const SubHeaderRow = ({ label, children }) => (
   <Row style={{ background: '#FFEFEF' }}>
     <Cell>
@@ -64,7 +62,6 @@ export const SubHeaderRow = ({ label, children }) => (
   </Row>
 );
 
-// eslint-disable-next-line react/prop-types
 export const StandardRow = ({ label, children }) => (
   <Row>
     <Cell>

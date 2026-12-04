@@ -19,7 +19,7 @@ import {
   DATE,
   DATETIME,
 } from '../dhisValueTypes';
-import { ValueType } from '../types';
+import type { ValueType } from '../types';
 
 export function parseValueForDhis(value: string, valueType: ValueType) {
   switch (valueType) {

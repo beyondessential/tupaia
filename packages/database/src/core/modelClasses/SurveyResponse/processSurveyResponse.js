@@ -1,8 +1,9 @@
 import { ajvValidate, ensure, isNullish } from '@tupaia/tsutils';
 import { EntityUpdateSchema, QuestionType } from '@tupaia/types';
-import { getOffsetForTimezone, getUniqueSurveyQuestionFileName } from '@tupaia/utils';
+import { getOffsetForTimezone } from '@tupaia/utils';
 import { generateId } from '../../utilities';
 import { SurveyScreenComponentModel } from '../SurveyScreenComponent';
+import { getUniqueSurveyQuestionFileName } from './getUniqueSurveyQuestionFileName';
 
 /**
  * @param {string} dateString

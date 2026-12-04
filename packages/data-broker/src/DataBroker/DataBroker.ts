@@ -4,7 +4,7 @@ import type { AccessPolicy } from '@tupaia/access-policy';
 import { ModelRegistry, TupaiaDatabase } from '@tupaia/database';
 import { toArray } from '@tupaia/utils';
 import { createService } from '../services';
-import { DataServiceMapping } from '../services/DataServiceMapping';
+import type { DataServiceMapping } from '../services/DataServiceMapping';
 import { DataServiceResolver } from '../services/DataServiceResolver';
 import type {
   DataBrokerModelRegistry,
@@ -116,7 +116,6 @@ export class DataBroker {
     const codesFound = dataSources.map(ds => ds.code);
     const codesNotFound = codesRequested.filter(c => !codesFound.includes(c));
     if (codesNotFound.length > 0) {
-      // eslint-disable-next-line no-console
       console.warn(`Could not find the following ${typeDescription}: ${codesNotFound}`);
     }
 

@@ -1,7 +1,7 @@
-import { Request } from 'express';
-import { EntityType } from '@tupaia/types';
-import { EntityFilter } from '@tupaia/server-boilerplate';
-import {
+import type { Request } from 'express';
+import type { EntityType } from '@tupaia/types';
+import type { EntityFilter } from '@tupaia/server-boilerplate';
+import type {
   SingleEntityRequestParams,
   MultiEntityRequestParams,
   RequestBody,

@@ -1,5 +1,5 @@
 import React from 'react';
-import { ViewReport } from '@tupaia/types';
+import type { ViewReport } from '@tupaia/types';
 import styled from 'styled-components';
 import { List as MuiList, ListItem as MuiListItem } from '@material-ui/core';
 import { QrCodeImage } from '@tupaia/ui-components';

@@ -23,7 +23,7 @@ const extractPermissionGroupsIfLegacy = async (models, accessPolicy) => {
   const isLegacyPolicy = !!accessPolicy.permissions;
   if (!isLegacyPolicy) return null;
   // legacy meditrak-app dealt with the permissions for surveys
-  const surveyPermissions = accessPolicy.permissions.surveys._items; // eslint-disable-line no-underscore-dangle
+  const surveyPermissions = accessPolicy.permissions.surveys._items;
   const countryCodes = Object.keys(surveyPermissions);
   const countries = await models.country.find({ code: countryCodes });
   const countryIdByCode = reduceToDictionary(countries, 'code', 'id');

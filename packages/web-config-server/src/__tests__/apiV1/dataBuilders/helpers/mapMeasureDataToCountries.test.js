@@ -1,5 +1,6 @@
+import { describe, it, expect, beforeAll } from 'vitest';
 import { getTestModels, upsertDummyRecord } from '@tupaia/database';
-import { mapMeasureDataToCountries } from '/apiV1/measureBuilders/helpers';
+import { mapMeasureDataToCountries } from '../../../../apiV1/measureBuilders/helpers';
 
 const ANALYTICS = [
   {

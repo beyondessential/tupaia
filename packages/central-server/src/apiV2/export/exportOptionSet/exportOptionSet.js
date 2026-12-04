@@ -1,6 +1,6 @@
-import xlsx from 'xlsx';
 import { respondWithDownload, sanitizeWorksheetName, toFilename } from '@tupaia/utils';
 import { getExportPathForUser } from '@tupaia/server-utils';
+import xlsx from '../../../utilities/xlsx';
 
 const objectToHumanReadableKeyValuePairs = obj => {
   const entries = [];

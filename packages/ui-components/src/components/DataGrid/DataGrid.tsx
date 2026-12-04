@@ -1,5 +1,5 @@
 import React from 'react';
-import { DataGrid as MuiDataGrid, GridRowsProp, GridColDef, GridDensity } from '@mui/x-data-grid';
+import { DataGrid as MuiDataGrid, type GridRowsProp, type GridColDef, type GridDensity } from '@mui/x-data-grid';
 
 interface DataGridProps {
   columns: GridColDef[];

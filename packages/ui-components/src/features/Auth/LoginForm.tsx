@@ -1,6 +1,6 @@
 import React from 'react';
-import { SubmitHandler, useForm } from 'react-hook-form';
-import { LinkProps } from 'react-router-dom-v6';
+import type { SubmitHandler, useForm } from 'react-hook-form';
+import type { LinkProps } from 'react-router-dom-v6';
 import styled from 'styled-components';
 import Typography from '@material-ui/core/Typography';
 import { AuthViewWrapper } from './AuthViewWrapper';
@@ -8,7 +8,7 @@ import { AuthFormTextField } from './AuthFormTextField';
 import { FORM_FIELD_VALIDATION } from '../../constants';
 import { RouterLink } from '../RouterLink';
 import { Form, FormInput } from '../Form';
-import { EmailVerificationDisplay, Message } from './EmailVerificationDisplay';
+import { EmailVerificationDisplay, type Message } from './EmailVerificationDisplay';
 import { AuthSubmitButton } from './AuthSubmitButton';
 import { AuthLink } from './AuthLink';
 

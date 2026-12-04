@@ -1,4 +1,4 @@
-import chai from 'chai';
+import { describe, it, beforeAll, afterEach, expect } from 'vitest';
 
 import { findOrCreateDummyCountryEntity, findOrCreateDummyRecord } from '@tupaia/database';
 import {
@@ -6,8 +6,6 @@ import {
   TUPAIA_ADMIN_PANEL_PERMISSION_GROUP,
 } from '../../../permissions';
 import { TestableApp, resetTestData } from '../../testUtilities';
-
-const { expect } = chai;
 
 describe('Permissions checker for GETAccessRequests', async () => {
   const DEFAULT_POLICY = {
@@ -30,7 +28,7 @@ describe('Permissions checker for GETAccessRequests', async () => {
   let accessRequestIds;
   let filterString;
 
-  before(async () => {
+  beforeAll(async () => {
     await resetTestData();
 
     const { entity: vanuatuEntity } = await findOrCreateDummyCountryEntity(models, {

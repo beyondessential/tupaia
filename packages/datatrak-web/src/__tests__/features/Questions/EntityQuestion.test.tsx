@@ -1,16 +1,19 @@
-import '../../mocks/matchMedia.mock'; // Import before components under test
+import { describe, it, expect, beforeAll, afterAll, afterEach, vi } from 'vitest';
 
-import { screen } from '@testing-library/react';
-import { rest } from 'msw';
-import { setupServer } from 'msw/node';
+import { page } from 'vitest/browser';
+import { http, HttpResponse } from 'msw';
+import { setupWorker } from 'msw/browser';
 import React, { Ref } from 'react';
+import { useFormContext } from 'react-hook-form';
 
 import { EntityTypeEnum } from '@tupaia/types';
-import { EntityQuestion } from '../../../features/Questions';
+// Load the app as it loads itself, before the module under test: entering its import cycles from
+// `features/Questions` fails
 import { renderComponent } from '../../helpers/render';
+import { EntityQuestion } from '../../../features/Questions';
 import { spyOnMockRequest } from '../../helpers/spyOnMockRequest';
 
-jest.mock('../../../features/Survey/SurveyContext/SurveyContext.tsx', () => ({
+vi.mock('../../../features/Survey/SurveyContext/SurveyContext.tsx', () => ({
   useSurveyForm: () => ({
     getAnswerByQuestionId: () => 'blue',
     surveyProjectCode: 'explore',
@@ -22,13 +25,10 @@ jest.mock('../../../features/Survey/SurveyContext/SurveyContext.tsx', () => ({
   }),
 }));
 
-jest.mock('react-hook-form', () => {
-  const actual = jest.requireActual('react-hook-form');
-  return {
-    ...actual,
-    useFormContext: jest.fn().mockReturnValue({ errors: {} }),
-  };
-});
+// Spy mode rather than an async factory: one would pause loading modules that import it, changing
+// the order the app’s import cycles load in, which breaks them
+vi.mock('react-hook-form', { spy: true });
+vi.mocked(useFormContext).mockReturnValue({ errors: {} } as never);
 
 const entitiesData = [
   {
@@ -68,21 +68,19 @@ const entitiesData = [
 
 const userData = { project: { code: 'explore' }, country: { code: 'DL' } };
 
-const server = setupServer(
-  rest.get('*/v1/entityDescendants', (_, res, ctx) => {
-    return res(ctx.status(200), ctx.json(entitiesData));
-  }),
-  rest.get('*/v1/getUser', (_, res, ctx) => {
-    return res(ctx.status(200), ctx.json(userData));
-  }),
+const worker = setupWorker(
+  http.get('*/v1/entityDescendants', () => HttpResponse.json(entitiesData)),
+  http.get('*/v1/getUser', () => HttpResponse.json(userData)),
 );
 
-beforeAll(() => server.listen());
-afterEach(() => server.resetHandlers());
-afterAll(() => server.close());
+beforeAll(() => worker.start({ quiet: true, onUnhandledRequest: 'bypass' }));
+afterEach(() => worker.resetHandlers());
+afterAll(() => worker.stop());
+
+const getOptions = () => page.getByRole('button').elements();
 
 describe('Entity Question', () => {
-  const onChange = jest.fn();
+  const onChange = vi.fn();
   const props = {
     id: 'theId',
     label: 'Select an entity',
@@ -104,18 +102,17 @@ describe('Entity Question', () => {
   it('renders all the options when there is no config', async () => {
     await renderComponent(<EntityQuestion {...props} />);
 
-    const displayOptions = await screen.findAllByRole('button');
-    expect(displayOptions.length).toBe(entitiesData.length);
+    await expect.poll(() => getOptions().length).toBe(entitiesData.length);
 
-    displayOptions.forEach((option, index) => {
+    getOptions().forEach((option, index) => {
       const { name, parentName } = entitiesData[index];
-      expect(option).toHaveTextContent(name);
-      expect(option).toHaveTextContent(parentName);
+      expect(option.textContent).toContain(name);
+      expect(option.textContent).toContain(parentName);
     });
   });
 
   it('correctly constructs the request filter for the entities request', async () => {
-    const entitiesRequest = spyOnMockRequest(server, 'GET', '*entityDescendants');
+    const entitiesRequest = spyOnMockRequest(worker, 'GET', '*entityDescendants');
 
     await renderComponent(
       <EntityQuestion
@@ -139,7 +136,7 @@ describe('Entity Question', () => {
     );
 
     const request = await entitiesRequest;
-    const queryParams = request.url.searchParams;
+    const queryParams = new URL(request.url).searchParams;
     expect(queryParams.get('filter[type]')).toBe('facility');
     expect(queryParams.get('filter[countryCode]')).toBe('DL');
     expect(queryParams.get('filter[projectCode]')).toBe('explore');
@@ -147,7 +144,7 @@ describe('Entity Question', () => {
     expect(queryParams.get('filter[attributes->>code]')).toBe('blue');
   });
 
-  it('Does not crash if there is legacy config ', async () => {
+  it('Does not crash if there is legacy config', async () => {
     await renderComponent(
       <EntityQuestion
         {...props}
@@ -176,7 +173,6 @@ describe('Entity Question', () => {
       />,
     );
 
-    const displayOptions = await screen.findAllByRole('button');
-    expect(displayOptions.length).toBe(entitiesData.length);
+    await expect.poll(() => getOptions().length).toBe(entitiesData.length);
   });
 });

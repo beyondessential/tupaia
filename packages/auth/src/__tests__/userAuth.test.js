@@ -1,3 +1,4 @@
+import { describe, it, expect } from 'vitest';
 import jwt from 'jsonwebtoken';
 
 import { createBasicHeader, createBearerHeader, requireEnv } from '@tupaia/utils';
@@ -14,14 +15,14 @@ describe('userAuth', () => {
     it('can construct access token', async () => {
       const userId = 'user1';
 
-      return expect(constructAccessToken({ userId })).toBeString();
+      return expect(constructAccessToken({ userId })).toBeTypeOf('string');
     });
 
     it('can construct access token with apiClientId', async () => {
       const userId = 'user1';
       const apiClientUserId = 'apiClient1';
 
-      return expect(constructAccessToken({ userId, apiClientUserId })).toBeString();
+      return expect(constructAccessToken({ userId, apiClientUserId })).toBeTypeOf('string');
     });
 
     it('throws error when constructing access token without userId', async () => {

@@ -1,3 +1,4 @@
+import { describe, it, expect } from 'vitest';
 import { Multilock } from '../Multilock';
 
 describe('Multilock', () => {

@@ -1,4 +1,5 @@
-import { ImportValidationError, getCountryCode } from '@tupaia/utils';
+import { ImportValidationError } from '@tupaia/utils';
+import { getCountryCode } from './getCountryCode';
 import { getEntityObjectValidator } from './getEntityObjectValidator';
 import { getOrCreateParentEntity } from './getOrCreateParentEntity';
 import { getEntityMetadata } from './getEntityMetadata';

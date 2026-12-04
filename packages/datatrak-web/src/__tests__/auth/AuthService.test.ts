@@ -1,8 +1,9 @@
+import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { AuthService } from '../../auth/AuthService';
 import { DatatrakWebModelRegistry } from '../../types';
 
-jest.mock('../../api', () => ({
-  post: jest.fn().mockResolvedValue({
+vi.mock('../../api', () => ({
+  post: vi.fn().mockResolvedValue({
     user: {
       id: 'user-123',
       email: 'test@example.com',
@@ -13,17 +14,17 @@ jest.mock('../../api', () => ({
   }),
 }));
 
-jest.mock('../../auth/hash', () => ({
-  hashPassword: jest.fn().mockResolvedValue('hashedPassword123'),
-  verifyPassword: jest.fn().mockResolvedValue(true),
+vi.mock('../../auth/hash', () => ({
+  hashPassword: vi.fn().mockResolvedValue('hashedPassword123'),
+  verifyPassword: vi.fn().mockResolvedValue(true),
 }));
 
 // Mock localStorage
 const localStorageMock = {
-  setItem: jest.fn(),
-  getItem: jest.fn(),
-  removeItem: jest.fn(),
-  clear: jest.fn(),
+  setItem: vi.fn(),
+  getItem: vi.fn(),
+  removeItem: vi.fn(),
+  clear: vi.fn(),
 };
 
 Object.defineProperty(window, 'localStorage', {
@@ -61,23 +62,23 @@ describe('AuthService', () => {
   let authService: AuthService;
 
   beforeEach(async () => {
-    jest.clearAllMocks();
+    vi.clearAllMocks();
     localStorageMock.setItem.mockClear();
   });
 
   it('login remotely if internet is available', async () => {
     const models = {
       user: {
-        create: jest.fn(),
-        exists: jest.fn().mockResolvedValue(false),
-        findOne: jest.fn().mockResolvedValue(null),
-        transformUserData: jest.fn().mockResolvedValue(MOCKED_TRANSFORMED_USER),
-        update: jest.fn(),
+        create: vi.fn(),
+        exists: vi.fn().mockResolvedValue(false),
+        findOne: vi.fn().mockResolvedValue(null),
+        transformUserData: vi.fn().mockResolvedValue(MOCKED_TRANSFORMED_USER),
+        update: vi.fn(),
       },
       localSystemFact: {
-        set: jest.fn(),
+        set: vi.fn(),
       },
-      wrapInTransaction: jest
+      wrapInTransaction: vi
         .fn()
         .mockImplementation(
           async (callback: <T = unknown>(models: DatatrakWebModelRegistry) => Promise<T>) =>
@@ -109,17 +110,17 @@ describe('AuthService', () => {
 
     const models = {
       user: {
-        update: jest.fn(),
-        findOne: jest.fn().mockResolvedValue({
+        update: vi.fn(),
+        findOne: vi.fn().mockResolvedValue({
           id: 'user-123',
           email: 'test@example.com',
           password_hash: 'password123',
         }),
-        create: jest.fn(),
-        transformUserData: jest.fn().mockResolvedValue(MOCKED_TRANSFORMED_USER),
+        create: vi.fn(),
+        transformUserData: vi.fn().mockResolvedValue(MOCKED_TRANSFORMED_USER),
       },
       localSystemFact: {
-        set: jest.fn(),
+        set: vi.fn(),
       },
     } as unknown as DatatrakWebModelRegistry;
 
@@ -141,22 +142,22 @@ describe('AuthService', () => {
 
     const models = {
       user: {
-        update: jest.fn(),
-        findOne: jest.fn().mockResolvedValue({
+        update: vi.fn(),
+        findOne: vi.fn().mockResolvedValue({
           id: 'user-123',
           email: 'test@example.com',
           password_hash: 'password123',
         }),
-        create: jest.fn(),
-        transformUserData: jest.fn().mockResolvedValue(MOCKED_TRANSFORMED_USER),
+        create: vi.fn(),
+        transformUserData: vi.fn().mockResolvedValue(MOCKED_TRANSFORMED_USER),
       },
       localSystemFact: {
-        set: jest.fn(),
+        set: vi.fn(),
       },
     } as unknown as DatatrakWebModelRegistry;
 
     authService = new AuthService(models);
-    authService.remoteSignIn = jest
+    authService.remoteSignIn = vi
       .fn()
       .mockRejectedValue(new NetworkError('Remote login failed', 500));
 
@@ -176,15 +177,15 @@ describe('AuthService', () => {
 
     const models = {
       user: {
-        update: jest.fn(),
-        findOne: jest.fn().mockResolvedValue({
+        update: vi.fn(),
+        findOne: vi.fn().mockResolvedValue({
           id: 'user-123',
           email: 'test@example.com',
         }),
-        create: jest.fn(),
+        create: vi.fn(),
       },
       localSystemFact: {
-        set: jest.fn(),
+        set: vi.fn(),
       },
     } as unknown as DatatrakWebModelRegistry;
 

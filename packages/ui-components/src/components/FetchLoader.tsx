@@ -1,4 +1,4 @@
-import React, { ElementType, ReactNode } from 'react';
+import React, { type ElementType, type ReactNode } from 'react';
 import styled from 'styled-components';
 import { SmallAlert } from './Alert';
 import { ErrorBoundary } from './ErrorBoundary';

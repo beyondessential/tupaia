@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
-import { Moment } from 'moment';
+import type { Moment } from 'moment';
 import styled from 'styled-components';
 import {
-  DialogProps,
+  type DialogProps,
   Typography,
   CircularProgress,
   Button as MuiButton,
@@ -10,10 +10,10 @@ import {
   IconButton as MuiIconButton,
 } from '@material-ui/core';
 import { DateRange, KeyboardArrowLeft, KeyboardArrowRight } from '@material-ui/icons';
-import { DatePickerOffsetSpec } from '@tupaia/types';
-import { GRANULARITIES, GRANULARITY_SHAPE } from '@tupaia/utils';
+import type { DatePickerOffsetSpec } from '@tupaia/types';
+import { GRANULARITIES } from '@tupaia/utils';
 import { FlexStart } from '../Layout';
-import { WeekDisplayFormatType } from '../../types';
+import type { GranularityType, WeekDisplayFormatType } from '../../types';
 import { useDateRangePicker } from './useDateRangePicker';
 import { DatePickerDialog } from './DatePickerDialog';
 
@@ -73,7 +73,7 @@ interface DateRangePickerProps {
   endDate?: Moment | string;
   minDate?: string;
   maxDate?: string;
-  granularity?: typeof GRANULARITY_SHAPE;
+  granularity?: GranularityType;
   onSetDates?: (startDate: string, endDate: string) => void;
   isLoading?: boolean;
   weekDisplayFormat?: WeekDisplayFormatType;

@@ -1,14 +1,13 @@
 import React, { useEffect, useState } from 'react';
-import moment, { Moment } from 'moment';
+import moment, { type Moment } from 'moment';
 import styled from 'styled-components';
-import { DialogProps, Typography } from '@material-ui/core';
-import { DatePickerOffsetSpec } from '@tupaia/types';
+import { type DialogProps, Typography } from '@material-ui/core';
+import type { DatePickerOffsetSpec } from '@tupaia/types';
 import {
   DEFAULT_MIN_DATE,
   GRANULARITIES,
   GRANULARITIES_WITH_ONE_DATE,
   GRANULARITY_CONFIG,
-  GRANULARITY_SHAPE,
   roundStartDate,
 } from '@tupaia/utils';
 import { Dialog, DialogHeader, DialogContent, DialogFooter } from '../Dialog';
@@ -18,7 +17,12 @@ import { YearPicker } from './YearPicker';
 import { WeekPicker } from './WeekPicker';
 import { QuarterPicker } from './QuarterPicker';
 import { Button, OutlinedButton } from '../Button';
-import { BaseDatePickerProps, WeekPickerProps, YearPickerProps } from '../../types';
+import type {
+  BaseDatePickerProps,
+  GranularityType,
+  WeekPickerProps,
+  YearPickerProps,
+} from '../../types';
 
 const { DAY, WEEK, SINGLE_WEEK, MONTH, SINGLE_MONTH, QUARTER, SINGLE_QUARTER, YEAR, SINGLE_YEAR } =
   GRANULARITIES;
@@ -72,7 +76,7 @@ const RowLegend = styled(Typography).attrs({
 `;
 
 type DateRowProps = (BaseDatePickerProps | YearPickerProps | WeekPickerProps) & {
-  granularity: typeof GRANULARITY_SHAPE;
+  granularity: GranularityType;
   title?: string;
 };
 
@@ -157,7 +161,7 @@ const StyledDialogContent = styled(DialogContent)`
 type DatePickerDialogProps = {
   isOpen: boolean;
   onClose: () => void;
-  granularity: typeof GRANULARITY_SHAPE;
+  granularity: GranularityType;
   startDate: string;
   endDate: string;
   minDate?: string;
@@ -243,14 +247,6 @@ export const DatePickerDialog = ({
       setSelectedEndDate(momentEndDate);
     }
   }, [momentStartDate?.format('DD/MM/YYYY'), momentEndDate?.format('DD/MM/YYYY')]);
-
-  useEffect(() => {
-    if (!isSingleDate) return;
-
-    const { momentUnit } = granularity;
-    const newStartDate = selectedEndDate.clone().subtract(1, momentUnit);
-    setSelectedStartDate(newStartDate);
-  }, [selectedEndDate?.format('DD/MM/YYYY')]);
 
   return (
     <Dialog

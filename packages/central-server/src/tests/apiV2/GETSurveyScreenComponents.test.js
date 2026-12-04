@@ -1,10 +1,8 @@
-import chai from 'chai';
+import { describe, it, beforeAll, afterEach, expect } from 'vitest';
 
 import { buildAndInsertSurveys, findOrCreateDummyRecord } from '@tupaia/database';
 import { BES_ADMIN_PERMISSION_GROUP, TUPAIA_ADMIN_PANEL_PERMISSION_GROUP } from '../../permissions';
 import { TestableApp } from '../testUtilities';
-
-const { expect } = chai;
 
 describe('Permissions checker for GETSurveyScreenComponents', async () => {
   const DEFAULT_POLICY = {
@@ -25,7 +23,7 @@ describe('Permissions checker for GETSurveyScreenComponents', async () => {
   let screenComponentIds;
   let filterString;
 
-  before(async () => {
+  beforeAll(async () => {
     // Set up the surveys
     const adminPermission = await findOrCreateDummyRecord(models.permissionGroup, {
       name: 'Admin',

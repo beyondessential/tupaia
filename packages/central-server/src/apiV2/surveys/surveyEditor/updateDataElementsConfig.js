@@ -1,6 +1,5 @@
+import { assertCanAddDataElementInGroup } from '../assertCanAddDataElementInGroup';
 import { dataElementMustMatchDataGroupServiceType } from '../dataElementMustMatchDataGroupServiceType';
-
-const { assertCanAddDataElementInGroup } = require('../assertCanAddDataElementInGroup');
 
 /**
  * Given a data group, sets the config for those data elements to match (service type / dhis instance code etc).

@@ -1,11 +1,11 @@
-import { Response } from 'express';
+import type { Response } from 'express';
 
-import { TupaiaDatabase } from '@tupaia/database';
+import type { TupaiaDatabase } from '@tupaia/database';
 import {
   getSnapshotTableName,
   getSnapshotTableCursorName,
   getDependencyOrder,
-  SyncSessionDirectionValues,
+  type SyncSessionDirectionValues,
 } from '@tupaia/sync';
 import { StreamMessage } from '@tupaia/server-utils';
 import { camelKeys } from '@tupaia/utils';

@@ -1,5 +1,6 @@
-import { AccessPolicy } from '@tupaia/access-policy';
-import { TupaiaWebServerModelRegistry } from '../../types';
+import { describe, it, expect, vi } from 'vitest';
+import type { AccessPolicy } from '@tupaia/access-policy';
+import type { TupaiaWebServerModelRegistry } from '../../types';
 import { generateFrontendExcludedFilter, getTypesToExclude } from '../../utils';
 
 const PROJECT = {
@@ -20,12 +21,12 @@ const PROJECT = {
 };
 
 const ACCESS_POLICY = {
-  allowsAnywhere: jest.fn().mockReturnValue(true),
+  allowsAnywhere: vi.fn().mockReturnValue(true),
 } as unknown as AccessPolicy;
 
 const TestModels = {
   project: {
-    findOne: jest.fn().mockResolvedValue(PROJECT),
+    findOne: vi.fn().mockResolvedValue(PROJECT),
   },
 } as unknown as TupaiaWebServerModelRegistry;
 
@@ -37,7 +38,7 @@ describe('generateFrontendExcludedFilter', () => {
           {
             ...TestModels,
             project: {
-              findOne: jest.fn().mockResolvedValue(null),
+              findOne: vi.fn().mockResolvedValue(null),
             },
           } as unknown as TupaiaWebServerModelRegistry,
           ACCESS_POLICY,
@@ -52,7 +53,7 @@ describe('generateFrontendExcludedFilter', () => {
           {
             ...TestModels,
             project: {
-              findOne: jest.fn().mockResolvedValue({
+              findOne: vi.fn().mockResolvedValue({
                 ...PROJECT,
                 config: {},
               }),
@@ -70,7 +71,7 @@ describe('generateFrontendExcludedFilter', () => {
           {
             ...TestModels,
             project: {
-              findOne: jest.fn().mockResolvedValue({
+              findOne: vi.fn().mockResolvedValue({
                 ...PROJECT,
                 config: {
                   frontendExcluded: [
@@ -96,7 +97,7 @@ describe('generateFrontendExcludedFilter', () => {
         getTypesToExclude(
           TestModels,
           {
-            allowsAnywhere: jest.fn().mockReturnValue(false),
+            allowsAnywhere: vi.fn().mockReturnValue(false),
           } as unknown as AccessPolicy,
           PROJECT.code,
         ),
@@ -128,7 +129,7 @@ describe('generateFrontendExcludedFilter', () => {
           {
             ...TestModels,
             project: {
-              findOne: jest.fn().mockResolvedValue({
+              findOne: vi.fn().mockResolvedValue({
                 ...PROJECT,
                 config: {},
               }),

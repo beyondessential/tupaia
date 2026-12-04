@@ -1,4 +1,4 @@
-import React, { useState, useRef, ElementType } from 'react';
+import React, { useState, useRef, type ElementType } from 'react';
 import styled from 'styled-components';
 import Grid from '@material-ui/core/Grid';
 import MuiButtonGroup from '@material-ui/core/ButtonGroup';

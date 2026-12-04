@@ -1,13 +1,13 @@
 import { yup } from '@tupaia/utils';
 import { isDefined, yupTsUtils } from '@tupaia/tsutils';
 
-import { Row } from '../../types';
-import { Context } from '../../context';
+import type { Row } from '../../types';
+import type { Context } from '../../context';
 import { TransformParser } from '../parser';
 import { buildWhere } from './where';
 import { mapStringToStringValidator } from './utils';
-import { TransformTable } from '../table';
-import { TransformBuilder } from '.';
+import type { TransformTable } from '../table';
+import type { TransformBuilder } from '.';
 
 type InsertParams = {
   columns: { [key: string]: string };

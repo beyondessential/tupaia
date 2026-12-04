@@ -1,6 +1,6 @@
 import { WebClient } from '@slack/web-api';
 import { requireEnv } from '@tupaia/utils';
-import { TestResult } from './types';
+import type { TestResult } from './types';
 
 export const VIZ_TEST_TOOL_CHANNEL_NAME = '#viz-test-tool';
 export const VIZ_TEST_TOOL_CHANNEL_ID = 'C06U4A1MQQM';

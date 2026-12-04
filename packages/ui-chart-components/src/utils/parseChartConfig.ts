@@ -1,18 +1,18 @@
 import {
-  BaseChartConfig,
-  ChartConfigObject,
-  ChartConfigT,
-  ChartData,
+  type BaseChartConfig,
+  type ChartConfigObject,
+  type ChartConfigT,
+  type ChartData,
   ChartType,
-  DashboardItemConfig,
-  DashboardItemReport,
+  type DashboardItemConfig,
+  type DashboardItemReport,
   isChartConfig,
   isChartReport,
   isGaugeChartConfig,
   isPieChartConfig,
 } from '@tupaia/types';
 import { COLOR_PALETTES } from '../constants';
-import { LooseObject } from '../types';
+import type { LooseObject } from '../types';
 import { isDataKey } from './utils';
 
 export const ADD_TO_ALL_KEY = '$all';

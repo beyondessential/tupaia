@@ -1,4 +1,5 @@
-import { addMetadataToEvents } from '/apiV1/dataBuilders/helpers/eventMetadata';
+import { describe, it, expect } from 'vitest';
+import { addMetadataToEvents } from '../../../../../apiV1/dataBuilders/helpers/eventMetadata';
 import { EVENTS, ORG_UNITS } from './eventMetadata.fixtures';
 
 export const testAddMetadataToEvents = () => {
@@ -11,12 +12,12 @@ export const testAddMetadataToEvents = () => {
   it('should throw an error if an invalid key has been provided', async () => {
     const events = [EVENTS.objectDataValues];
 
-    await expect(addMetadataToEvents(models, events, ['invalidKey'])).toBeRejectedWith(
+    await expect(addMetadataToEvents(models, events, ['invalidKey'])).rejects.toThrow(
       'Invalid metadata key',
     );
     await expect(
       addMetadataToEvents(models, events, ['$eventOrgUnitName', 'invalidKey']),
-    ).toBeRejectedWith('Invalid metadata key');
+    ).rejects.toThrow('Invalid metadata key');
   });
 
   it('should return the events input if no metadata keys are provided', async () => {

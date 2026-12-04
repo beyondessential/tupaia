@@ -1,4 +1,4 @@
-import { Moment } from 'moment';
+import type { Moment } from 'moment';
 import { periodToMoment } from '@tupaia/tsutils';
 import { displayStringToMoment, isInvalidMoment } from '@tupaia/utils';
 

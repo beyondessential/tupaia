@@ -1,6 +1,6 @@
 import { useDataTableExport } from '@tupaia/ui-components';
 import { getMapTableData } from './getMapTableData';
-import { Series, MeasureData } from '../../types';
+import type { Series, MeasureData } from '../../types';
 
 export const useMapDataExport = (
   serieses: Series[],

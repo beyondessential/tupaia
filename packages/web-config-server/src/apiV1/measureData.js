@@ -3,8 +3,8 @@ import { snake } from 'case';
 import { uniq } from 'es-toolkit';
 
 import { CustomError } from '@tupaia/utils';
-import { getMeasureBuilder } from '/apiV1/measureBuilders/getMeasureBuilder';
-import { getDhisApiInstance } from '/dhis';
+import { getMeasureBuilder } from './measureBuilders/getMeasureBuilder';
+import { getDhisApiInstance } from '../dhis';
 import { getDateRange, getAggregatePeriod } from './utils';
 import { DataAggregatingRouteHandler } from './DataAggregatingRouteHandler';
 import { MapOverlayPermissionsChecker } from './permissions';
@@ -146,11 +146,10 @@ function getMostCommon(elements) {
 // overridden value on the legend, rather than the default value.
 function updateLegendFromDisplayedValueKey(measureOption, dataElements) {
   // Update the value in-place as in this case it's much cleaner
-  // eslint-disable-next-line no-param-reassign
   measureOption.values = measureOption.values.map(({ name, value, ...rest }) => {
     const matchingElements = dataElements
       // use a weakly typed comparison here to match how the frontend does it
-      .filter(e => e[measureOption.key] == value) // eslint-disable-line
+      .filter(e => e[measureOption.key] == value)
       .map(e => e[measureOption.displayedValueKey]);
     return { name: getMostCommon(matchingElements) || name, value, ...rest };
   });

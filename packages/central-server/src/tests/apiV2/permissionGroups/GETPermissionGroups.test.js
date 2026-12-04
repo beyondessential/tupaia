@@ -1,4 +1,4 @@
-import chai from 'chai';
+import { describe, it, beforeAll, afterAll, afterEach, expect } from 'vitest';
 
 import { findOrCreateDummyRecord } from '@tupaia/database';
 import { stripUpdatedAtSyncTickFromObject } from '@tupaia/utils';
@@ -8,8 +8,6 @@ import {
   TUPAIA_ADMIN_PANEL_PERMISSION_GROUP,
 } from '../../../permissions';
 import { TestableApp, resetTestData } from '../../testUtilities';
-
-const { expect } = chai;
 
 const DL_ADMIN_PERMISSION_GROUP = 'DL_Test_Admin';
 const DL_USER_PERMISSION_GROUP = 'DL_Test_User';
@@ -66,7 +64,7 @@ describe('Get permission groups', async () => {
 
   let permissionGroups = {};
 
-  before(async () => {
+  beforeAll(async () => {
     permissionGroups = await createPermissionsGroups(models);
   });
 
@@ -74,7 +72,7 @@ describe('Get permission groups', async () => {
     await app.revokeAccess();
   });
 
-  after(async () => {
+  afterAll(async () => {
     await resetTestData();
   });
 

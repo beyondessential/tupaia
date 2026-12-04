@@ -1,12 +1,12 @@
-import { RefObject, useContext, useEffect } from 'react';
+import { type RefObject, useContext, useEffect } from 'react';
 import moment from 'moment';
 import downloadJs from 'downloadjs';
 import domtoimage from 'dom-to-image';
 import { useParams } from 'react-router-dom';
-import { DashboardItemConfig, DashboardItemReport } from '@tupaia/types';
+import type { DashboardItemConfig, DashboardItemReport } from '@tupaia/types';
 import { toFilename } from '@tupaia/utils';
 import { useChartDataExport } from '@tupaia/ui-chart-components';
-import { Dashboard, DashboardItem, Entity, EntityCode, ProjectCode } from '../../../types';
+import type { Dashboard, DashboardItem, Entity, EntityCode, ProjectCode } from '../../../types';
 import { gaEvent } from '../../../utils';
 import { useExportToExcel } from '../../../api/mutations';
 import { ExportFormats, useExportSettings } from '../../ExportSettings';

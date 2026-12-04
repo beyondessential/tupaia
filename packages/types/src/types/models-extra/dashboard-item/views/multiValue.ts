@@ -1,4 +1,4 @@
-import { BaseViewConfig, ColorOption } from './common';
+import type { BaseViewConfig, ColorOption } from './common';
 
 /**
  * @description this is keyed by value, e.g. { 'yes': { color: 'green' }, 'no': { color: 'red' } }

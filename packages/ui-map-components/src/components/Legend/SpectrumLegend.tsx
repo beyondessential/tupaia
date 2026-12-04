@@ -4,7 +4,7 @@ import styled from 'styled-components';
 import { formatDataValueByType } from '@tupaia/utils';
 import { ScaleType } from '@tupaia/types';
 import { resolveSpectrumColour } from '../../utils';
-import { SpectrumLegendProps, SpectrumSeries, Value } from '../../types';
+import type { SpectrumLegendProps, SpectrumSeries, Value } from '../../types';
 import { LEGEND_SHADING_ICON, getMarkerForOption } from '../Markers/markerIcons';
 import { LegendEntry } from './LegendEntry';
 

@@ -1,6 +1,6 @@
 import React from 'react';
 import styled from 'styled-components';
-import { MultiValueRowViewConfig, ViewConfig, ViewDataItem, ViewReport } from '@tupaia/types';
+import type { MultiValueRowViewConfig, ViewConfig, ViewDataItem, ViewReport } from '@tupaia/types';
 import {
   Table,
   TableCell as MuiTableCell,

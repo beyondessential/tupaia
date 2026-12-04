@@ -1,11 +1,8 @@
+import { describe, it, beforeAll, afterAll, beforeEach, afterEach, expect, vi } from 'vitest';
 import { generateId, findOrCreateDummyRecord } from '@tupaia/database';
-import chai from 'chai';
-import sinon from 'sinon';
 import { BES_ADMIN_PERMISSION_GROUP } from '../../../permissions';
 import { TestableApp } from '../../testUtilities';
 import * as UploadImage from '../../../apiV2/utilities/uploadImage';
-
-const { expect } = chai;
 
 const rollbackRecords = async (models, projectCode) => {
   await models.project.delete({ code: projectCode });
@@ -40,8 +37,10 @@ describe('Editing a project', async () => {
   const app = new TestableApp();
   const { models } = app;
 
-  before(() => {
-    uploadImageStub = sinon.stub(UploadImage, 'uploadImage').resolves(EXAMPLE_UPLOADED_IMAGE_URL);
+  beforeAll(() => {
+    uploadImageStub = vi
+      .spyOn(UploadImage, 'uploadImage')
+      .mockResolvedValue(EXAMPLE_UPLOADED_IMAGE_URL);
   });
 
   beforeEach(async () => {
@@ -53,8 +52,8 @@ describe('Editing a project', async () => {
     app.revokeAccess();
   });
 
-  after(() => {
-    uploadImageStub.restore();
+  afterAll(() => {
+    uploadImageStub.mockRestore();
   });
 
   describe('PUT /projects', async () => {

@@ -1,6 +1,6 @@
+import { describe, it, expect } from 'vitest';
+import { page, userEvent } from 'vitest/browser';
 import React from 'react';
-import { screen } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
 import { render } from '../../../../helpers/testingRenderer';
 import { Autocomplete } from '../../../components/Inputs';
 
@@ -36,27 +36,25 @@ function renderAutocomplete() {
 describe('autocomplete', () => {
   it('renders', async () => {
     renderAutocomplete();
-    expect(screen.getByPlaceholderText(/search/i)).toBeInTheDocument();
+    await expect.element(page.getByPlaceholder(/search/i)).toBeInTheDocument();
   });
 
   it('can can suggest search options', async () => {
     renderAutocomplete();
 
-    const input = screen.getByRole('textbox');
-    await userEvent.type(input, exampleCountry.substring(0, 3));
+    await userEvent.type(page.getByRole('textbox'), exampleCountry.substring(0, 3));
 
-    expect(screen.getByText(exampleCountryRegex)).toBeInTheDocument();
+    await expect.element(page.getByText(exampleCountryRegex)).toBeInTheDocument();
   });
 
   it('can select an option', async () => {
     renderAutocomplete();
 
-    const input = screen.getByRole('textbox');
+    const input = page.getByRole('textbox');
     await userEvent.type(input, exampleCountry.substring(0, 3));
 
-    const option = screen.getByText(exampleCountryRegex);
-    userEvent.click(option);
+    await userEvent.click(page.getByText(exampleCountryRegex));
 
-    expect(input.value).toMatch(exampleCountryRegex);
+    await expect.element(input).toHaveValue(exampleCountry);
   });
 });

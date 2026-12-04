@@ -1,4 +1,4 @@
-import { when } from 'jest-when';
+import { it, expect, vi } from 'vitest';
 import { createDhisApi } from './helpers';
 
 const DATA_ELEMENTS = [
@@ -18,8 +18,8 @@ export const testCodesToIds = () => {
   it('should translate codes to ids', async () => {
     const codes = DATA_ELEMENTS.map(({ code }) => code);
     const ids = DATA_ELEMENTS.map(({ id }) => id);
-    const fetchStub = jest.fn();
-    when(fetchStub)
+    const fetchStub = vi.fn();
+    vi.when(fetchStub)
       .calledWith(
         'dataElements',
         {
@@ -28,7 +28,7 @@ export const testCodesToIds = () => {
         },
         undefined,
       )
-      .mockResolvedValue({ dataElements: DATA_ELEMENTS.map(({ id, code }) => ({ id, code })) });
+      .thenResolve({ dataElements: DATA_ELEMENTS.map(({ id, code }) => ({ id, code })) });
 
     const dhisApi = createDhisApi({ fetch: fetchStub });
     const results = await dhisApi.codesToIds('dataElements', codes);

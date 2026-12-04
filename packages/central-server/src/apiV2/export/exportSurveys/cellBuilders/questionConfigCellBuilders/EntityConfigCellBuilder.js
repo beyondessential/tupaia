@@ -49,7 +49,6 @@ const VALUE_TRANSLATION = {
 
 const flattenObject = (value, field, flattenedObject = {}) => {
   if (!(typeof value === 'object' && !Array.isArray(value) && value !== null)) {
-    // eslint-disable-next-line no-param-reassign
     flattenedObject[field] = value;
     return;
   }

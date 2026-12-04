@@ -1,4 +1,4 @@
-import { BaseDatabase } from '@tupaia/database';
+import type { BaseDatabase } from '@tupaia/database';
 
 export const withDeferredSyncSafeguards = async <
   ReturnT = unknown,

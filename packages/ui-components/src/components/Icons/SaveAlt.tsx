@@ -1,4 +1,4 @@
-import React, { SVGAttributes } from 'react';
+import React, { type SVGAttributes } from 'react';
 import BaseIcon from './BaseIcon';
 
 export const SaveAlt = (props: SVGAttributes<HTMLOrSVGElement>) => (

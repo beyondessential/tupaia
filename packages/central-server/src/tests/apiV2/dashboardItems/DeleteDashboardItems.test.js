@@ -1,4 +1,4 @@
-import chai from 'chai';
+import { describe, it, beforeAll, afterEach, expect } from 'vitest';
 
 import { findOrCreateDummyCountryEntity, findOrCreateDummyRecord } from '@tupaia/database';
 import {
@@ -6,8 +6,6 @@ import {
   TUPAIA_ADMIN_PANEL_PERMISSION_GROUP,
 } from '../../../permissions';
 import { TestableApp } from '../../testUtilities';
-
-const { expect } = chai;
 
 describe('Permissions checker for DeleteDashboardItems', async () => {
   const DEFAULT_POLICY = {
@@ -34,7 +32,7 @@ describe('Permissions checker for DeleteDashboardItems', async () => {
   let dashboardItemDLPublicSBAdmin;
   let dashboardItemKIAdmin;
 
-  before(async () => {
+  beforeAll(async () => {
     const publicPermissionGroup = await findOrCreateDummyRecord(models.permissionGroup, {
       name: 'Public',
     });

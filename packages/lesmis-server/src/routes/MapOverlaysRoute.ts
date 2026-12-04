@@ -1,5 +1,5 @@
-import { Request, NextFunction } from 'express';
-import { TranslatableRoute, TranslatableResponse } from '@tupaia/server-boilerplate';
+import type { Request, NextFunction } from 'express';
+import { TranslatableRoute, type TranslatableResponse } from '@tupaia/server-boilerplate';
 import { LESMIS_PROJECT_NAME } from '../constants';
 
 export type MapOverlaysRequest = Request<{ entityCode: string }, any, any, any>;

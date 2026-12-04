@@ -1,27 +1,27 @@
 import { MicroServiceApiBuilder, handleWith } from '@tupaia/server-boilerplate';
 import { TupaiaDatabase } from '@tupaia/database';
 import {
-  SingleEntityRequest,
+  type SingleEntityRequest,
   SingleEntityRoute,
-  MultiEntityRequest,
+  type MultiEntityRequest,
   MultiEntityRoute,
-  DescendantsRequest,
+  type DescendantsRequest,
   EntityDescendantsRoute,
-  MultiEntityDescendantsRequest,
+  type MultiEntityDescendantsRequest,
   MultiEntityDescendantsRoute,
-  RelativesRequest,
+  type RelativesRequest,
   EntityRelativesRoute,
-  MultiEntityRelativesRequest,
+  type MultiEntityRelativesRequest,
   MultiEntityRelativesRoute,
-  RelationshipsRequest,
+  type RelationshipsRequest,
   EntityRelationshipsRoute,
-  MultiEntityRelationshipsRequest,
+  type MultiEntityRelationshipsRequest,
   MultiEntityRelationshipsRoute,
-  EntitySearchRequest,
+  type EntitySearchRequest,
   EntitySearchRoute,
-  AncestorsRequest,
+  type AncestorsRequest,
   EntityAncestorsRoute,
-  MultiEntityAncestorsRequest,
+  type MultiEntityAncestorsRequest,
   MultiEntityAncestorsRoute,
 } from '../routes';
 import {
@@ -31,7 +31,7 @@ import {
   attachEntityFilterContext,
 } from '../routes/hierarchy/middleware';
 import { attachRelationshipsContext } from '../routes/hierarchy/relationships/middleware';
-import { HierarchyRequest, HierarchyRoute } from '../routes/hierarchies';
+import { type HierarchyRequest, HierarchyRoute } from '../routes/hierarchies';
 import { attachHierarchyContext } from '../routes/hierarchies/middleware';
 
 /**

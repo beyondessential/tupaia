@@ -1,4 +1,4 @@
-import chai from 'chai';
+import { describe, it, beforeAll, afterAll, afterEach, expect } from 'vitest';
 import {
   buildAndInsertProjectsAndHierarchies,
   clearTestData,
@@ -11,8 +11,6 @@ import {
   resetTestData,
   setupDashboardTestData,
 } from '../../testUtilities';
-
-const { expect } = chai;
 
 describe('Permissions checker for CreateDashboardMailingListEntry', async () => {
   const DEFAULT_POLICY = {
@@ -29,7 +27,7 @@ describe('Permissions checker for CreateDashboardMailingListEntry', async () => 
   let nationalDashboard1MailingList;
   let nationalDashboard2MailingList;
 
-  before(async () => {
+  beforeAll(async () => {
     await resetTestData();
 
     const [{ project, entities }] = await buildAndInsertProjectsAndHierarchies(models, [
@@ -63,7 +61,7 @@ describe('Permissions checker for CreateDashboardMailingListEntry', async () => 
     app.revokeAccess();
   });
 
-  after(async () => {
+  afterAll(async () => {
     await clearTestData(models.database);
   });
 
@@ -71,7 +69,7 @@ describe('Permissions checker for CreateDashboardMailingListEntry', async () => 
     describe('Sufficient permission', async () => {
       it('Allow creation of a dashboard mailing list entry for a dashboard we have permission for', async () => {
         await app.grantAccess(DEFAULT_POLICY);
-        await app.post(`dashboardMailingListEntries`, {
+        await app.post('dashboardMailingListEntries', {
           body: {
             dashboard_mailing_list_id: nationalDashboard1MailingList.id,
             email: TEST_USER_EMAIL,
@@ -90,7 +88,7 @@ describe('Permissions checker for CreateDashboardMailingListEntry', async () => 
     describe('Invalid input', async () => {
       it('Throw a input validation error if we do not have email', async () => {
         await app.grantAccess(DEFAULT_POLICY);
-        const { body: result } = await app.post(`dashboardMailingListEntries`, {
+        const { body: result } = await app.post('dashboardMailingListEntries', {
           body: {
             dashboard_mailing_list_id: nationalDashboard1MailingList.id,
           },
@@ -101,7 +99,7 @@ describe('Permissions checker for CreateDashboardMailingListEntry', async () => 
 
       it('Throw a input validation error if we do not have dashboard_mailing_list_id', async () => {
         await app.grantAccess(DEFAULT_POLICY);
-        const { body: result } = await app.post(`dashboardMailingListEntries`, {
+        const { body: result } = await app.post('dashboardMailingListEntries', {
           body: {
             email: TEST_USER_EMAIL,
           },

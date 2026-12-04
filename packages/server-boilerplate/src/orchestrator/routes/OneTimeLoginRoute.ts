@@ -1,9 +1,9 @@
-import { Request, Response, NextFunction } from 'express';
+import type { Request, Response, NextFunction } from 'express';
 import { AccessPolicy } from '@tupaia/access-policy';
-import { AuthConnection, AuthResponse } from '../auth';
+import { AuthConnection, type AuthResponse } from '../auth';
 import { Route } from '../../routes';
-import { EmptyObject } from '../../types';
-import { OneTimeCredentials } from '../types';
+import type { EmptyObject } from '../../types';
+import type { OneTimeCredentials } from '../types';
 
 export interface OneTimeLoginRequest
   extends Request<EmptyObject, AuthResponse, OneTimeCredentials> {

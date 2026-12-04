@@ -1,5 +1,5 @@
-import { Request, NextFunction } from 'express';
-import { TranslatableResponse, TranslatableRoute } from '@tupaia/server-boilerplate';
+import type { Request, NextFunction } from 'express';
+import { type TranslatableResponse, TranslatableRoute } from '@tupaia/server-boilerplate';
 import { LESMIS_PROJECT_NAME } from '../constants';
 import { camelcaseKeys } from '@tupaia/tsutils';
 

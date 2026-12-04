@@ -1,14 +1,15 @@
-import React, { useContext } from 'react';
-import moment, { Moment } from 'moment';
-import styled from 'styled-components';
 import { Typography } from '@material-ui/core';
+import moment, { type Moment } from 'moment';
+import React, { useContext } from 'react';
+import styled from 'styled-components';
+
 import { FlexColumn, ReferenceTooltip } from '@tupaia/ui-components';
-import { URL_SEARCH_PARAMS } from '../../constants';
-import { useDateRanges } from '../../utils';
 import { DateRangePicker } from '../../components';
-import { Entity } from '../../types';
-import { useExportSettings } from '../ExportSettings';
+import { URL_SEARCH_PARAMS } from '../../constants';
+import type { Entity } from '../../types';
+import { useDateRanges } from '../../utils';
 import { DashboardItemContent, DashboardItemContext } from '../DashboardItem';
+import { useExportSettings } from '../ExportSettings';
 import { BackLink } from './BackLink';
 import { ExportDashboardItemContext, useEnlargedDashboardItem } from './utils';
 
@@ -50,6 +51,7 @@ const Subheading = styled(Typography).attrs({
   font-size: 1rem;
   margin-bottom: 0.5rem;
   text-align: center;
+  white-space: pre-line;
 `;
 
 const ContentWrapper = styled.div`

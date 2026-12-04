@@ -1,22 +1,22 @@
-import { Request, Response, NextFunction } from 'express';
+import type { Request, Response, NextFunction } from 'express';
 
 import { ForwardingAuthHandler } from '@tupaia/api-client';
 import { TupaiaDatabase } from '@tupaia/database';
 import { MicroServiceApiBuilder, handleWith } from '@tupaia/server-boilerplate';
 
 import { versionCompatibility } from '../middleware/versionCompatibility';
-import { CentralSyncManager } from '../sync';
-import { SyncStartSessionRequest, SyncStartSessionRoute } from '../routes/SyncStartSessionRoute';
-import { SyncReadyRequest, SyncReadyRoute } from '../routes/SyncReadyRoute';
-import { SyncPullReadyRequest, SyncPullReadyRoute } from '../routes/SyncPullReadyRoute';
-import { SyncMetadataRequest, SyncMetadataRoute } from '../routes/SyncMetadataRoute';
-import { SyncInitiatePullRequest, SyncInitiatePullRoute } from '../routes/SyncInitiatePullRoute';
-import { SyncPullMetadataRequest, SyncPullMetadataRoute } from '../routes/SyncPullMetadataRoute';
-import { SyncPullRequest, SyncPullRoute } from '../routes/SyncPullRoute';
-import { SyncEndSessionRequest, SyncEndSessionRoute } from '../routes/SyncEndSessionRoute';
-import { SyncPushRequest, SyncPushRoute } from '../routes/SyncPushRoute';
-import { SyncPushStatusRequest, SyncPushStatusRoute } from '../routes/SyncPushStatusRoute';
-import { SyncPushCompleteRequest, SyncPushCompleteRoute } from '../routes/SyncPushCompleteRoute';
+import type { CentralSyncManager } from '../sync';
+import { type SyncStartSessionRequest, SyncStartSessionRoute } from '../routes/SyncStartSessionRoute';
+import { type SyncReadyRequest, SyncReadyRoute } from '../routes/SyncReadyRoute';
+import { type SyncPullReadyRequest, SyncPullReadyRoute } from '../routes/SyncPullReadyRoute';
+import { type SyncMetadataRequest, SyncMetadataRoute } from '../routes/SyncMetadataRoute';
+import { type SyncInitiatePullRequest, SyncInitiatePullRoute } from '../routes/SyncInitiatePullRoute';
+import { type SyncPullMetadataRequest, SyncPullMetadataRoute } from '../routes/SyncPullMetadataRoute';
+import { type SyncPullRequest, SyncPullRoute } from '../routes/SyncPullRoute';
+import { type SyncEndSessionRequest, SyncEndSessionRoute } from '../routes/SyncEndSessionRoute';
+import { type SyncPushRequest, SyncPushRoute } from '../routes/SyncPushRoute';
+import { type SyncPushStatusRequest, SyncPushStatusRoute } from '../routes/SyncPushStatusRoute';
+import { type SyncPushCompleteRequest, SyncPushCompleteRoute } from '../routes/SyncPushCompleteRoute';
 
 export const addCentralSyncManagerToContext =
   (centralSyncManager: CentralSyncManager) =>

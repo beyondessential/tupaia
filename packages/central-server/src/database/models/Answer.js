@@ -1,5 +1,3 @@
-/* eslint-disable camelcase */
-
 import winston from 'winston';
 
 import { AnswerModel as BaseAnswerModel, DatabaseRecord, RECORDS } from '@tupaia/database';

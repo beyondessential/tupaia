@@ -139,8 +139,8 @@ export const SqlEditor = ({
       meta: 'keyword',
     }));
     const tableList = tables.map(key => ({
-      caption: `${key}`,
-      value: `${key}`,
+      caption: key,
+      value: key,
       meta: 'table',
     }));
     const wordCompleter = {
@@ -150,7 +150,6 @@ export const SqlEditor = ({
       },
     };
 
-    // eslint-disable-next-line no-param-reassign
     editor.view.ace.edit(editorName).completers = [wordCompleter];
   };
 

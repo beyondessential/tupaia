@@ -1,5 +1,4 @@
-import chai from 'chai';
-import sinon from 'sinon';
+import { describe, it, beforeAll, afterAll, afterEach, expect, vi } from 'vitest';
 import xlsx from 'xlsx';
 import {
   findOrCreateDummyRecord,
@@ -11,10 +10,9 @@ import { resetTestData, TestableApp } from '../../../testUtilities';
 import { TUPAIA_ADMIN_PANEL_PERMISSION_GROUP } from '../../../../permissions';
 import { INFO_COLUMN_HEADERS } from '../../../../apiV2/export/exportSurveyResponses';
 
-const { expect } = chai;
-
 const DEFAULT_POLICY = {
   DL: ['Public'],
+  GS: [TUPAIA_ADMIN_PANEL_PERMISSION_GROUP, 'Admin'],
   KI: [TUPAIA_ADMIN_PANEL_PERMISSION_GROUP, 'Admin', 'Public'],
   SB: [TUPAIA_ADMIN_PANEL_PERMISSION_GROUP, 'Royal Australasian College of Surgeons'],
   VU: [TUPAIA_ADMIN_PANEL_PERMISSION_GROUP, 'Admin', 'Donor'],
@@ -39,16 +37,17 @@ const expectAccessibleExportDataHeaderRow = exportData => {
 describe('exportSurveyResponses(): GET export/surveysResponses', () => {
   const app = new TestableApp();
   const { models } = app;
-  let vanuatuCountry;
-  let kiribatiCountry;
+  let vuCountry;
+  let kiCountry;
+  let gsCountry;
   let survey1;
   let survey2;
   let user;
 
-  before(async () => {
+  beforeAll(async () => {
     await resetTestData();
 
-    sinon.stub(xlsx.utils, 'aoa_to_sheet');
+    vi.spyOn(xlsx.utils, 'aoa_to_sheet').mockReturnValue(undefined);
 
     user = await findOrCreateDummyRecord(models.user, {
       email: 'test_user@email.com',
@@ -63,20 +62,24 @@ describe('exportSurveyResponses(): GET export/surveysResponses', () => {
     const donorPermissionGroup = await findOrCreateDummyRecord(models.permissionGroup, {
       name: 'Donor',
     });
-    ({ country: vanuatuCountry } = await findOrCreateDummyCountryEntity(models, {
+    ({ country: vuCountry } = await findOrCreateDummyCountryEntity(models, {
       code: 'VU',
       name: 'Vanuatu',
     }));
-    ({ country: kiribatiCountry } = await findOrCreateDummyCountryEntity(models, {
+    ({ country: kiCountry } = await findOrCreateDummyCountryEntity(models, {
       code: 'KI',
       name: 'Kiribati',
+    }));
+    ({ country: gsCountry } = await findOrCreateDummyCountryEntity(models, {
+      code: 'GS',
+      name: 'South Georgia and the South Sandwich Islands', // > 30 characters
     }));
 
     [{ survey: survey1 }, { survey: survey2 }] = await buildAndInsertSurveys(models, [
       {
         code: TEST_SURVEY_1_CODE,
         name: TEST_SURVEY_1_NAME,
-        country_ids: [vanuatuCountry.id],
+        country_ids: [vuCountry.id, gsCountry.id],
         permission_group_id: adminPermissionGroup.id,
         questions: [
           { code: 'question_1_test', text: 'Question 1 Test', type: 'FreeText' },
@@ -88,7 +91,7 @@ describe('exportSurveyResponses(): GET export/surveysResponses', () => {
       {
         code: TEST_SURVEY_2_CODE,
         name: TEST_SURVEY_2_NAME,
-        country_ids: [vanuatuCountry.id],
+        country_ids: [vuCountry.id],
         permission_group_id: donorPermissionGroup.id,
         questions: [
           { code: 'question_5_test', text: 'Question 5 Test', type: 'FreeText' },
@@ -102,7 +105,7 @@ describe('exportSurveyResponses(): GET export/surveysResponses', () => {
     await buildAndInsertSurveyResponses(models, [
       {
         surveyCode: survey1.code,
-        entityCode: vanuatuCountry.code,
+        entityCode: vuCountry.code,
         data_time: new Date(),
         answers: {
           question_1_test: 'question_1_test answer',
@@ -111,7 +114,7 @@ describe('exportSurveyResponses(): GET export/surveysResponses', () => {
       },
       {
         surveyCode: survey1.code,
-        entityCode: vanuatuCountry.code,
+        entityCode: vuCountry.code,
         data_time: new Date(),
         answers: {
           question_3_test: 'question_3_test answer',
@@ -119,8 +122,16 @@ describe('exportSurveyResponses(): GET export/surveysResponses', () => {
         },
       },
       {
+        surveyCode: survey1.code,
+        entityCode: gsCountry.code,
+        data_time: new Date(),
+        answers: {
+          question_1_test: 'question_1_test answer',
+        },
+      },
+      {
         surveyCode: survey2.code,
-        entityCode: vanuatuCountry.code,
+        entityCode: vuCountry.code,
         data_time: new Date(),
         answers: {
           question_5_test: 'question_5_test answer',
@@ -129,7 +140,7 @@ describe('exportSurveyResponses(): GET export/surveysResponses', () => {
       },
       {
         surveyCode: survey2.code,
-        entityCode: kiribatiCountry.code,
+        entityCode: kiCountry.code,
         outdated: true,
         data_time: new Date(),
         answers: {
@@ -140,13 +151,13 @@ describe('exportSurveyResponses(): GET export/surveysResponses', () => {
     ]);
   });
 
-  after(() => {
-    xlsx.utils.aoa_to_sheet.restore();
+  afterAll(() => {
+    xlsx.utils.aoa_to_sheet.mockRestore();
   });
 
   afterEach(() => {
     app.revokeAccess();
-    xlsx.utils.aoa_to_sheet.resetHistory();
+    xlsx.utils.aoa_to_sheet.mockClear();
   });
 
   describe('Test permissions when exporting survey responses', async () => {
@@ -154,26 +165,26 @@ describe('exportSurveyResponses(): GET export/surveysResponses', () => {
       it('one survey', async () => {
         await app.grantAccess(DEFAULT_POLICY);
         await app.get(
-          `export/surveyResponses?surveyCodes=${survey1.code}&countryCode=${vanuatuCountry.code}`,
+          `export/surveyResponses?surveyCodes=${survey1.code}&countryCode=${vuCountry.code}`,
         );
 
         expect(xlsx.utils.aoa_to_sheet).to.have.been.calledOnce;
 
-        const exportData = xlsx.utils.aoa_to_sheet.getCall(0).args[0];
+        const exportData = xlsx.utils.aoa_to_sheet.mock.calls[0][0];
         expectAccessibleExportDataHeaderRow(exportData);
       });
 
       it('multiple surveys', async () => {
         await app.grantAccess(DEFAULT_POLICY);
         await app.get(
-          `export/surveyResponses?surveyCodes=${survey1.code}&surveyCodes=${survey2.code}&countryCode=${vanuatuCountry.code}`,
+          `export/surveyResponses?surveyCodes=${survey1.code}&surveyCodes=${survey2.code}&countryCode=${vuCountry.code}`,
         );
 
         // Has access to both survey1 and survey2
         expect(xlsx.utils.aoa_to_sheet).to.have.been.calledTwice;
 
-        for (let i = 0; i < xlsx.utils.aoa_to_sheet.callCount; i++) {
-          const exportData = xlsx.utils.aoa_to_sheet.getCall(i).args[0];
+        for (let i = 0; i < xlsx.utils.aoa_to_sheet.mock.calls.length; i++) {
+          const exportData = xlsx.utils.aoa_to_sheet.mock.calls[i][0];
           expectAccessibleExportDataHeaderRow(exportData);
         }
       });
@@ -181,7 +192,7 @@ describe('exportSurveyResponses(): GET export/surveysResponses', () => {
       it('ignores outdated survey responses', async () => {
         await app.grantAccess(DEFAULT_POLICY);
         await app.get(
-          `export/surveyResponses?surveyCodes=${survey2.code}&countryCode=${kiribatiCountry.code}`,
+          `export/surveyResponses?surveyCodes=${survey2.code}&countryCode=${kiCountry.code}`,
         );
 
         // Should not fetch outdated survey response so there should be no export data
@@ -201,13 +212,13 @@ describe('exportSurveyResponses(): GET export/surveysResponses', () => {
 
         await app.grantAccess(policy);
         await app.get(
-          `export/surveyResponses?surveyCodes=${survey1.code}&countryCode=${vanuatuCountry.code}`,
+          `export/surveyResponses?surveyCodes=${survey1.code}&countryCode=${vuCountry.code}`,
         );
 
         expect(xlsx.utils.aoa_to_sheet).to.have.been.calledOnce;
 
         // Check the permissions error message in survey1 sheet
-        const exportData = xlsx.utils.aoa_to_sheet.getCall(0).args[0];
+        const exportData = xlsx.utils.aoa_to_sheet.mock.calls[0][0];
         expect(exportData).to.be.deep.equal([[`You do not have export access to ${survey1.name}`]]);
       });
 
@@ -222,15 +233,15 @@ describe('exportSurveyResponses(): GET export/surveysResponses', () => {
 
         await app.grantAccess(policy);
         await app.get(
-          `export/surveyResponses?surveyCodes=${survey1.code}&surveyCodes=${survey2.code}&countryCode=${vanuatuCountry.code}`,
+          `export/surveyResponses?surveyCodes=${survey1.code}&surveyCodes=${survey2.code}&countryCode=${vuCountry.code}`,
         );
 
         expect(xlsx.utils.aoa_to_sheet).to.have.been.calledTwice;
 
         // Sheet order is non-deterministic
         const sheetExportData = [
-          xlsx.utils.aoa_to_sheet.getCall(0).args[0],
-          xlsx.utils.aoa_to_sheet.getCall(1).args[0],
+          xlsx.utils.aoa_to_sheet.mock.calls[0][0],
+          xlsx.utils.aoa_to_sheet.mock.calls[1][0],
         ];
 
         // Use length of response to make an informed guess which survey is in each sheet
@@ -254,12 +265,12 @@ describe('exportSurveyResponses(): GET export/surveysResponses', () => {
     it('should export the user answers with name and id', async () => {
       await app.grantAccess(DEFAULT_POLICY);
       await app.get(
-        `export/surveyResponses?surveyCodes=${survey1.code}&countryCode=${vanuatuCountry.code}`,
+        `export/surveyResponses?surveyCodes=${survey1.code}&countryCode=${vuCountry.code}`,
       );
 
       expect(xlsx.utils.aoa_to_sheet).to.have.been.calledOnce;
 
-      const exportData = xlsx.utils.aoa_to_sheet.getCall(0).args[0];
+      const exportData = xlsx.utils.aoa_to_sheet.mock.calls[0][0];
 
       const userAnswerRow = exportData.find(row => row[1] === 'User');
       expect(userAnswerRow.includes('Test User (test_user)')).to.be.true;
@@ -268,16 +279,30 @@ describe('exportSurveyResponses(): GET export/surveysResponses', () => {
     it('should ignore the entry if the user id is invalid', async () => {
       await app.grantAccess(DEFAULT_POLICY);
       await app.get(
-        `export/surveyResponses?surveyCodes=${survey2.code}&countryCode=${vanuatuCountry.code}`,
+        `export/surveyResponses?surveyCodes=${survey2.code}&countryCode=${vuCountry.code}`,
       );
 
       expect(xlsx.utils.aoa_to_sheet).to.have.been.calledOnce;
 
-      const exportData = xlsx.utils.aoa_to_sheet.getCall(0).args[0];
+      const exportData = xlsx.utils.aoa_to_sheet.mock.calls[0][0];
 
       const userAnswerRow = exportData.find(row => row[1] === 'User');
 
       expect(userAnswerRow.includes('Could not find user with id unknown_user_id')).to.be.true;
     });
+  });
+
+  it('should export entity names in full', async () => {
+    await app.grantAccess(DEFAULT_POLICY);
+    await app.get(
+      `export/surveyResponses?surveyCodes=${survey1.code}&countryCode=${gsCountry.code}`,
+    );
+
+    expect(xlsx.utils.aoa_to_sheet).to.have.been.calledOnce;
+
+    const exportData = xlsx.utils.aoa_to_sheet.mock.calls[0][0];
+
+    const entityNameRow = exportData.find(row => row.includes('Entity Name'));
+    expect(entityNameRow.includes(gsCountry.name)).to.be.true;
   });
 });

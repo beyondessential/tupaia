@@ -1,5 +1,5 @@
 import { sleep } from '@tupaia/utils';
-import { TupaiaDatabase } from '@tupaia/database';
+import type { TupaiaDatabase } from '@tupaia/database';
 
 // TODO: Move to config model RN-1668
 const NUMBER_CONCURRENT_PULL_SNAPSHOTS = 4;

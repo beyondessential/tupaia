@@ -1,7 +1,7 @@
 import { yup } from '@tupaia/utils';
 
-import { ReportServerAggregator } from '../../aggregator';
-import { TransformTable } from '../transform';
+import type { ReportServerAggregator } from '../../aggregator';
+import type { TransformTable } from '../transform';
 import { outputBuilders } from './functions/outputBuilders';
 
 type OutputParams = {

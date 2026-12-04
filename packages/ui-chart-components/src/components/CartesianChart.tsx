@@ -8,11 +8,11 @@ import {
   Legend,
   ResponsiveContainer,
   Tooltip,
-  LegendProps,
+  type LegendProps,
 } from 'recharts';
-import { ChartReport, ChartType, isComposedChartConfig } from '@tupaia/types';
+import { type ChartReport, ChartType, isComposedChartConfig } from '@tupaia/types';
 import { DEFAULT_DATA_KEY } from '../constants';
-import { LegendPosition, CartesianChartConfig } from '../types';
+import type { LegendPosition, CartesianChartConfig } from '../types';
 import { isMobile } from '../utils';
 import {
   BarChart as BarChartComponent,
@@ -126,7 +126,6 @@ export const CartesianChart = ({
     'chartConfig' in config && config.chartConfig ? config.chartConfig : {};
   const [chartConfig, setChartConfig] = useState(initialChartConfig);
   const [activeDataKeys, setActiveDataKeys] = useState<string[]>([]);
-  // eslint-disable-next-line no-unused-vars
   const [_, setLoaded] = useState(false);
 
   // Trigger rendering of the chart to fix an issue with the legend overlapping the chart.

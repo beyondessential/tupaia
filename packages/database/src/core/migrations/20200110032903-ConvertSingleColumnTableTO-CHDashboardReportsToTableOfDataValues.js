@@ -1,4 +1,3 @@
-/* eslint-disable func-names */
 import { buildSingleColumnTableCells } from '../utilities/migration';
 
 ('use strict');

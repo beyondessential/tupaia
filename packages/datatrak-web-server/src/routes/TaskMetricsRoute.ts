@@ -1,7 +1,7 @@
-import { Request } from 'express';
+import type { Request } from 'express';
 
 import { Route } from '@tupaia/server-boilerplate';
-import { DatatrakWebTaskMetricsRequest } from '@tupaia/types';
+import type { DatatrakWebTaskMetricsRequest } from '@tupaia/types';
 
 export type TaskMetricsRequest = Request<
   DatatrakWebTaskMetricsRequest.Params,

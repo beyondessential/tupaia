@@ -1,6 +1,6 @@
 {
   "name": "@tupaia/ui-components",
-  "version": "1.6.0",
+  "version": "1.7.0",
   "private": true,
   "description": "A library of user interface components for the monorepo",
   "repository": {
@@ -13,14 +13,18 @@
   "types": "src/index.ts",
   "sideEffects": false,
   "scripts": {
-    "lint": "yarn package:lint",
-    "lint:fix": "yarn lint --fix",
-    "test": "yarn package:test --env=jsdom",
+    "lint": "yarn run package:lint",
+    "lint:fix": "yarn run lint --fix",
+    "test": "yarn run package:test",
     "test:coverage": "yarn test --coverage",
-    "test:watch": "yarn test --watch",
+    "test:watch": "vitest",
     "start-storybook": "yarn package:storybook:start",
-    "build-storybook": "yarn package:storybook:build"
+    "build-storybook": "yarn package:storybook:build",
+    "setup-test": "yarn package:test:install-browser"
   },
+  "browserslist": [
+    "baseline widely available"
+  ],
   "dependencies": {
     "@date-io/date-fns": "1.x",
     "@material-ui/core": "^4.12.0",
@@ -34,7 +38,7 @@
     "csstype": "^3.1.3",
     "date-fns": "^2.30.0",
     "downloadjs": "^1.4.7",
-    "es-toolkit": "^1.46.0",
+    "es-toolkit": "^1.53.2",
     "jszip": "^3.10.1",
     "lucide-react": "^0.525.0",
     "markdown-to-jsx": "^7.7.13",
@@ -53,19 +57,17 @@
     "xlsx": "file:../../vendor/xlsx-0.20.3.tgz"
   },
   "devDependencies": {
-    "@testing-library/dom": "^10.4.0",
-    "@testing-library/jest-dom": "^6.2.0",
-    "@testing-library/react": "12.1.5",
-    "@testing-library/user-event": "^13.5.0",
+    "@tupaia/test-utils": "workspace:*",
     "@types/downloadjs": "^1.4.6",
-    "@types/jest": "^29.5.14",
     "@types/qrcode": "^1.5.1",
     "@types/react-dom": "^16.9.18",
     "@types/react-router-dom": "^5.3.3",
     "@types/react-table": "^7.7.14",
     "@types/styled-components": "^5.0.0",
     "faker": "^4.1.0",
-    "jest": "^29.7.0",
-    "react-password-strength-bar": "^0.4.1"
+    "react-password-strength-bar": "^0.4.1",
+    "typescript": "~6.0.3",
+    "vite": "^8.3.8",
+    "vitest": "^5.1.1"
   }
 }

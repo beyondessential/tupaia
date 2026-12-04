@@ -1,3 +1,4 @@
+import { describe, it, expect } from 'vitest';
 import { Authenticator } from '../../Authenticator';
 import { models, AccessPolicyBuilderStub, getPolicyForUserStub } from './Authenticator.stubs';
 import { accessPolicy, verifiedUser } from './Authenticator.fixtures';
@@ -7,7 +8,11 @@ export const testAuthenticateRefreshToken = () => {
 
   describe('throws an error with invalid arguments', () => {
     const testData = [
-      ['undefined', undefined, "Cannot read properties of undefined (reading 'refreshToken')"],
+      [
+        'undefined',
+        undefined,
+        "Cannot destructure property 'refreshToken' of 'undefined' as it is undefined.",
+      ],
       ['empty', {}, 'Please supply refreshToken'],
       [
         'no fresh token',
@@ -20,14 +25,14 @@ export const testAuthenticateRefreshToken = () => {
       ['expired refresh token', { refreshToken: 'expiredToken' }, 'Refresh token has expired'],
     ];
     it.each(testData)('%s', async (_, input, expectedError) => {
-      await expect(authenticator.authenticateRefreshToken(input)).toBeRejectedWith(expectedError);
+      await expect(authenticator.authenticateRefreshToken(input)).rejects.toThrow(expectedError);
     });
   });
 
   it('should respond correctly with a valid refresh token', async () => {
     return expect(
       authenticator.authenticateRefreshToken({ refreshToken: 'validToken' }),
-    ).toResolve();
+    ).resolves.not.toThrow();
   });
 
   describe('should build the correct access policy for the meditrak device', () => {
@@ -58,7 +63,10 @@ export const testAuthenticateRefreshToken = () => {
             refreshToken,
             user: verifiedUser,
           });
-          expect(getPolicyForUserStub).toHaveBeenCalledOnceWith(verifiedUser.id, useLegacyFormat);
+          expect(getPolicyForUserStub).toHaveBeenCalledExactlyOnceWith(
+            verifiedUser.id,
+            useLegacyFormat,
+          );
         });
       });
     });

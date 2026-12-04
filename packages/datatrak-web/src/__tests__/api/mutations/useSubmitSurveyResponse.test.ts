@@ -1,112 +1,77 @@
-import { rest } from 'msw';
-import { setupServer } from 'msw/node';
+import { describe, it, expect, beforeAll, afterAll, afterEach, vi } from 'vitest';
+import { http, HttpResponse } from 'msw';
+import { setupWorker } from 'msw/browser';
 import { act } from 'react-dom/test-utils';
 import { generatePath } from 'react-router';
 
-import { QuestionType } from '@tupaia/types';
-
 import { useSubmitSurveyResponse } from '../../../api/mutations';
+import * as useEntity from '../../../api/queries/useEntity';
+import * as useShowCoconutsPigs from '../../../api/queries/useShowCoconutsPigs';
+import * as useSurvey from '../../../api/queries/useSurvey';
+import * as useUser from '../../../api/queries/useUser';
 import { Coconut } from '../../../components';
 import { ROUTES } from '../../../constants';
 import { successToast } from '../../../utils';
+import * as toast from '../../../utils/toast';
 import { renderMutation } from '../../helpers/render';
 
-jest.mock('../../../api/queries', () => {
-  const actual = jest.requireActual('../../../api/queries');
-  return {
-    ...actual,
-    useUser: jest.fn().mockReturnValue({}),
-    useSurvey: jest.fn().mockReturnValue({}),
-    useEntityByCode: jest.fn().mockReturnValue({}),
-    useShowCoconutsPigs: jest.fn().mockReturnValue({ showCoconutsPigs: true, isLoading: false }),
-  };
-});
+// Spy-mode mocks (the original module, with every export spied on), with some exports overridden
+// below. Factories that spread `importOriginal()` would deadlock, as these modules’ imports import
+// them back; and the `api/queries` barrel can’t be spied on, being all `export *`s.
+vi.mock('../../../api/queries/useUser', { spy: true });
+vi.mock('../../../api/queries/useSurvey', { spy: true });
+vi.mock('../../../api/queries/useEntity', { spy: true });
+vi.mock('../../../api/queries/useShowCoconutsPigs', { spy: true });
+vi.mock('../../../utils/toast', { spy: true });
 
-jest.mock('../../../features/Survey/SurveyContext/SurveyContext.tsx', () => ({
+vi.mocked(useUser.useUser).mockReturnValue({} as never);
+vi.mocked(useSurvey.useSurvey).mockReturnValue({} as never);
+vi.mocked(useEntity.useEntityByCode).mockReturnValue({} as never);
+vi.mocked(useShowCoconutsPigs.useShowCoconutsPigs).mockReturnValue({
+  showCoconutsPigs: true,
+  isLoading: false,
+} as never);
+
+vi.mock('../../../features/Survey/SurveyContext/SurveyContext.tsx', () => ({
   useSurveyForm: () => ({
     resetForm: () => 'doReset',
   }),
 }));
 
-// Mock out the useSurveyResponseData hook so that we don't need tp mock out everything that that hook uses
-jest.mock('../../../api/mutations', () => {
-  const actual = jest.requireActual('../../../api/mutations');
-  return {
-    ...actual,
-    useSurveyResponseData: jest.fn().mockReturnValue({
-      surveyStartTime: 'theStartTime',
-      surveyId: 'theSurveyId',
-      countryId: 'theCountryId',
-      questions: [
-        {
-          questionId: 'question1',
-          type: QuestionType.FreeText,
-          id: '1',
-          componentId: '1',
-          componentNumber: 1,
-          text: 'question1',
-        },
-        {
-          questionId: 'question2',
-          type: QuestionType.Number,
-          id: '2',
-          componentId: '2',
-          text: 'question2',
-          componentNumber: 2,
-        },
-      ],
-    }),
-  };
-});
-
 // Mock out the react-router hooks so that we can check the correct path is navigated to
-const mockedUseNavigate = jest.fn();
-jest.mock('react-router', () => {
-  const actual = jest.requireActual('react-router');
+const mockedUseNavigate = vi.hoisted(() => vi.fn());
+vi.mock('react-router', async importOriginal => {
+  const actual = await importOriginal<typeof import('react-router')>();
   return {
     ...actual,
-    generatePath: jest.fn().mockReturnValue('thePath'),
-    useNavigate: jest.fn(() => mockedUseNavigate),
-    useParams: jest.fn().mockReturnValue({}),
+    generatePath: vi.fn().mockReturnValue('thePath'),
+    useNavigate: vi.fn(() => mockedUseNavigate),
+    useParams: vi.fn().mockReturnValue({}),
   };
 });
 
 // Mock out the successToast function so that we can check that it is called with the correct arguments
-jest.mock('../../../utils/toast', () => {
-  const actual = jest.requireActual('../../../utils/toast');
-  return {
-    ...actual,
-    successToast: jest.fn(),
-  };
-});
+vi.mocked(toast.successToast).mockImplementation(() => {});
 
-const server = setupServer(
-  rest.post('*/v1/submitSurveyResponse', (_, res, ctx) => {
-    return res(
-      ctx.status(200),
-      ctx.json({
-        createdEntities: [],
-      }),
-    );
-  }),
+const worker = setupWorker(
+  http.post('*/v1/submitSurveyResponse', () => HttpResponse.json({ createdEntities: [] })),
 );
-beforeAll(() => server.listen());
-afterEach(() => server.resetHandlers());
-afterAll(() => server.close());
+beforeAll(() => worker.start({ quiet: true, onUnhandledRequest: 'bypass' }));
+afterEach(() => worker.resetHandlers());
+afterAll(() => worker.stop());
 
 describe('useSubmitSurvey', () => {
   it('should call successToast and navigate to the success screen on successful submission of survey', async () => {
-    const { result, waitFor } = await renderMutation(useSubmitSurveyResponse);
+    const { result } = renderMutation(useSubmitSurveyResponse);
     act(() => {
       result.current.mutate({
         question1: 'answer1',
         question2: 'answer2',
       });
     });
-    await waitFor(() => {
-      return result.current.isSuccess;
+    await vi.waitFor(() => {
+      expect(result.current.isSuccess).toBe(true);
     });
-    expect(result.current.isSuccess).toBe(true);
     expect(successToast).toHaveBeenCalledWith('Congratulations! You’ve earned a coconut', Coconut);
     expect(mockedUseNavigate).toHaveBeenCalledWith(generatePath(ROUTES.SURVEY_SUCCESS, {}), {
       state: {

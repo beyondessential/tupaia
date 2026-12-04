@@ -48,7 +48,6 @@ const VerifiableBody = props => {
   return <TableBody TableRow={Row} {...props} />;
 };
 
-/* eslint-disable react/prop-types */
 const ActionsRow = ({ children, isSiteReport }) =>
   isSiteReport ? (
     <FlexEnd p={2}>{children}</FlexEnd>
@@ -57,7 +56,6 @@ const ActionsRow = ({ children, isSiteReport }) =>
       {children}
     </FlexSpaceBetween>
   );
-/* eslint-enable react/prop-types */
 
 const columns = [
   {

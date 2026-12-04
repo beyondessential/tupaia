@@ -1,6 +1,6 @@
 {
   "name": "@tupaia/lesmis",
-  "version": "1.6.0",
+  "version": "1.7.0",
   "private": true,
   "description": "Lao PDR Education and Sports Management Information System",
   "repository": {
@@ -13,15 +13,16 @@
   "scripts": {
     "build": "yarn run package:build:vite",
     "preview": "vite preview",
-    "lint": "yarn package:lint",
-    "lint:fix": "yarn lint --fix",
+    "lint": "yarn run package:lint",
+    "lint:fix": "yarn run lint --fix",
     "start-stack": "yarn package:start-stack lesmis",
-    "test": "yarn package:test",
+    "test": "yarn run package:test",
     "start": "yarn package:start:vite --port 3003",
-    "start-dev": "yarn start"
+    "start-dev": "yarn start",
+    "setup-test": "yarn package:test:install-browser"
   },
   "browserslist": [
-    "defaults"
+    "baseline widely available"
   ],
   "dependencies": {
     "@material-ui/core": "^4.12.0",
@@ -39,7 +40,7 @@
     "camelcase": "^6.2.0",
     "dom-to-image": "^2.6.0",
     "downloadjs": "^1.4.7",
-    "es-toolkit": "^1.46.0",
+    "es-toolkit": "^1.53.2",
     "leaflet": "^1.7.1",
     "moment": "^2.24.0",
     "prop-types": "^15.7.2",
@@ -55,7 +56,8 @@
     "styled-components": "^5.1.0"
   },
   "devDependencies": {
-    "jest": "^29.7.0",
-    "vite": "^8.3.8"
+    "@tupaia/test-utils": "workspace:*",
+    "vite": "^8.3.8",
+    "vitest": "^5.1.1"
   }
 }

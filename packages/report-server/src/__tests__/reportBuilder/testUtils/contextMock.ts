@@ -1,4 +1,4 @@
-import { Context } from '../../../reportBuilder/context';
+import type { Context } from '../../../reportBuilder/context';
 
 export const contextMock = {
   request: {},

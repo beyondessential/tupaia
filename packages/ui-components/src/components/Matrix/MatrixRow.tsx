@@ -1,9 +1,9 @@
 import React, { useContext } from 'react';
-import { ButtonProps, TableRow as MuiTableRow } from '@material-ui/core';
+import { type ButtonProps, TableRow as MuiTableRow } from '@material-ui/core';
 import { KeyboardArrowRight } from '@material-ui/icons';
 import styled from 'styled-components';
 import { Link as RouterLink } from 'react-router-dom-v6';
-import { MatrixRowType } from '../../types';
+import type { MatrixRowType } from '../../types';
 import { Button } from '../Button';
 import { MatrixCell } from './MatrixCell';
 import { ACTION_TYPES, MatrixContext, MatrixDispatchContext } from './MatrixContext';

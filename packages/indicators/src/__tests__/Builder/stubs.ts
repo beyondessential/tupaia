@@ -1,6 +1,6 @@
+import { createMockInstance } from '@tupaia/test-utils';
 import { Aggregator } from '@tupaia/aggregator';
-import { createJestMockInstance } from '@tupaia/utils';
-import { Analytic } from '../../types';
+import type { Analytic } from '../../types';
 
 export const createAggregator = (analyticFixtures: Analytic[] = []): Aggregator => {
   const fetchAnalytics = async (codes: string[]) => {
@@ -8,5 +8,5 @@ export const createAggregator = (analyticFixtures: Analytic[] = []): Aggregator 
     return { results };
   };
 
-  return createJestMockInstance('@tupaia/aggregator', 'Aggregator', { fetchAnalytics });
+  return createMockInstance(Aggregator, { fetchAnalytics });
 };

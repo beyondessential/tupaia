@@ -1,6 +1,6 @@
-import { LegacyReport, Report } from '../types';
+import type { LegacyReport, Report } from '../types';
 import { extractDataFromReport } from '../utils';
-import { DashboardItem, DashboardViz, DashboardVizResource } from './types';
+import type { DashboardItem, DashboardViz, DashboardVizResource } from './types';
 
 const getLegacyData = (report: LegacyReport) => {
   const { dataBuilder, config, dataServices } = report;

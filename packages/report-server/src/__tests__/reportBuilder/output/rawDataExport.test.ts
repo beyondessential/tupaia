@@ -1,3 +1,4 @@
+import { describe, it, expect, vi } from 'vitest';
 import { Aggregator } from '@tupaia/aggregator';
 import { ReportServerAggregator } from '../../../aggregator';
 import { buildOutput } from '../../../reportBuilder/output';
@@ -7,7 +8,7 @@ import { MULTIPLE_TRANSFORMED_DATA_FOR_RAW_DATA_EXPORT } from './output.fixtures
 describe('rawDataExport', () => {
   const dataBroker = { context: {} };
   const aggregator = new Aggregator(dataBroker);
-  jest.spyOn(aggregator, 'fetchDataGroup').mockImplementation(() => {
+  vi.spyOn(aggregator, 'fetchDataGroup').mockImplementation(() => {
     return new Promise(resolve => {
       process.nextTick(() =>
         resolve({

@@ -1,7 +1,7 @@
-import { Request } from 'express';
+import type { Request } from 'express';
 
 import { Route } from '@tupaia/server-boilerplate';
-import { DataTablePreviewRequest } from '@tupaia/types';
+import type { DataTablePreviewRequest } from '@tupaia/types';
 
 export type FetchPreviewDataRequest = Request<
   Record<string, unknown>,

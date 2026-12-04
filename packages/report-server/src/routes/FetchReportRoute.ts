@@ -1,13 +1,13 @@
-import { Request } from 'express';
+import type { Request } from 'express';
 import { Aggregator } from '@tupaia/aggregator';
 import { Route } from '@tupaia/server-boilerplate';
 import { DataBroker } from '@tupaia/data-broker';
 import { isNotNullish, isObject } from '@tupaia/tsutils';
 import { ReportServerAggregator } from '../aggregator';
-import { ReportBuilder, BuiltReport } from '../reportBuilder';
-import { ReportRouteQuery, ReportRouteBody } from './types';
+import { ReportBuilder, type BuiltReport } from '../reportBuilder';
+import type { ReportRouteQuery, ReportRouteBody } from './types';
 import { parseOrgUnitCodes } from './parseOrgUnitCodes';
-import { Matrix } from '../reportBuilder/output/functions/matrix/types';
+import type { Matrix } from '../reportBuilder/output/functions/matrix/types';
 
 export type FetchReportRequest = Request<
   { reportCode: string },

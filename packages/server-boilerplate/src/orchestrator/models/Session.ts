@@ -3,9 +3,9 @@ import { AccessPolicy } from '@tupaia/access-policy';
 import { RespondingError, createBearerHeader, getTokenExpiry } from '@tupaia/utils';
 import { SyncDirections } from '@tupaia/constants';
 
-import { AccessPolicyObject } from '../../types';
+import type { AccessPolicyObject } from '../../types';
 import { AuthConnection } from '../auth';
-import { Request } from 'express';
+import type { Request } from 'express';
 
 interface SessionDetails {
   email: string;

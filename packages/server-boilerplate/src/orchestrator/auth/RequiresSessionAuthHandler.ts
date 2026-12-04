@@ -1,7 +1,7 @@
-import { Request } from 'express';
+import type { Request } from 'express';
 import { UnauthenticatedError } from '@tupaia/utils';
-import { AuthHandler } from '@tupaia/api-client';
-import { SessionRecord } from '../models';
+import type { AuthHandler } from '@tupaia/api-client';
+import type { SessionRecord } from '../models';
 
 // Requires a session and throws an error if attempting to getAuthHeader when no session is present
 export class RequiresSessionAuthHandler implements AuthHandler {

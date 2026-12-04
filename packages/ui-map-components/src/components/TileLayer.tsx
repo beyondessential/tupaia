@@ -1,5 +1,5 @@
 import React, { useRef, useEffect } from 'react';
-import { TileLayer as LeafletTileLayer } from 'leaflet';
+import type { TileLayer as LeafletTileLayer } from 'leaflet';
 import { TileLayer as ReactLeafletTileLayer, LayerGroup, AttributionControl } from 'react-leaflet';
 
 interface TileLayerProps {

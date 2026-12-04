@@ -2,7 +2,6 @@
  * @typedef {import('@tupaia/types').Survey} Survey
  */
 
-/* eslint-disable camelcase */
 import { JOIN_TYPES, processColumns } from '@tupaia/database';
 import { ensure } from '@tupaia/tsutils';
 import { NotFoundError } from '@tupaia/utils';

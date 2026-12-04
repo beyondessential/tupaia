@@ -1,3 +1,4 @@
+import { describe, it, expect, beforeAll, beforeEach, vi } from 'vitest';
 import { clearTestData, getTestModels, findOrCreateDummyRecord } from '@tupaia/database';
 import {
   BES_ADMIN_PERMISSION_GROUP,
@@ -7,7 +8,7 @@ import {
 import {
   findSyncSnapshotRecords,
   SYNC_SESSION_DIRECTION,
-  SyncSnapshotAttributes,
+  type SyncSnapshotAttributes,
 } from '@tupaia/sync';
 import { sleep } from '@tupaia/utils';
 import { AccessPolicy } from '@tupaia/access-policy';
@@ -89,8 +90,8 @@ describe('CentralSyncManager.pull', () => {
     beforeEach(async () => {
       await clearTestData(models.database);
 
-      jest.resetModules();
-      jest.clearAllMocks();
+      vi.resetModules();
+      vi.clearAllMocks();
     });
 
     it('excludes manually inserted records when main snapshot transaction already started', async () => {

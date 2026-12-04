@@ -1,3 +1,4 @@
+import { describe, it, expect } from 'vitest';
 import { Authenticator } from '../../Authenticator';
 import { models, AccessPolicyBuilderStub, getPolicyForUserStub } from './Authenticator.stubs';
 import {
@@ -12,7 +13,11 @@ export const testAuthenticatePassword = () => {
 
   describe('throws an error with invalid arguments', () => {
     const testData = [
-      ['undefined', undefined, "Cannot read properties of undefined (reading 'emailAddress')"],
+      [
+        'undefined',
+        undefined,
+        "Cannot destructure property 'emailAddress' of 'undefined' as it is undefined.",
+      ],
       ['empty', {}, 'Please supply emailAddress, password and deviceName in the request body'],
       [
         'no emailAddress',
@@ -74,7 +79,7 @@ export const testAuthenticatePassword = () => {
     ];
 
     it.each(testData)('%s', async (_, input, expectedError) => {
-      await expect(authenticator.authenticatePassword(input)).toBeRejectedWith(expectedError);
+      await expect(authenticator.authenticatePassword(input)).rejects.toThrow(expectedError);
     });
   });
 
@@ -85,7 +90,7 @@ export const testAuthenticatePassword = () => {
         password: 'validPassword',
         deviceName: 'validDevice',
       }),
-    ).toResolve();
+    ).resolves.not.toThrow();
   });
 
   it('should respond with the expected values when the credentials are correct', async () => {
@@ -101,9 +106,9 @@ export const testAuthenticatePassword = () => {
       user: verifiedUser,
     });
 
-    expect(getPolicyForUserStub).toHaveBeenCalledOnceWith(verifiedUser.id);
+    expect(getPolicyForUserStub).toHaveBeenCalledExactlyOnceWith(verifiedUser.id);
 
-    expect(models.refreshToken.updateOrCreate).toHaveBeenCalledOnceWith(
+    expect(models.refreshToken.updateOrCreate).toHaveBeenCalledExactlyOnceWith(
       { device: 'validDevice', user_id: verifiedUser.id },
       { token: refreshToken, meditrak_device_id: null },
     );
@@ -150,9 +155,12 @@ export const testAuthenticatePassword = () => {
             user: verifiedUser,
           });
 
-          expect(getPolicyForUserStub).toHaveBeenCalledOnceWith(verifiedUser.id, useLegacyFormat);
+          expect(getPolicyForUserStub).toHaveBeenCalledExactlyOnceWith(
+            verifiedUser.id,
+            useLegacyFormat,
+          );
 
-          expect(models.meditrakDevice.updateOrCreate).toHaveBeenCalledOnceWith(
+          expect(models.meditrakDevice.updateOrCreate).toHaveBeenCalledExactlyOnceWith(
             {
               install_id: meditrakDeviceDetails.installId,
             },
@@ -164,7 +172,7 @@ export const testAuthenticatePassword = () => {
             },
           );
 
-          expect(models.refreshToken.updateOrCreate).toHaveBeenCalledOnceWith(
+          expect(models.refreshToken.updateOrCreate).toHaveBeenCalledExactlyOnceWith(
             {
               device: 'validDevice',
               user_id: verifiedUser.id,

@@ -1,5 +1,5 @@
 import React from 'react';
-import { ConditionalPresentationOptions, MatrixConfig } from '@tupaia/types';
+import type { ConditionalPresentationOptions, MatrixConfig } from '@tupaia/types';
 import { getIsUsingPillCell } from '@tupaia/ui-components';
 import styled from 'styled-components';
 

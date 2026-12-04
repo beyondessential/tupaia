@@ -1,11 +1,9 @@
-import chai from 'chai';
-import sinon from 'sinon';
+import { describe, it, expect } from 'vitest';
+import { createStubInstance } from '../testUtilities/createStubInstance';
 
 import { ModelRegistry } from '@tupaia/database';
 import { getUniversalTypes } from '../../database/utilities/getUniversalTypes';
 import { translateEntityConfig } from '../../database/utilities/translateEntityConfig';
-
-const { expect } = chai;
 
 const NEW_FORMAT_CONFIG_EXAMPLE_1 = {
   config: JSON.stringify({
@@ -94,7 +92,7 @@ const OLD_FORMAT_CONFIG_EXAMPLE_4 = {
   }),
 };
 
-const modelsStub = sinon.createStubInstance(ModelRegistry, {
+const modelsStub = createStubInstance(ModelRegistry, {
   getMinAppVersionByType: {
     answer: '0.0.1',
     entity: '1.7.98',

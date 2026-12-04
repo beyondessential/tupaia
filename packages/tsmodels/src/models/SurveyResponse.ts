@@ -1,9 +1,9 @@
-import {
+import type {
   SurveyResponseModel as BaseSurveyResponseModel,
   SurveyResponseRecord as BaseSurveyResponseRecord,
 } from '@tupaia/database';
-import { SurveyResponse } from '@tupaia/types';
-import { Model } from './types';
+import type { SurveyResponse } from '@tupaia/types';
+import type { Model } from './types';
 
 export interface SurveyResponseRecord extends SurveyResponse, BaseSurveyResponseRecord {}
 

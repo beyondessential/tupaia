@@ -1,3 +1,4 @@
+import { describe, it, expect } from 'vitest';
 import { compareAsc, compareDesc } from '../compare';
 
 const compareAscTestData = [

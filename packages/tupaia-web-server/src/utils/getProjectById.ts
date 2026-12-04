@@ -1,4 +1,4 @@
-import { Project } from '@tupaia/types';
+import type { Project } from '@tupaia/types';
 import { NotFoundError } from '@tupaia/utils';
 
 /**

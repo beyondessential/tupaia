@@ -1,3 +1,4 @@
+import { describe, it, expect } from 'vitest';
 import { TupaiaService } from '../../../services/tupaia/TupaiaService';
 import { createTupaiaDataApiStub } from './TupaiaService.stubs';
 import {
@@ -7,7 +8,7 @@ import {
   DATA_ELEMENT_METADATA,
   DATA_GROUPS,
 } from './TupaiaService.fixtures';
-import { DataBrokerModelRegistry } from '../../../types';
+import type { DataBrokerModelRegistry } from '../../../types';
 import { DataServiceMapping } from '../../../services/DataServiceMapping';
 
 const models = {} as DataBrokerModelRegistry;
@@ -20,11 +21,11 @@ const dataServiceMapping = new DataServiceMapping();
 
 describe('TupaiaService', () => {
   describe('push()', () => {
-    it('throws an error', () => expect(tupaiaService.push()).toBeRejectedWith('not supported'));
+    it('throws an error', () => expect(tupaiaService.push()).rejects.toThrow('not supported'));
   });
 
   describe('delete()', () => {
-    it('throws an error', () => expect(tupaiaService.delete()).toBeRejectedWith('not supported'));
+    it('throws an error', () => expect(tupaiaService.delete()).rejects.toThrow('not supported'));
   });
 
   describe('pullAnalytics', () => {
@@ -33,7 +34,7 @@ describe('TupaiaService', () => {
         await tupaiaService.pullAnalytics([DATA_ELEMENTS.POP01], {
           dataServiceMapping,
         });
-        expect(tupaiaDataApi.fetchAnalytics).toHaveBeenCalledOnceWith(
+        expect(tupaiaDataApi.fetchAnalytics).toHaveBeenCalledExactlyOnceWith(
           expect.objectContaining({ dataElementCodes: ['POP01'] }),
         );
       });
@@ -42,7 +43,7 @@ describe('TupaiaService', () => {
         await tupaiaService.pullAnalytics([DATA_ELEMENTS.POP01, DATA_ELEMENTS.POP02], {
           dataServiceMapping,
         });
-        expect(tupaiaDataApi.fetchAnalytics).toHaveBeenCalledOnceWith(
+        expect(tupaiaDataApi.fetchAnalytics).toHaveBeenCalledExactlyOnceWith(
           expect.objectContaining({ dataElementCodes: ['POP01', 'POP02'] }),
         );
       });
@@ -52,7 +53,7 @@ describe('TupaiaService', () => {
           dataServiceMapping,
           period: '20200822',
         });
-        expect(tupaiaDataApi.fetchAnalytics).toHaveBeenCalledOnceWith(
+        expect(tupaiaDataApi.fetchAnalytics).toHaveBeenCalledExactlyOnceWith(
           expect.objectContaining({ startDate: '2020-08-22', endDate: '2020-08-22' }),
         );
       });
@@ -66,7 +67,7 @@ describe('TupaiaService', () => {
         };
 
         await tupaiaService.pullAnalytics([DATA_ELEMENTS.POP01], options);
-        expect(tupaiaDataApi.fetchAnalytics).toHaveBeenCalledOnceWith(
+        expect(tupaiaDataApi.fetchAnalytics).toHaveBeenCalledExactlyOnceWith(
           expect.objectContaining(options),
         );
       });
@@ -117,13 +118,13 @@ describe('TupaiaService', () => {
         tupaiaService.pullEvents([DATA_GROUPS.POP01_GROUP, DATA_GROUPS.POP02_GROUP], {
           dataServiceMapping,
         }),
-      ).toBeRejectedWith(/Cannot .*multiple programs/));
+      ).rejects.toThrow(/Cannot .*multiple programs/));
 
     it('uses the data group code as `dataGroupCode`', async () => {
       await tupaiaService.pullEvents([DATA_GROUPS.POP01_GROUP], {
         dataServiceMapping,
       });
-      expect(tupaiaDataApi.fetchEvents).toHaveBeenCalledOnceWith(
+      expect(tupaiaDataApi.fetchEvents).toHaveBeenCalledExactlyOnceWith(
         expect.objectContaining({ dataGroupCode: 'POP01' }),
       );
     });
@@ -133,7 +134,7 @@ describe('TupaiaService', () => {
         dataServiceMapping,
         period: '20200822',
       });
-      expect(tupaiaDataApi.fetchEvents).toHaveBeenCalledOnceWith(
+      expect(tupaiaDataApi.fetchEvents).toHaveBeenCalledExactlyOnceWith(
         expect.objectContaining({ startDate: '2020-08-22', endDate: '2020-08-22' }),
       );
     });
@@ -148,7 +149,9 @@ describe('TupaiaService', () => {
       };
 
       await tupaiaService.pullEvents([DATA_GROUPS.POP01_GROUP], options);
-      expect(tupaiaDataApi.fetchEvents).toHaveBeenCalledOnceWith(expect.objectContaining(options));
+      expect(tupaiaDataApi.fetchEvents).toHaveBeenCalledExactlyOnceWith(
+        expect.objectContaining(options),
+      );
     });
 
     it('directly returns the event API response', () =>

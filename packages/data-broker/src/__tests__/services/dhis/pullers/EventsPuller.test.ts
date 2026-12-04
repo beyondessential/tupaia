@@ -1,10 +1,11 @@
+import { describe, it, expect, afterAll, vi } from 'vitest';
 import type { DhisApi } from '@tupaia/dhis-api';
 import { createMockDhisApi, createModelsStub } from '../DhisService.stubs';
 import { DATA_GROUPS } from '../DhisService.fixtures';
 import * as BuildEventAnalytics from '../../../../services/dhis/builders/buildEventsFromDhisEventAnalytics';
-import { EventsPuller, PullEventsOptions } from '../../../../services/dhis/pullers';
+import { EventsPuller, type PullEventsOptions } from '../../../../services/dhis/pullers';
 import { DhisTranslator } from '../../../../services/dhis/translators/DhisTranslator';
-import { DhisEventAnalytics } from '../../../../services/dhis/types';
+import type { DhisEventAnalytics } from '../../../../services/dhis/types';
 import { DataServiceMapping } from '../../../../services/DataServiceMapping';
 
 describe('EventsPuller', () => {
@@ -26,7 +27,7 @@ describe('EventsPuller', () => {
           [DATA_GROUPS.POP01_GROUP, DATA_GROUPS.DIFF_GROUP],
           basicOptions,
         ),
-      ).toBeRejectedWith(/Cannot .*multiple programs/));
+      ).rejects.toThrow(/Cannot .*multiple programs/));
 
     it('throws if no organisationUnitCodes provided', async () =>
       expect(
@@ -34,7 +35,7 @@ describe('EventsPuller', () => {
           ...basicOptions,
           organisationUnitCodes: [],
         }),
-      ).toBeRejectedWith(/.*requires at least one entity/));
+      ).rejects.toThrow(/.*requires at least one entity/));
 
     it('throws if fetching for tracked entities and no hierarchy provided', async () =>
       expect(
@@ -42,7 +43,7 @@ describe('EventsPuller', () => {
           ...basicOptions,
           organisationUnitCodes: ['DL_HOUSEHOLD_1'],
         }),
-      ).toBeRejectedWith(/Must specify hierarchy .* tracked entity instances/));
+      ).rejects.toThrow(/Must specify hierarchy .* tracked entity instances/));
   });
 
   describe('DHIS API invocation', () => {
@@ -50,7 +51,7 @@ describe('EventsPuller', () => {
 
     it('correctly invokes the event analytics api in DHIS', async () => {
       await eventsPuller.pull([dhisApi], [DATA_GROUPS.POP01_GROUP], basicOptions);
-      expect(dhisApi.getEventAnalytics).toHaveBeenCalledOnceWith(
+      expect(dhisApi.getEventAnalytics).toHaveBeenCalledExactlyOnceWith(
         expect.objectContaining({ programCode: 'POP01' }),
       );
     });
@@ -60,7 +61,7 @@ describe('EventsPuller', () => {
         ...basicOptions,
         dataElementIdScheme: 'id',
       } as PullEventsOptions);
-      expect(dhisApi.getEventAnalytics).toHaveBeenCalledOnceWith(
+      expect(dhisApi.getEventAnalytics).toHaveBeenCalledExactlyOnceWith(
         expect.objectContaining({ dataElementIdScheme: 'code' }),
       );
     });
@@ -72,7 +73,7 @@ describe('EventsPuller', () => {
             ...basicOptions,
             dataElementCodes,
           }),
-        ).toResolve();
+        ).resolves.not.toThrow();
 
       return Promise.all([undefined, []].map(assertErrorIsNotThrown));
     });
@@ -90,7 +91,7 @@ describe('EventsPuller', () => {
         ...apiOptions,
         dataServiceMapping: new DataServiceMapping(),
       });
-      expect(dhisApi.getEventAnalytics).toHaveBeenCalledOnceWith(
+      expect(dhisApi.getEventAnalytics).toHaveBeenCalledExactlyOnceWith(
         expect.objectContaining(apiOptions),
       );
     });
@@ -100,7 +101,7 @@ describe('EventsPuller', () => {
         ...basicOptions,
         dataElementCodes: ['POP01', 'DIF01'],
       });
-      expect(dhisApi.getEventAnalytics).toHaveBeenCalledOnceWith(
+      expect(dhisApi.getEventAnalytics).toHaveBeenCalledExactlyOnceWith(
         expect.objectContaining({ dataElementCodes: ['POP01', 'DIF01_DHIS'] }),
       );
     });
@@ -236,7 +237,7 @@ describe('EventsPuller', () => {
 
   describe('data building', () => {
     describe('buildEventsFromDhisEventAnalytics() invocation', () => {
-      const buildEventsMock = jest.spyOn(BuildEventAnalytics, 'buildEventsFromDhisEventAnalytics');
+      const buildEventsMock = vi.spyOn(BuildEventAnalytics, 'buildEventsFromDhisEventAnalytics');
 
       afterAll(() => {
         buildEventsMock.mockRestore();
@@ -267,7 +268,7 @@ describe('EventsPuller', () => {
           dataElementCodes,
         });
 
-        expect(buildEventsMock).toHaveBeenCalledOnceWith(
+        expect(buildEventsMock).toHaveBeenCalledExactlyOnceWith(
           models,
           dhisEventAnalytics,
           dataElementCodes,
@@ -307,7 +308,7 @@ describe('EventsPuller', () => {
           dataElementCodes,
         });
 
-        expect(buildEventsMock).toHaveBeenCalledOnceWith(
+        expect(buildEventsMock).toHaveBeenCalledExactlyOnceWith(
           models,
           translatedEventAnalytics,
           dataElementCodes,

@@ -1,5 +1,5 @@
 import { yup } from '@tupaia/utils';
-import { DataTableServerModelRegistry } from '../../types';
+import type { DataTableServerModelRegistry } from '../../types';
 import { DataTableService } from '../DataTableService';
 import { removeSemicolon } from '../utils';
 

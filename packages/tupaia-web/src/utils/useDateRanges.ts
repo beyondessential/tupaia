@@ -1,6 +1,6 @@
 import { useSearchParams } from 'react-router-dom';
-import moment, { Moment } from 'moment';
-import { TupaiaWebMapOverlaysRequest, DashboardItemConfig } from '@tupaia/types';
+import moment, { type Moment } from 'moment';
+import type { TupaiaWebMapOverlaysRequest, DashboardItemConfig } from '@tupaia/types';
 import {
   GRANULARITY_CONFIG,
   GRANULARITIES,

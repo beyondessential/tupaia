@@ -3,7 +3,7 @@ import { yup } from '@tupaia/utils';
 import { TransformTable } from '../../table';
 import { sortByFunctions } from './sortByFunctions';
 import { ascOrDescValidator } from '../utils';
-import { TransformBuilder } from '..';
+import type { TransformBuilder } from '..';
 
 type OrderColumnsParams = {
   columnOrder?: string[];

@@ -1,3 +1,4 @@
+import { describe, it, expect, beforeAll } from 'vitest';
 import { AccessPolicy as AccessPolicyParser } from '@tupaia/access-policy';
 import { upsertDummyRecord, findOrCreateDummyRecord } from '@tupaia/database';
 import { buildAccessPolicy } from '../../buildAccessPolicy';

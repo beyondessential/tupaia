@@ -1,7 +1,7 @@
-import { Request } from 'express';
+import type { Request } from 'express';
 import camelcaseKeys from 'camelcase-keys';
 import { Route } from '@tupaia/server-boilerplate';
-import { DatatrakWebActivityFeedRequest, FeedItemTypes } from '@tupaia/types';
+import { type DatatrakWebActivityFeedRequest, FeedItemTypes } from '@tupaia/types';
 import { JOIN_TYPES, RECORDS, QUERY_CONJUNCTIONS } from '@tupaia/database';
 
 export type ActivityFeedRequest = Request<

@@ -1,4 +1,4 @@
-import { SurveyResponse as SurveyResponseT, Country, Entity, Survey } from '../../models';
+import type { SurveyResponse as SurveyResponseT, Country, Entity, Survey } from '../../models';
 
 export type Params = Record<string, never>;
 

@@ -57,7 +57,6 @@ const ErrorTooltip = styled(Tooltip)`
   }
 `;
 
-/* eslint-disable react/prop-types */
 const SiteHeading = ({ EditButton }) => (
   <SiteHeadingRow>
     <SiteHeadingTitle>Sentinel Cases Reported</SiteHeadingTitle>
@@ -116,7 +115,6 @@ const CountryHeading = ({ EditButton, sitesReported, totalSites }) => {
     </CountryHeadingRow>
   );
 };
-/* eslint-enable react/prop-types */
 
 export const WeeklyReportTableHeading = ({
   isSiteReport,

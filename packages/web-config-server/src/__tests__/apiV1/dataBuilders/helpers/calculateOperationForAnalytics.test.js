@@ -1,7 +1,8 @@
+import { describe, it, expect } from 'vitest';
 import { arrayToAnalytics } from '@tupaia/tsutils';
-import { NO_DATA_AVAILABLE } from '/apiV1/dataBuilders/constants';
+import { NO_DATA_AVAILABLE } from '../../../../apiV1/dataBuilders/constants';
 
-import { calculateOperationForAnalytics } from '/apiV1/dataBuilders/helpers';
+import { calculateOperationForAnalytics } from '../../../../apiV1/dataBuilders/helpers';
 
 const models = {};
 
@@ -41,8 +42,8 @@ describe('calculateOperationForAnalytics', () => {
   it('throws if the operation is not defined', async () => {
     await expect(
       calculateOperationForAnalytics(models, analytics, { operator: 'NOT_AN_OPERATOR' }),
-    ).toBeRejectedWith('Cannot find operator: NOT_AN_OPERATOR');
-    await expect(calculateOperationForAnalytics(models, analytics, {})).toBeRejectedWith(
+    ).rejects.toThrow('Cannot find operator: NOT_AN_OPERATOR');
+    await expect(calculateOperationForAnalytics(models, analytics, {})).rejects.toThrow(
       'Cannot find operator: undefined',
     );
   });
@@ -56,7 +57,7 @@ describe('calculateOperationForAnalytics', () => {
           dataElement: 'result',
           condition: { value: 'Positive', operator: 'regex' },
         }),
-      ).toBeRejectedWith(
+      ).rejects.toThrow(
         'Too many results passed to checkConditions (calculateOperationForAnalytics)',
       );
     });
@@ -120,7 +121,7 @@ describe('calculateOperationForAnalytics', () => {
           operator: 'SUBTRACT',
           operands: [{ dataValues: 'hi' }],
         }),
-      ).toBeRejectedWith('Must have 2 or more operands');
+      ).rejects.toThrow('Must have 2 or more operands');
     });
 
     it('subtracts correctly in valid cases (and sum multiple analytics with the same code)', async () => {
@@ -158,7 +159,7 @@ describe('calculateOperationForAnalytics', () => {
           dataElement: 'result',
           format: 'Hello: {value}',
         }),
-      ).toBeRejectedWith(
+      ).rejects.toThrow(
         'Too many results passed to checkConditions (calculateOperationForAnalytics)',
       );
     });
@@ -261,7 +262,7 @@ describe('calculateOperationForAnalytics', () => {
           },
           defaultValue: 'Not a superhero',
         }),
-      ).toBeRejectedWith(
+      ).rejects.toThrow(
         'Too many results passed to checkConditions (calculateOperationForAnalytics)',
       );
     });

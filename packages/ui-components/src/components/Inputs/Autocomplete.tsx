@@ -1,8 +1,8 @@
 import React from 'react';
 import MuiAutocomplete, {
-  AutocompleteProps as MuiAutocompleteProps,
+  type AutocompleteProps as MuiAutocompleteProps,
 } from '@material-ui/lab/Autocomplete';
-import { TextFieldProps } from '@material-ui/core';
+import type { TextFieldProps } from '@material-ui/core';
 import Paper from '@material-ui/core/Paper';
 import MuiKeyboardArrowDown from '@material-ui/icons/KeyboardArrowDown';
 import CircularProgress from '@material-ui/core/CircularProgress';

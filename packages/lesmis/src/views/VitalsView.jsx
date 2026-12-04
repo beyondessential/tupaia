@@ -43,7 +43,6 @@ const VitalsContainer = styled.div`
   padding-bottom: 30px;
 `;
 
-/* eslint-disable react/prop-types */
 // Vitals data is essentially unstructured so no point checking prop types
 
 const CountryView = ({ vitals }) => (

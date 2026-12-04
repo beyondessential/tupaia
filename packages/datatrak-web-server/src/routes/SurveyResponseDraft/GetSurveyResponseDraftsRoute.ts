@@ -1,6 +1,6 @@
-import { Request } from 'express';
+import type { Request } from 'express';
 import { Route } from '@tupaia/server-boilerplate';
-import { DatatrakWebSurveyResponseDraftsRequest, EntityTypeEnum } from '@tupaia/types';
+import { type DatatrakWebSurveyResponseDraftsRequest, EntityTypeEnum } from '@tupaia/types';
 
 export type GetSurveyResponseDraftsRequest = Request<
   DatatrakWebSurveyResponseDraftsRequest.Params,

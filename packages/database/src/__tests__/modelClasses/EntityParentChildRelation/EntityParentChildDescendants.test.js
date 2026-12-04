@@ -1,3 +1,4 @@
+import { describe, it, expect, beforeAll } from 'vitest';
 import { entityHierarchyFixtures } from '../../../server/testFixtures';
 import { setupTestData } from './setup';
 import { getTestModels } from '../../../server/testUtilities';
@@ -5,7 +6,7 @@ import { getHierarchyByName, getEntityByCode, removeEmptyFields } from './utils'
 
 const { getEntitiesWithFields } = entityHierarchyFixtures;
 
-describe('EntityParentChildDescendants ', () => {
+describe('EntityParentChildDescendants', () => {
   let models;
   beforeAll(async () => {
     models = getTestModels();
@@ -23,8 +24,8 @@ describe('EntityParentChildDescendants ', () => {
       },
     );
 
-    expect(entities).toBeArray();
-    expect(entities.map(removeEmptyFields)).toIncludeSameMembers(
+    expect(entities).toBeInstanceOf(Array);
+    expect(entities.map(removeEmptyFields)).to.have.deep.members(
       getEntitiesWithFields(['PKMN_TOWER'], ['code', 'name', 'type']),
     );
   });
@@ -39,8 +40,8 @@ describe('EntityParentChildDescendants ', () => {
         fields: ['code', 'name', 'type'],
       },
     );
-    expect(entities).toBeArray();
-    expect(entities.map(removeEmptyFields)).toIncludeSameMembers(
+    expect(entities).toBeInstanceOf(Array);
+    expect(entities.map(removeEmptyFields)).to.have.deep.members(
       getEntitiesWithFields(
         [
           'KANTO',
@@ -78,8 +79,8 @@ describe('EntityParentChildDescendants ', () => {
       },
     );
 
-    expect(entities).toBeArray();
-    expect(entities.map(removeEmptyFields)).toIncludeSameMembers(
+    expect(entities).toBeInstanceOf(Array);
+    expect(entities.map(removeEmptyFields)).to.have.deep.members(
       getEntitiesWithFields(
         [
           'SPROUT_TOWER',
@@ -131,8 +132,8 @@ describe('EntityParentChildDescendants ', () => {
       },
     );
 
-    expect(entities).toBeArray();
-    expect(entities.map(removeEmptyFields)).toIncludeSameMembers(
+    expect(entities).toBeInstanceOf(Array);
+    expect(entities.map(removeEmptyFields)).to.have.deep.members(
       getEntitiesWithFields(
         [
           'PALLET',
@@ -172,7 +173,7 @@ describe('EntityParentChildDescendants ', () => {
       },
     );
 
-    expect(entities).toBeArray();
+    expect(entities).toBeInstanceOf(Array);
     expect(entities.map(removeEmptyFields).every(entity => entity.type === 'city')).toBe(true);
   });
 
@@ -190,10 +191,10 @@ describe('EntityParentChildDescendants ', () => {
       },
     );
 
-    expect(entities).toBeArray();
+    expect(entities).toBeInstanceOf(Array);
 
     // 2 generations down from KANTO
-    expect(entities.map(removeEmptyFields)).toIncludeSameMembers(
+    expect(entities.map(removeEmptyFields)).to.have.deep.members(
       getEntitiesWithFields(
         ['BLUE', 'CELADON_GAME', 'SAFARI', 'CERULEAN_CAVE', 'PKMN_TOWER', 'SILPH', 'PKMN_MANSION'],
         ['code', 'name', 'type'],

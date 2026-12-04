@@ -1,5 +1,5 @@
 import styled from 'styled-components';
-import TextField, { TextFieldProps } from '@material-ui/core/TextField';
+import TextField, { type TextFieldProps } from '@material-ui/core/TextField';
 
 export const AuthFormTextField = styled(TextField)<TextFieldProps>`
   display: flex;

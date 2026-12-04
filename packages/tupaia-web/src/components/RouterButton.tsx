@@ -1,5 +1,5 @@
-import React, { ReactNode } from 'react';
-import { Link, useLocation, LinkProps } from 'react-router-dom';
+import React, { type ReactNode } from 'react';
+import { Link, useLocation, type LinkProps } from 'react-router-dom';
 import { Button } from '@tupaia/ui-components';
 import { removeUrlSearchParams } from '../utils';
 

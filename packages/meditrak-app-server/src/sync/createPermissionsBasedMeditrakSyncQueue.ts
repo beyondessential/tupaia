@@ -1,7 +1,7 @@
 // Exact copy of: @tupaia/central-server/src/database/meditrakSyncQueue/createPermissionsBasedMeditrakSyncQueue.js
 // TODO: Tidy this up as part of RN-502
 
-import { SqlQuery, TupaiaDatabase } from '@tupaia/database';
+import { SqlQuery, type TupaiaDatabase } from '@tupaia/database';
 
 const groupToArrayOrNull = (field: string) =>
   `NULLIF(array(select distinct unnest(array_agg(${field}))), '{NULL}')`;

@@ -1,4 +1,4 @@
-import chai from 'chai';
+import { describe, it, beforeAll, afterAll, afterEach, expect } from 'vitest';
 import {
   findOrCreateDummyRecord,
   buildAndInsertProjectsAndHierarchies,
@@ -14,8 +14,6 @@ import {
   resetTestData,
   setupDashboardTestData,
 } from '../../testUtilities';
-
-const { expect } = chai;
 
 describe('Permissions checker for GETDashboardMailingListEntries', async () => {
   const DEFAULT_POLICY = {
@@ -37,7 +35,7 @@ describe('Permissions checker for GETDashboardMailingListEntries', async () => {
   const nationalDashboard1MailingListEntries = [];
   const nationalDashboard2MailingListEntries = [];
 
-  before(async () => {
+  beforeAll(async () => {
     await resetTestData();
 
     const [{ project, entities }] = await buildAndInsertProjectsAndHierarchies(models, [
@@ -87,7 +85,7 @@ describe('Permissions checker for GETDashboardMailingListEntries', async () => {
     app.revokeAccess();
   });
 
-  after(async () => {
+  afterAll(async () => {
     await clearTestData(models.database);
   });
 
@@ -124,14 +122,14 @@ describe('Permissions checker for GETDashboardMailingListEntries', async () => {
         KI: ['Admin'],
       };
       await app.grantAccess(policy);
-      const { body: results } = await app.get(`dashboardMailingListEntries`);
+      const { body: results } = await app.get('dashboardMailingListEntries');
 
       expect(results.map(r => r.id)).to.deep.equal([nationalDashboard1MailingListEntries[0].id]);
     });
 
     it('Sufficient permissions: Should return the all dashboard mailing list entries if we have BES Admin access', async () => {
       await app.grantAccess(BES_ADMIN_POLICY);
-      const { body: results } = await app.get(`dashboardMailingListEntries`);
+      const { body: results } = await app.get('dashboardMailingListEntries');
 
       const allDashboardMailingListEntries = nationalDashboard1MailingListEntries.concat(
         nationalDashboard2MailingListEntries,
@@ -147,7 +145,7 @@ describe('Permissions checker for GETDashboardMailingListEntries', async () => {
         DL: ['Public'],
       };
       await app.grantAccess(policy);
-      const { body: results } = await app.get(`dashboardMailingListEntries`);
+      const { body: results } = await app.get('dashboardMailingListEntries');
 
       expect(results).to.be.empty;
     });

@@ -1,3 +1,4 @@
+import { describe, it, expect, beforeAll, afterAll, afterEach } from 'vitest';
 import { upsertEntitiesAndOptions } from '../../../core/modelClasses/SurveyResponse/upsertEntitiesAndOptions';
 import { getTestModels, upsertDummyRecord } from '../../../server/testUtilities';
 import { generateId } from '../../../core/utilities';
@@ -52,7 +53,10 @@ describe('upsertEntitiesAndOptions', () => {
         },
       ]);
 
-      const [firstOption] = await models.option.find({ option_set_id: optionSet.id, value: 'PM-900' });
+      const [firstOption] = await models.option.find({
+        option_set_id: optionSet.id,
+        value: 'PM-900',
+      });
       const originalId = firstOption.id;
 
       const secondDeviceId = generateId();
@@ -87,7 +91,10 @@ describe('upsertEntitiesAndOptions', () => {
         },
       ]);
 
-      const options = await models.option.find({ option_set_id: optionSet.id, value: 'DatatrakOption' });
+      const options = await models.option.find({
+        option_set_id: optionSet.id,
+        value: 'DatatrakOption',
+      });
       expect(options).toHaveLength(1);
       expect(options[0].value).toBe('DatatrakOption');
       expect(options[0].id).toBeDefined();

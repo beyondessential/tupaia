@@ -1,6 +1,6 @@
-import { KeysToCamelCase } from '../../../utils/casing';
-import { FeedItem as BaseFeedItem } from '../../models';
-import {
+import type { KeysToCamelCase } from '../../../utils/casing';
+import type { FeedItem as BaseFeedItem } from '../../models';
+import type {
   FeedItemTemplateVariables,
   FeedItemTypes,
   MarkdownTemplateVariables,
@@ -21,7 +21,6 @@ export type ResBody = {
     templateVariables: MarkdownTemplateVariables;
   };
 };
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
 export type ReqBody = Record<string, any>;
 export type ReqQuery = {
   projectId: string;

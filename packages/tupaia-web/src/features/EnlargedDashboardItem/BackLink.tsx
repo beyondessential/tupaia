@@ -1,10 +1,10 @@
-import React, { ComponentType } from 'react';
+import React, { type ComponentType } from 'react';
 import styled from 'styled-components';
-import { useLocation, useSearchParams, Link, To } from 'react-router-dom';
-import { IconButtonProps } from '@material-ui/core';
+import { useLocation, useSearchParams, Link, type To } from 'react-router-dom';
+import type { IconButtonProps } from '@material-ui/core';
 import { KeyboardArrowLeft } from '@material-ui/icons';
 import { IconButton } from '@tupaia/ui-components';
-import { DashboardItem } from '../../types';
+import type { DashboardItem } from '../../types';
 import { URL_SEARCH_PARAMS } from '../../constants';
 
 const BackLinkButton = styled(IconButton).attrs({

@@ -1,6 +1,6 @@
-import { Request } from 'express';
+import type { Request } from 'express';
 import { Route } from '@tupaia/server-boilerplate';
-import { WebServerEntityRequest } from '@tupaia/types';
+import type { WebServerEntityRequest } from '@tupaia/types';
 import { NotFoundError } from '@tupaia/utils';
 
 export type SingleEntityRequest = Request<

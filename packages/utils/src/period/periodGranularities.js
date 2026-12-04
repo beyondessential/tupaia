@@ -1,4 +1,3 @@
-import PropTypes from 'prop-types';
 import moment from 'moment';
 import { WEEK_DISPLAY_CONFIG, WEEK_DISPLAY_FORMATS } from './weekDisplayFormats';
 import { addMomentOffset } from './addMomentOffset';
@@ -90,22 +89,7 @@ export const GRANULARITIES_WITH_ONE_DATE = [
   SINGLE_YEAR,
 ];
 
-export const GRANULARITIES_WITH_MULTIPLE_DATES = [DAY, WEEK, MONTH, QUARTER, YEAR];
-
-export const GRANULARITY_SHAPE = PropTypes.oneOf([
-  DAY,
-  SINGLE_DAY,
-  WEEK,
-  SINGLE_WEEK,
-  MONTH,
-  SINGLE_MONTH,
-  QUARTER,
-  SINGLE_QUARTER,
-  YEAR,
-  SINGLE_YEAR,
-]);
-
-export const GRANULARITIES_WITH_ONE_DATE_VALID_OFFSET_UNIT = {
+const GRANULARITIES_WITH_ONE_DATE_VALID_OFFSET_UNIT = {
   [SINGLE_DAY]: DAY,
   [SINGLE_WEEK]: WEEK,
   [SINGLE_MONTH]: MONTH,
@@ -119,6 +103,15 @@ const validateDateString = date => {
   }
 };
 
+/**
+ * @typedef {{ unit?: string, offset?: number, modifier?: string, modifierUnit?: string | null }} DateOffset
+ */
+
+/**
+ * @param {*} granularity
+ * @param {*} startDate
+ * @param {DateOffset | null} [dateOffset]
+ */
 export const roundStartDate = (granularity, startDate, dateOffset = null) => {
   const { momentUnit } = GRANULARITY_CONFIG[granularity];
   const momentStartDate = moment.isMoment(startDate) ? startDate : moment(startDate);
@@ -129,6 +122,11 @@ export const roundStartDate = (granularity, startDate, dateOffset = null) => {
   return startOf;
 };
 
+/**
+ * @param {*} granularity
+ * @param {*} endDate
+ * @param {DateOffset | null} [dateOffset]
+ */
 export const roundEndDate = (granularity, endDate, dateOffset = null) => {
   const { momentUnit } = GRANULARITY_CONFIG[granularity];
   const momentEndDate = moment.isMoment(endDate) ? endDate : moment(endDate);
@@ -139,6 +137,12 @@ export const roundEndDate = (granularity, endDate, dateOffset = null) => {
   return endOf;
 };
 
+/**
+ * @param {*} granularity
+ * @param {*} startDate
+ * @param {*} endDate
+ * @param {DateOffset | null} [dateOffset]
+ */
 export const roundStartEndDates = (granularity, startDate, endDate, dateOffset = null) => ({
   startDate: roundStartDate(granularity, startDate, dateOffset),
   endDate: roundEndDate(granularity, endDate, dateOffset),
@@ -293,7 +297,7 @@ const getDefaultDatesForRangeGranularities = (periodGranularity, defaultTimePeri
       endDate = moment(defaultTimePeriod.end);
     }
     if (moment(startDate).isAfter(endDate)) {
-      throw new Error(`Start date must be earlier than the end date`);
+      throw new Error('Start date must be earlier than the end date');
     }
 
     return roundStartEndDates(periodGranularity, startDate, endDate, dateOffset);
@@ -329,27 +333,6 @@ export function getDefaultDates(viewConfig) {
   }
   return getDefaultDatesForRangeGranularities(periodGranularity, defaultTimePeriod, dateOffset);
 }
-
-export const getDefaultDrillDownDates = (drillDownViewConfig, previousStartDate) => {
-  const { periodGranularity } = drillDownViewConfig;
-
-  let defaultStartDate = null;
-  let defaultEndDate = null;
-  // If the second layer has periodGranularity set,
-  // constrain the fetch by 1st layer date range
-  if (periodGranularity) {
-    defaultStartDate = previousStartDate;
-
-    // set the endDate to be end of the startDate period
-    const { momentUnit } = GRANULARITY_CONFIG[periodGranularity];
-    defaultEndDate = moment(previousStartDate).clone().endOf(momentUnit);
-  }
-
-  return {
-    startDate: defaultStartDate,
-    endDate: defaultEndDate,
-  };
-};
 
 /**
  * @param {*} periodGranularity
@@ -390,20 +373,7 @@ export function getLimits(periodGranularity, limits) {
   return roundStartEndDates(periodGranularity, startDate, endDate);
 }
 
-/**
- * @param {Moment} date
- * @param {Moment} min
- * @param {Moment} max
- * @returns {Moment}
- */
-export const constrainDate = (date, min, max) => {
-  let d = date.clone();
-  if (d < min) d = min;
-  if (d > max) d = max;
-  return d;
-};
-
-export const DATE_FORMAT = 'YYYY-MM-DD';
+const DATE_FORMAT = 'YYYY-MM-DD';
 
 export const formatDateForApi = (date, timezone) => {
   if (!date) return undefined;
@@ -412,6 +382,11 @@ export const formatDateForApi = (date, timezone) => {
   return dateAsMoment.format(DATE_FORMAT);
 };
 
+/**
+ * @template T
+ * @param {T} date
+ * @returns {T extends null | undefined | '' | 0 | false ? undefined : string}
+ */
 export const toStandardDateString = date => {
   if (!date) return undefined;
   const dateAsMoment = moment.isMoment(date) ? date : moment(date);

@@ -1,7 +1,7 @@
 import React from 'react';
 import { Line, LabelList } from 'recharts';
 import { formatDataValueByType } from '@tupaia/utils';
-import { LineChartChartConfig } from '@tupaia/types';
+import type { LineChartChartConfig } from '@tupaia/types';
 import { BLUE, DARK_BLUE } from '../../constants';
 
 interface LineChartProps extends LineChartChartConfig {

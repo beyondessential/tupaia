@@ -1,4 +1,4 @@
-import {
+import type {
   EntityHierarchyModel,
   EntityModel,
   EntityRelationModel,

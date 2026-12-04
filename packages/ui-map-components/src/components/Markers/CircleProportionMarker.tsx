@@ -2,7 +2,7 @@ import React from 'react';
 import { CircleMarker } from 'react-leaflet';
 import styled from 'styled-components';
 import { getColor } from '../../utils';
-import { Color, MarkerProps } from '../../types';
+import type { Color, MarkerProps } from '../../types';
 
 const HoverCircle = styled(CircleMarker)`
   &:hover {

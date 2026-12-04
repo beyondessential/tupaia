@@ -1,6 +1,6 @@
 import { sanitizeValue } from './sanitizeValue';
-import { Analytic, DataBrokerModelRegistry, Event, RequireKeys } from '../../../types';
-import { DhisEventAnalytics, ValueType } from '../types';
+import type { Analytic, DataBrokerModelRegistry, Event, RequireKeys } from '../../../types';
+import type { DhisEventAnalytics, ValueType } from '../types';
 
 const METADATA_DIMENSION_TRANSLATION = {
   psi: 'event',

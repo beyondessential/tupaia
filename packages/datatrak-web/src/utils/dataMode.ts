@@ -82,15 +82,17 @@ export const getDataMode = (): DataMode => _dataMode;
  *
  * This is the only place that reloads the page on install; the `appinstalled` handler in `main.tsx`
  * only logs.
+ *
+ * @param reload Reloads the page. Tests pass a mock: browsers don’t let them replace `location`.
  */
-export const reloadOnDataModeChange = () => {
+export const reloadOnDataModeChange = (reload = () => window.location.reload()) => {
   let isReloading = false;
   // A single switch can change more than one of the media queries below
   const reloadIfChanged = () => {
     const detected = resolveDataMode();
     if (isReloading || detected === 'unknown' || detected === getDataMode()) return;
     isReloading = true;
-    window.location.reload();
+    reload();
   };
   for (const displayMode of ['browser', 'minimal-ui', 'standalone']) {
     window.matchMedia(`(display-mode: ${displayMode})`).addEventListener('change', reloadIfChanged);

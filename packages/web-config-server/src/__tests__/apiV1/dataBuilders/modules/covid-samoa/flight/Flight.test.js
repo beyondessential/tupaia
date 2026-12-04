@@ -1,3 +1,4 @@
+import { describe, it, expect } from 'vitest';
 import { Flight } from '../../../../../../apiV1/dataBuilders/modules/covid-samoa/flight';
 
 describe('Flight', () => {

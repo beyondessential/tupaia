@@ -1,6 +1,6 @@
 import React from 'react';
 import { getFormattedInfo } from '../utils';
-import { Series, MeasureData } from '../types';
+import type { Series, MeasureData } from '../types';
 
 interface PopupDataItemProps {
   measureName: Series['name'];
