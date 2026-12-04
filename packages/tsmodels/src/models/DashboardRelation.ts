@@ -1,9 +1,9 @@
-import {
+import type {
   DashboardRelationModel as BaseDashboardRelationModel,
   DashboardRelationRecord as BaseDashboardRelationRecord,
 } from '@tupaia/database';
-import { Dashboard, DashboardRelation, Entity, Project } from '@tupaia/types';
-import { Model } from './types';
+import type { Dashboard, DashboardRelation, Entity, Project } from '@tupaia/types';
+import type { Model } from './types';
 
 export interface DashboardRelationRecord extends DashboardRelation, BaseDashboardRelationRecord {}
 

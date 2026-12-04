@@ -1,5 +1,5 @@
 import { SyncDirections } from '@tupaia/constants';
-import { DatabaseModel } from '@tupaia/database';
+import type { DatabaseModel } from '@tupaia/database';
 
 export const getModelsForDirections = (
   models: DatabaseModel[],

@@ -1,5 +1,5 @@
 import React from 'react';
-import { TableCell, TableCellProps } from '@material-ui/core';
+import { TableCell, type TableCellProps } from '@material-ui/core';
 
 const getDataType = (value: any): string => (value === null ? 'null' : typeof value);
 
@@ -21,7 +21,7 @@ export const DataTableCell = ({
   value,
   ...props
 }: TableCellProps & {
-  value: number | string | boolean | Object | Function;
+  value: number | string | boolean | object | Function;
 }) => {
   return (
     <TableCell {...props} className={`data-type-${getDataType(value)}`}>

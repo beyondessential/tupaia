@@ -4,9 +4,9 @@ import {
   stripTimezoneFromDate,
   ValidationError,
 } from '@tupaia/utils';
-import { MeditrakSurveyResponseRequest } from '@tupaia/types';
+import type { MeditrakSurveyResponseRequest } from '@tupaia/types';
 import momentTimezone from 'moment-timezone';
-import { MeditrakAppServerModelRegistry } from '../../../types';
+import type { MeditrakAppServerModelRegistry } from '../../../types';
 import { getEntityIdFromClinicId } from './getEntityIdFromClinicId';
 
 const DEFAULT_DATABASE_TIMEZONE = 'Pacific/Auckland';

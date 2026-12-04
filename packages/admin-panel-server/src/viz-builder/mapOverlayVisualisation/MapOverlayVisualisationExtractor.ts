@@ -1,6 +1,6 @@
 import { isNil, omitBy } from 'es-toolkit/compat';
 
-import { snakeKeys, yup } from '@tupaia/utils';
+import { snakeKeys, type yup } from '@tupaia/utils';
 
 import type { MapOverlayVisualisationResource } from './types';
 import type { LegacyReport, Report, ExpandType } from '../types';

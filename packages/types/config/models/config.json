@@ -42,21 +42,21 @@
   "template": "config/models/template.handlebars",
   "custom": {
     "imports": {
+      "DashboardItemConfig": "./models-extra",
       "DataElementConfig": "./models-extra",
       "DataServiceEntityConfig": "./models-extra",
-      "FeedItemTypes": "./models-extra",
-      "ReportConfig": "./models-extra",
-      "DashboardItemConfig": "./models-extra",
-      "MapOverlayConfig": "./models-extra",
       "EntityAttributes": "./models-extra",
       "EntityMetadata": "./models-extra",
-      "UserAccountPreferences": "./models-extra",
       "EntityType": "./models-extra",
+      "FeedItemTypes": "./models-extra",
+      "MapOverlayConfig": "./models-extra",
       "OptionAttributes": "./models-extra",
       "ProjectConfig": "./models-extra",
-      "TaskCommentTemplateVariables": "./models-extra",
       "RepeatSchedule": "./models-extra",
-      "SyncSessionInfo": "./models-extra"
+      "ReportConfig": "./models-extra",
+      "SyncSessionInfo": "./models-extra",
+      "TaskCommentTemplateVariables": "./models-extra",
+      "UserAccountPreferences": "./models-extra"
     }
   }
 }

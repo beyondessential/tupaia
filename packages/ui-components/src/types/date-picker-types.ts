@@ -1,6 +1,6 @@
-import { DatePickerOffsetSpec, ValueOf } from '@tupaia/types';
-import { GRANULARITIES, WEEK_DISPLAY_FORMATS } from '@tupaia/utils';
-import { Moment } from 'moment';
+import type { DatePickerOffsetSpec, ValueOf } from '@tupaia/types';
+import type { GRANULARITIES, WEEK_DISPLAY_FORMATS } from '@tupaia/utils';
+import type { Moment } from 'moment';
 
 export type BaseDatePickerProps = {
   momentDateValue: Moment;

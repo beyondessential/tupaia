@@ -1,6 +1,6 @@
-import { Request } from 'express';
+import type { Request } from 'express';
 import { Route } from '@tupaia/server-boilerplate';
-import { TupaiaWebUnsubscribeDashboardMailingListRequest } from '@tupaia/types';
+import type { TupaiaWebUnsubscribeDashboardMailingListRequest } from '@tupaia/types';
 import { verifyUnsubscribeToken } from '@tupaia/server-utils';
 import { assertIsNotNullish } from '@tupaia/tsutils';
 
@@ -28,6 +28,6 @@ export class UnsubscribeDashboardMailingListRoute extends Route<UnsubscribeDashb
       { subscribed: false, unsubscribed_time: new Date() },
     );
 
-    return { message: `Successfully unsubscribed from the mailing list` };
+    return { message: 'Successfully unsubscribed from the mailing list' };
   }
 }

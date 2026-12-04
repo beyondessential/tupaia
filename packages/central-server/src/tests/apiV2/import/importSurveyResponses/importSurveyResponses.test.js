@@ -1,3 +1,4 @@
+import { describe } from 'vitest';
 import { testPermissions } from './testPermissions';
 import { testFunctionality } from './testFunctionality';
 import { testOutdatedStatusUpdate } from './testOutdatedStatusUpdate';

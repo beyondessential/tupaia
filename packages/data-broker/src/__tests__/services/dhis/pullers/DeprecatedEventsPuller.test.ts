@@ -1,8 +1,9 @@
+import { describe, it, expect } from 'vitest';
 import { createMockDhisApi, createModelsStub } from '../DhisService.stubs';
 import { DATA_GROUPS } from '../DhisService.fixtures';
 import {
   DeprecatedEventsPuller,
-  DeprecatedPullEventsOptions,
+  type DeprecatedPullEventsOptions,
 } from '../../../../services/dhis/pullers';
 import { DhisTranslator } from '../../../../services/dhis/translators/DhisTranslator';
 import { DataServiceMapping } from '../../../../services/DataServiceMapping';
@@ -24,14 +25,14 @@ describe('DeprecatedEventsPuller', () => {
         [DATA_GROUPS.POP01_GROUP, DATA_GROUPS.DIFF_GROUP],
         basicOptions,
       ),
-    ).toBeRejectedWith(/Cannot .*multiple programs/));
+    ).rejects.toThrow(/Cannot .*multiple programs/));
 
   describe('DHIS API invocation', () => {
     const dhisApi = createMockDhisApi();
 
     it('uses the provided data group as `programCode` option', async () => {
       await deprecatedEventsPuller.pull([dhisApi], [DATA_GROUPS.POP01_GROUP], basicOptions);
-      expect(dhisApi.getEvents).toHaveBeenCalledOnceWith(
+      expect(dhisApi.getEvents).toHaveBeenCalledExactlyOnceWith(
         expect.objectContaining({ programCode: 'POP01' }),
       );
     });
@@ -41,7 +42,7 @@ describe('DeprecatedEventsPuller', () => {
         ...basicOptions,
         dataElementIdScheme: 'id',
       } as DeprecatedPullEventsOptions);
-      expect(dhisApi.getEvents).toHaveBeenCalledOnceWith(
+      expect(dhisApi.getEvents).toHaveBeenCalledExactlyOnceWith(
         expect.objectContaining({ dataElementIdScheme: 'code' }),
       );
     });
@@ -51,7 +52,7 @@ describe('DeprecatedEventsPuller', () => {
         ...basicOptions,
         dataValueFormat: 'array',
       } as DeprecatedPullEventsOptions);
-      expect(dhisApi.getEvents).toHaveBeenCalledOnceWith(
+      expect(dhisApi.getEvents).toHaveBeenCalledExactlyOnceWith(
         expect.objectContaining({ dataValueFormat: 'object' }),
       );
     });
@@ -62,7 +63,7 @@ describe('DeprecatedEventsPuller', () => {
           deprecatedEventsPuller.pull([dhisApi], [DATA_GROUPS.POP01_GROUP], {
             organisationUnitCodes,
           } as DeprecatedPullEventsOptions),
-        ).toResolve();
+        ).resolves.not.toThrow();
 
       return Promise.all([undefined, []].map(assertErrorIsNotThrown));
     });
@@ -72,7 +73,7 @@ describe('DeprecatedEventsPuller', () => {
         ...basicOptions,
         organisationUnitCodes: ['TO', 'PG'],
       });
-      expect(dhisApi.getEvents).toHaveBeenCalledOnceWith(
+      expect(dhisApi.getEvents).toHaveBeenCalledExactlyOnceWith(
         expect.objectContaining({ organisationUnitCode: 'TO' }),
       );
     });
@@ -89,7 +90,7 @@ describe('DeprecatedEventsPuller', () => {
       };
 
       await deprecatedEventsPuller.pull([dhisApi], [DATA_GROUPS.POP01_GROUP], options);
-      expect(dhisApi.getEvents).toHaveBeenCalledOnceWith(
+      expect(dhisApi.getEvents).toHaveBeenCalledExactlyOnceWith(
         expect.objectContaining({
           organisationUnitCode: 'TO',
           orgUnitIdScheme: 'code',

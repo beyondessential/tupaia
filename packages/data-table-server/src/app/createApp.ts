@@ -4,11 +4,11 @@ import { handleWith, MicroServiceApiBuilder } from '@tupaia/server-boilerplate';
 import { attachDataTableToContext, attachDataTableFromPreviewToContext } from '../middleware';
 
 import {
-  FetchDataRequest,
+  type FetchDataRequest,
   FetchDataRoute,
-  ParametersRequest,
+  type ParametersRequest,
   ParametersRoute,
-  FetchPreviewDataRequest,
+  type FetchPreviewDataRequest,
   FetchPreviewDataRoute,
 } from '../routes';
 

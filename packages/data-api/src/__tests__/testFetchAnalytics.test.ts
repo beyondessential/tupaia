@@ -1,9 +1,10 @@
+import { describe, it, expect } from 'vitest';
 import { getTestDatabase } from '@tupaia/database';
 import { dateStringToPeriod } from '@tupaia/utils';
 
 import { TupaiaDataApi } from '../TupaiaDataApi';
 import {
-  SurveyResponse,
+  type SurveyResponse,
   BCD_RESPONSE_AUCKLAND,
   BCD_RESPONSE_WELLINGTON,
   CROP_RESPONSE_AUCKLAND_2019,
@@ -66,7 +67,7 @@ describe('fetchAnalytics()', () => {
     expectedPeriodType = 'DAY',
   ) => {
     const { analytics, numAggregationsProcessed } = await api.fetchAnalytics(options);
-    expect(analytics).toIncludeSameMembers(
+    expect(analytics).to.have.deep.members(
       getAnalyticsFromResponses(responses, options.dataElementCodes, expectedPeriodType),
     );
     expect(numAggregationsProcessed).toEqual(expectedNumAggregationsProcessed);
@@ -113,7 +114,7 @@ describe('fetchAnalytics()', () => {
       ],
     ];
     for (const [options, expectedError] of testData) {
-      await expect(api.fetchAnalytics(options)).toBeRejectedWith(expectedError);
+      await expect(api.fetchAnalytics(options)).rejects.toThrow(expectedError);
     }
   });
 

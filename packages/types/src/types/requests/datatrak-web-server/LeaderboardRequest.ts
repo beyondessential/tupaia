@@ -1,5 +1,5 @@
-import { KeysToCamelCase } from '../../../utils/casing';
-import { LeaderboardItem } from '../../models-extra';
+import type { KeysToCamelCase } from '../../../utils/casing';
+import type { LeaderboardItem } from '../../models-extra';
 
 export type Params = Record<string, never>;
 

@@ -12,8 +12,6 @@ const modelValidator = model => {
 };
 
 const stripDataFromChange = change => {
-  // eslint-disable-next-line @typescript-eslint/naming-convention
-  // eslint-disable-next-line camelcase
   const { old_record, new_record, ...restOfRecord } = change;
   return { ...restOfRecord };
 };
@@ -45,7 +43,7 @@ export class MeditrakSyncQueue extends ChangeHandler {
    */
   async refreshPermissionsBasedView(database) {
     await database.executeSql(
-      `REFRESH MATERIALIZED VIEW CONCURRENTLY permissions_based_meditrak_sync_queue;`,
+      'REFRESH MATERIALIZED VIEW CONCURRENTLY permissions_based_meditrak_sync_queue;',
     );
   }
 

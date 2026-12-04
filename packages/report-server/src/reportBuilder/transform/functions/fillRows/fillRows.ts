@@ -1,12 +1,12 @@
 import { yup } from '@tupaia/utils';
 
-import { FieldValue, Row } from '../../../types';
-import { Context } from '../../../context';
+import type { FieldValue, Row } from '../../../types';
+import type { Context } from '../../../context';
 import { TransformParser } from '../../parser';
-import { TransformTable } from '../../table';
+import type { TransformTable } from '../../table';
 import { checkColumnsExistInTable, expressionOrArrayValidator } from '../utils';
 import { generateRowInserts } from './generateRowInserts';
-import { TransformBuilder } from '..';
+import type { TransformBuilder } from '..';
 
 type FillRowsParams = {
   requiredColumnValues: { column: string; values: string | FieldValue[] }[];

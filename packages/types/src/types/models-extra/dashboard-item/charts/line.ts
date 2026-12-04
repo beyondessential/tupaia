@@ -1,4 +1,4 @@
-import { BaseChartConfig, CartesianChartConfig, ChartConfigObject, ChartType } from './common';
+import { type BaseChartConfig, type CartesianChartConfig, type ChartConfigObject, ChartType } from './common';
 
 export type LineChartChartConfig = ChartConfigObject & {
   /**

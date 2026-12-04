@@ -1,5 +1,5 @@
-import { Response as ExpressResponse } from 'express';
-import { SyncApiInterface } from '../SyncApi';
+import type { Response as ExpressResponse } from 'express';
+import type { SyncApiInterface } from '../SyncApi';
 
 export class MockSyncApi implements SyncApiInterface {
   public startSyncSession(res: ExpressResponse): Promise<any> {

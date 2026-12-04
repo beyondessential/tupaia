@@ -7,7 +7,7 @@ import {
   DEFAULT_PERIOD_PARAM_STRING,
   URL_SEARCH_PARAMS,
 } from '../../../constants';
-import { EntityCode, ProjectCode } from '../../../types';
+import type { EntityCode, ProjectCode } from '../../../types';
 
 // When the map overlay groups change, update the default map overlay
 export const useDefaultMapOverlay = (projectCode?: ProjectCode, entityCode?: EntityCode) => {

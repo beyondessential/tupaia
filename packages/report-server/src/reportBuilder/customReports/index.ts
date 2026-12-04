@@ -1,5 +1,5 @@
-import { Resolved } from '@tupaia/types';
-import { ReqContext } from '../context';
+import type { Resolved } from '@tupaia/types';
+import type { ReqContext } from '../context';
 import { testCustomReport } from './testCustomReport';
 import { tongaCovidRawData } from './tongaCovidRawData';
 

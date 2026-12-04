@@ -2,7 +2,7 @@ import { Typography } from '@material-ui/core';
 import { darken, lighten } from '@material-ui/core/styles';
 import Alarm from '@material-ui/icons/Alarm';
 import Lock from '@material-ui/icons/Lock';
-import React, { ComponentType } from 'react';
+import React, { type ComponentType } from 'react';
 import { useNavigate } from 'react-router-dom';
 import styled, { css } from 'styled-components';
 
@@ -11,7 +11,7 @@ import { Button as UIButton } from '@tupaia/ui-components';
 import { useEditUser } from '../../api/mutations';
 import { RouterButton } from '../../components';
 import { MOBILE_BREAKPOINT, MODAL_ROUTES } from '../../constants';
-import { SingleProject } from '../../types';
+import type { SingleProject } from '../../types';
 
 const Card = styled.article`
   align-items: flex-start;

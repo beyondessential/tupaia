@@ -1,5 +1,5 @@
-import { Knex } from 'knex';
-import { Job, scheduleJob } from 'node-schedule';
+import type { Knex } from 'knex';
+import { type Job, scheduleJob } from 'node-schedule';
 import winston from 'winston';
 
 export interface DatabaseInterface {
@@ -65,7 +65,7 @@ export abstract class ScheduledTask {
 
   constructor(models: DatabaseInterface, name: string, schedule: string) {
     if (!name) {
-      throw new Error(`ScheduledTask has no name`);
+      throw new Error('ScheduledTask has no name');
     }
 
     if (!schedule) {

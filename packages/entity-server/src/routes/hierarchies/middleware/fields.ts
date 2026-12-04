@@ -1,5 +1,5 @@
 import { extractFieldFromQuery, extractFieldsFromQuery } from '../../utils';
-import { FlattableHierarchyFieldName, HierarchyFields } from '../types';
+import type { FlattableHierarchyFieldName, HierarchyFields } from '../types';
 
 const flattableFields: FlattableHierarchyFieldName[] = ['id', 'code', 'name'];
 

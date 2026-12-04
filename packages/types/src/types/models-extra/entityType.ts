@@ -1,4 +1,4 @@
-import { EntityTypeEnum } from '../models';
+import type { EntityTypeEnum } from '../models';
 
 /**
  * @deprecated Use EntityTypeEnum instead. This used to be a wider type

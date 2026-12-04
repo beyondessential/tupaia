@@ -100,7 +100,6 @@ const ExportText = styled(Description)`
 
 const formatDate = date => utcMoment(date).format('DD/MM/YY');
 
-// eslint-disable-next-line react/prop-types
 const ExportDate = ({ startDate, endDate }) => {
   const date = String(utcMoment());
   return (

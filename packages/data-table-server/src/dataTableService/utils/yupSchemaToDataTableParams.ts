@@ -1,5 +1,5 @@
-import { yup } from '@tupaia/utils';
-import { DataTableParameter, DataTableParameterConfig } from '../types';
+import type { yup } from '@tupaia/utils';
+import type { DataTableParameter, DataTableParameterConfig } from '../types';
 
 interface YupDescription {
   type: string;

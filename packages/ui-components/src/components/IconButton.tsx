@@ -1,6 +1,6 @@
 import styled from 'styled-components';
-import MuiIconButton, { IconButtonProps } from '@material-ui/core/IconButton';
-import { OverrideableComponentProps } from '../types';
+import MuiIconButton, { type IconButtonProps } from '@material-ui/core/IconButton';
+import type { OverrideableComponentProps } from '../types';
 
 // export as a styled component so that we can forward refs without any other configuration
 export const IconButton = styled(MuiIconButton).attrs(

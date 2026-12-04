@@ -1,5 +1,3 @@
-/* eslint-disable no-underscore-dangle */
-
 /**
  * Builds a user's country level permissions in the legacy access policy format (see example at
  * bottom of this file), but without any geographical area or facility permissions (these were never

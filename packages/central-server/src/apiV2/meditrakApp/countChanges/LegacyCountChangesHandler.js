@@ -107,7 +107,6 @@ export class LegacyCountChangesHandler {
     // Add 2 to the index to slice until the next item from the current last
     const newUnsupportedTypes = types.slice(0, types.indexOf(lastUnsupportedType) + 2);
 
-    // eslint-disable-next-line no-param-reassign
     meditrakDevice.config = { ...config, unsupportedTypes: newUnsupportedTypes };
     return meditrakDevice.save();
   }

@@ -1,10 +1,12 @@
+import { vi } from 'vitest';
+import { createMockInstance } from '@tupaia/test-utils';
+import { WeatherApi } from '@tupaia/weather-api';
 import { EntityModel } from '@tupaia/database';
-import { createJestMockInstance } from '@tupaia/utils';
-import { WeatherResult } from '@tupaia/weather-api';
+import type { WeatherResult } from '@tupaia/weather-api';
 import { DataServiceMapping } from '../../../services/DataServiceMapping';
-import { PullOptions } from '../../../services/weather/WeatherService';
-import { DataElement } from '../../../services/weather/types';
-import { DataBrokerModelRegistry, DataGroup, Entity } from '../../../types';
+import type { PullOptions } from '../../../services/weather/WeatherService';
+import type { DataElement } from '../../../services/weather/types';
+import type { DataBrokerModelRegistry, DataGroup, Entity } from '../../../types';
 
 interface MockModelResponseMap {
   entity?: {
@@ -23,7 +25,7 @@ export const createWeatherApiStub = (
   historicDailyResponse: WeatherResult,
   forecastDailyResponse?: WeatherResult,
 ) =>
-  createJestMockInstance('@tupaia/weather-api', 'WeatherApi', {
+  createMockInstance(WeatherApi, {
     historicDaily: async () => historicDailyResponse,
     forecastDaily: async () => forecastDailyResponse,
   });
@@ -81,15 +83,15 @@ export const createMockModelsStub = (responseMap?: MockModelResponseMap) => {
   } as unknown as DataBrokerModelRegistry;
 
   if (responseMap?.entity?.find) {
-    mockModels.entity.find = jest.fn().mockResolvedValue(responseMap.entity.find);
+    mockModels.entity.find = vi.fn().mockResolvedValue(responseMap.entity.find);
   }
 
   if (responseMap?.dataElement?.find) {
-    mockModels.dataElement.find = jest.fn().mockResolvedValue(responseMap.dataElement.find);
+    mockModels.dataElement.find = vi.fn().mockResolvedValue(responseMap.dataElement.find);
   }
 
   if (responseMap?.dataGroup?.getDataElementsInDataGroup) {
-    mockModels.dataGroup.getDataElementsInDataGroup = jest
+    mockModels.dataGroup.getDataElementsInDataGroup = vi
       .fn()
       .mockResolvedValue(responseMap.dataGroup.getDataElementsInDataGroup);
   }

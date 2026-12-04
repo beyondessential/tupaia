@@ -1,4 +1,4 @@
-import { DateOffsetSpec, DefaultTimePeriod, ReferenceProps, VizPeriodGranularity } from '../common';
+import type { DateOffsetSpec, DefaultTimePeriod, ReferenceProps, VizPeriodGranularity } from '../common';
 
 export type DatePickerOffsetSpec = {
   unit: 'month' | 'quarter';

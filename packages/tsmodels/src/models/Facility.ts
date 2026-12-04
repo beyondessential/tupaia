@@ -1,9 +1,9 @@
-import {
+import type {
   FacilityModel as BaseFacilityModel,
   FacilityRecord as BaseFacilityRecord,
 } from '@tupaia/database';
-import { Clinic } from '@tupaia/types';
-import { Model } from './types';
+import type { Clinic } from '@tupaia/types';
+import type { Model } from './types';
 
 export interface FacilityRecord extends Clinic, BaseFacilityRecord {}
 

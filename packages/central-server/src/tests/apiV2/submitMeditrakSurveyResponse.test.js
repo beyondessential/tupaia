@@ -1,7 +1,8 @@
 /** @typedef {import('@tupaia/database').EntityRecord} EntityRecord */
 
-import { expect, assert } from 'chai';
-import { oneSecondSleep, randomIntBetween } from '@tupaia/utils';
+import { describe, it, beforeAll, afterAll, expect, assert } from 'vitest';
+import { randomIntBetween } from '@tupaia/test-utils';
+import { sleep } from '@tupaia/utils';
 import {
   generateId,
   generateValueOfType,
@@ -84,12 +85,12 @@ describe('POST /surveyResponse', async () => {
   const { models } = app;
   const syncQueue = setupDummySyncQueue(models);
 
-  before(async () => {
+  beforeAll(async () => {
     defaultTimezone = await models.database.getTimezone();
   });
 
   describe('SubmitSurveyResponse', () => {
-    before(async () => {
+    beforeAll(async () => {
       await app.grantAccess({ DL: ['TEST_PERMISSION_GROUP'] });
 
       await findOrCreateDummyCountryEntity(models, {
@@ -120,7 +121,7 @@ describe('POST /surveyResponse', async () => {
       userId = user.id;
     });
 
-    after(() => {
+    afterAll(() => {
       app.revokeAccess();
     });
 
@@ -134,7 +135,7 @@ describe('POST /surveyResponse', async () => {
 
       const surveyResponseObjects = [];
 
-      before(async () => {
+      beforeAll(async () => {
         for (let i = 0; i < numberOfSurveyResponsesToAdd; i++) {
           const surveyResponseObject = generateDummySurveyResponse();
           for (let j = 0; j < numberOfAnswersInEachSurvey; j++) {
@@ -198,16 +199,19 @@ describe('POST /surveyResponse', async () => {
         expectEqualStrings(firstAnswer.survey_response_id, firstSurveyResponseObject.id);
       });
 
-      it('adds the survey response to the sync queue after it is submitted', async function () {
-        this.retries(10);
-        await oneSecondSleep(1000);
-        expect(syncQueue.count(RECORDS.SURVEY_RESPONSE), 'survey responses added').to.equal(
-          numberOfSurveyResponsesToAdd,
-        );
-        expect(syncQueue.count(RECORDS.ANSWER), 'answers added').to.equal(
-          numberOfAnswersInEachSurvey * numberOfSurveyResponsesToAdd,
-        );
-      });
+      it(
+        'adds the survey response to the sync queue after it is submitted',
+        { retry: 10 },
+        async () => {
+          await sleep(1000);
+          expect(syncQueue.count(RECORDS.SURVEY_RESPONSE), 'survey responses added').to.equal(
+            numberOfSurveyResponsesToAdd,
+          );
+          expect(syncQueue.count(RECORDS.ANSWER), 'answers added').to.equal(
+            numberOfAnswersInEachSurvey * numberOfSurveyResponsesToAdd,
+          );
+        },
+      );
     });
 
     describe('Badly formatted survey responses', () => {
@@ -264,9 +268,7 @@ describe('POST /surveyResponse', async () => {
 
       it('returns an error when question_id is empty', async () => {
         const answerObject = generateDummyAnswer();
-        const questionCode = 'TEST_QUESTION_1';
         delete answerObject.question_id;
-        answerObject.question_code = questionCode;
         const surveyResponseObject = generateDummySurveyResponse([answerObject]);
         const response = await app.post('changes', { body: [surveyResponseObject] });
 
@@ -276,7 +278,6 @@ describe('POST /surveyResponse', async () => {
       it('returns an error when survey_id is empty', async () => {
         const surveyResponseObject = generateDummySurveyResponse();
         delete surveyResponseObject.survey_id;
-        surveyResponseObject.survey_code = 'TEST_SURVEY';
         surveyResponseObject.answers.push(generateDummyAnswer());
 
         const response = await app.post('surveyResponse', { body: [surveyResponseObject] });

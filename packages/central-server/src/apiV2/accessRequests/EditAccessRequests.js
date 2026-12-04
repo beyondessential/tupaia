@@ -55,7 +55,7 @@ export class EditAccessRequests extends BulkEditHandler {
     // Update Record
     const { approved } = accessRequest;
     if (approved !== null) {
-      throw new ValidationError(`AccessRequest has already been processed`);
+      throw new ValidationError('AccessRequest has already been processed');
     }
   }
 }

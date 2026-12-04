@@ -1,9 +1,9 @@
-import {
+import type {
   DataTableModel as BaseDataTableModel,
   DataTableRecord as BaseDataTableRecord,
 } from '@tupaia/database';
-import { DataTable } from '@tupaia/types';
-import { Model } from './types';
+import type { DataTable } from '@tupaia/types';
+import type { Model } from './types';
 
 export interface DataTableRecord extends DataTable, BaseDataTableRecord {}
 

@@ -1,23 +1,23 @@
 import { TupaiaDatabase } from '@tupaia/database';
 import { handleWith, MicroServiceApiBuilder } from '@tupaia/server-boilerplate';
 import {
-  AuthRequest,
+  type AuthRequest,
   AuthRoute,
-  ChangePasswordRequest,
+  type ChangePasswordRequest,
   ChangePasswordRoute,
-  ChangesMetadataRequest,
+  type ChangesMetadataRequest,
   ChangesMetadataRoute,
-  CountChangesRequest,
+  type CountChangesRequest,
   CountChangesRoute,
-  PullChangesRequest,
+  type PullChangesRequest,
   PullChangesRoute,
-  PushChangesRequest,
+  type PushChangesRequest,
   PushChangesRoute,
-  RegisterUserRequest,
+  type RegisterUserRequest,
   RegisterUserRoute,
-  SocialFeedRequest,
+  type SocialFeedRequest,
   SocialFeedRoute,
-  UserRewardsRequest,
+  type UserRewardsRequest,
   UserRewardsRoute,
 } from '../routes';
 import { authHandlerProvider, buildAuthMiddleware } from '../auth';

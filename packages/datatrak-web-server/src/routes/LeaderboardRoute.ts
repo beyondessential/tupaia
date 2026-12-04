@@ -1,7 +1,7 @@
-import { Request } from 'express';
+import type { Request } from 'express';
 import camelcaseKeys from 'camelcase-keys';
 import { Route } from '@tupaia/server-boilerplate';
-import { DatatrakWebLeaderboardRequest } from '@tupaia/types';
+import type { DatatrakWebLeaderboardRequest } from '@tupaia/types';
 
 export type LeaderboardRequest = Request<
   DatatrakWebLeaderboardRequest.Params,

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Moment } from 'moment';
+import type { Moment } from 'moment';
 import {
   GRANULARITY_CONFIG,
   GRANULARITIES,
@@ -8,7 +8,7 @@ import {
 } from '@tupaia/utils';
 import { MenuItem } from '../Inputs';
 import { DatePicker } from './DatePicker';
-import { ModifierType, WeekPickerProps } from '../../types';
+import type { ModifierType, WeekPickerProps } from '../../types';
 
 const useBoundaryWeekOrDefault = (currentDate: Moment, boundaryDate: Moment, defaultWeek: number) =>
   currentDate.isoWeekYear() === boundaryDate.isoWeekYear() ? boundaryDate.isoWeek() : defaultWeek;

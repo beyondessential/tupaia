@@ -1,4 +1,4 @@
-import { Row } from '../../../types';
+import type { Row } from '../../../types';
 import { buildRowKey } from '../utils';
 
 export const buildCreateGroupKey = (groupBy: undefined | string | string[]) => {

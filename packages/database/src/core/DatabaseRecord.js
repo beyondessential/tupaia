@@ -2,7 +2,8 @@ import { stripFields, TypeValidationError } from '@tupaia/utils';
 
 /** @abstract */
 export class DatabaseRecord {
-  static databaseRecord = null; // The database table name
+  /** @type {string | null} The database table name */
+  static databaseRecord = null;
 
   /**
    * The field validator is a map with a type field as the key and
@@ -71,6 +72,8 @@ export class DatabaseRecord {
 
   constructor(model, fieldValues) {
     this.model = model;
+    /** @type {string} */
+    this.id; // oxlint-disable-line no-unused-expressions - Type declaration
     Object.entries(fieldValues).forEach(([fieldName, fieldValue]) => {
       this[fieldName] = fieldValue;
     });

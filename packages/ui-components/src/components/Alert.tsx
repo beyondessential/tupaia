@@ -1,5 +1,5 @@
 import React, { forwardRef } from 'react';
-import MuiAlert, { AlertProps } from '@material-ui/lab/Alert';
+import MuiAlert, { type AlertProps } from '@material-ui/lab/Alert';
 import styled from 'styled-components';
 import { CheckCircle, Warning } from '@material-ui/icons';
 import { Error } from './Icons';

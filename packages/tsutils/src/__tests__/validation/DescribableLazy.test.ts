@@ -1,3 +1,4 @@
+import { describe, it, expect } from 'vitest';
 import { yup } from '@tupaia/utils';
 
 import { yupTsUtils } from '../../validation';

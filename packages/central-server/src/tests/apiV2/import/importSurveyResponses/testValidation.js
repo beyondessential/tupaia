@@ -1,3 +1,4 @@
+import { it, beforeAll, afterAll } from 'vitest';
 import {
   buildAndInsertSurveys,
   findOrCreateDummyCountryEntity,
@@ -13,7 +14,7 @@ export const testValidation = async () => {
 
   const expectError = (response, expectedError) => baseExpectError(response, expectedError, 400);
 
-  before(async () => {
+  beforeAll(async () => {
     await app.grantFullAccess();
 
     await buildAndInsertSurveys(models, [VALIDATION_SURVEY]);
@@ -29,7 +30,7 @@ export const testValidation = async () => {
     });
   });
 
-  after(() => {
+  afterAll(() => {
     app.revokeAccess();
   });
 

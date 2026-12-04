@@ -1,5 +1,5 @@
+import { describe, it, beforeEach, afterEach, expect } from 'vitest';
 import { setupTest } from '@tupaia/database';
-import chai from 'chai';
 import { expectSuccess, expectError, resetTestData, TestableApp } from '../../testUtilities';
 import { TEST_SETUP } from './dashboardVisualisations.fixtures';
 import {
@@ -7,8 +7,6 @@ import {
   TUPAIA_ADMIN_PANEL_PERMISSION_GROUP,
   VIZ_BUILDER_PERMISSION_GROUP,
 } from '../../../permissions';
-
-const { expect } = chai;
 
 const clearRecords = async models => {
   await models.report.delete({ code: 'test_visualisation' });
@@ -88,7 +86,7 @@ describe('POST dashboard visualisations', () => {
 
     it('Posts successfully with BES Permissions only', async () => {
       app.revokeAccess();
-      app.grantAccess(besAdminPolicy);
+      await app.grantAccess(besAdminPolicy);
       const response = await app.post('dashboardVisualisations/', {
         body: TEST_VISUALISATION,
       });

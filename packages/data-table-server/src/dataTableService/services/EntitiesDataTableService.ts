@@ -1,4 +1,4 @@
-import { TupaiaApiClient } from '@tupaia/api-client';
+import type { TupaiaApiClient } from '@tupaia/api-client';
 import { yup } from '@tupaia/utils';
 import { DataTableService } from '../DataTableService';
 

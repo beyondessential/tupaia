@@ -1,5 +1,5 @@
 import { arrayToAnalytics } from '../../../utils';
-import { Analytic } from '../../../types';
+import type { Analytic } from '../../../types';
 
 /**
  * Code format: `valueHint_orgUnits_periods`

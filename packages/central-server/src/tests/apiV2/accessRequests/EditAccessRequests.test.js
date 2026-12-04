@@ -1,4 +1,4 @@
-import chai from 'chai';
+import { describe, it, beforeAll, afterEach, expect } from 'vitest';
 
 import { findOrCreateDummyCountryEntity, findOrCreateDummyRecord } from '@tupaia/database';
 import {
@@ -6,8 +6,6 @@ import {
   TUPAIA_ADMIN_PANEL_PERMISSION_GROUP,
 } from '../../../permissions';
 import { TestableApp } from '../../testUtilities';
-
-const { expect } = chai;
 
 describe('Permissions checker for EditAccessRequests', async () => {
   const DEFAULT_POLICY = {
@@ -32,7 +30,7 @@ describe('Permissions checker for EditAccessRequests', async () => {
   let laosEntityId;
   let besPermissionGroupId;
 
-  before(async () => {
+  beforeAll(async () => {
     const { entity: vanuatuEntity } = await findOrCreateDummyCountryEntity(models, {
       code: 'VU',
     });

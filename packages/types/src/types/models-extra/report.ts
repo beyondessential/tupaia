@@ -1,4 +1,4 @@
-import { ValueType, ViewConfig, MatrixEntityCell } from './dashboard-item';
+import type { ValueType, ViewConfig, MatrixEntityCell } from './dashboard-item';
 
 export type AliasTransform = string;
 export type Transform = AliasTransform | Record<string, unknown>;

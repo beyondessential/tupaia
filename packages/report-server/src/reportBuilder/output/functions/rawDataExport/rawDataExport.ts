@@ -1,7 +1,7 @@
-import { ReportServerAggregator } from '../../../../aggregator';
-import { TransformTable } from '../../../transform';
+import type { ReportServerAggregator } from '../../../../aggregator';
+import type { TransformTable } from '../../../transform';
 import { RawDataExportBuilder } from './rawDataExportBuilder';
-import { RawDataExport } from './types';
+import type { RawDataExport } from './types';
 
 const rawDataExport = async (
   table: TransformTable,

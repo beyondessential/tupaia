@@ -1,6 +1,6 @@
+import { describe, it, expect } from 'vitest';
+import { page } from 'vitest/browser';
 import React from 'react';
-import { screen } from '@testing-library/react';
-import '@testing-library/jest-dom';
 import { render } from '../../../helpers/testingRenderer';
 import { LoadingContainer } from '../../components/Loaders/LoadingContainer';
 
@@ -8,7 +8,7 @@ const loadingMessage = 'Loading please wait...';
 const content = 'Loaded Content';
 
 describe('loading container', () => {
-  it('renders loader', () => {
+  it('renders loader', async () => {
     const isLoading = true;
 
     render(
@@ -16,10 +16,10 @@ describe('loading container', () => {
         <div>{content}</div>
       </LoadingContainer>,
     );
-    expect(screen.getByText(loadingMessage)).toBeInTheDocument();
+    await expect.element(page.getByText(loadingMessage)).toBeInTheDocument();
   });
 
-  it('displays loaded content', () => {
+  it('displays loaded content', async () => {
     const isLoading = false;
 
     render(
@@ -28,7 +28,7 @@ describe('loading container', () => {
       </LoadingContainer>,
     );
 
-    expect(screen.getByText(content)).toBeInTheDocument();
-    expect(screen.queryByText(loadingMessage)).not.toBeInTheDocument();
+    await expect.element(page.getByText(content)).toBeInTheDocument();
+    await expect.element(page.getByText(loadingMessage)).not.toBeInTheDocument();
   });
 });

@@ -144,6 +144,10 @@ export class UploadError extends RespondingError {
 }
 
 export class ValidationError extends RespondingError {
+  /**
+   * @param {string} message
+   * @param {unknown} [details]
+   */
   constructor(message, details = null) {
     const extraFields = details ? { details } : null;
     super(message, 400, extraFields);
@@ -191,12 +195,6 @@ export class FormValidationError extends ValidationError {
   constructor(message, invalidFields) {
     super(message, 400, invalidFields);
     this.name = 'FormValidationError';
-  }
-}
-
-export class UnsupportedApiVersionError extends RespondingError {
-  constructor() {
-    super('This version of Tupaia is no longer supported. Please update to the latest.', 410);
   }
 }
 

@@ -2,8 +2,8 @@ import { flatten } from 'es-toolkit/compat';
 
 import { dateStringToPeriod } from '@tupaia/utils';
 import { buildEventsFromDhisEventAnalytics } from './buildEventsFromDhisEventAnalytics';
-import { RawAnalyticResults, DataBrokerModelRegistry, Event } from '../../../types';
-import { DhisEventAnalytics } from '../types';
+import type { RawAnalyticResults, DataBrokerModelRegistry, Event } from '../../../types';
+import type { DhisEventAnalytics } from '../types';
 
 export const buildAnalyticsFromDhisEventAnalytics = async (
   models: DataBrokerModelRegistry,

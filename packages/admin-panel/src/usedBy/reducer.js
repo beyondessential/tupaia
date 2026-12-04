@@ -14,7 +14,10 @@ const stateChanges = {
   }),
   [USED_BY_FETCH_SUCCESS]: (payload, state) => ({
     isLoading: false,
-    byRecordId: { ...state.byRecordId, ...{ [payload.recordId]: payload.usedBy } }, // immutable append
+    byRecordId: {
+      ...state.byRecordId,
+      [payload.recordId]: payload.usedBy,
+    }, // immutable append
   }),
   [USED_BY_FETCH_ERROR]: payload => ({
     isLoading: false,

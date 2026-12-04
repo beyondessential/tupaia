@@ -5,7 +5,6 @@ import { ComingSoon, Main } from '../../components';
 import { OutbreaksTable /* OutbreaksPanel */ } from '../../containers';
 
 export const OutbreaksTabView = () => {
-  // eslint-disable-next-line no-unused-vars
   const [isPanelOpen, setIsPanelOpen] = useState(false);
   const { countryCode } = useParams();
 

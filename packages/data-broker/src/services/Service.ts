@@ -1,4 +1,4 @@
-import {
+import type {
   RawAnalyticResults,
   DataBrokerModelRegistry,
   DataElement,
@@ -9,7 +9,7 @@ import {
   EventResults,
 } from '../types';
 import { DATA_SOURCE_TYPES } from '../utils';
-import { DataServiceMapping } from './DataServiceMapping';
+import type { DataServiceMapping } from './DataServiceMapping';
 
 export type PushOptions = {
   type: DataSourceType;

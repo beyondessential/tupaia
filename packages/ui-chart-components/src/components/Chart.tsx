@@ -3,9 +3,9 @@ import Typography from '@material-ui/core/Typography';
 import { NoData } from '@tupaia/ui-components';
 import styled from 'styled-components';
 import {
-  ChartConfig,
-  ChartData,
-  ChartReport,
+  type ChartConfig,
+  type ChartData,
+  type ChartReport,
   ChartType,
   isBarChartConfig,
   isComposedChartConfig,
@@ -14,7 +14,7 @@ import {
   isPieChartConfig,
 } from '@tupaia/types';
 import { isDataKey, parseChartConfig, getIsChartData, getIsTimeSeries } from '../utils';
-import { LegendPosition } from '../types';
+import type { LegendPosition } from '../types';
 import { CartesianChart } from './CartesianChart';
 import { PieChart, GaugeChart } from './Charts';
 

@@ -1,8 +1,8 @@
-import { Request } from 'express';
+import type { Request } from 'express';
 
 import { SurveyResponseModel, UserModel } from '@tupaia/database';
 import { Route } from '@tupaia/server-boilerplate';
-import { DatatrakWebResubmitSurveyResponseRequest as RequestT } from '@tupaia/types';
+import type { DatatrakWebResubmitSurveyResponseRequest as RequestT } from '@tupaia/types';
 
 export type ResubmitSurveyResponseRequest = Request<
   RequestT.Params,

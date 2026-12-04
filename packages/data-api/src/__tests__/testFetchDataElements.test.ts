@@ -1,3 +1,4 @@
+import { describe, it, expect } from 'vitest';
 import { getTestDatabase } from '@tupaia/database';
 
 import { TupaiaDataApi } from '../TupaiaDataApi';
@@ -6,8 +7,8 @@ describe('fetchDataElements()', () => {
   const api = new TupaiaDataApi(getTestDatabase());
 
   it('throws an error with invalid parameters', async () => {
-    await expect(api.fetchDataElements()).toBeRejectedWith(/data element codes/);
-    await expect(api.fetchDataElements(null)).toBeRejectedWith(/data element codes/);
+    await expect(api.fetchDataElements()).rejects.toThrow(/data element codes/);
+    await expect(api.fetchDataElements(null)).rejects.toThrow(/data element codes/);
   });
 
   it('returns a single data element in the correct format', async () => {
@@ -64,7 +65,7 @@ describe('fetchDataElements()', () => {
       api.fetchDataElements(['BCD1TEST', 'BCD57TEST', 'CROP_1', 'CROP_2'], {
         includeOptions: false,
       }),
-    ).resolves.toIncludeSameMembers([
+    ).resolves.to.have.deep.members([
       {
         code: 'BCD1TEST',
         name: 'Facility Status',
@@ -85,38 +86,46 @@ describe('fetchDataElements()', () => {
   });
 
   it('returns multiple data elements with options metadata included', async () => {
-    await expect(
-      api.fetchDataElements(['BCD1TEST', 'BCD57TEST', 'CROP_1', 'CROP_2'], {
+    const dataElements = await api.fetchDataElements(
+      ['BCD1TEST', 'BCD57TEST', 'CROP_1', 'CROP_2'],
+      {
         includeOptions: true,
-      }),
-    ).resolves.toIncludeSameMembers([
-      {
-        code: 'BCD1TEST',
-        name: 'Facility Status',
-        options: undefined,
       },
-      {
-        code: 'BCD57TEST',
-        name: 'Foundation',
-        options: {
-          'Concrete slab': 'Concrete slab',
-          'Concrete stumps': 'Concrete stumps',
-          'Timber stumps': 'Timber stumps',
-          'Timber on ground': 'Timber on ground',
-          Earth: 'Earth',
-          Other: 'Other',
+    );
+
+    // Same members in any order. Not Chai’s `deep.members`, which treats `options: undefined` as
+    // different from no `options`
+    expect(dataElements).toHaveLength(4);
+    expect(dataElements).toEqual(
+      expect.arrayContaining([
+        {
+          code: 'BCD1TEST',
+          name: 'Facility Status',
+          options: undefined,
         },
-      },
-      {
-        code: 'CROP_1',
-        name: 'Number of potatoes grown',
-        options: undefined,
-      },
-      {
-        code: 'CROP_2',
-        name: 'Number of lettuces grown',
-        options: undefined,
-      },
-    ]);
+        {
+          code: 'BCD57TEST',
+          name: 'Foundation',
+          options: {
+            'Concrete slab': 'Concrete slab',
+            'Concrete stumps': 'Concrete stumps',
+            'Timber stumps': 'Timber stumps',
+            'Timber on ground': 'Timber on ground',
+            Earth: 'Earth',
+            Other: 'Other',
+          },
+        },
+        {
+          code: 'CROP_1',
+          name: 'Number of potatoes grown',
+          options: undefined,
+        },
+        {
+          code: 'CROP_2',
+          name: 'Number of lettuces grown',
+          options: undefined,
+        },
+      ]),
+    );
   });
 });

@@ -1,7 +1,7 @@
-import { Request } from 'express';
+import type { Request } from 'express';
 
 import { Route } from '@tupaia/server-boilerplate';
-import { DataTableParameter } from '../dataTableService';
+import type { DataTableParameter } from '../dataTableService';
 
 export type ParametersRequest = Request<
   { dataTableCode: string },

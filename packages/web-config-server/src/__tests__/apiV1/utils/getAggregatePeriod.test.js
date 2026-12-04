@@ -1,4 +1,5 @@
-import { getAggregatePeriod } from '/apiV1/utils/getAggregatePeriod';
+import { describe, it, expect } from 'vitest';
+import { getAggregatePeriod } from '../../../apiV1/utils/getAggregatePeriod';
 
 const periods = [
   {

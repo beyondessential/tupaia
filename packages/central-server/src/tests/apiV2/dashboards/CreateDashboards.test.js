@@ -1,4 +1,4 @@
-import chai from 'chai';
+import { describe, it, beforeAll, afterEach, expect } from 'vitest';
 import { buildAndInsertProjectsAndHierarchies, findOrCreateDummyRecord } from '@tupaia/database';
 import {
   TUPAIA_ADMIN_PANEL_PERMISSION_GROUP,
@@ -6,8 +6,6 @@ import {
   VIZ_BUILDER_PERMISSION_GROUP,
 } from '../../../permissions';
 import { TestableApp, resetTestData } from '../../testUtilities';
-
-const { expect } = chai;
 
 describe('Permissions checker for CreateDashboards', async () => {
   const DEFAULT_POLICY = {
@@ -26,7 +24,7 @@ describe('Permissions checker for CreateDashboards', async () => {
   const app = new TestableApp();
   const { models } = app;
 
-  before(async () => {
+  beforeAll(async () => {
     await resetTestData();
 
     await buildAndInsertProjectsAndHierarchies(models, [
@@ -55,7 +53,7 @@ describe('Permissions checker for CreateDashboards', async () => {
           DL: ['Public'],
         };
         await app.grantAccess(policy);
-        const { body: result } = await app.post(`dashboards`, {
+        const { body: result } = await app.post('dashboards', {
           body: {
             code: 'no_access_anywhere',
             name: 'No access anywhere',
@@ -72,7 +70,7 @@ describe('Permissions checker for CreateDashboards', async () => {
         await findOrCreateDummyRecord(models.entity, {
           code: entityCode,
         });
-        const { body: result } = await app.post(`dashboards`, {
+        const { body: result } = await app.post('dashboards', {
           body: {
             code: 'no_access_to_entity',
             name: 'No access to Entity',
@@ -85,7 +83,7 @@ describe('Permissions checker for CreateDashboards', async () => {
 
       it('Throw an exception when trying to create a dashboard to an entity when we lack Tupaia Admin Panel access to that entity', async () => {
         await app.grantAccess(DEFAULT_POLICY);
-        const { body: result } = await app.post(`dashboards`, {
+        const { body: result } = await app.post('dashboards', {
           body: {
             code: 'no_tupaia_admin_panel_access_to_entity',
             name: 'No Tupaia Admin Panel access to entity',
@@ -102,7 +100,7 @@ describe('Permissions checker for CreateDashboards', async () => {
         await app.grantAccess(DEFAULT_POLICY);
         const code = 'sufficient_permissions';
         const name = 'Sufficient Permissions';
-        await app.post(`dashboards`, {
+        await app.post('dashboards', {
           body: {
             code,
             name,
@@ -121,7 +119,7 @@ describe('Permissions checker for CreateDashboards', async () => {
         await app.grantAccess(BES_ADMIN_POLICY);
         const code = 'bes_admin_user';
         const name = 'BES Admin user';
-        await app.post(`dashboards`, {
+        await app.post('dashboards', {
           body: {
             code,
             name,
@@ -140,7 +138,7 @@ describe('Permissions checker for CreateDashboards', async () => {
     describe('Invalid input', async () => {
       it('Throw a input validation error if we do not have code', async () => {
         await app.grantAccess(DEFAULT_POLICY);
-        const { body: result } = await app.post(`dashboards`, {
+        const { body: result } = await app.post('dashboards', {
           body: {
             name: 'No code',
             root_entity_code: 'KI',
@@ -152,7 +150,7 @@ describe('Permissions checker for CreateDashboards', async () => {
 
       it('Throw a input validation error if we do not have name', async () => {
         await app.grantAccess(DEFAULT_POLICY);
-        const { body: result } = await app.post(`dashboards`, {
+        const { body: result } = await app.post('dashboards', {
           body: {
             code: 'no_name',
             root_entity_code: 'KI',
@@ -164,7 +162,7 @@ describe('Permissions checker for CreateDashboards', async () => {
 
       it('Throw a input validation error if we do not have root_entity_code', async () => {
         await app.grantAccess(DEFAULT_POLICY);
-        const { body: result } = await app.post(`dashboards`, {
+        const { body: result } = await app.post('dashboards', {
           body: {
             code: 'no_root_entity_code',
             name: 'No root entity code',
@@ -176,7 +174,7 @@ describe('Permissions checker for CreateDashboards', async () => {
 
       it('Throw a input validation error if sort_order is not a number', async () => {
         await app.grantAccess(DEFAULT_POLICY);
-        const { body: result } = await app.post(`dashboards`, {
+        const { body: result } = await app.post('dashboards', {
           body: {
             code: 'sort_order_is_NaN',
             name: 'Sort order is NaN',
@@ -192,7 +190,7 @@ describe('Permissions checker for CreateDashboards', async () => {
         await app.grantAccess(DEFAULT_POLICY);
         const code = 'same_code_twice';
         const firstName = 'First';
-        await app.post(`dashboards`, {
+        await app.post('dashboards', {
           body: {
             code,
             name: firstName,
@@ -206,7 +204,7 @@ describe('Permissions checker for CreateDashboards', async () => {
         expect(result.length).to.equal(1);
         expect(result[0].name).to.equal(firstName);
 
-        const { body: secondResult } = await app.post(`dashboards`, {
+        const { body: secondResult } = await app.post('dashboards', {
           body: {
             code,
             name: 'Second',
@@ -224,7 +222,7 @@ describe('Permissions checker for CreateDashboards', async () => {
         const code = 'valid_input';
         const name = 'Valid Input';
         const rootEntityCode = 'KI';
-        await app.post(`dashboards`, {
+        await app.post('dashboards', {
           body: {
             code,
             name,
@@ -245,7 +243,7 @@ describe('Permissions checker for CreateDashboards', async () => {
         const code = 'has_sort_order';
         const name = 'Has sort order';
         const sortOrder = 7;
-        await app.post(`dashboards`, {
+        await app.post('dashboards', {
           body: {
             code,
             name,

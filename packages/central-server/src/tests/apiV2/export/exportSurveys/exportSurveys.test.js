@@ -1,5 +1,4 @@
-import chai from 'chai';
-import sinon from 'sinon';
+import { describe, it, beforeAll, afterAll, afterEach, expect, vi } from 'vitest';
 import xlsx from 'xlsx';
 import {
   buildAndInsertSurveys,
@@ -8,8 +7,6 @@ import {
 } from '@tupaia/database';
 import { TUPAIA_ADMIN_PANEL_PERMISSION_GROUP } from '../../../../permissions';
 import { TestableApp } from '../../../testUtilities';
-
-const { expect } = chai;
 
 const DEFAULT_POLICY = {
   DL: ['Public'],
@@ -28,9 +25,9 @@ describe('exportSurveys(): GET export/surveys, GET export/surveys/:surveyId', ()
     let vanuatuCountry;
     let survey1;
 
-    before(async () => {
-      sinon.stub(xlsx.utils, 'json_to_sheet');
-      sinon.stub(xlsx.utils, 'aoa_to_sheet');
+    beforeAll(async () => {
+      vi.spyOn(xlsx.utils, 'json_to_sheet').mockReturnValue(undefined);
+      vi.spyOn(xlsx.utils, 'aoa_to_sheet').mockReturnValue(undefined);
 
       adminPermissionGroup = await findOrCreateDummyRecord(models.permissionGroup, {
         name: 'Admin',
@@ -50,14 +47,14 @@ describe('exportSurveys(): GET export/surveys, GET export/surveys/:surveyId', ()
       ]);
     });
 
-    after(() => {
-      xlsx.utils.json_to_sheet.restore();
-      xlsx.utils.aoa_to_sheet.restore();
+    afterAll(() => {
+      xlsx.utils.json_to_sheet.mockRestore();
+      xlsx.utils.aoa_to_sheet.mockRestore();
     });
 
     afterEach(() => {
       app.revokeAccess();
-      xlsx.utils.json_to_sheet.resetHistory();
+      xlsx.utils.json_to_sheet.mockClear();
     });
 
     it('Sufficient permissions: Should allow exporting an existing survey if users have both Tupaia Admin Panel and survey permission group access to the country of that survey', async () => {
@@ -89,7 +86,7 @@ describe('exportSurveys(): GET export/surveys, GET export/surveys/:surveyId', ()
       await app.get(`export/surveys?surveyCode=${survey1.code}`);
 
       // json_to_sheet is called when putting exportData into excel sheet
-      expect(xlsx.utils.aoa_to_sheet).to.have.been.calledOnceWithExactly([
+      expect(xlsx.utils.aoa_to_sheet).to.have.been.calledOnceWith([
         [
           `One of the following conditions need to be satisfied:\nNeed BES Admin access\nNeed ${adminPermissionGroup.name} access to ${vanuatuCountry.name} to export the survey ${survey1.name}`,
         ],

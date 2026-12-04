@@ -100,7 +100,7 @@ export class AnswerModel extends MaterializedViewLogDatabaseModel {
   async buildSyncLookupQueryDetails() {
     return {
       select: await buildSyncLookupSelect(this, {
-        projectIds: `array_remove(ARRAY[survey.project_id], NULL)`,
+        projectIds: 'array_remove(ARRAY[survey.project_id], NULL)',
       }),
       joins: `
         LEFT JOIN survey_response

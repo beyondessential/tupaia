@@ -2,7 +2,8 @@
 
 This package contains an abstraction layer over the DHIS2 api
 
-See https://github.com/beyondessential/tupaia/blob/dev/packages/dhis-api/src/index.js for the list of externally available exports
+See https://github.com/beyondessential/tupaia/blob/dev/packages/dhis-api/src/index.js for the list
+of externally available exports
 
 ### Requirements
 

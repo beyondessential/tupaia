@@ -1,4 +1,5 @@
-import { mapOrgUnitCodeToGroup } from '/apiV1/utils/mapOrgUnitCodeToGroup';
+import { describe, it, expect } from 'vitest';
+import { mapOrgUnitCodeToGroup } from '../../../apiV1/utils/mapOrgUnitCodeToGroup';
 
 const organisationUnits = [
   {

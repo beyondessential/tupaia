@@ -1,6 +1,6 @@
-import { Request, Response, NextFunction, RequestHandler } from 'express';
+import type { Request, Response, NextFunction, RequestHandler } from 'express';
 import { UnauthenticatedError } from '@tupaia/utils';
-import { SessionRecord } from '../models/Session';
+import type { SessionRecord } from '../models/Session';
 
 export const attachSession = async (req: Request, res: Response, next: NextFunction) => {
   try {

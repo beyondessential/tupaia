@@ -10,16 +10,18 @@
   },
   "author": "BES International Limited <admin@tupaia.org> (https://bes.au)",
   "scripts": {
-    "build": "yarn package:build:types && yarn package:build:vite",
-    "lint": "yarn package:lint",
-    "lint:fix": "yarn lint --fix",
+    "build": "tsc && yarn package:build:vite",
+    "lint": "yarn run package:lint",
+    "lint:fix": "yarn run lint --fix",
     "preview": "vite preview",
     "start-dev": "yarn run package:start:vite --port=8088",
     "start-stack": "yarn package:start-stack tupaia-web",
-    "test": "yarn package:test --env=jsdom",
     "start-storybook": "yarn package:storybook:start",
     "build-storybook": "yarn package:storybook:build"
   },
+  "browserslist": [
+    "baseline widely available"
+  ],
   "dependencies": {
     "@mapbox/polyline": "^1.2.1",
     "@material-ui/core": "^4.12.0",
@@ -61,8 +63,9 @@
     "@types/mapbox__polyline": "^1.0.5",
     "@types/react": "16.9.17",
     "msw": "^2.0.9",
-    "storybook": "^10.6.0",
-    "vite": "^8.3.1"
+    "storybook": "^10.6.7",
+    "typescript": "~6.0.3",
+    "vite": "^8.3.8"
   },
   "msw": {
     "workerDirectory": "public"

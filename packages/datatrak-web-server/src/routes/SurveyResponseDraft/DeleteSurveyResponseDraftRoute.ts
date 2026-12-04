@@ -1,6 +1,6 @@
-import { Request } from 'express';
+import type { Request } from 'express';
 import { Route } from '@tupaia/server-boilerplate';
-import { DatatrakWebDeleteSurveyResponseDraftRequest } from '@tupaia/types';
+import type { DatatrakWebDeleteSurveyResponseDraftRequest } from '@tupaia/types';
 import { NotFoundError, PermissionsError } from '@tupaia/utils';
 
 export type DeleteSurveyResponseDraftRequest = Request<

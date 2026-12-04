@@ -9,7 +9,7 @@ import { MapTable, useMapDataExport } from '@tupaia/ui-map-components';
 import { useMapOverlayTableData } from '../utils';
 import { Modal } from '../../../components';
 import { useEntity, useEntityAncestors, useMapOverlays, useProject } from '../../../api/queries';
-import { Entity } from '../../../types';
+import type { Entity } from '../../../types';
 
 const Wrapper = styled(FlexColumn)`
   justify-content: flex-start;

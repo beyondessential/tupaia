@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { Path, useLocation, useParams } from 'react-router-dom';
+import { type Path, useLocation, useParams } from 'react-router-dom';
 import { useProject } from '../api/queries';
 
 /**

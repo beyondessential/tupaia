@@ -1,3 +1,4 @@
+import { describe, it, expect } from 'vitest';
 import { DataGroupModel, DataGroupRecord } from '../../core/modelClasses/DataGroup';
 
 describe('DataGroup', () => {

@@ -1,6 +1,10 @@
 #!/usr/bin/env bash
 # Waits until this deployment’s database is accepting connections, giving up after
-# DB_WAIT_TIMEOUT_SECONDS (default 600).
+# DB_WAIT_TIMEOUT_SECONDS (default 900).
+#
+# For non-production deployments, also waits until RDS has reset the master password. Their
+# databases are cloned from a production snapshot, and keep its master password until then. This
+# wait counts towards the same timeout.
 #
 # Using `pg_isready` only for simplicity; a more robust check would attempt a login with `psql`.
 set -e
@@ -10,13 +14,13 @@ tupaia_dir=$(realpath -- "$script_dir"/../../../..)
 
 source "$tupaia_dir"/scripts/bash/ansiControlSequences.sh
 
-if ! "$tupaia_dir"/scripts/bash/requireCommands.sh dig pg_isready; then
+if ! "$tupaia_dir"/scripts/bash/requireCommands.sh aws dig ec2metadata pg_isready; then
 	exit 1
 fi
 
 source "$tupaia_dir"/scripts/bash/mergeEnvForDB.sh
 : "${DB_PORT:=5432}"
-: "${DB_WAIT_TIMEOUT_SECONDS:=600}"
+: "${DB_WAIT_TIMEOUT_SECONDS:=900}"
 : "${DB_WAIT_INTERVAL_SECONDS:=15}"
 
 for int_var in DB_WAIT_TIMEOUT_SECONDS DB_WAIT_INTERVAL_SECONDS; do
@@ -32,6 +36,9 @@ if [[ -z $DB_URL ]]; then
 	echo -e "${BOLD}DB_URL${RESET} must be set in env/db.env." >&2
 	exit 1
 fi
+
+# (Paths relative to `tupaia_dir` because mergeEnvForDB.sh reassigns `script_dir`.)
+deployment_name=$("$tupaia_dir/packages/devops/scripts/utility/getEC2TagValue.sh" DeploymentName)
 
 # Assume `DB_URL` takes format `$DEPLOYMENT_NAME-db.tupaia.org`. Zone is constant.
 zone=tupaia.org
@@ -68,8 +75,9 @@ record_is_published() {
 	return 1
 }
 
-# Sets `failure` (and `failure_detail`, if there is any) to the first check that doesn’t pass
-database_is_ready() {
+# The checks below set `failure` (and `failure_detail`, if there is any) when they don’t pass
+
+accepting_connections() {
 	failure_detail=
 
 	if ! record_is_published; then
@@ -90,6 +98,21 @@ database_is_ready() {
 	fi
 }
 
+master_password_is_reset() {
+	failure_detail=
+
+	local reason status=0
+	reason=$("$tupaia_dir"/packages/devops/scripts/deployment-aws/rdsMasterPasswordIsSet.sh "$deployment_name") ||
+		status=$?
+	if ((status == 1)); then
+		failure='Master password not yet reset'
+		failure_detail=$reason
+		return 1
+	elif ((status != 0)); then
+		exit 1 # Couldn’t find out (e.g. access denied), so waiting won’t help
+	fi
+}
+
 format_duration() {
 	local minutes=$(($1 / 60))
 	local seconds=$(($1 % 60))
@@ -100,23 +123,36 @@ min() {
 	echo $(($1 < $2 ? $1 : $2))
 }
 
+# Polls the given check until it passes. Every call counts towards the same timeout, measured from
+# `start_time`.
+wait_until() {
+	local check=$1
+	local -i elapsed
+	until "$check"; do
+		elapsed=$((SECONDS - start_time))
+		if ((elapsed >= DB_WAIT_TIMEOUT_SECONDS)); then
+			echo -en "${BOLD}${RED}Database not ready after $(format_duration "$elapsed").${RESET} " >&2
+			echo "Last check: $failure" >&2
+			if [[ -n $failure_detail ]]; then
+				echo "$failure_detail" >&2
+			fi
+			exit 1
+		fi
+
+		echo "Waiting… ($(format_duration "$elapsed")): $failure${failure_detail:+ (${failure_detail%%$'\n'*})}"
+		sleep "$(min "$DB_WAIT_INTERVAL_SECONDS" $((DB_WAIT_TIMEOUT_SECONDS - elapsed)))"
+	done
+}
+
 echo -e "${BLUE}==>️${RESET} ${BOLD}Waiting for database at $DB_URL${RESET}"
 
 declare -i start_time=$SECONDS
-until database_is_ready; do
-	declare -i elapsed=$((SECONDS - start_time))
-	if ((elapsed >= DB_WAIT_TIMEOUT_SECONDS)); then
-		echo -en "${BOLD}${RED}Database not ready after $(format_duration "$elapsed").${RESET} " >&2
-		echo "Last check: $failure" >&2
-		if [[ -n $failure_detail ]]; then
-			echo "$failure_detail" >&2
-		fi
-		exit 1
-	fi
-
-	echo "Waiting… ($(format_duration "$elapsed")): $failure${failure_detail:+ (${failure_detail%%$'\n'*})}"
-	sleep "$(min "$DB_WAIT_INTERVAL_SECONDS" $((DB_WAIT_TIMEOUT_SECONDS - elapsed)))"
-done
+wait_until accepting_connections
+# production’s master password is the one in the snapshot, so there’s no reset to wait for
+if [[ $deployment_name != production ]]; then
+	wait_until master_password_is_reset
+	echo 'Master password has been reset'
+fi
 
 duration=$(format_duration $((SECONDS - start_time)))
 echo "Database ready (waited $duration)"

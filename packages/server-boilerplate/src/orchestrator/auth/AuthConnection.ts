@@ -1,6 +1,6 @@
 import { createBasicHeader, requireEnv } from '@tupaia/utils';
-import { AccessPolicyObject } from '../../types';
-import { Credentials, OneTimeCredentials, RequestResetPasswordCredentials } from '../types';
+import type { AccessPolicyObject } from '../../types';
+import type { Credentials, OneTimeCredentials, RequestResetPasswordCredentials } from '../types';
 import { ApiConnection } from '../../connections';
 
 const DEFAULT_NAME = 'TUPAIA-SERVER';

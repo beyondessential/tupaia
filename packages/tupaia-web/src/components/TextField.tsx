@@ -1,6 +1,6 @@
 import React from 'react';
 import { useFormContext } from 'react-hook-form';
-import MuiTextField, { TextFieldProps as MuiTextFieldProps } from '@material-ui/core/TextField';
+import MuiTextField, { type TextFieldProps as MuiTextFieldProps } from '@material-ui/core/TextField';
 import styled from 'styled-components';
 
 const StyledTextField = styled(MuiTextField)<TextFieldProps>`

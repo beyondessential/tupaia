@@ -1,10 +1,10 @@
 import React, { useEffect, useState } from 'react';
 import styled from 'styled-components';
 import { Search } from '@material-ui/icons';
-import { StandardTextFieldProps } from '@material-ui/core';
-import { ColumnInstance } from 'react-table';
+import type { StandardTextFieldProps } from '@material-ui/core';
+import type { ColumnInstance } from 'react-table';
 import { TextField } from '../Inputs';
-import { HeaderDisplayCell, HeaderDisplayCellProps } from './Cells';
+import { HeaderDisplayCell, type HeaderDisplayCellProps } from './Cells';
 import { useDebounce } from '../../hooks';
 
 const FilterWrapper = styled.div`

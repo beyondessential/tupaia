@@ -12,22 +12,29 @@
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "scripts": {
-    "build": "rimraf dist && yarn run package:build:ts",
+    "build": "rimraf dist && tsc --project tsconfig.build.json",
     "build-dev": "yarn build",
-    "lint": "yarn package:lint",
-    "lint:fix": "yarn lint --fix",
-    "test": "yarn package:test --passWithNoTests",
+    "lint": "yarn run package:lint",
+    "lint:fix": "yarn run lint --fix",
+    "test": "yarn run package:test --passWithNoTests",
     "test:coverage": "yarn test --coverage"
   },
+  "browserslist": [
+    "baseline widely available",
+    "node 26"
+  ],
   "dependencies": {
     "@tupaia/constants": "workspace:*",
     "@tupaia/database": "workspace:*",
     "@tupaia/tsutils": "workspace:*",
     "@tupaia/utils": "workspace:*",
-    "es-toolkit": "^1.43.0"
+    "es-toolkit": "^1.53.2"
   },
   "devDependencies": {
     "knex": "^3.1.0",
-    "rimraf": "^6.1.3"
+    "rimraf": "^6.1.4",
+    "typescript": "~6.0.3",
+    "vite": "^8.3.8",
+    "vitest": "^5.1.1"
   }
 }

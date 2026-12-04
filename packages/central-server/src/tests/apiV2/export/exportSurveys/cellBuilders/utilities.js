@@ -1,40 +1,41 @@
-import sinon from 'sinon';
-import chai from 'chai';
+import { expect, vi } from 'vitest';
 import { ConfigImporter } from '../../../../../apiV2/import/importSurveys/ConfigImporter';
 import { ConfigValidator } from '../../../../../apiV2/import/importSurveys/Validator/ConfigValidator';
 import { QuestionConfigCellBuilder } from '../../../../../apiV2/export/exportSurveys/cellBuilders';
 
-const { expect } = chai;
-
 const addConfigToQuestion = (questions, questionCode, config) =>
   questions.map(question => (question.code === questionCode ? { ...question, config } : question));
 
-export const cellBuilderModelsStub = questions => {
-  const findByIdStub = sinon.stub().returns(null);
-  findByIdStub
-    .withArgs(sinon.match(sinon.match.any))
-    .callsFake(inputId => questions.find(({ id }) => id === inputId) || null);
+/** Calls `implementation` if given an argument, otherwise returns `null` */
+const withAnyArgument =
+  implementation =>
+  (...args) =>
+    args.length > 0 ? implementation(...args) : null;
 
-  const findIdByCodeStub = sinon.stub().returns(null);
-  findIdByCodeStub
-    .withArgs(sinon.match(sinon.match.any))
-    .callsFake(inputCodes =>
+export const cellBuilderModelsStub = questions => {
+  const findByIdStub = vi.fn(
+    withAnyArgument(inputId => questions.find(({ id }) => id === inputId) || null),
+  );
+
+  const findIdByCodeStub = vi.fn(
+    withAnyArgument(inputCodes =>
       questions
         .filter(({ code }) => inputCodes.includes(code))
         .reduce((acc, { code, id }) => ({ ...acc, [code]: id }), {}),
-    );
+    ),
+  );
 
-  const findOneStub = sinon.stub().returns(null);
-  findOneStub
-    .withArgs(sinon.match(sinon.match.any))
-    .callsFake(({ code: searchCode }) => questions.find(({ code }) => searchCode === code));
+  const findOneStub = vi.fn(
+    withAnyArgument(({ code: searchCode }) => questions.find(({ code }) => searchCode === code)),
+  );
 
-  const findOneOrThrowStub = sinon.stub().returns(null);
-  findOneOrThrowStub.withArgs(sinon.match(sinon.match.any)).callsFake(({ code: searchCode }) => {
-    const result = questions.find(({ code }) => searchCode === code);
-    if (!result) throw new Error(`No question found with code ${searchCode}`);
-    return result;
-  });
+  const findOneOrThrowStub = vi.fn(
+    withAnyArgument(({ code: searchCode }) => {
+      const result = questions.find(({ code }) => searchCode === code);
+      if (!result) throw new Error(`No question found with code ${searchCode}`);
+      return result;
+    }),
+  );
 
   return {
     question: {
@@ -72,5 +73,5 @@ export const assertCanProcessAndBuild = async (questions, questionCode, config) 
 };
 
 export const assertThrowsWhenBuilding = async (questions, questionCode, config, error) => {
-  await expect(processAndBuildConfig(questions, questionCode, config)).to.be.rejectedWith(error);
+  await expect(processAndBuildConfig(questions, questionCode, config)).rejects.toThrow(error);
 };

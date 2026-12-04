@@ -16,7 +16,8 @@ Or from the monorepo root:
 yarn workspace @tupaia/ui-chart-components storybook
 ```
 
-This runs the Storybook app and pulls stories from the [`stories/`](stories/) directory which have a `.stories.js` suffix.
+This runs the Storybook app and pulls stories from the [`stories/`](stories/) directory which have a
+`.stories.js` suffix.
 
 The page will reload if you make edits.
 
@@ -26,12 +27,13 @@ The page will reload if you make edits.
 
 ## Recharts
 
-The components are mostly built on top of components from the [Recharts](https://recharts.org)  library.
+The components are mostly built on top of components from the [Recharts](https://recharts.org)
+library.
 
 ## Notes on approach
 
 - Use [Styled Components](https://styled-components.com) to customise components.
-- Import Material UI components with a `Mui` prefix to when you need to disambiguate them from custom components. e.g. `import { Button as MuiButton } from '@material-ui/core'`
+- Import Material UI components with a `Mui` prefix to when you need to disambiguate them from
+  custom components. e.g. `import { Button as MuiButton } from '@material-ui/core'`
 - Avoid hard-coding children and allow them to be passed in as JSX as much as possible.
 - Export components using named exports.
-

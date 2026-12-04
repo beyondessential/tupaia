@@ -1,6 +1,9 @@
-import { createJestMockInstance } from '@tupaia/utils';
-import { selectUniqueValueFromEvents } from '/apiV1/dataBuilders/generic/unique';
-import { NO_UNIQUE_VALUE } from '/apiV1/dataBuilders/helpers/uniqueValues';
+import { describe, it, expect } from 'vitest';
+import { createMockInstance } from '@tupaia/test-utils';
+import { Aggregator } from '@tupaia/aggregator';
+import { DhisApi } from '@tupaia/dhis-api';
+import { selectUniqueValueFromEvents } from '../../../../../apiV1/dataBuilders/generic/unique';
+import { NO_UNIQUE_VALUE } from '../../../../../apiV1/dataBuilders/helpers/uniqueValues';
 
 const EVENTS = [
   {
@@ -29,10 +32,10 @@ const dataServices = [{ isDataRegional: false }];
 const entity = {};
 const query = { organisationUnitCode: 'TO' };
 
-const aggregator = createJestMockInstance('@tupaia/aggregator', 'Aggregator', {
+const aggregator = createMockInstance(Aggregator, {
   fetchEvents: async () => EVENTS,
 });
-const dhisApi = createJestMockInstance('@tupaia/dhis-api', 'DhisApi');
+const dhisApi = createMockInstance(DhisApi);
 
 describe('selectUniqueValueFromEvents', () => {
   it('returns the unique value if it exists', async () => {

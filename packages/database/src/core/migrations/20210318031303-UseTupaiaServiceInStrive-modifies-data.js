@@ -151,7 +151,6 @@ const deleteDhisSyncTableResponses = async (db, table, surveyCodes) =>
  * @param {Record<string, string>} object = mutaeed
  */
 const addEntityAggregationFields = (object, newFields) => {
-  // eslint-disable-next-line no-param-reassign
   object.entityAggregation = { ...object.entityAggregation, ...newFields };
 };
 

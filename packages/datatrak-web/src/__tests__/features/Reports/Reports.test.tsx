@@ -1,13 +1,15 @@
+import { describe, it, expect, beforeAll, afterAll, afterEach, vi } from 'vitest';
+import { page, userEvent } from 'vitest/browser';
 import React from 'react';
-import { rest } from 'msw';
-import { setupServer } from 'msw/node';
-import { screen, waitFor } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
+import { http, HttpResponse } from 'msw';
+import { setupWorker } from 'msw/browser';
 import downloadjs from 'downloadjs';
+import { getElementsWithOwnText } from '../../helpers/queries';
 import { renderComponent } from '../../helpers/render';
 import { Reports } from '../../../features/Reports';
 
-jest.mock('downloadjs', () => jest.fn());
+// A CommonJS module, so its factory returns its `module.exports`
+vi.mock('downloadjs', () => ({ __esModule: true, default: vi.fn() }));
 
 const countriesData = [
   {
@@ -43,21 +45,32 @@ const userData = {
   hasAdminPanelAccess: true,
 };
 
-const server = setupServer(
-  rest.get('*/v1/entities', (_, res, ctx) => {
-    return res(ctx.status(200), ctx.json(countriesData));
-  }),
-  rest.get('*/v1/getUser', (_, res, ctx) => {
-    return res(ctx.status(200), ctx.json(userData));
-  }),
-  rest.get('*/v1/surveys', (_, res, ctx) => {
-    return res(ctx.status(200), ctx.json(surveysData));
-  }),
+const worker = setupWorker(
+  http.get('*/v1/entities', () => HttpResponse.json(countriesData)),
+  http.get('*/v1/getUser', () => HttpResponse.json(userData)),
+  http.get('*/v1/surveys', () => HttpResponse.json(surveysData)),
 );
 
-beforeAll(() => server.listen());
-afterEach(() => server.resetHandlers());
-afterAll(() => server.close());
+beforeAll(() => worker.start({ quiet: true, onUnhandledRequest: 'bypass' }));
+afterEach(() => worker.resetHandlers());
+afterAll(() => worker.stop());
+
+const DATE_ERROR = 'Start date must be before end date';
+const EMAIL_TIMEOUT_MESSAGE =
+  'This export is taking a while, and will continue in the background. You will be emailed when the export process completes.';
+
+const countText = (text: string) => getElementsWithOwnText(text).length;
+
+const exportButton = () => page.getByRole('button', { name: 'Export', exact: true });
+
+// Dates are typed in the date picker’s format for the en-US locale (MM/dd/yyyy)
+const fillInRequiredFields = async () => {
+  await userEvent.click(page.getByPlaceholder('Select survey…', { exact: true }));
+  await userEvent.click(page.getByText('Basic clinic data - Demo Land', { exact: true }));
+  await userEvent.click(page.getByLabelText('Country', { exact: true }));
+  await userEvent.click(page.getByPlaceholder('Select country...', { exact: true }));
+  await userEvent.click(page.elementLocator(getElementsWithOwnText('Demo Land')[0]));
+};
 
 describe('Reports', () => {
   it('renders the Reports component without crashing', async () => {
@@ -66,194 +79,143 @@ describe('Reports', () => {
 
   it('renders the surveys input', async () => {
     await renderComponent(<Reports />);
-    const surveysInput = await screen.findByPlaceholderText('Select survey…');
-    expect(surveysInput).toBeInTheDocument();
+    await expect
+      .element(page.getByPlaceholder('Select survey…', { exact: true }))
+      .toBeInTheDocument();
   });
 
   it('renders the entity level radio options', async () => {
     await renderComponent(<Reports />);
-    const radioButtons = await screen.findAllByRole('radio');
-    expect(radioButtons).toHaveLength(2);
-    expect(radioButtons[0]).toHaveAttribute('value', 'country');
-    expect(radioButtons[1]).toHaveAttribute('value', 'entity');
+    await expect.poll(() => page.getByRole('radio').elements()).toHaveLength(2);
+    await expect.element(page.getByRole('radio').nth(0)).toHaveAttribute('value', 'country');
+    await expect.element(page.getByRole('radio').nth(1)).toHaveAttribute('value', 'entity');
   });
 
   it('renders the country autocomplete input if entity level is country', async () => {
     await renderComponent(<Reports />);
-    const radioButtons = await screen.findAllByRole('radio');
-    await userEvent.click(radioButtons[0]);
-    expect(screen.getByPlaceholderText('Select country...')).toBeInTheDocument();
-    expect(screen.queryByPlaceholderText('Select entities...')).not.toBeInTheDocument();
+    await userEvent.click(page.getByRole('radio').nth(0));
+    await expect
+      .element(page.getByPlaceholder('Select country...', { exact: true }))
+      .toBeInTheDocument();
+    await expect
+      .element(page.getByPlaceholder('Select entities...', { exact: true }))
+      .not.toBeInTheDocument();
   });
 
   it('renders the entity autocomplete input if entity level is entity', async () => {
     await renderComponent(<Reports />);
-    const radioButtons = await screen.findAllByRole('radio');
-    await userEvent.click(radioButtons[1]);
-    expect(screen.getByPlaceholderText('Select entities...')).toBeInTheDocument();
-    expect(screen.queryByPlaceholderText('Select country...')).not.toBeInTheDocument();
+    await userEvent.click(page.getByRole('radio').nth(1));
+    await expect
+      .element(page.getByPlaceholder('Select entities...', { exact: true }))
+      .toBeInTheDocument();
+    await expect
+      .element(page.getByPlaceholder('Select country...', { exact: true }))
+      .not.toBeInTheDocument();
   });
 
   it('renders the start date input', async () => {
     await renderComponent(<Reports />);
-    const startDateInput = await screen.findByLabelText('Start date');
-    expect(startDateInput).toBeInTheDocument();
+    await expect.element(page.getByLabelText('Start date', { exact: true })).toBeInTheDocument();
   });
 
   it('renders the end date input', async () => {
     await renderComponent(<Reports />);
-    const endDateInput = await screen.findByLabelText('End date');
-    expect(endDateInput).toBeInTheDocument();
+    await expect.element(page.getByLabelText('End date', { exact: true })).toBeInTheDocument();
   });
 
   it('Does not show an error message when form is submitted with startDate that is before endDate', async () => {
     await renderComponent(<Reports />);
-    const startDateInput = await screen.findByLabelText('Start date');
-    const endDateInput = await screen.findByLabelText('End date');
-    const submitButton = await screen.findByRole('button', { name: 'Export' });
 
-    await userEvent.type(startDateInput, '2021-01-01');
-    await userEvent.type(endDateInput, '2022-01-01');
-    await userEvent.click(submitButton);
-    await waitFor(() =>
-      expect(screen.queryByText('Start date must be before end date')).not.toBeInTheDocument(),
-    );
+    await userEvent.type(page.getByLabelText('Start date', { exact: true }), '01/01/2021');
+    await userEvent.type(page.getByLabelText('End date', { exact: true }), '01/01/2022');
+    await userEvent.click(exportButton());
+    await expect.poll(() => countText(DATE_ERROR)).toBe(0);
   });
 
   it('Does not show an error message when form is submitted with startDate and not an endDate', async () => {
     await renderComponent(<Reports />);
-    const startDateInput = await screen.findByLabelText('Start date');
-    const submitButton = await screen.findByRole('button', { name: 'Export' });
 
-    await userEvent.type(startDateInput, '2021-01-01');
-    await userEvent.click(submitButton);
-    await waitFor(() =>
-      expect(screen.queryByText('Start date must be before end date')).not.toBeInTheDocument(),
-    );
+    await userEvent.type(page.getByLabelText('Start date', { exact: true }), '01/01/2021');
+    await userEvent.click(exportButton());
+    await expect.poll(() => countText(DATE_ERROR)).toBe(0);
   });
 
   it('Does not show an error message when form is submitted with endDate and not a startDate', async () => {
     await renderComponent(<Reports />);
-    const endDateInput = await screen.findByLabelText('End date');
-    const submitButton = await screen.findByRole('button', { name: 'Export' });
 
-    await userEvent.type(endDateInput, '2021-01-01');
-    await userEvent.click(submitButton);
-    await waitFor(() =>
-      expect(screen.queryByText('Start date must be before end date')).not.toBeInTheDocument(),
-    );
+    await userEvent.type(page.getByLabelText('End date', { exact: true }), '01/01/2021');
+    await userEvent.click(exportButton());
+    await expect.poll(() => countText(DATE_ERROR)).toBe(0);
   });
 
   it('Shows an error message when form is submitted with startDate that is after endDate', async () => {
     await renderComponent(<Reports />);
 
-    const startDateInput = await screen.findByLabelText('Start date');
-    const endDateInput = await screen.findByLabelText('End date');
-    const submitButton = await screen.findByRole('button', { name: 'Export' });
-
-    await userEvent.type(startDateInput, '2021-01-01');
-    await userEvent.type(endDateInput, '2020-01-01');
-    await userEvent.click(submitButton);
-    await waitFor(() =>
-      expect(screen.queryByText('Start date must be before end date')).toBeInTheDocument(),
-    );
+    await userEvent.type(page.getByLabelText('Start date', { exact: true }), '01/01/2021');
+    await userEvent.type(page.getByLabelText('End date', { exact: true }), '01/01/2020');
+    await userEvent.click(exportButton());
+    await expect.poll(() => countText(DATE_ERROR)).toBeGreaterThan(0);
   });
 
   it('Shows an error message when form is submitted without required fields filled in', async () => {
     await renderComponent(<Reports />);
 
-    const submitButton = await screen.findByRole('button', { name: 'Export' });
-
-    await userEvent.click(submitButton);
-    await waitFor(() => expect(screen.getAllByText('Required')).toHaveLength(2));
+    await userEvent.click(exportButton());
+    await expect.poll(() => countText('Required')).toBe(2);
   });
 
   it('Shows a message when the email timeout is hit in the request', async () => {
-    server.use(
-      rest.get('*/v1/export/surveyResponses', (_, res, ctx) => {
-        return res(
-          ctx.status(202),
-          // mock the response from the server to be a json object with the key emailTimeoutHit
-          ctx.json({ emailTimeoutHit: true }),
-        );
-      }),
+    worker.use(
+      http.get('*/v1/export/surveyResponses', () =>
+        // mock the response from the server to be a json object with the key emailTimeoutHit
+        HttpResponse.json({ emailTimeoutHit: true }, { status: 202 }),
+      ),
     );
     await renderComponent(<Reports />);
-    await userEvent.click(await screen.findByPlaceholderText('Select survey…'));
-    await userEvent.click(await screen.findByText('Basic clinic data - Demo Land'));
-    await userEvent.click(await screen.findByLabelText('Country'));
-    await userEvent.click(await screen.getByPlaceholderText('Select country...'));
-    await userEvent.click(await screen.findByText('Demo Land'));
+    await fillInRequiredFields();
 
-    const submitButton = await screen.findByRole('button', { name: 'Export' });
-
-    await userEvent.click(submitButton);
-    await waitFor(() => {
-      expect(
-        screen.getByText(
-          'This export is taking a while, and will continue in the background. You will be emailed when the export process completes.',
-        ),
-      ).toBeInTheDocument();
-    });
+    await userEvent.click(exportButton());
+    await expect.poll(() => countText(EMAIL_TIMEOUT_MESSAGE)).toBeGreaterThan(0);
   });
 
   it('Downloads the file when the response is a blob', async () => {
     const file = new Blob(['test'], { type: 'text/csv' });
-    server.use(
-      rest.get('*/v1/export/surveyResponses', (_, res, ctx) => {
-        return res(
-          ctx.status(202),
-          ctx.set({
-            'Content-Type': 'text/csv',
-            'Content-Disposition': 'attachment; filename="surveyResponses.csv"',
+    worker.use(
+      http.get(
+        '*/v1/export/surveyResponses',
+        () =>
+          new HttpResponse(file, {
+            status: 202,
+            headers: {
+              'Content-Type': 'text/csv',
+              'Content-Disposition': 'attachment; filename="surveyResponses.csv"',
+            },
           }),
-          ctx.body(file),
-        );
-      }),
+      ),
     );
     await renderComponent(<Reports />);
-    await userEvent.click(await screen.findByPlaceholderText('Select survey…'));
-    await userEvent.click(await screen.findByText('Basic clinic data - Demo Land'));
-    await userEvent.click(await screen.findByLabelText('Country'));
-    await userEvent.click(await screen.getByPlaceholderText('Select country...'));
-    await userEvent.click(await screen.findByText('Demo Land'));
+    await fillInRequiredFields();
 
-    const submitButton = await screen.findByRole('button', { name: 'Export' });
+    await userEvent.click(exportButton());
+    expect(countText(EMAIL_TIMEOUT_MESSAGE)).toBe(0);
 
-    await userEvent.click(submitButton);
-    expect(
-      screen.queryByText(
-        'This export is taking a while, and will continue in the background. You will be emailed when the export process completes.',
-      ),
-    ).not.toBeInTheDocument();
-
-    await waitFor(() =>
+    await vi.waitFor(() =>
       expect(downloadjs).toHaveBeenCalledWith(file, 'surveyResponses.csv', 'text/csv'),
     );
   });
 
   it('Does not attempt to download the file if an error is caught', async () => {
-    server.use(
-      rest.get('*/v1/export/surveyResponses', (_, res, ctx) => {
-        return res(ctx.status(500), ctx.json({ error: 'Something went wrong' }));
-      }),
+    worker.use(
+      http.get('*/v1/export/surveyResponses', () =>
+        HttpResponse.json({ error: 'Something went wrong' }, { status: 500 }),
+      ),
     );
     await renderComponent(<Reports />);
-    await userEvent.click(await screen.findByPlaceholderText('Select survey…'));
-    await userEvent.click(await screen.findByText('Basic clinic data - Demo Land'));
-    await userEvent.click(await screen.findByLabelText('Country'));
-    await userEvent.click(await screen.getByPlaceholderText('Select country...'));
-    await userEvent.click(await screen.findByText('Demo Land'));
+    await fillInRequiredFields();
 
-    const submitButton = await screen.findByRole('button', { name: 'Export' });
-
-    await userEvent.click(submitButton);
-    await waitFor(() => {
-      expect(
-        screen.queryByText(
-          'This export is taking a while, and will continue in the background. You will be emailed when the export process completes.',
-        ),
-      ).not.toBeInTheDocument();
+    await userEvent.click(exportButton());
+    await vi.waitFor(() => {
+      expect(countText(EMAIL_TIMEOUT_MESSAGE)).toBe(0);
 
       expect(downloadjs).not.toHaveBeenCalled();
     });

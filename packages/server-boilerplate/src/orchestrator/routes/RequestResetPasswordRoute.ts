@@ -1,8 +1,8 @@
-import { Request, Response, NextFunction } from 'express';
-import { AuthConnection, AuthResponse } from '../auth';
+import type { Request, Response, NextFunction } from 'express';
+import { AuthConnection, type AuthResponse } from '../auth';
 import { Route } from '../../routes';
-import { EmptyObject } from '../../types';
-import { RequestResetPasswordCredentials } from '../types';
+import type { EmptyObject } from '../../types';
+import type { RequestResetPasswordCredentials } from '../types';
 
 export interface RequestResetPasswordRequest
   extends Request<EmptyObject, AuthResponse, RequestResetPasswordCredentials> {}

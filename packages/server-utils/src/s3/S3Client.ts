@@ -1,7 +1,7 @@
 import {
-  CompleteMultipartUploadOutput,
-  GetObjectCommandInput,
-  PutObjectCommandInput,
+  type CompleteMultipartUploadOutput,
+  type GetObjectCommandInput,
+  type PutObjectCommandInput,
   S3,
 } from '@aws-sdk/client-s3';
 import { Upload } from '@aws-sdk/lib-storage';
@@ -93,7 +93,7 @@ export class S3Client {
       return result.Location;
     }
 
-    throw new Error(`S3 upload failed`);
+    throw new Error('S3 upload failed');
   }
 
   private async download(filePath: string, config?: Partial<GetObjectCommandInput>) {

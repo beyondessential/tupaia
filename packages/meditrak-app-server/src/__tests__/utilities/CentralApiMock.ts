@@ -1,4 +1,5 @@
-export const upsertSurveyResponsesMock = jest.fn();
+import { vi } from 'vitest';
+export const upsertSurveyResponsesMock = vi.fn();
 
 export class CentralApiMock {
   public createSurveyResponses(surveyResponses: Record<string, unknown>[]) {

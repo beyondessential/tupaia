@@ -1,5 +1,5 @@
-import { Paper, PaperProps, Typography } from '@material-ui/core';
-import React, { ReactNode } from 'react';
+import { Paper, type PaperProps, Typography } from '@material-ui/core';
+import React, { type ReactNode } from 'react';
 import styled from 'styled-components';
 
 const Wrapper = styled(Paper)`

@@ -1,5 +1,5 @@
 import { Route } from '@tupaia/server-boilerplate';
-import { MultiEntityRelationshipsRequest } from './types';
+import type { MultiEntityRelationshipsRequest } from './types';
 import { ResponseBuilder } from './ResponseBuilder';
 
 export class MultiEntityRelationshipsRoute extends Route<MultiEntityRelationshipsRequest> {

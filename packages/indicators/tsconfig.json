@@ -1,9 +1,9 @@
 {
-  "extends": "../../tsconfig-ts.json",
+  "extends": "../../tsconfig.node.json",
 
   "compilerOptions": {
     "noEmit": true
   },
 
-  "include": ["src/**/*", "jest.config.ts", "global.d.ts"]
+  "include": ["src/**/*", "vitest.config.mts"]
 }

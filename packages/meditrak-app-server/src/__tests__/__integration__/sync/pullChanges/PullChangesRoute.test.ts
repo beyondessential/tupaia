@@ -1,23 +1,23 @@
-/* eslint jest/expect-expect: ["warn", { "assertFunctionNames": ["expect", "expectMatchingChangeRecords"] }] */
-
+import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import { constructAccessToken } from '@tupaia/auth';
 import {
   clearTestData,
-  DatabaseModel,
+  type DatabaseModel,
   getTestDatabase,
   getTestModels,
   upsertDummyRecord,
   buildAndInsertSurvey,
 } from '@tupaia/database';
-import { TestableServer } from '@tupaia/server-boilerplate';
-import { oneSecondSleep, randomIntBetween, createBearerHeader } from '@tupaia/utils';
+import type { TestableServer } from '@tupaia/server-boilerplate';
+import { randomIntBetween } from '@tupaia/test-utils';
+import { sleep, createBearerHeader } from '@tupaia/utils';
 import {
   SyncableChangeEnqueuer,
   createPermissionsBasedMeditrakSyncQueue,
   getUnsupportedModelFields,
 } from '../../../../sync';
-import { MeditrakAppServerModelRegistry } from '../../../../types';
-import { TestModelRegistry } from '../../../types';
+import type { MeditrakAppServerModelRegistry } from '../../../../types';
+import type { TestModelRegistry } from '../../../types';
 import { grantUserAccess, revokeAccess, setupTestApp, setupTestUser } from '../../../utilities';
 import { upsertDummyQuestion } from '../upsertDummyQuestion';
 import {
@@ -29,7 +29,7 @@ import {
   PERM_SYNC_COUNTRY_2,
   PERM_SYNC_PG_ADMIN,
   PERM_SYNC_PG_PUBLIC,
-  PermissionsBasedSyncTestData,
+  type PermissionsBasedSyncTestData,
 } from './fixtures';
 import { PERMISSIONS_BASED_SYNC_MIN_APP_VERSION } from '../../../../routes/sync/pullChanges/supportsPermissionsBasedSync';
 
@@ -164,7 +164,7 @@ describe('changes (GET)', () => {
     const since = Date.now();
     const numberOfQuestionsToAdd = 3;
     const newQuestions = [];
-    await oneSecondSleep();
+    await sleep(1000);
     for (let i = 0; i < numberOfQuestionsToAdd; i++) {
       newQuestions.push(await upsertDummyQuestion(models));
     }
@@ -195,7 +195,7 @@ describe('changes (GET)', () => {
 
     // Add some questions
     const timestampBeforeFirstUpdate = Date.now();
-    await oneSecondSleep();
+    await sleep(1000);
     const numberOfQuestionsToAddInFirstUpdate = 3;
     const questionsInFirstUpdate = [];
     for (let i = 0; i < numberOfQuestionsToAddInFirstUpdate; i++) {
@@ -203,13 +203,13 @@ describe('changes (GET)', () => {
     }
 
     // Add some more questions
-    await oneSecondSleep();
+    await sleep(1000);
 
     // Wait for the triggers to have properly added the changes to the queue
     await models.database.waitForAllChangeHandlers();
 
     const timestampBeforeSecondUpdate = Date.now();
-    await oneSecondSleep();
+    await sleep(1000);
     const numberOfQuestionsToAddInSecondUpdate = 4;
     const questionsInSecondUpdate = [];
     for (let i = 0; i < numberOfQuestionsToAddInSecondUpdate; i++) {
@@ -217,13 +217,13 @@ describe('changes (GET)', () => {
     }
 
     // Delete some of the questions added in the first update
-    await oneSecondSleep();
+    await sleep(1000);
 
     // Wait for the triggers to have properly added the changes to the queue
     await models.database.waitForAllChangeHandlers();
 
     const timestampBeforeFirstDelete = Date.now();
-    await oneSecondSleep();
+    await sleep(1000);
     const numberOfQuestionsToDeleteFromFirstUpdate = randomIntBetween(
       1,
       numberOfQuestionsToAddInFirstUpdate,
@@ -240,13 +240,13 @@ describe('changes (GET)', () => {
     }
 
     // Delete some of the questions added in the second update
-    await oneSecondSleep();
+    await sleep(1000);
 
     // Wait for the triggers to have properly added the changes to the queue
     await models.database.waitForAllChangeHandlers();
 
     const timestampBeforeSecondDelete = Date.now();
-    await oneSecondSleep();
+    await sleep(1000);
     const numberOfQuestionsToDeleteFromSecondUpdate = randomIntBetween(
       1,
       numberOfQuestionsToAddInSecondUpdate,
@@ -343,7 +343,7 @@ describe('changes (GET)', () => {
 
   it('should return the correct number of changes based on the models the appVersion supports', async () => {
     const since = Date.now();
-    await oneSecondSleep();
+    await sleep(1000);
 
     const numberOfEntitiesToAdd = 2;
     const entitySupportedAppVersion = '1.7.102';
@@ -383,7 +383,7 @@ describe('changes (GET)', () => {
 
   it('should return the correct number of changes based on the requested record types', async () => {
     const since = Date.now();
-    await oneSecondSleep();
+    await sleep(1000);
 
     const numberOfEntitiesToAdd = 2;
     const numberOfQuestionsToAdd = 3;
@@ -450,7 +450,7 @@ describe('changes (GET)', () => {
     const pageSize = 2;
     const numberOfQuestionsToAdd = 5;
     const newQuestions = [];
-    await oneSecondSleep();
+    await sleep(1000);
     for (let i = 0; i < numberOfQuestionsToAdd; i++) {
       newQuestions.push(await upsertDummyQuestion(models));
     }
@@ -548,7 +548,7 @@ describe('changes (GET)', () => {
 
   describe('legacy support', () => {
     it('should translate survey_screen_component records to pre entity upsert schema', async () => {
-      await oneSecondSleep();
+      await sleep(1000);
       const testStartTime = Date.now();
 
       const { survey, questions, surveyScreen, surveyScreenComponents } =

@@ -1,3 +1,4 @@
+import { vi } from 'vitest';
 import { MockDataTableApi, MockTupaiaApiClient } from '@tupaia/api-client';
 import { encryptPassword } from '@tupaia/auth';
 import { findOrCreateDummyRecord, getTestDatabase, getTestModels } from '@tupaia/database';
@@ -6,7 +7,7 @@ import { createBasicHeader } from '@tupaia/utils';
 
 import { createApp } from '../../../app';
 import { eventsDataTable } from '../../fixtures';
-import { TestModelRegistry } from '../../types';
+import type { TestModelRegistry } from '../../types';
 import { PUBLIC_PERMISSION_GROUP, REPORT } from './integration.fixtures';
 
 export const models = getTestModels() as TestModelRegistry;
@@ -15,11 +16,11 @@ const userAccountEmail = 'ash-ketchum@pokemon.org';
 const userAccountPassword = 'test';
 
 // mock out the api client, specifically the data table service
-jest.mock('@tupaia/api-client', () => {
-  const actual = jest.requireActual('@tupaia/api-client');
+vi.mock('@tupaia/api-client', async importOriginal => {
+  const actual = await importOriginal<typeof import('@tupaia/api-client')>();
   return {
     ...actual,
-    TupaiaApiClient: jest.fn().mockImplementation(() => {
+    TupaiaApiClient: vi.fn().mockImplementation(function () {
       return new MockTupaiaApiClient({
         dataTable: new MockDataTableApi({ events: eventsDataTable }),
       });
@@ -28,8 +29,10 @@ jest.mock('@tupaia/api-client', () => {
 });
 
 // mock out the data broker
-jest.mock('@tupaia/data-broker', () => ({
-  DataBroker: jest.fn().mockImplementation(() => ({})),
+vi.mock('@tupaia/data-broker', () => ({
+  DataBroker: vi.fn().mockImplementation(function () {
+    return {};
+  }),
 }));
 
 export const setupTestData = async () => {

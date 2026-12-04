@@ -84,7 +84,6 @@ export const schema = {
 
       countries.forEach(country => {
         if (countryCodeMapping[country.name]) {
-          // eslint-disable-next-line no-param-reassign
           country.code = countryCodeMapping[country.name];
         }
       });
@@ -125,7 +124,6 @@ export const schema = {
               access[permissionGroupName] = true;
             });
 
-            // eslint-disable-next-line no-underscore-dangle
             accessPolicy.permissions.surveys._items[country.code] = { _access: access };
 
             newUsers[index].accessPolicyData = JSON.stringify(accessPolicy);

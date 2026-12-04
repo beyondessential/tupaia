@@ -1,9 +1,8 @@
-/* eslint-disable @typescript-eslint/no-unused-vars */
 import type { MeditrakSurveyResponseRequest } from '@tupaia/types';
-import { ProjectCountryAccessListRequest } from '@tupaia/types';
-import { CentralApiInterface } from '..';
-import { RequestBody } from '../ApiConnection';
-import { SurveyResponseCreatedResponse } from '../../types';
+import type { ProjectCountryAccessListRequest } from '@tupaia/types';
+import type { CentralApiInterface } from '..';
+import type { RequestBody } from '../ApiConnection';
+import type { SurveyResponseCreatedResponse } from '../../types';
 
 type Data = Record<string, any>[];
 

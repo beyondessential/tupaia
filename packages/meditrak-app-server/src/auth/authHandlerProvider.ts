@@ -1,6 +1,6 @@
 import { BasicAuthHandler, ForwardingAuthHandler } from '@tupaia/api-client';
 import { requireEnv } from '@tupaia/utils';
-import { Request } from 'express';
+import type { Request } from 'express';
 
 export const authHandlerProvider = (req: Request) => {
   const authHeader = req.headers.authorization;

@@ -1,3 +1,4 @@
+import { describe, it, expect } from 'vitest';
 import { MULTIPLE_ANALYTICS, SINGLE_ANALYTIC } from './transform.fixtures';
 import { TransformTable } from '../../../reportBuilder/transform';
 import { buildTestTransform } from '../testUtils';

@@ -1,3 +1,4 @@
+import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { Aggregator } from '../../Aggregator';
 import * as AggregateAnalytics from '../../analytics/aggregateAnalytics/aggregateAnalytics';
 import * as FilterAnalytics from '../../analytics/filterAnalytics';
@@ -11,22 +12,22 @@ import {
   DATA_GROUPS,
 } from './fixtures';
 
-jest.mock('../../analytics/aggregateAnalytics/aggregateAnalytics');
+vi.mock('../../analytics/aggregateAnalytics/aggregateAnalytics');
 AggregateAnalytics.aggregateAnalytics.mockReturnValue(AGGREGATED_ANALYTICS);
-jest.mock('../../analytics/filterAnalytics');
+vi.mock('../../analytics/filterAnalytics');
 FilterAnalytics.filterAnalytics.mockReturnValue(FILTERED_ANALYTICS);
 
 const { DATA_ELEMENT, DATA_GROUP } = DATA_SOURCE_TYPES;
 
 const dataBroker = {
   context: {},
-  getDataSourceTypes: jest.fn(() => DATA_SOURCE_TYPES),
-  pullAnalytics: jest.fn(async () => RESPONSE_BY_SOURCE_TYPE[DATA_ELEMENT]),
-  pullEvents: jest.fn(async () => RESPONSE_BY_SOURCE_TYPE[DATA_GROUP]),
-  pullDataElements: jest.fn(async codes =>
+  getDataSourceTypes: vi.fn(() => DATA_SOURCE_TYPES),
+  pullAnalytics: vi.fn(async () => RESPONSE_BY_SOURCE_TYPE[DATA_ELEMENT]),
+  pullEvents: vi.fn(async () => RESPONSE_BY_SOURCE_TYPE[DATA_GROUP]),
+  pullDataElements: vi.fn(async codes =>
     Object.values(DATA_ELEMENTS).filter(de => codes.includes(de.code)),
   ),
-  pullDataGroup: jest.fn(async code => DATA_GROUPS[code]),
+  pullDataGroup: vi.fn(async code => DATA_GROUPS[code]),
 };
 
 /**
@@ -65,7 +66,7 @@ describe('Aggregator', () => {
       const assertErrorIsNotThrown = async emptyAggregationOptions =>
         expect(
           aggregator.fetchAnalytics('POP01', fetchOptions, emptyAggregationOptions),
-        ).toResolve();
+        ).resolves.not.toThrow();
 
       return Promise.all([undefined, {}].map(assertErrorIsNotThrown));
     });
@@ -74,21 +75,21 @@ describe('Aggregator', () => {
       const code = 'POP01';
 
       await aggregator.fetchAnalytics(code, fetchOptions);
-      expect(dataBroker.pullAnalytics).toHaveBeenCalledOnceWith([code], fetchOptions);
+      expect(dataBroker.pullAnalytics).toHaveBeenCalledExactlyOnceWith([code], fetchOptions);
     });
 
-    it('supports array code input ', async () => {
+    it('supports array code input', async () => {
       const codes = ['POP01', 'POP02'];
 
       await aggregator.fetchAnalytics(codes, fetchOptions);
-      expect(dataBroker.pullAnalytics).toHaveBeenCalledOnceWith(codes, fetchOptions);
+      expect(dataBroker.pullAnalytics).toHaveBeenCalledExactlyOnceWith(codes, fetchOptions);
     });
 
     it('passes aggregations through to data source', async () => {
       const codes = ['POP01', 'POP02'];
 
       await aggregator.fetchAnalytics(codes, fetchOptions, aggregationOptions);
-      expect(dataBroker.pullAnalytics).toHaveBeenCalledOnceWith(codes, {
+      expect(dataBroker.pullAnalytics).toHaveBeenCalledExactlyOnceWith(codes, {
         ...fetchOptions,
         aggregations: aggregationOptions.aggregations,
       });
@@ -102,7 +103,7 @@ describe('Aggregator', () => {
         organisationUnitCodes: undefined,
         organisationUnitCode: 'TO',
       });
-      expect(dataBroker.pullAnalytics).toHaveBeenCalledOnceWith(codes, {
+      expect(dataBroker.pullAnalytics).toHaveBeenCalledExactlyOnceWith(codes, {
         ...fetchOptions,
         organisationUnitCodes: undefined,
         organisationUnitCode: 'TO',
@@ -139,7 +140,7 @@ describe('Aggregator', () => {
       expect(dataBroker.pullAnalytics).toHaveBeenCalledBefore(
         AggregateAnalytics.aggregateAnalytics,
       );
-      expect(AggregateAnalytics.aggregateAnalytics).toHaveBeenCalledOnceWith(
+      expect(AggregateAnalytics.aggregateAnalytics).toHaveBeenCalledExactlyOnceWith(
         results[0].analytics,
         aggregationType,
         aggregationConfig,
@@ -147,7 +148,7 @@ describe('Aggregator', () => {
       expect(AggregateAnalytics.aggregateAnalytics).toHaveBeenCalledBefore(
         FilterAnalytics.filterAnalytics,
       );
-      expect(FilterAnalytics.filterAnalytics).toHaveBeenCalledOnceWith(
+      expect(FilterAnalytics.filterAnalytics).toHaveBeenCalledExactlyOnceWith(
         AGGREGATED_ANALYTICS,
         filter,
       );
@@ -187,7 +188,7 @@ describe('Aggregator', () => {
       const code = 'PROGRAM_1';
 
       const response = await aggregator.fetchEvents(code, fetchOptions);
-      expect(dataBroker.pullEvents).toHaveBeenCalledOnceWith([code], fetchOptions);
+      expect(dataBroker.pullEvents).toHaveBeenCalledExactlyOnceWith([code], fetchOptions);
       expect(response).toStrictEqual(RESPONSE_BY_SOURCE_TYPE[DATA_GROUP]);
     });
 
@@ -199,7 +200,7 @@ describe('Aggregator', () => {
         organisationUnitCodes: undefined,
         organisationUnitCode: 'TO',
       });
-      expect(dataBroker.pullEvents).toHaveBeenCalledOnceWith([code], {
+      expect(dataBroker.pullEvents).toHaveBeenCalledExactlyOnceWith([code], {
         ...fetchOptions,
         organisationUnitCodes: undefined,
         organisationUnitCode: 'TO',
@@ -225,7 +226,7 @@ describe('Aggregator', () => {
 
       const results = await aggregator.fetchDataElements(codes, fetchOptions);
       expect(results).toStrictEqual([DATA_ELEMENTS.POP01, DATA_ELEMENTS.POP02]);
-      expect(dataBroker.pullDataElements).toHaveBeenCalledOnceWith(codes, fetchOptions);
+      expect(dataBroker.pullDataElements).toHaveBeenCalledExactlyOnceWith(codes, fetchOptions);
     });
   });
 
@@ -235,7 +236,7 @@ describe('Aggregator', () => {
 
       const result = await aggregator.fetchDataGroup('POP', fetchOptions);
       expect(result).toStrictEqual(DATA_GROUPS.POP);
-      expect(dataBroker.pullDataGroup).toHaveBeenCalledOnceWith('POP', fetchOptions);
+      expect(dataBroker.pullDataGroup).toHaveBeenCalledExactlyOnceWith('POP', fetchOptions);
     });
   });
 });

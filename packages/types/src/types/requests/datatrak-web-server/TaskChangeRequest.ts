@@ -1,5 +1,5 @@
-import { Survey, Task } from '../../models';
-import { RepeatSchedule } from '../../models-extra';
+import type { Survey, Task } from '../../models';
+import type { RepeatSchedule } from '../../models-extra';
 
 export type Params = Record<string, never>;
 export type ResBody = {

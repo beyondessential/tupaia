@@ -2,7 +2,7 @@ import React, { useContext, useEffect, useMemo, useState } from 'react';
 import styled from 'styled-components';
 import { useSearchParams, useParams } from 'react-router-dom';
 import { Typography } from '@material-ui/core';
-import { Matrix as MatrixComponent, NoData, SearchFilter } from '@tupaia/ui-components';
+import { Matrix as MatrixComponent, NoData, type SearchFilter } from '@tupaia/ui-components';
 import { DashboardItemType, isMatrixReport } from '@tupaia/types';
 import { DashboardItemContext } from '../../DashboardItem';
 import { MOBILE_BREAKPOINT, URL_SEARCH_PARAMS } from '../../../constants';

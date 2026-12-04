@@ -1,8 +1,10 @@
 # Admin panel Test Plan
 
-_Rather than providing a large list of specific test cases this document is mostly a formalised list of features and usage flows in admin-panel_
+_Rather than providing a large list of specific test cases this document is mostly a formalised list
+of features and usage flows in admin-panel_
 
-_Actual testing should cover all the steps listed below as well as exploring the many edge cases that may exist for each of the Test Cases_
+_Actual testing should cover all the steps listed below as well as exploring the many edge cases
+that may exist for each of the Test Cases_
 
 ### Test Case 1 - Surveys
 

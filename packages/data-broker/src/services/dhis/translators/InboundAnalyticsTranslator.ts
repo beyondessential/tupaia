@@ -1,9 +1,7 @@
-/* eslint-disable @typescript-eslint/no-non-null-assertion */
-
 import { groupBy, keyBy, pickBy } from 'es-toolkit/compat';
 
-import { Values } from '../../../types';
-import { DataElement, DhisAnalyticDimension, DhisAnalytics } from '../types';
+import type { Values } from '../../../types';
+import type { DataElement, DhisAnalyticDimension, DhisAnalytics } from '../types';
 import { formatInboundDataElementName } from './formatDataElementName';
 
 const DIMENSIONS: Record<string, DhisAnalyticDimension> = {

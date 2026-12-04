@@ -1,9 +1,9 @@
 import log from 'winston';
 
 import { getSnapshotTableName, SYNC_SESSION_DIRECTION } from '@tupaia/sync';
-import { DatabaseModel, SqlQuery, TupaiaDatabase } from '@tupaia/database';
+import { type DatabaseModel, SqlQuery, type TupaiaDatabase } from '@tupaia/database';
 
-import { SyncServerConfig } from '../types';
+import type { SyncServerConfig } from '../types';
 
 type SnapshotOutgoingChangesResult = {
   maxId: string;
@@ -59,7 +59,7 @@ export const snapshotOutgoingChanges = async (
         FROM
           sync_lookup
         WHERE updated_at_sync_tick > ?
-        ${fromId ? `AND id > ?` : ''}
+        ${fromId ? 'AND id > ?' : ''}
         AND (
           ${shouldSyncNonProjectData ? 'project_ids IS NULL OR' : ''}
           (

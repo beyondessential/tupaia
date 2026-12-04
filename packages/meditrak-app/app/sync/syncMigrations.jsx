@@ -61,7 +61,7 @@ export const getSyncMigrations = async database => {
         versionA - versionB,
     )
     .filter(version => version > parseInt(currentMigrationVersion, 10));
-  const hasNeverSynced = await !database.getSetting(LATEST_SERVER_SYNC_TIMESTAMP);
+  const hasNeverSynced = !database.getSetting(LATEST_SERVER_SYNC_TIMESTAMP);
   if (hasNeverSynced) {
     // No need to migrate anything as it will do initial sync, jump the migration version up
     const highestMigrationVersion =

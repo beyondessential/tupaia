@@ -1,4 +1,4 @@
-import { AccessPolicy } from '@tupaia/access-policy';
+import type { AccessPolicy } from '@tupaia/access-policy';
 import { PSSS_PERMISSION_GROUP } from '../constants';
 
 export const hasPSSSAccess = (accessPolicy: AccessPolicy) =>

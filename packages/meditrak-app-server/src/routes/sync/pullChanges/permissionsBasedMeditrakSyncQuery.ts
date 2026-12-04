@@ -1,4 +1,4 @@
-import { Request } from 'express';
+import type { Request } from 'express';
 import { SqlQuery } from '@tupaia/database';
 import { getCountriesAndPermissionsToSync } from './getCountriesAndPermissionsToSync';
 import {
@@ -12,7 +12,7 @@ import {
   PERMISSIONS_BASED_SYNC_MIN_APP_VERSION,
   supportsPermissionsBasedSync,
 } from './supportsPermissionsBasedSync';
-import { MeditrakSyncQueryModifiers } from './types';
+import type { MeditrakSyncQueryModifiers } from './types';
 
 const recordTypesToAlwaysSync = ['country', 'permission_group'];
 const entityTypesToAlwaysSync = ['world', 'country'];
@@ -54,7 +54,7 @@ export const changesWithPermissions = (
     query = query.concat(` AND permission_groups && ${SqlQuery.array(permissionGroups, 'text')}`);
     params.push(...permissionGroups);
   } else {
-    query = query.concat(` AND permission_groups IS NULL`);
+    query = query.concat(' AND permission_groups IS NULL');
   }
 
   return {

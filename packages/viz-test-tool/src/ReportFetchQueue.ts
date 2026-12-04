@@ -1,5 +1,5 @@
-import { TupaiaApiClient } from '@tupaia/api-client';
-import { Report } from '@tupaia/types';
+import type { TupaiaApiClient } from '@tupaia/api-client';
+import type { Report } from '@tupaia/types';
 
 interface Options {
   parallelisation: number;
@@ -89,7 +89,7 @@ export class ReportFetchQueue {
 
   private done() {
     if (!this.runningPromiseResolve) {
-      throw new Error(`Cannot call done() before starting run`);
+      throw new Error('Cannot call done() before starting run');
     }
 
     this.runningPromiseResolve();

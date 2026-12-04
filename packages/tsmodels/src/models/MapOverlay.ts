@@ -1,9 +1,9 @@
-import {
+import type {
   MapOverlayModel as BaseMapOverlayModel,
   MapOverlayRecord as BaseMapOverlayRecord,
 } from '@tupaia/database';
-import { MapOverlay } from '@tupaia/types';
-import { Model } from './types';
+import type { MapOverlay } from '@tupaia/types';
+import type { Model } from './types';
 
 export interface MapOverlayRecord extends MapOverlay, BaseMapOverlayRecord {}
 

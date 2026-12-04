@@ -7,9 +7,7 @@ export const hashStringToInt = (str: string) => {
   let i = -1;
   while (i < str.length - 1) {
     i += 1;
-    // eslint-disable-next-line no-bitwise
     hash = (hash * 33) ^ str.charCodeAt(i);
   }
-  // eslint-disable-next-line no-bitwise
   return hash >>> 0;
 };

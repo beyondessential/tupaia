@@ -1,5 +1,5 @@
-import { DataTable } from '@tupaia/types';
-import { Request } from 'express';
+import type { DataTable } from '@tupaia/types';
+import type { Request } from 'express';
 
 export const validatePermissions = (dataTable: DataTable, req: Request<any, any, any, any>) => {
   const { code: dataTableCode, permission_groups: permissionGroups } = dataTable;

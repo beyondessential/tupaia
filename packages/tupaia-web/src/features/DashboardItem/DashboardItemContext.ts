@@ -1,7 +1,7 @@
 import { createContext } from 'react';
-import { UseQueryResult } from '@tanstack/react-query';
-import { DashboardItemConfig, DashboardItemReport } from '@tupaia/types';
-import { DashboardItem } from '../../types';
+import type { UseQueryResult } from '@tanstack/react-query';
+import type { DashboardItemConfig, DashboardItemReport } from '@tupaia/types';
+import type { DashboardItem } from '../../types';
 
 type DashboardItemState = {
   config?: DashboardItemConfig | null;

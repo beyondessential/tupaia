@@ -31,7 +31,6 @@ export class CallbackQueue {
       const result = await this.activeTask;
       resolve(result);
     } catch (e) {
-      // eslint-disable-next-line no-console
       console.error(e);
       reject(e);
     }

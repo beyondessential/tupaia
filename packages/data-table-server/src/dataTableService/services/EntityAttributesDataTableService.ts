@@ -1,6 +1,6 @@
 import { yup } from '@tupaia/utils';
 import { DataTableService } from '../DataTableService';
-import { DataTableServerModelRegistry } from '../../types';
+import type { DataTableServerModelRegistry } from '../../types';
 
 const requiredParamsSchema = yup.object().shape({
   entityCodes: yup.array().of(yup.string().required()).required(),

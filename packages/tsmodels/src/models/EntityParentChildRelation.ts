@@ -1,9 +1,9 @@
-import {
+import type {
   EntityParentChildRelationModel as BaseEntityParentChildRelationModel,
   EntityParentChildRelationRecord as BaseEntityParentChildRelationRecord,
 } from '@tupaia/database';
-import { EntityParentChildRelation } from '@tupaia/types';
-import { Model } from './types';
+import type { EntityParentChildRelation } from '@tupaia/types';
+import type { Model } from './types';
 
 export interface EntityParentChildRelationRecord
   extends EntityParentChildRelation,

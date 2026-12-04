@@ -1,7 +1,6 @@
 import { uniq } from 'es-toolkit';
 import { chunk, groupBy, keyBy } from 'es-toolkit/compat';
 import moment from 'moment';
-import xlsx from 'xlsx';
 
 import { RECORDS, SurveyModel } from '@tupaia/database';
 import { getExportPathForUser } from '@tupaia/server-utils';
@@ -10,6 +9,7 @@ import {
   getExportDatesString,
   toFilename,
 } from '@tupaia/utils';
+import xlsx from '../../../utilities/xlsx';
 import { findAnswersInSurveyResponse } from '../../../dataAccessors';
 import { ANSWER_TYPES, NON_DATA_ELEMENT_ANSWER_TYPES } from '../../../database/models/Answer';
 import { hasBESAdminAccess } from '../../../permissions';

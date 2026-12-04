@@ -1,6 +1,7 @@
+import { describe, it } from 'vitest';
 import { createAssertTableResults } from './helpers';
 import { DATA_VALUES } from './tableOfDataValues.fixtures';
-import { tableOfDataValues } from '/apiV1/dataBuilders';
+import { tableOfDataValues } from '../../../../../../apiV1/dataBuilders';
 
 const assertTableResults = createAssertTableResults(
   tableOfDataValues,
@@ -352,7 +353,7 @@ export const testCategories = () => {
         },
       ));
 
-    it('2 categories x 2 rows, 1 category x 2 columns, ', async () =>
+    it('2 categories x 2 rows, 1 category x 2 columns,', async () =>
       assertTableResults(
         {
           rows: [

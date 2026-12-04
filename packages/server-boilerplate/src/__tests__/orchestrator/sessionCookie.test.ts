@@ -1,8 +1,9 @@
+import { describe, it, expect, afterEach, vi } from 'vitest';
 import sessions from 'client-sessions';
 
 import { sessionCookie } from '../../orchestrator/api/sessionCookie';
 
-jest.mock('client-sessions', () => jest.fn(() => 'sessionCookieMiddleware'));
+vi.mock('client-sessions', () => ({ default: vi.fn(() => 'sessionCookieMiddleware') }));
 
 describe('sessionCookie', () => {
   const originalSecret = process.env.SESSION_COOKIE_SECRET;

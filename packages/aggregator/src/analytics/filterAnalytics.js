@@ -1,5 +1,4 @@
 const FILTER_TYPE_TO_METHOD = {
-  // eslint-disable-next-line eqeqeq
   '=': (analytic, filterValue, filterProperty) => analytic[filterProperty] == filterValue,
   '>': (analytic, filterValue, filterProperty) => analytic[filterProperty] > filterValue,
   '>=': (analytic, filterValue, filterProperty) => analytic[filterProperty] >= filterValue,

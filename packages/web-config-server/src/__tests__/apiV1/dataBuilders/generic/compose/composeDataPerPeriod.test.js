@@ -1,18 +1,18 @@
-import { when } from 'jest-when';
+import { describe, it, expect, vi } from 'vitest';
+import { createMockInstance } from '@tupaia/test-utils';
+import { Aggregator } from '@tupaia/aggregator';
+import { DhisApi } from '@tupaia/dhis-api';
 
-import { createJestMockInstance } from '@tupaia/utils';
-import { composeDataPerPeriod } from '/apiV1/dataBuilders/generic/compose/composeDataPerPeriod';
-import * as FetchComposedData from '/apiV1/dataBuilders/helpers/fetchComposedData';
+import { composeDataPerPeriod } from '../../../../../apiV1/dataBuilders/generic/compose/composeDataPerPeriod';
+import * as FetchComposedData from '../../../../../apiV1/dataBuilders/helpers/fetchComposedData';
 
-const aggregator = createJestMockInstance('@tupaia/aggregator', 'Aggregator');
-const dhisApi = createJestMockInstance('@tupaia/dhis-api', 'DhisApi');
+const aggregator = createMockInstance(Aggregator);
+const dhisApi = createMockInstance(DhisApi);
 const config = { dataBuilderConfig: {} };
 
 const stubFetchComposedData = expectedResults => {
-  const fetchComposedData = jest.spyOn(FetchComposedData, 'fetchComposedData');
-  when(fetchComposedData)
-    .calledWith(config, aggregator, dhisApi)
-    .mockResolvedValue(expectedResults);
+  const fetchComposedData = vi.spyOn(FetchComposedData, 'fetchComposedData');
+  vi.when(fetchComposedData).calledWith(config, aggregator, dhisApi).thenResolve(expectedResults);
 };
 
 describe('composeDataPerPeriod', () => {
@@ -25,7 +25,7 @@ describe('composeDataPerPeriod', () => {
       results: { data },
     });
 
-    await expect(composeDataPerPeriod(config, aggregator, dhisApi)).toBeRejectedWith(
+    await expect(composeDataPerPeriod(config, aggregator, dhisApi)).rejects.toThrow(
       'composed of period data builders',
     );
   });

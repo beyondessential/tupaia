@@ -1,3 +1,4 @@
+import { describe, it, expect } from 'vitest';
 import { RRule } from 'rrule';
 import {
   RRULE_FREQUENCIES,

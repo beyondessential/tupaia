@@ -1,6 +1,6 @@
-import { Request } from 'express';
+import type { Request } from 'express';
 import { Route } from '@tupaia/server-boilerplate';
-import { DatatrakWebSaveSurveyResponseDraftRequest } from '@tupaia/types';
+import type { DatatrakWebSaveSurveyResponseDraftRequest } from '@tupaia/types';
 import { PermissionsError } from '@tupaia/utils';
 
 export type SaveSurveyResponseDraftRequest = Request<

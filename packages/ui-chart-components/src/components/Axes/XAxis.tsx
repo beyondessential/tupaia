@@ -1,11 +1,11 @@
 import React from 'react';
 import {
-  LabelProps,
+  type LabelProps,
   Text,
   XAxis as XAxisComponent,
-  XAxisProps as RechartsXAxisProps,
+  type XAxisProps as RechartsXAxisProps,
 } from 'recharts';
-import { CartesianChartConfig, ChartData, ChartReport, ChartType } from '@tupaia/types';
+import { type CartesianChartConfig, type ChartData, type ChartReport, ChartType } from '@tupaia/types';
 import { formatTimestampForChart, getContrastTextColor, getIsTimeSeries } from '../../utils';
 import { DARK_BLUE } from '../../constants';
 import { VerticalTick } from './VerticalTick';
@@ -126,7 +126,7 @@ export const XAxis = ({ config, report, isExporting = false, isEnlarged = false 
       );
     }
 
-    return null;
+    return <></>;
   };
 
   const getXAxisTickMethod = () => {

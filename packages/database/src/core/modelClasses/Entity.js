@@ -416,7 +416,7 @@ export class EntityRecord extends DatabaseRecord {
 
     // calculate the centroid of the region
     const result = await this.database.executeSql(
-      `SELECT ST_AsGeoJSON(ST_Centroid(ST_AsGeoJSON(region))) as centroid from entity where id = ?;`,
+      'SELECT ST_AsGeoJSON(ST_Centroid(ST_AsGeoJSON(region))) as centroid from entity where id = ?;',
       [this.id],
     );
     const parsedPoint = JSON.parse(result[0].centroid);

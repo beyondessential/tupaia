@@ -1,0 +1,105 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": [
+    "typescript",
+    "unicorn",
+    "react",
+    "react-perf",
+    "oxc",
+    "import",
+    "jsx-a11y",
+    "node",
+    "promise",
+    "vitest"
+  ],
+  "categories": {
+    "correctness": "error"
+  },
+  "options": {
+    "typeAware": true
+  },
+  "rules": {
+    "import/namespace": "warn",
+    "import/no-cycle": "warn",
+    "jsx-a11y/alt-text": "warn",
+    "jsx-a11y/aria-unsupported-elements": "warn",
+    "jsx-a11y/no-autofocus": "warn",
+    "jsx-a11y/prefer-tag-over-role": "warn",
+    "no-constant-binary-expression": "off",
+    "no-constant-condition": "warn",
+    "no-extra-boolean-cast": "warn",
+    "no-irregular-whitespace": "warn",
+    "no-unsafe-optional-chaining": "warn",
+    "no-unused-expressions": "warn",
+    "no-unused-vars": "warn",
+    "no-useless-catch": "warn",
+    "no-useless-escape": "warn",
+    "oxc/const-comparisons": "warn",
+    "react-hooks/exhaustive-deps": "warn",
+    "react/error-boundaries": "warn",
+    "react/immutability": "warn",
+    "react/incompatible-library": "warn",
+    "react/jsx-key": "warn",
+    "react/no-children-prop": "warn",
+    "react/no-unsafe": "warn",
+    "react/purity": "warn",
+    "react/refs": "warn",
+    "react/set-state-in-effect": "warn",
+    "react/static-components": "warn",
+    "react/use-memo": "warn",
+    "typescript/await-thenable": "warn",
+    "typescript/no-base-to-string": "warn",
+    "typescript/no-duplicate-type-constituents": "warn",
+    "typescript/no-floating-promises": "warn",
+    "typescript/no-meaningless-void-operator": "warn",
+    "typescript/no-misused-spread": "warn",
+    "typescript/no-non-null-asserted-optional-chain": "warn",
+    "typescript/no-redundant-type-constituents": "warn",
+    "typescript/no-useless-default-assignment": "warn",
+    "typescript/require-array-sort-compare": "warn",
+    "typescript/restrict-template-expressions": "warn",
+    "typescript/triple-slash-reference": "warn",
+    "typescript/unbound-method": "warn",
+    "unicorn/no-array-for-each": "warn",
+    "unicorn/no-empty-file": "warn",
+    "unicorn/no-new-array": "warn",
+    "unicorn/no-single-promise-in-promise-methods": "warn",
+    "unicorn/no-thenable": "warn",
+    "unicorn/no-unnecessary-await": "warn",
+    "unicorn/no-useless-length-check": "warn",
+    "vitest/expect-expect": "warn",
+    "vitest/no-conditional-expect": "warn",
+    "vitest/no-conditional-tests": "warn",
+    "vitest/no-disabled-tests": "warn",
+    "vitest/no-standalone-expect": "warn",
+    "vitest/require-mock-type-parameters": "warn",
+    "vitest/require-to-throw-message": "warn",
+    "vitest/valid-describe-callback": "warn",
+    "vitest/valid-expect": "warn",
+    "vitest/valid-title": "warn",
+    "vitest/warn-todo": "warn"
+  },
+  "env": {
+    "builtin": true
+  },
+  "ignorePatterns": [
+    "packages/types/src/types/models.ts",
+    "packages/types/src/schemas/schemas.ts",
+    "packages/tupaia-web/public/mockServiceWorker.js"
+  ],
+  "overrides": [
+    {
+      "files": ["packages/database/src/core/migrations/**"],
+      "rules": {
+        "no-unused-vars": "off"
+      }
+    },
+    {
+      "files": ["packages/central-server/src/tests/**"],
+      "rules": {
+        "no-unused-expressions": "off",
+        "vitest/valid-expect": "off"
+      }
+    }
+  ]
+}

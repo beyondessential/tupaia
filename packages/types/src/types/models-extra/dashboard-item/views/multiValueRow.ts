@@ -1,4 +1,4 @@
-import { BaseViewConfig, ColorOption } from './common';
+import type { BaseViewConfig, ColorOption } from './common';
 
 type ColumnOptions = ColorOption & { header: string };
 

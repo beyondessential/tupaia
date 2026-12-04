@@ -1,8 +1,8 @@
 import React, { useContext } from 'react';
 import styled, { css } from 'styled-components';
-import { PresentationOptionCondition, PresentationOptionRange } from '@tupaia/types';
+import type { PresentationOptionCondition, PresentationOptionRange } from '@tupaia/types';
 import Markdown from 'markdown-to-jsx';
-import { MatrixColumnType, MatrixRowType } from '../../types';
+import type { MatrixColumnType, MatrixRowType } from '../../types';
 import {
   checkIfApplyPillCellStyle,
   getFlattenedColumns,

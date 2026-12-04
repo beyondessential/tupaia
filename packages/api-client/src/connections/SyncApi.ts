@@ -1,10 +1,10 @@
-import { Response as ExpressResponse } from 'express';
+import type { Response as ExpressResponse } from 'express';
 
 import { sleep } from '@tupaia/utils';
 import { StreamMessage } from '@tupaia/server-utils';
 
 import { BaseApi } from './BaseApi';
-import { PublicInterface } from './types';
+import type { PublicInterface } from './types';
 
 export class SyncApi extends BaseApi {
   async startSyncSession(

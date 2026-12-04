@@ -1,5 +1,5 @@
 import fs from 'fs';
-import { TestResult } from './types';
+import type { TestResult } from './types';
 
 export const LOGS_DIR = 'logs';
 
@@ -13,15 +13,15 @@ export const writeLogFile = (result: TestResult) => {
   }
 
   if (errors.length > 0) {
-    fileContents = fileContents.concat(`errors:`);
+    fileContents = fileContents.concat('errors:');
     errors.forEach(error => (fileContents = fileContents.concat(`\n  ${error}`)));
-    fileContents = fileContents.concat(`\n\n`);
+    fileContents = fileContents.concat('\n\n');
   }
 
   if (skipped.length > 0) {
-    fileContents = fileContents.concat(`skipped:`);
+    fileContents = fileContents.concat('skipped:');
     skipped.forEach(skip => (fileContents = fileContents.concat(`\n  ${skip}`)));
-    fileContents = fileContents.concat(`\n\n`);
+    fileContents = fileContents.concat('\n\n');
   }
 
   const fileName = `results_${new Date().getTime()}.log`;

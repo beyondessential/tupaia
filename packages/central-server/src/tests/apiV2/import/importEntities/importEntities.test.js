@@ -1,5 +1,4 @@
-import chai from 'chai';
-import sinon from 'sinon';
+import { describe, it, beforeAll, afterAll, afterEach, expect, vi } from 'vitest';
 import { findOrCreateDummyRecord, addBaselineTestCountries } from '@tupaia/database';
 import {
   TUPAIA_ADMIN_PANEL_PERMISSION_GROUP,
@@ -8,8 +7,6 @@ import {
 import * as PopulateCoordinatesForCountry from '../../../../apiV2/import/importEntities/populateCoordinatesForCountry';
 import * as UpdateCountryEntities from '../../../../apiV2/import/importEntities/updateCountryEntities';
 import { expectPermissionError, TestableApp } from '../../../testUtilities';
-
-const { expect } = chai;
 
 const DEFAULT_POLICY = {
   DL: ['Public'],
@@ -29,7 +26,7 @@ describe('importEntities(): POST import/entities', () => {
   const app = new TestableApp();
   const { models } = app;
 
-  before(async () => {
+  beforeAll(async () => {
     await findOrCreateDummyRecord(models.entity, {
       code: 'World',
       name: 'World',
@@ -43,15 +40,17 @@ describe('importEntities(): POST import/entities', () => {
     const importFile = filename =>
       app.post('import/entities').attach('entities', `${TEST_DATA_FOLDER}/entities/${filename}`);
 
-    before(() => {
+    beforeAll(() => {
       // Only test permissions part so stub these methods to avoid them being called
-      sinon.stub(UpdateCountryEntities, 'updateCountryEntities').resolves({ code: 'DL' });
-      sinon.stub(PopulateCoordinatesForCountry, 'populateCoordinatesForCountry');
+      vi.spyOn(UpdateCountryEntities, 'updateCountryEntities').mockResolvedValue({ code: 'DL' });
+      vi.spyOn(PopulateCoordinatesForCountry, 'populateCoordinatesForCountry').mockReturnValue(
+        undefined,
+      );
     });
 
-    after(() => {
-      UpdateCountryEntities.updateCountryEntities.restore();
-      PopulateCoordinatesForCountry.populateCoordinatesForCountry.restore();
+    afterAll(() => {
+      UpdateCountryEntities.updateCountryEntities.mockRestore();
+      PopulateCoordinatesForCountry.populateCoordinatesForCountry.mockRestore();
     });
 
     afterEach(() => {

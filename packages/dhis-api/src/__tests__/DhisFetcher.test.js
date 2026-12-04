@@ -1,6 +1,7 @@
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { DhisFetcher } from '../DhisFetcher';
 
-jest.mock('../authenticateWithDhis', () => ({
+vi.mock('../authenticateWithDhis', () => ({
   authenticateWithDhis: async () => ({
     token: { access_token: 'token', expires_at: new Date(Date.now() + 60 * 1000) },
   }),
@@ -12,7 +13,7 @@ describe('DhisFetcher', () => {
   let fetchSpy;
 
   beforeEach(() => {
-    fetchSpy = jest.spyOn(global, 'fetch');
+    fetchSpy = vi.spyOn(global, 'fetch');
   });
 
   afterEach(() => {

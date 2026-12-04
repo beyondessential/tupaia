@@ -1,7 +1,7 @@
-import { ChangeHandler, TupaiaDatabase } from '@tupaia/database';
-import { MeditrakAppServerModelRegistry } from '../types';
+import { ChangeHandler, type TupaiaDatabase } from '@tupaia/database';
+import type { MeditrakAppServerModelRegistry } from '../types';
 import { getSupportedModels } from './appSupportedModels';
-import { Change } from './types';
+import type { Change } from './types';
 import { MeditrakSyncRecordUpdater } from './MeditrakSyncRecordUpdater';
 
 /**
@@ -12,7 +12,6 @@ export class SyncableChangeEnqueuer extends ChangeHandler {
     super(models, 'syncable-change-enqueuer');
 
     const stripDataFromChange = (change: Change) => {
-      // eslint-disable-next-line @typescript-eslint/naming-convention
       const { old_record, new_record, ...restOfRecord } = change;
       return [{ ...restOfRecord }];
     };
@@ -27,7 +26,7 @@ export class SyncableChangeEnqueuer extends ChangeHandler {
 
   private async refreshPermissionsBasedView(database: TupaiaDatabase) {
     await database.executeSql(
-      `REFRESH MATERIALIZED VIEW CONCURRENTLY permissions_based_meditrak_sync_queue;`,
+      'REFRESH MATERIALIZED VIEW CONCURRENTLY permissions_based_meditrak_sync_queue;',
     );
   }
 

@@ -1,6 +1,6 @@
-import { Request } from 'express';
+import type { Request } from 'express';
 import { Route } from '../../routes';
-import { EmptyObject } from '../../types';
+import type { EmptyObject } from '../../types';
 
 export class LogoutRoute extends Route<Request<EmptyObject, { success: boolean }>> {
   public async buildResponse() {

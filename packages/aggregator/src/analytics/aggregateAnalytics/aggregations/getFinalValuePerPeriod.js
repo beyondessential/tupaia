@@ -1,6 +1,6 @@
 import { PERIOD_TYPES, periodToType } from '@tupaia/tsutils';
 import { convertToPeriod } from '@tupaia/utils';
-import { getPreferredPeriod, getContinuousPeriodsForAnalytics } from './utils';
+import { getContinuousPeriodsForAnalytics, getPreferredPeriod } from './utils';
 
 /**
  * Cache of analytics per dataElement, organisationUnit and period
@@ -13,42 +13,41 @@ class FinalValueCache {
 
   generateCache = (analytics, aggregationPeriod, preferredPeriodType) => {
     const periodTypes = [];
-    const cache = {};
+    const cache = new Map();
 
-    analytics.forEach(responseElement => {
+    for (const responseElement of analytics) {
       const {
         dataElement: dataElementId,
         organisationUnit,
         period: elementPeriod,
       } = responseElement;
 
-      if (!cache[dataElementId]) {
-        cache[dataElementId] = {};
-      }
-      if (!cache[dataElementId][organisationUnit]) {
-        cache[dataElementId][organisationUnit] = {};
-      }
+      const dataElementCache = cache.getOrInsertComputed(dataElementId, () => new Map());
+      const organisationUnitCache = dataElementCache.getOrInsertComputed(
+        organisationUnit,
+        () => new Map(),
+      );
 
       const period = convertToPeriod(elementPeriod, aggregationPeriod);
 
-      const currentValue = cache[dataElementId][organisationUnit][period];
+      const currentValue = organisationUnitCache.get(period);
       const preferredPeriod = getPreferredPeriod(
         responseElement.period,
-        (currentValue && currentValue.period) || undefined,
+        currentValue?.period || undefined,
         preferredPeriodType,
       );
 
       if (preferredPeriod !== responseElement.period) {
         // Existing value is preferred over the current one, skip
-        return;
+        continue;
       }
-      cache[dataElementId][organisationUnit][period] = responseElement;
+      organisationUnitCache.set(period, responseElement);
 
       const currentPeriodType = periodToType(responseElement.period);
       if (!periodTypes.includes(currentPeriodType)) {
         periodTypes.push(currentPeriodType);
       }
-    });
+    }
 
     this.cache = cache;
 
@@ -58,11 +57,13 @@ class FinalValueCache {
   };
 
   convertCachePeriods = periodType => {
-    this.iterate((value, { dataElement, organisationUnit, period }) => {
-      this.cache[dataElement][organisationUnit][period] = {
-        ...value,
-        period: convertToPeriod(value.period, periodType),
-      };
+    this.iterateOrganisationUnitCache(organisationUnitCache => {
+      for (const [period, value] of organisationUnitCache) {
+        organisationUnitCache.set(period, {
+          ...value,
+          period: convertToPeriod(value.period, periodType),
+        });
+      }
     });
   };
 
@@ -75,22 +76,25 @@ class FinalValueCache {
    *    which corresponds to the keys of the currently iterated value
    */
   iterate(callback) {
-    Object.keys(this.cache).forEach(dataElement => {
-      Object.keys(this.cache[dataElement]).forEach(organisationUnit => {
-        Object.keys(this.cache[dataElement][organisationUnit]).forEach(period => {
-          const value = this.cache[dataElement][organisationUnit][period];
+    for (const [dataElement, dataElementCache] of this.cache) {
+      for (const [organisationUnit, organisationUnitCache] of dataElementCache) {
+        for (const [period, value] of organisationUnitCache) {
           callback(value, { dataElement, organisationUnit, period });
-        });
-      });
-    });
+        }
+      }
+    }
   }
 
+  /**
+   * @param {(organisationUnitCache: Map<string, any>) => void} callback Receives each
+   * period → analytic Map
+   */
   iterateOrganisationUnitCache(callback) {
-    Object.values(this.cache).forEach(dataElementCache => {
-      Object.values(dataElementCache).forEach(organisationUnitCache => {
+    for (const dataElementCache of this.cache.values()) {
+      for (const organisationUnitCache of dataElementCache.values()) {
         callback(organisationUnitCache);
-      });
-    });
+      }
+    }
   }
 }
 
@@ -107,7 +111,7 @@ class FinalValueAggregator {
 
     const values = [];
     this.cache.iterateOrganisationUnitCache(organisationUnitCache => {
-      const analyticsPerOrgUnit = Object.values(organisationUnitCache);
+      const analyticsPerOrgUnit = [...organisationUnitCache.values()];
       const periods = getContinuousPeriodsForAnalytics(
         analyticsPerOrgUnit,
         aggregationPeriod,
@@ -115,8 +119,8 @@ class FinalValueAggregator {
       );
       let mostRecentValue = fillingPreviousValues ? undefined : analyticsPerOrgUnit[0];
 
-      periods.forEach(period => {
-        const valueForPeriod = organisationUnitCache[period];
+      for (const period of periods) {
+        const valueForPeriod = organisationUnitCache.get(period);
 
         if (valueForPeriod !== undefined) {
           mostRecentValue = valueForPeriod;
@@ -131,7 +135,7 @@ class FinalValueAggregator {
           }
           values.push(valueForOneOrgUnit);
         }
-      });
+      }
     });
 
     return values;

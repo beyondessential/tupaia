@@ -1,3 +1,4 @@
+import { describe, it, expect, beforeAll } from 'vitest';
 import { entityHierarchyFixtures } from '../../../server/testFixtures';
 import { setupTestData } from './setup';
 import { getTestModels } from '../../../server/testUtilities';
@@ -23,8 +24,8 @@ describe('EntityParentChildAncestors', () => {
       },
     );
 
-    expect(entities).toBeArray();
-    expect(entities.map(removeEmptyFields)).toIncludeSameMembers(
+    expect(entities).toBeInstanceOf(Array);
+    expect(entities.map(removeEmptyFields)).to.have.deep.members(
       getEntitiesWithFields(['redblue'], ['code', 'name', 'type']),
     );
   });
@@ -40,8 +41,8 @@ describe('EntityParentChildAncestors', () => {
       },
     );
 
-    expect(entities).toBeArray();
-    expect(entities.map(removeEmptyFields)).toIncludeSameMembers(
+    expect(entities).toBeInstanceOf(Array);
+    expect(entities.map(removeEmptyFields)).to.have.deep.members(
       getEntitiesWithFields(['KANTO', 'redblue'], ['code', 'name', 'type']),
     );
   });
@@ -57,8 +58,8 @@ describe('EntityParentChildAncestors', () => {
       },
     );
 
-    expect(entities).toBeArray();
-    expect(entities.map(removeEmptyFields)).toIncludeSameMembers(
+    expect(entities).toBeInstanceOf(Array);
+    expect(entities.map(removeEmptyFields)).to.have.deep.members(
       getEntitiesWithFields(['CELADON', 'KANTO', 'redblue'], ['code', 'name', 'type']),
     );
   });
@@ -77,7 +78,7 @@ describe('EntityParentChildAncestors', () => {
       },
     );
 
-    expect(entities).toBeArray();
+    expect(entities).toBeInstanceOf(Array);
     expect(entities.map(removeEmptyFields).every(entity => entity.type === 'country')).toBe(true);
   });
 
@@ -95,10 +96,10 @@ describe('EntityParentChildAncestors', () => {
       },
     );
 
-    expect(entities).toBeArray();
+    expect(entities).toBeInstanceOf(Array);
 
     // 2 generations up from CERULEAN_CAVE
-    expect(entities.map(removeEmptyFields)).toIncludeSameMembers(
+    expect(entities.map(removeEmptyFields)).to.have.deep.members(
       getEntitiesWithFields(['KANTO'], ['code', 'name', 'type']),
     );
   });

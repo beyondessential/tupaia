@@ -79,6 +79,6 @@ export class WeatherApi {
       );
     }
 
-    return result.json();
+    return (await result.json()) as WeatherResult;
   }
 }

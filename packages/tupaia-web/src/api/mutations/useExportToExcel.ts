@@ -1,6 +1,6 @@
 import { useMutation } from '@tanstack/react-query';
 import { getBrowserTimeZone } from '@tupaia/utils';
-import { DashboardItem, EntityCode, ProjectCode } from '../../types';
+import type { DashboardItem, EntityCode, ProjectCode } from '../../types';
 import { get } from '..';
 
 type ExportToExcelBody = {

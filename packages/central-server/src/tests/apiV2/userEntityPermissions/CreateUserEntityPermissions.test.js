@@ -1,12 +1,10 @@
-import chai from 'chai';
+import { describe, it, beforeAll, afterEach, expect } from 'vitest';
 import { findOrCreateDummyRecord, findOrCreateDummyCountryEntity } from '@tupaia/database';
 import {
   TUPAIA_ADMIN_PANEL_PERMISSION_GROUP,
   BES_ADMIN_PERMISSION_GROUP,
 } from '../../../permissions';
 import { TestableApp } from '../../testUtilities';
-
-const { expect } = chai;
 
 describe('Permissions checker for CreateUserEntityPermissions', async () => {
   const DEFAULT_POLICY = {
@@ -30,7 +28,7 @@ describe('Permissions checker for CreateUserEntityPermissions', async () => {
   let vanuatuEntityId;
   let laosEntityId;
 
-  before(async () => {
+  beforeAll(async () => {
     const publicPermissionGroup = await findOrCreateDummyRecord(models.permissionGroup, {
       name: 'Public',
     });
@@ -68,7 +66,7 @@ describe('Permissions checker for CreateUserEntityPermissions', async () => {
           DL: ['Public'],
         };
         await app.grantAccess(policy);
-        const { body: result } = await app.post(`userEntityPermissions`, {
+        const { body: result } = await app.post('userEntityPermissions', {
           body: {
             user_id: userAccountId,
             permission_group_id: publicPermissionGroupId,
@@ -81,7 +79,7 @@ describe('Permissions checker for CreateUserEntityPermissions', async () => {
 
       it('Throw an exception when trying to create a user entity permission for an entity we do not have permissions for', async () => {
         await app.grantAccess(DEFAULT_POLICY);
-        const { body: result } = await app.post(`userEntityPermissions`, {
+        const { body: result } = await app.post('userEntityPermissions', {
           body: {
             user_id: userAccountId,
             permission_group_id: publicPermissionGroupId,
@@ -94,7 +92,7 @@ describe('Permissions checker for CreateUserEntityPermissions', async () => {
 
       it('Throw an exception when trying to create a user entity permission with BES admin access when we lack BES admin access', async () => {
         await app.grantAccess(DEFAULT_POLICY);
-        const { body: result } = await app.post(`userEntityPermissions`, {
+        const { body: result } = await app.post('userEntityPermissions', {
           body: {
             user_id: userAccountId,
             permission_group_id: besPermissionGroupId,
@@ -109,7 +107,7 @@ describe('Permissions checker for CreateUserEntityPermissions', async () => {
     describe('Sufficient permission', async () => {
       it('Allow creation of user entity permission for entity we have permission for', async () => {
         await app.grantAccess(DEFAULT_POLICY);
-        await app.post(`userEntityPermissions`, {
+        await app.post('userEntityPermissions', {
           body: {
             user_id: userAccountId,
             permission_group_id: publicPermissionGroupId,
@@ -127,7 +125,7 @@ describe('Permissions checker for CreateUserEntityPermissions', async () => {
 
       it('Allow creation of any user entity permission for BES admin user', async () => {
         await app.grantAccess(BES_ADMIN_POLICY);
-        await app.post(`userEntityPermissions`, {
+        await app.post('userEntityPermissions', {
           body: {
             user_id: userAccountId,
             permission_group_id: besPermissionGroupId,

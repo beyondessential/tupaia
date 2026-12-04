@@ -1,3 +1,4 @@
+import { vi } from 'vitest';
 import { TestableServer } from '@tupaia/server-boilerplate';
 import { getTestDatabase } from '@tupaia/database';
 
@@ -9,11 +10,11 @@ type ApiClientMocks = { auth?: any; central?: any };
 
 const apiClientMocks: ApiClientMocks = {};
 
-jest.mock('@tupaia/api-client', () => {
-  const original = jest.requireActual('@tupaia/api-client');
+vi.mock('@tupaia/api-client', async importOriginal => {
+  const original = await importOriginal<typeof import('@tupaia/api-client')>();
   return {
     ...original,
-    TupaiaApiClient: jest.fn().mockImplementation(() => {
+    TupaiaApiClient: vi.fn().mockImplementation(function () {
       return apiClientMocks;
     }),
   };

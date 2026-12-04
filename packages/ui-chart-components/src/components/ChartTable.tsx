@@ -1,6 +1,6 @@
 import React from 'react';
 import { DataTable, NoData } from '@tupaia/ui-components';
-import { ChartConfig, ChartReport } from '@tupaia/types';
+import type { ChartConfig, ChartReport } from '@tupaia/types';
 import { getChartTableData, getIsChartData } from '../utils';
 
 interface ChartTableProps {

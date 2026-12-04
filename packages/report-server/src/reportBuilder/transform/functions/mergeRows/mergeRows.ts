@@ -2,12 +2,12 @@ import { yup } from '@tupaia/utils';
 import { yupTsUtils } from '@tupaia/tsutils';
 
 import { mergeStrategies } from './mergeStrategies';
-import { FieldValue, Row } from '../../../types';
+import type { FieldValue, Row } from '../../../types';
 import { buildCreateGroupKey } from './createGroupKey';
 import { buildGetMergeStrategy } from './getMergeStrategy';
 import { starSingleOrMultipleColumnsValidator } from '../utils';
 import { TransformTable } from '../../table';
-import { TransformBuilder } from '..';
+import type { TransformBuilder } from '..';
 
 type MergeRowsParams = {
   createGroupKey: (row: Row) => string;
@@ -70,7 +70,6 @@ const groupRows = (table: TransformTable, params: MergeRowsParams) => {
 
 const addRowToGroup = (groupsByKey: Record<string, Group>, groupKey: string, row: Row) => {
   if (!groupsByKey[groupKey]) {
-    // eslint-disable-next-line no-param-reassign
     groupsByKey[groupKey] = {};
   }
 
@@ -78,7 +77,6 @@ const addRowToGroup = (groupsByKey: Record<string, Group>, groupKey: string, row
 
   Object.entries(row).forEach(([columnName, value]) => {
     if (!group[columnName]) {
-      // eslint-disable-next-line no-param-reassign
       group[columnName] = [];
     }
     group[columnName].push(value);

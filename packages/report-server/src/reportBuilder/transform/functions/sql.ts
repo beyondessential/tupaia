@@ -2,8 +2,8 @@ import { yup } from '@tupaia/utils';
 import alasql from 'alasql';
 
 import { TransformTable } from '../table';
-import { Row } from '../../types';
-import { TransformBuilder } from '.';
+import type { Row } from '../../types';
+import type { TransformBuilder } from '.';
 
 type SqlParams = {
   sql: string;

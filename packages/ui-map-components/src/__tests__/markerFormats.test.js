@@ -1,3 +1,4 @@
+import { describe, it, expect } from 'vitest';
 import { YES_COLOR, NO_COLOR } from '../constants';
 import {
   autoAssignColors,
@@ -330,6 +331,4 @@ describe('measures', () => {
       expect(info).toHaveProperty('value', 'extra');
     });
   });
-
-  describe('legend', () => {});
 });

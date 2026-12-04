@@ -1,7 +1,7 @@
 import { useMutation } from '@tanstack/react-query';
-import { TupaiaWebEmailDashboardRequest } from '@tupaia/types';
+import type { TupaiaWebEmailDashboardRequest } from '@tupaia/types';
 import { API_URL, post } from '../api';
-import { Dashboard, DashboardItem, EntityCode, ProjectCode } from '../../types';
+import type { Dashboard, DashboardItem, EntityCode, ProjectCode } from '../../types';
 
 type EmailDashboardParams = {
   projectCode?: ProjectCode;

@@ -1,6 +1,4 @@
-import chai from 'chai';
-
-const { expect } = chai;
+import { expect } from 'vitest';
 
 const getMatch = input => (typeof input === 'string' ? new RegExp(input) : input);
 

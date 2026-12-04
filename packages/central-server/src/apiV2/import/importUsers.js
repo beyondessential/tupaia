@@ -1,4 +1,3 @@
-import xlsx from 'xlsx';
 import {
   respond,
   DatabaseError,
@@ -16,6 +15,7 @@ import {
   assertAnyPermissions,
   assertBESAdminAccess,
 } from '../../permissions';
+import xlsx from '../../utilities/xlsx';
 
 export async function importUsers(req, res) {
   try {

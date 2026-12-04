@@ -1,4 +1,4 @@
-import { DatabaseRecord as BaseDatabaseRecord } from '@tupaia/database';
+import type { DatabaseRecord as BaseDatabaseRecord } from '@tupaia/database';
 
 export interface AnalyticValue {
   readonly organisationUnit: string;

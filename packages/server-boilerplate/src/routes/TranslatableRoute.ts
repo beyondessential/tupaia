@@ -1,5 +1,5 @@
-import { Request } from 'express';
-import { ExpressRequest, ExpressResponse, ResBody, Route } from './Route';
+import type { Request } from 'express';
+import { type ExpressRequest, type ExpressResponse, type ResBody, Route } from './Route';
 
 type StringKey = {
   type: 'string';

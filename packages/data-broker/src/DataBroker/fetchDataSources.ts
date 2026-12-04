@@ -1,4 +1,4 @@
-import { DataBrokerModelRegistry } from '../types';
+import type { DataBrokerModelRegistry } from '../types';
 
 const checkRequestedVsFound = (requested: string[], found: string[], description: string) => {
   if (found.length === 0) {
@@ -6,7 +6,6 @@ const checkRequestedVsFound = (requested: string[], found: string[], description
   }
   const notFound = requested.filter(c => !found.includes(c));
   if (notFound.length > 0) {
-    // eslint-disable-next-line no-console
     console.warn(`Could not find the following ${description}: ${notFound}`);
   }
 };

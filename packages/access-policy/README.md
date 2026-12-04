@@ -37,9 +37,9 @@ accessPolicy.allowsAnywhere('Donor');
 
 ## Location-Permission connection
 
-User can have permission entries for any entity. It is up to the client to determine how these cascade
-down the entity hierarchy, by passing in the list of ancestors of the requested entity when access is
-being checked using `allowsSome`.
+User can have permission entries for any entity. It is up to the client to determine how these
+cascade down the entity hierarchy, by passing in the list of ancestors of the requested entity when
+access is being checked using `allowsSome`.
 
 E.g. if you are checking whether a user has access to the facility 'Thornbury', you should first
 build a list of its ancestors, i.e. Ravenclaw (subdistrict), South West (district), and Demo Land
@@ -48,5 +48,5 @@ to any entity further up the hierarchy, they will be granted access to Thornbury
 
 ## Editing, changing, building
 
-Edit files in src and run `yarn run build` to create a new version that's able to be imported by other
-projects. Commit files from the dist files along with source files.
+Edit files in src and run `yarn run build` to create a new version that's able to be imported by
+other projects. Commit files from the dist files along with source files.

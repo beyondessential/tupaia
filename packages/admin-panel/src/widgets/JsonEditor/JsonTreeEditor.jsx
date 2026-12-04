@@ -272,7 +272,6 @@ export const JsonTreeEditor = props => {
   const languages = {
     en: {
       // Overriding the default tooltip text with non-falsy empty string since we are repurposing the button
-      // eslint-disable-next-line no-new-wrappers
       actionsMenu: new String(''),
     },
   };

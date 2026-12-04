@@ -1,5 +1,5 @@
-import { ISO8601Timestamp } from '../../utils/datetime';
-import { Project } from '../models';
+import type { ISO8601Timestamp } from '../../utils/datetime';
+import type { Project } from '../models';
 
 export interface SyncSessionInfo {
   beganPersistAt?: Date | ISO8601Timestamp;

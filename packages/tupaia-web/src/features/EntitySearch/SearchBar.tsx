@@ -1,6 +1,6 @@
 import React, { useRef, useState } from 'react';
 import styled from 'styled-components';
-import { TextField, TextFieldProps } from '@material-ui/core';
+import { TextField, type TextFieldProps } from '@material-ui/core';
 import SearchIcon from '@material-ui/icons/Search';
 import { Close, Search } from '@material-ui/icons';
 import { IconButton } from '@tupaia/ui-components';

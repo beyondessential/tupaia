@@ -1,6 +1,6 @@
 import { Route } from '@tupaia/server-boilerplate';
 import { formatEntitiesForResponse } from './format';
-import {
+import type {
   MultiEntityRequest,
   MultiEntityRequestParams,
   MultiEntityRequestBody,

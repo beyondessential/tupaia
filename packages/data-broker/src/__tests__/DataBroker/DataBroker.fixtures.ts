@@ -1,4 +1,4 @@
-import { Analytic, DataElementDataService, DataElementMetadata, Event } from '../../types';
+import type { Analytic, DataElementDataService, DataElementMetadata, Event } from '../../types';
 import { dataElementTypes, dataGroupTypes, entities } from '../testUtils';
 
 // Data elements and groups share the same codes on purpose, to assert that

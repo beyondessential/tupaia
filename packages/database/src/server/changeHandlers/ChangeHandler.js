@@ -59,7 +59,6 @@ export class ChangeHandler {
    * @abstract
    * @protected
    */
-  // eslint-disable-next-line no-unused-vars
   async handleChanges(transactingModels, changes) {
     throw new Error('Any subclass of ChangeHandler must implement the "handleChanges" method');
   }

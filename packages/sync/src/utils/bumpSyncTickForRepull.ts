@@ -1,6 +1,6 @@
 import { groupBy } from 'es-toolkit';
 
-import { DatabaseModel, SqlQuery, TupaiaDatabase } from '@tupaia/database';
+import { type DatabaseModel, SqlQuery, type TupaiaDatabase } from '@tupaia/database';
 
 import { SYNC_SESSION_DIRECTION } from '../constants';
 import { findSyncSnapshotRecords } from './findSyncSnapshotRecords';
