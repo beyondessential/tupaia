@@ -25,6 +25,12 @@ export default defineConfig(({ command, mode }) => {
 
 
   const isDatatrakWeb = packageName === DATATRAK_WEB_NAME;
+  // psss and ui-components pull in BOTH react-router v5 (their own dependency) and v6 (via
+  // react-router-dom-v6). Deduping `react-router` there resolves v5 for react-router-dom-v6,
+  // whose `useHref` import then has no source. Every other app declares v6 directly, so deduping
+  // there is safe, and required to avoid the v5/v6 split-context bug in tupaia-web
+  // (`useNavigate() may be used only in the context of a <Router> component`).
+  const hasReactRouterV5 = ['@tupaia/psss', '@tupaia/ui-components'].includes(packageName);
 
   // Inline each REACT_APP_ variable on its own. Replacing `process.env` as a whole would embed
   // every build-time variable in the bundle
@@ -104,7 +110,23 @@ export default defineConfig(({ command, mode }) => {
     envPrefix: 'REACT_APP_', // to allow any existing REACT_APP_ env variables to be used;
     resolve: {
       preserveSymlinks: true, // use the yarn workspace symlinks
-      dedupe: ['@material-ui/core', 'react', 'react-dom', 'styled-components', 'react-router-dom'], // deduplicate these packages to avoid duplicate copies of them in the bundle, which might happen and cause errors with ui component packages
+      dedupe: [
+        '@material-ui/core',
+        'react',
+        'react-dom',
+        'styled-components',
+        'react-router-dom',
+        // @tanstack/react-query and its devtools must share a single instance: the
+        // devtools panel calls useQueryClient(), which reads the React context that
+        // QueryClientProvider populated. With two pre-bundled copies in the same app
+        // (one for the app's import, one transitive via the devtools), the contexts
+        // are distinct and the devtools throws "No QueryClient set". All workspace
+        // apps pin 4.36.1, so deduping is safe.
+        '@tanstack/react-query',
+        '@tanstack/react-query-devtools',
+        // See `hasReactRouterV5` comment above for why react-router is conditional.
+        ...(hasReactRouterV5 ? [] : ['react-router']),
+      ], // deduplicate these packages to avoid duplicate copies of them in the bundle, which might happen and cause errors with ui component packages
       alias: {
         http: path.resolve(__dirname, 'mock/moduleMock.js'),
         winston: path.resolve(__dirname, 'mock/winston.js'),

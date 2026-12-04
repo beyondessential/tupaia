@@ -6,12 +6,12 @@ import { basicDataVillage } from '../../../../../apiV1/dataBuilders/generic/orgU
 
 const createEntity = parents =>
   createMockInstance(EntityRecord, {
-    getParent: async hierarchyId => parents.find(parent => parent?.hierarchy === hierarchyId),
+    getParent: async projectId => parents.find(parent => parent?.hierarchy === projectId),
   });
 
 const projects = {
-  explore: { entity_hierarchy_id: 'explore_hierarchy' },
-  lily: { entity_hierarchy_id: 'lily_hierarchy' },
+  explore: { id: 'explore_hierarchy' },
+  lily: { id: 'lily_hierarchy' },
 };
 const projectModel = createMockInstance(DatabaseModel, {
   findOne: ({ code: projectCode }) => projects[projectCode],

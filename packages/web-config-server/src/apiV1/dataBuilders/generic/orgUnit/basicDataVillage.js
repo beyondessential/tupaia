@@ -2,7 +2,7 @@ import { DataBuilder } from '../../DataBuilder';
 
 export class BasicDataVillageBuilder extends DataBuilder {
   async build() {
-    const facility = await this.entity.getParent(await this.fetchEntityHierarchyId());
+    const facility = await this.entity.getParent(await this.fetchProjectId());
     const facilityName = facility ? facility.name : DataBuilder.NO_DATA_AVAILABLE;
 
     const data = [

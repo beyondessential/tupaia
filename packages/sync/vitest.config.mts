@@ -1,3 +1,3 @@
-import { dbProject } from '../../vitest.shared.mjs';
+import { nodeProject } from '../../vitest.shared.mjs';
 
-export default dbProject({ setupFiles: ['./vitest.setup.ts'] });
+export default nodeProject();
