@@ -1,4 +1,4 @@
-import { DataTableType } from '@tupaia/types';
+import type { DataTableType } from '@tupaia/types';
 
 export type DataTable = {
   id: string;

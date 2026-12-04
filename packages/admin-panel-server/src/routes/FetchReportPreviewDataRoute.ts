@@ -1,4 +1,4 @@
-import { Request } from 'express';
+import type { Request } from 'express';
 
 import { Route } from '@tupaia/server-boilerplate';
 
@@ -7,9 +7,9 @@ import {
   draftDashboardItemValidator,
   draftMapOverlayValidator,
   draftReportValidator,
-  PreviewMode,
+  type PreviewMode,
   DASHBOARD_ITEM_OR_MAP_OVERLAY_PARAM,
-  DashboardItemOrMapOverlayParam,
+  type DashboardItemOrMapOverlayParam,
 } from '../viz-builder';
 import { MapOverlayVisualisationExtractor } from '../viz-builder/mapOverlayVisualisation/MapOverlayVisualisationExtractor';
 

@@ -1,11 +1,10 @@
-import { when } from 'jest-when';
+import { it, expect, vi } from 'vitest';
 import { createDhisApi } from './helpers';
 
 const PROGRAM = { code: 'PROGRAM_CODE', id: 'program_dhisId' };
 
-const fetchStub = jest.fn();
-when(fetchStub)
-  .mockResolvedValue({ programs: [] })
+const fetchStub = vi.fn(async () => ({ programs: [] }));
+vi.when(fetchStub)
   .calledWith(
     'programs',
     {
@@ -14,13 +13,13 @@ when(fetchStub)
     },
     undefined,
   )
-  .mockResolvedValue({ programs: [{ id: PROGRAM.id }] });
+  .thenResolve({ programs: [{ id: PROGRAM.id }] });
 
 const dhisApi = createDhisApi({ fetch: fetchStub });
 
 export const testProgramCodeToId = () => {
   it('non existing program', () =>
-    expect(dhisApi.programCodeToId('NON_EXISTING_CODE')).toBeRejectedWith('Program not found'));
+    expect(dhisApi.programCodeToId('NON_EXISTING_CODE')).rejects.toThrow('Program not found'));
 
   it('existing program', () =>
     expect(dhisApi.programCodeToId(PROGRAM.code)).resolves.toStrictEqual(PROGRAM.id));

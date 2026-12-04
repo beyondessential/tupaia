@@ -33,7 +33,7 @@ const Wrapper = props => {
         {...{
           ...baseProps,
           formContext,
-          ...(props || {}),
+          ...props,
         }}
       />
     </Container>

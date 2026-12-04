@@ -1,9 +1,9 @@
-import {
+import type {
   GeographicalAreaModel as BaseGeographicalAreaModel,
   GeographicalAreaRecord as BaseGeographicalAreaRecord,
 } from '@tupaia/database';
-import { GeographicalArea } from '@tupaia/types';
-import { Model } from './types';
+import type { GeographicalArea } from '@tupaia/types';
+import type { Model } from './types';
 
 export interface GeographicalAreaRecord extends GeographicalArea, BaseGeographicalAreaRecord {}
 

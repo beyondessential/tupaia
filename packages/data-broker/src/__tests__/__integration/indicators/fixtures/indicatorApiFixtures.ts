@@ -1,4 +1,4 @@
-import { ArrayTestCase, arrayToTestCase } from './helpers';
+import { type ArrayTestCase, arrayToTestCase } from './helpers';
 
 const SURVEYS = [
   {

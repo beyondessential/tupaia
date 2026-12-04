@@ -1,3 +1,4 @@
+import { afterEach, describe, expect, it } from 'vitest';
 import { getPeriodsInRange, getCurrentPeriod, convertToPeriod } from '@tupaia/utils';
 import { getFinalValuePerPeriod } from '../../../../analytics/aggregateAnalytics/aggregations';
 
@@ -31,6 +32,56 @@ describe('getFinalValuePerPeriod()', () => {
         { dataElement: 'element1', organisationUnit: 'org1', period: '2020W53', value: 2 },
         { dataElement: 'element1', organisationUnit: 'org2', period: '2021W01', value: 3 },
       ]);
+    });
+
+    it('keeps input order within an organisation unit', () => {
+      const testAnalytics = [
+        { dataElement: 'element1', organisationUnit: 'org1', period: '20210103', value: 3 },
+        { dataElement: 'element1', organisationUnit: 'org1', period: '20210101', value: 1 },
+        { dataElement: 'element1', organisationUnit: 'org1', period: '20210102', value: 2 },
+      ];
+      expect(getFinalValuePerPeriod(testAnalytics, null, 'DAY')).toStrictEqual(testAnalytics);
+    });
+  });
+
+  describe('prototype pollution', () => {
+    const pollutingKeys = ['__proto__', 'constructor', 'prototype'];
+    // Grouped by data element, as the output is
+    const testAnalytics = [
+      ...pollutingKeys.flatMap(key => [
+        { dataElement: key, organisationUnit: 'pollutedOrg', period: '20210101', value: 1 },
+        { dataElement: key, organisationUnit: '__proto__', period: '20210101', value: 3 },
+      ]),
+      ...pollutingKeys.map(key => ({
+        dataElement: 'element1',
+        organisationUnit: key,
+        period: '20210101',
+        value: 2,
+      })),
+    ];
+
+    const assertNotPolluted = () => {
+      expect({}.pollutedOrg).toBeUndefined();
+      expect({}['20210101']).toBeUndefined();
+      expect(Object.keys(Object.prototype)).toStrictEqual([]);
+    };
+
+    afterEach(() => {
+      // Don’t let a failure here leak into other tests
+      delete Object.prototype.pollutedOrg;
+      delete Object.prototype['20210101'];
+    });
+
+    it('getDistinctValues() treats special keys as ordinary data', () => {
+      expect(getFinalValuePerPeriod(testAnalytics, null, 'DAY')).toStrictEqual(testAnalytics);
+      assertNotPolluted();
+    });
+
+    it('getFilledValues() treats special keys as ordinary data', () => {
+      expect(
+        getFinalValuePerPeriod(testAnalytics, { fillEmptyPeriodsWith: 'test' }, 'DAY'),
+      ).toStrictEqual(testAnalytics);
+      assertNotPolluted();
     });
   });
 

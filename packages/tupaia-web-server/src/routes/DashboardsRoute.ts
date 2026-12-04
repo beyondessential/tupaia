@@ -1,8 +1,8 @@
-import { Request } from 'express';
+import type { Request } from 'express';
 
 import { Route } from '@tupaia/server-boilerplate';
 import { camelcaseKeys, ensure } from '@tupaia/tsutils';
-import {
+import type {
   DashboardItem,
   DashboardMailingList,
   DashboardMailingListEntry,

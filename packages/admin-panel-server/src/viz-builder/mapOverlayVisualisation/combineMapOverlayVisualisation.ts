@@ -1,7 +1,7 @@
 import { ValidationError } from '@tupaia/utils';
-import { LegacyReport, Report } from '../types';
+import type { LegacyReport, Report } from '../types';
 import { extractDataFromReport } from '../utils';
-import { MapOverlay, MapOverlayViz, MapOverlayVizResource } from './types';
+import type { MapOverlay, MapOverlayViz, MapOverlayVizResource } from './types';
 
 const getPresentation = (mapOverlay: MapOverlay, report: Report | LegacyReport) => {
   const { config: reportConfig } = report;

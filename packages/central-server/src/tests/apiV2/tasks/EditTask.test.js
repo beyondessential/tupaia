@@ -1,4 +1,4 @@
-import chai from 'chai';
+import { describe, it, beforeAll, afterAll, beforeEach, afterEach, expect } from 'vitest';
 import {
   buildAndInsertSurveys,
   findOrCreateDummyCountryEntity,
@@ -8,8 +8,6 @@ import {
 import { RRULE_FREQUENCIES } from '@tupaia/utils';
 import { TestableApp, resetTestData } from '../../testUtilities';
 import { BES_ADMIN_PERMISSION_GROUP } from '../../../permissions';
-
-const { expect } = chai;
 
 const rollbackRecordChange = async (models, records) => {
   await Promise.all(records.map(record => models.task.delete({ id: record.id })));
@@ -57,7 +55,7 @@ describe('Permissions checker for EditTask', async () => {
 
   let tasks;
 
-  before(async () => {
+  beforeAll(async () => {
     const { country: tongaCountry } = await findOrCreateDummyCountryEntity(models, {
       code: 'TO',
       name: 'Tonga',
@@ -124,7 +122,7 @@ describe('Permissions checker for EditTask', async () => {
     app.revokeAccess();
   });
 
-  after(async () => {
+  afterAll(async () => {
     await resetTestData();
   });
 

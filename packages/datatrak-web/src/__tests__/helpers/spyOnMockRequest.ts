@@ -1,14 +1,15 @@
-import { matchRequestUrl, MockedRequest } from 'msw';
-import { SetupServer } from 'msw/node';
+import { matchRequestUrl } from 'msw';
+import type { SetupWorker } from 'msw/browser';
 
-export function spyOnMockRequest(server: SetupServer, method: string, url: string) {
-  return new Promise<MockedRequest>(resolve => {
-    server.events.on('request:match', req => {
-      const matchesMethod = req.method.toLowerCase() === method.toLowerCase();
-      const matchesUrl = matchRequestUrl(req.url, url).matches;
+/** Resolves with the first request the worker handles that matches `method` and `url` */
+export function spyOnMockRequest(worker: SetupWorker, method: string, url: string) {
+  return new Promise<Request>(resolve => {
+    worker.events.on('request:match', ({ request }) => {
+      const matchesMethod = request.method.toLowerCase() === method.toLowerCase();
+      const matchesUrl = matchRequestUrl(new URL(request.url), url).matches;
 
       if (matchesUrl && matchesMethod) {
-        resolve(req);
+        resolve(request);
       }
     });
   });

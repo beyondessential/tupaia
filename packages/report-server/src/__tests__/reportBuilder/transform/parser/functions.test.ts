@@ -1,4 +1,5 @@
-import { Context } from '../../../../reportBuilder/context';
+import { describe, it, expect } from 'vitest';
+import type { Context } from '../../../../reportBuilder/context';
 import { TransformParser } from '../../../../reportBuilder/transform/parser';
 
 describe('functions', () => {

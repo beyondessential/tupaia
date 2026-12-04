@@ -2,11 +2,11 @@ import { uniq } from 'es-toolkit';
 import { groupBy } from 'es-toolkit/compat';
 import moment from 'moment';
 
-import { TupaiaDatabase, SqlQuery } from '@tupaia/database';
+import { type TupaiaDatabase, SqlQuery } from '@tupaia/database';
 import { getSortByKey, DEFAULT_BINARY_OPTIONS, yup } from '@tupaia/utils';
 import { isNotNullish } from '@tupaia/tsutils';
 import { AnalyticsFetchQuery } from './AnalyticsFetchQuery';
-import { EventsFetchQuery, EventAnswer } from './EventsFetchQuery';
+import { EventsFetchQuery, type EventAnswer } from './EventsFetchQuery';
 import { limitQueryConcurrency } from './limitQueryConcurrency';
 import { sanitizeMetadataValue, sanitizeAnalyticsTableValue } from './utils';
 import { eventOptionsValidator, analyticsOptionsValidator } from './validators';

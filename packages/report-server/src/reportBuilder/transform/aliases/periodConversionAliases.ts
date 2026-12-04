@@ -1,4 +1,4 @@
-import { Context } from '../../context';
+import type { Context } from '../../context';
 import { buildTransform } from '..';
 
 export const convertPeriodToWeek = (context: Context) =>

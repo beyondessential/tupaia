@@ -14,8 +14,6 @@ Example configs
 """
 
 from helpers.creation import create_db_instance_from_snapshot
-from helpers.rds import set_db_instance_master_password
-from helpers.secrets import get_db_master_password
 from helpers.utilities import build_extra_tags
 
 
@@ -47,9 +45,4 @@ def spin_up_tupaia_database(event):
         db_instance_type,
         extra_tags=extra_tags,
         security_group_code=security_group_code,
-    )
-
-    # set master password
-    set_db_instance_master_password(
-        f"tupaia-{deployment_name}", get_db_master_password()
     )

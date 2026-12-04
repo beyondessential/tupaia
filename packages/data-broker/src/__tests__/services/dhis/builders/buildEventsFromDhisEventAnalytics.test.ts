@@ -1,3 +1,4 @@
+import { describe, it, expect } from 'vitest';
 import { buildEventsFromDhisEventAnalytics } from '../../../../services/dhis/builders/buildEventsFromDhisEventAnalytics';
 import { EVENT_ANALYTICS } from './buildAnalytics.fixtures';
 import { createModelsStub } from '../DhisService.stubs';
@@ -8,10 +9,10 @@ describe('buildEventsFromDhisEventAnalytics()', () => {
   it('allows empty data element codes', async () => {
     await expect(
       buildEventsFromDhisEventAnalytics(models, EVENT_ANALYTICS.withDataValues),
-    ).toResolve();
+    ).resolves.not.toThrow();
     await expect(
       buildEventsFromDhisEventAnalytics(models, EVENT_ANALYTICS.withDataValues, []),
-    ).toResolve();
+    ).resolves.not.toThrow();
   });
 
   it('builds events containing no data values', async () => {

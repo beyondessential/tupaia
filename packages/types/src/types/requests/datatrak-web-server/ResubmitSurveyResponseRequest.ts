@@ -1,5 +1,5 @@
-import { Entity } from '../../models';
-import {
+import type { Entity } from '../../models';
+import type {
   ResBody as SubmitSurveyResponseRequestResBody,
   ReqBody as SubmitSurveyResponseRequestBody,
 } from './SubmitSurveyResponseRequest';

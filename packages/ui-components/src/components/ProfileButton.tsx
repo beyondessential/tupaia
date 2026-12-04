@@ -1,4 +1,4 @@
-import React, { ElementType, useState } from 'react';
+import React, { type ElementType, useState } from 'react';
 import styled from 'styled-components';
 import { Link as RouterLink } from 'react-router-dom';
 import ClickAwayListener from '@material-ui/core/ClickAwayListener';

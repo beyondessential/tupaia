@@ -13,4 +13,5 @@ Examples include:
 - Households
 - Individuals
 
-Entities are arranged into hierarchies (ie. Districts belong within Countries), and the structure of these hierarchies can change between projects.
+Entities are arranged into hierarchies (ie. Districts belong within Countries), and the structure of
+these hierarchies can change between projects.

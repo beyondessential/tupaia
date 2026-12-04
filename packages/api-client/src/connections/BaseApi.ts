@@ -1,4 +1,4 @@
-import { ApiConnection } from './ApiConnection';
+import type { ApiConnection } from './ApiConnection';
 
 export class BaseApi {
   protected readonly connection: ApiConnection;

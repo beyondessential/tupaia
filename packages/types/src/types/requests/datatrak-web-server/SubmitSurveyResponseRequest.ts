@@ -1,5 +1,5 @@
-import { UserAccount, Survey, Entity } from '../../models';
-import { SurveyScreenComponent } from './SurveyRequest';
+import type { UserAccount, Survey, Entity } from '../../models';
+import type { SurveyScreenComponent } from './SurveyRequest';
 
 export type FileUploadAnswer = {
   name: string;

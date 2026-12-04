@@ -1,4 +1,5 @@
-import { percentagesByNominatedPairs } from '/apiV1/dataBuilders/generic/percentage/percentagesByNominatedPairs';
+import { describe, it, expect, beforeAll } from 'vitest';
+import { percentagesByNominatedPairs } from '../../../../../apiV1/dataBuilders/generic/percentage/percentagesByNominatedPairs';
 
 const dataBuilderConfig = {
   pairs: {

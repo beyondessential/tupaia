@@ -3,7 +3,7 @@ import { IconButton, TableRow } from '@material-ui/core';
 import { Clear, Search as SearchIcon } from '@material-ui/icons';
 import styled from 'styled-components';
 import { TextField } from '../Inputs';
-import { MatrixContext, SearchFilter } from './MatrixContext';
+import { MatrixContext, type SearchFilter } from './MatrixContext';
 import { HeaderCell } from './Cell';
 import { getFlattenedColumns } from './utils';
 

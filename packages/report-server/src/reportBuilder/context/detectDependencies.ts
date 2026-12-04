@@ -1,13 +1,13 @@
 import { partition, uniq } from 'es-toolkit';
 import { isPlainObject } from 'es-toolkit/compat';
 
-import { AliasTransform, Transform, ValueOf } from '@tupaia/types';
+import type { AliasTransform, Transform, ValueOf } from '@tupaia/types';
 import {
   contextFunctionDependencies,
   contextAliasDependencies,
   TransformParser,
 } from '../transform';
-import { ContextDependency } from './types';
+import type { ContextDependency } from './types';
 
 const detectDependenciesFromExpressions = (expressions: string[]): ContextDependency[] => {
   const parser = new TransformParser();

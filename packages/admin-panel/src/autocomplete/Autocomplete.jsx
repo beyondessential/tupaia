@@ -125,7 +125,6 @@ export const Autocomplete = props => {
 };
 
 Autocomplete.propTypes = {
-  // eslint-disable-next-line react/forbid-prop-types
   value: PropTypes.any,
   label: PropTypes.string,
   options: PropTypes.array.isRequired,

@@ -1,4 +1,4 @@
-import { Request } from 'express';
+import type { Request } from 'express';
 import { Route } from '../Route';
 import { validateSyndrome } from './helpers';
 

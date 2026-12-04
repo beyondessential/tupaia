@@ -7,7 +7,7 @@ export const useEntities = search =>
   useQuery(
     ['entities', search],
     async () => {
-      const endpoint = stringifyQuery(undefined, `entities`, {
+      const endpoint = stringifyQuery(undefined, 'entities', {
         columns: JSON.stringify(['name', 'code', 'id', 'country_code']),
         filter: JSON.stringify({
           name: { comparator: 'ilike', comparisonValue: `%${search}%`, castAs: 'text' },

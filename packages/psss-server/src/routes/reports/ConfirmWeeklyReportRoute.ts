@@ -1,6 +1,6 @@
 import { groupBy } from 'es-toolkit/compat';
 import { RespondingError, dateStringToPeriod } from '@tupaia/utils';
-import { Request } from 'express';
+import type { Request } from 'express';
 import { Route } from '../Route';
 import { validateIsNumber } from '../../utils';
 import {
@@ -92,7 +92,7 @@ export class ConfirmWeeklyReportRoute extends Route<ConfirmWeeklyReportRequest> 
     if (!activeAlertsData) {
       // should not be undefined even if there is no data
       throw new RespondingError(
-        `Cannot create alerts: could not fetch pre-existing alert data`,
+        'Cannot create alerts: could not fetch pre-existing alert data',
         500,
       );
     }

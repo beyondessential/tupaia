@@ -1,14 +1,12 @@
+import { describe, it, beforeAll, afterAll, afterEach, expect } from 'vitest';
 import {
   buildAndInsertSurveys,
   findOrCreateDummyCountryEntity,
   findOrCreateRecords,
 } from '@tupaia/database';
-import chai from 'chai';
 import { expectError, TestableApp } from '../../../testUtilities';
 import { importFile } from './helpers';
 import { BASIC_SURVEY_A, BASIC_SURVEY_B } from './importSurveyResponses.fixtures';
-
-const { expect } = chai;
 
 const expectNumResponses = async (models, surveyId, expectedNumResponses) => {
   const surveyResponses = await models.surveyResponse.find({ survey_id: surveyId });
@@ -22,7 +20,7 @@ export const testGeneral = async () => {
   let basicSurveyA;
   let basicSurveyB;
 
-  before(async () => {
+  beforeAll(async () => {
     await app.grantFullAccess();
 
     await findOrCreateDummyCountryEntity(models, { code: 'DL', name: 'Demo Land' });
@@ -46,20 +44,20 @@ export const testGeneral = async () => {
     await models.surveyResponse.delete({ survey_id: [basicSurveyA.id, basicSurveyB.id] });
   });
 
-  after(async () => {
+  afterAll(async () => {
     await app.revokeAccess();
   });
 
   describe('selecting tabs to import', () => {
     it('imports specified tab', async () => {
-      const response = await importFile(app, `general/basic.xlsx`, ['Test_Basic_Survey_A']);
+      const response = await importFile(app, 'general/basic.xlsx', ['Test_Basic_Survey_A']);
       expect(response.status).to.equal(200);
       await expectNumResponses(models, basicSurveyA.id, 1);
       await expectNumResponses(models, basicSurveyB.id, 0);
     });
 
     it('imports multiple specified tabs', async () => {
-      const response = await importFile(app, `general/basic.xlsx`, [
+      const response = await importFile(app, 'general/basic.xlsx', [
         'Test_Basic_Survey_A',
         'Test_Basic_Survey_B',
       ]);
@@ -69,14 +67,14 @@ export const testGeneral = async () => {
     });
 
     it('makes sure tabs exist matching the survey codes specified', async () => {
-      const response = await importFile(app, `general/basic.xlsx`, [
+      const response = await importFile(app, 'general/basic.xlsx', [
         'A_Survey_Code_That_Is_Not_Specified_In_Spreadsheet_Tabs',
       ]);
       expectError(response, /specified in import but there is no tab named/, 400);
     });
 
     it('detects survey codes via tab names if not present in query', async () => {
-      const response = await importFile(app, `general/basic.xlsx`, []); // surveyCodes empty
+      const response = await importFile(app, 'general/basic.xlsx', []); // surveyCodes empty
       expect(response.status).to.equal(200);
       await expectNumResponses(models, basicSurveyA.id, 1);
       await expectNumResponses(models, basicSurveyB.id, 1);

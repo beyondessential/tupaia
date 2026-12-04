@@ -1,3 +1,4 @@
+import { describe, it, expect, beforeEach, vi } from 'vitest';
 import * as GetDhisApi from '../../../services/dhis/getDhisApi';
 import {
   DATA_ELEMENTS,
@@ -10,26 +11,36 @@ import {
 import { DhisService } from '../../../services/dhis';
 import { createMockDhisApi, createModelsStub, stubGetDhisApi } from './DhisService.stubs';
 
-const mockPullAnalytics = jest.fn();
-const mockPullEvents = jest.fn();
-const mockPullDeprecatedEvents = jest.fn();
+const mockPullAnalytics = vi.fn();
+const mockPullEvents = vi.fn();
+const mockPullDeprecatedEvents = vi.fn();
 
-jest.mock('../../../services/dhis/pullers', () => ({
-  AnalyticsPuller: jest.fn().mockImplementation(() => ({
-    pull: mockPullAnalytics,
-  })),
-  DataElementsMetadataPuller: jest.fn().mockImplementation(() => ({
-    pull: jest.fn(),
-  })),
-  DataGroupMetadataPuller: jest.fn().mockImplementation(() => ({
-    pull: jest.fn(),
-  })),
-  DeprecatedEventsPuller: jest.fn().mockImplementation(() => ({
-    pull: mockPullDeprecatedEvents,
-  })),
-  EventsPuller: jest.fn().mockImplementation(() => ({
-    pull: mockPullEvents,
-  })),
+vi.mock('../../../services/dhis/pullers', () => ({
+  AnalyticsPuller: vi.fn().mockImplementation(function () {
+    return {
+      pull: mockPullAnalytics,
+    };
+  }),
+  DataElementsMetadataPuller: vi.fn().mockImplementation(function () {
+    return {
+      pull: vi.fn(),
+    };
+  }),
+  DataGroupMetadataPuller: vi.fn().mockImplementation(function () {
+    return {
+      pull: vi.fn(),
+    };
+  }),
+  DeprecatedEventsPuller: vi.fn().mockImplementation(function () {
+    return {
+      pull: mockPullDeprecatedEvents,
+    };
+  }),
+  EventsPuller: vi.fn().mockImplementation(function () {
+    return {
+      pull: mockPullEvents,
+    };
+  }),
 }));
 
 describe('DhisService', () => {
@@ -46,7 +57,7 @@ describe('DhisService', () => {
             type: 'dataElement',
             dataServiceMapping: DEFAULT_DATA_SERVICE_MAPPING,
           });
-          expect(dhisApi.postDataValueSets).toHaveBeenCalledOnceWith([
+          expect(dhisApi.postDataValueSets).toHaveBeenCalledExactlyOnceWith([
             { dataElement: 'POP01', value: '1', orgUnit: 'TO', period: '20210101' },
           ]);
         });
@@ -56,7 +67,7 @@ describe('DhisService', () => {
             type: 'dataElement',
             dataServiceMapping: DEFAULT_DATA_SERVICE_MAPPING,
           });
-          expect(dhisApi.postDataValueSets).toHaveBeenCalledOnceWith([
+          expect(dhisApi.postDataValueSets).toHaveBeenCalledExactlyOnceWith([
             { dataElement: 'DIF01_DHIS', value: '3', orgUnit: 'TO', period: '20210101' },
           ]);
         });
@@ -77,7 +88,7 @@ describe('DhisService', () => {
             type: 'dataGroup',
             dataServiceMapping: DEFAULT_DATA_SERVICE_MAPPING,
           });
-          expect(dhisApi.postEvents).toHaveBeenCalledOnceWith([
+          expect(dhisApi.postEvents).toHaveBeenCalledExactlyOnceWith([
             {
               ...event,
               dataValues: [
@@ -102,7 +113,7 @@ describe('DhisService', () => {
             type: 'dataGroup',
             dataServiceMapping: DEFAULT_DATA_SERVICE_MAPPING,
           });
-          expect(dhisApi.postEvents).toHaveBeenCalledOnceWith([
+          expect(dhisApi.postEvents).toHaveBeenCalledExactlyOnceWith([
             {
               ...event,
               dataValues: [
@@ -122,7 +133,7 @@ describe('DhisService', () => {
     });
 
     describe('push api resolution', () => {
-      const getApiForDataSourceSpy = jest.spyOn(GetDhisApi, 'getApiForDataSource');
+      const getApiForDataSourceSpy = vi.spyOn(GetDhisApi, 'getApiForDataSource');
 
       it('throws if data sources use different dhis instances', async () => {
         getApiForDataSourceSpy
@@ -136,7 +147,7 @@ describe('DhisService', () => {
             { type: 'dataElement', dataServiceMapping: DEFAULT_DATA_SERVICE_MAPPING },
           );
 
-        return expect(run()).toBeRejectedWith(
+        return expect(run()).rejects.toThrow(
           'All data being pushed must be for the same DHIS2 instance',
         );
       });
@@ -168,7 +179,7 @@ describe('DhisService', () => {
             type: 'dataElement',
             dataServiceMapping: DEFAULT_DATA_SERVICE_MAPPING,
           });
-          expect(dhisApi.deleteDataValue).toHaveBeenCalledOnceWith({
+          expect(dhisApi.deleteDataValue).toHaveBeenCalledExactlyOnceWith({
             dataElement: 'POP01',
             value: '1',
             orgUnit: 'TO',
@@ -182,7 +193,7 @@ describe('DhisService', () => {
             type: 'dataElement',
             dataServiceMapping: DEFAULT_DATA_SERVICE_MAPPING,
           });
-          expect(dhisApi.deleteDataValue).toHaveBeenCalledOnceWith({
+          expect(dhisApi.deleteDataValue).toHaveBeenCalledExactlyOnceWith({
             dataElement: 'DIF01_DHIS',
             value: '3',
             orgUnit: 'TO',
@@ -202,14 +213,14 @@ describe('DhisService', () => {
             type: 'dataGroup',
             dataServiceMapping: DEFAULT_DATA_SERVICE_MAPPING,
           });
-          expect(dhisApi.deleteEvent).toHaveBeenCalledOnceWith(DHIS_REFERENCE);
+          expect(dhisApi.deleteEvent).toHaveBeenCalledExactlyOnceWith(DHIS_REFERENCE);
         });
       });
     });
 
     describe('delete api resolution', () => {
-      const getApiForDataSourceSpy = jest.spyOn(GetDhisApi, 'getApiForDataSource');
-      const getApiFromServerNameSpy = jest.spyOn(GetDhisApi, 'getApiFromServerName');
+      const getApiForDataSourceSpy = vi.spyOn(GetDhisApi, 'getApiForDataSource');
+      const getApiFromServerNameSpy = vi.spyOn(GetDhisApi, 'getApiFromServerName');
 
       it('allows specifying serverName', async () => {
         getApiFromServerNameSpy.mockResolvedValue(createMockDhisApi());
@@ -220,7 +231,7 @@ describe('DhisService', () => {
           dataServiceMapping: DEFAULT_DATA_SERVICE_MAPPING,
         });
 
-        expect(getApiFromServerNameSpy).toHaveBeenCalledOnceWith(
+        expect(getApiFromServerNameSpy).toHaveBeenCalledExactlyOnceWith(
           expect.anything(),
           'some server name',
         );
@@ -234,7 +245,7 @@ describe('DhisService', () => {
           dataServiceMapping: DEFAULT_DATA_SERVICE_MAPPING,
         });
 
-        expect(getApiForDataSourceSpy).toHaveBeenCalledOnceWith(
+        expect(getApiForDataSourceSpy).toHaveBeenCalledExactlyOnceWith(
           expect.anything(),
           DATA_ELEMENTS.POP01,
           DEFAULT_DATA_SERVICE_MAPPING,
@@ -244,7 +255,7 @@ describe('DhisService', () => {
   });
 
   describe('pullAnalytics()', () => {
-    const getApisForDataSourcesSpy = jest.spyOn(GetDhisApi, 'getApisForDataSources');
+    const getApisForDataSourcesSpy = vi.spyOn(GetDhisApi, 'getApisForDataSources');
 
     it('uses AnalyticsPuller to fetch data', async () => {
       await dhisService.pullAnalytics([DATA_ELEMENTS.POP01], {
@@ -253,7 +264,7 @@ describe('DhisService', () => {
 
       getApisForDataSourcesSpy.mockResolvedValue([dhisApi]);
 
-      expect(mockPullAnalytics).toHaveBeenCalledOnceWith([dhisApi], [DATA_ELEMENTS.POP01], {
+      expect(mockPullAnalytics).toHaveBeenCalledExactlyOnceWith([dhisApi], [DATA_ELEMENTS.POP01], {
         dataServiceMapping: DEFAULT_DATA_SERVICE_MAPPING,
       });
     });
@@ -271,14 +282,14 @@ describe('DhisService', () => {
       await dhisService.pullAnalytics(dataElements, options);
 
       // expect DhisService to ask for the apis for the given data elements
-      expect(getApisForDataSourcesSpy).toHaveBeenCalledOnceWith(
+      expect(getApisForDataSourcesSpy).toHaveBeenCalledExactlyOnceWith(
         expect.anything(),
         dataElements,
         DEFAULT_DATA_SERVICE_MAPPING,
       );
 
       // expect those apis to be passed to pull
-      expect(mockPullAnalytics).toHaveBeenCalledOnceWith(
+      expect(mockPullAnalytics).toHaveBeenCalledExactlyOnceWith(
         [mockedDhisApi1],
         expect.anything(),
         expect.anything(),
@@ -298,14 +309,14 @@ describe('DhisService', () => {
       await dhisService.pullAnalytics(dataElements, options);
 
       // expect DhisService to ask for the apis for the given data elements, except non-DHIS ones
-      expect(getApisForDataSourcesSpy).toHaveBeenCalledOnceWith(
+      expect(getApisForDataSourcesSpy).toHaveBeenCalledExactlyOnceWith(
         expect.anything(),
         [DATA_ELEMENTS.POP01],
         DEFAULT_DATA_SERVICE_MAPPING,
       );
 
       // expect pull to have been called with the given data elements, except non-DHIS ones
-      expect(mockPullAnalytics).toHaveBeenCalledOnceWith(
+      expect(mockPullAnalytics).toHaveBeenCalledExactlyOnceWith(
         [mockedDhisApi1],
         [DATA_ELEMENTS.POP01],
         expect.anything(),
@@ -319,7 +330,7 @@ describe('DhisService', () => {
       organisationUnitCodes: ['TO'],
     };
 
-    const getApisForDataSourcesSpy = jest.spyOn(GetDhisApi, 'getApisForDataSources');
+    const getApisForDataSourcesSpy = vi.spyOn(GetDhisApi, 'getApisForDataSources');
 
     beforeEach(() => {
       getApisForDataSourcesSpy.mockClear();
@@ -334,7 +345,7 @@ describe('DhisService', () => {
       getApisForDataSourcesSpy.mockResolvedValue([dhisApi]);
 
       await dhisService.pullEvents([DATA_GROUPS.POP01_GROUP], eventOptions);
-      expect(mockPullEvents).toHaveBeenCalledOnceWith(
+      expect(mockPullEvents).toHaveBeenCalledExactlyOnceWith(
         [dhisApi],
         [DATA_GROUPS.POP01_GROUP],
         eventOptions,
@@ -369,14 +380,14 @@ describe('DhisService', () => {
       await dhisService.pullEvents(dataGroups, options);
 
       // expect DhisService to ask for the apis for the given data elements
-      expect(getApisForDataSourcesSpy).toHaveBeenCalledOnceWith(
+      expect(getApisForDataSourcesSpy).toHaveBeenCalledExactlyOnceWith(
         expect.anything(),
         dataGroups,
         DEFAULT_DATA_SERVICE_MAPPING,
       );
 
       // expect those apis to be passed to pull
-      expect(mockPullEvents).toHaveBeenCalledOnceWith(
+      expect(mockPullEvents).toHaveBeenCalledExactlyOnceWith(
         [mockedDhisApi1],
         expect.anything(),
         expect.anything(),
@@ -396,14 +407,14 @@ describe('DhisService', () => {
       await dhisService.pullEvents(dataGroups, options);
 
       // expect DhisService to ask for the apis for the given data elements, except non-DHIS ones
-      expect(getApisForDataSourcesSpy).toHaveBeenCalledOnceWith(
+      expect(getApisForDataSourcesSpy).toHaveBeenCalledExactlyOnceWith(
         expect.anything(),
         [DATA_GROUPS.POP01_GROUP],
         DEFAULT_DATA_SERVICE_MAPPING,
       );
 
       // expect pull to have been called with the given data elements, except non-DHIS ones
-      expect(mockPullEvents).toHaveBeenCalledOnceWith(
+      expect(mockPullEvents).toHaveBeenCalledExactlyOnceWith(
         [mockedDhisApi1],
         [DATA_GROUPS.POP01_GROUP],
         expect.anything(),

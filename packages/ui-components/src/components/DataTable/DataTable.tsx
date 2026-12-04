@@ -52,7 +52,6 @@ export const DataTable = ({
             <TableRow {...getHeaderGroupProps()} key={`table-header-row-${index}`}>
               {headers.map(
                 ({ getHeaderProps, render, isSorted, isSortedDesc, getSortByToggleProps }, i) => (
-                  // eslint-disable-next-line react/no-array-index-key
                   <TableCell {...getHeaderProps(getSortByToggleProps())} key={`header-${i}`}>
                     <FlexStart>
                       {render('Header')}

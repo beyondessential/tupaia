@@ -82,7 +82,9 @@ export class AuthService {
 
     const transformedUser = await this.models.user.transformUserData(userRecord, project, country);
 
-    return transformedUser;
+    // `first_name`, `last_name`, `employer` and `position` are nullable in the database, but
+    // `ResBody` types them as `string | undefined`
+    return transformedUser as DatatrakWebUserRequest.ResBody;
   }
 
   async remoteSignIn(params: SignInParams): Promise<DatatrakWebUserRequest.ResBody> {

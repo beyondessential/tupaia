@@ -1,4 +1,4 @@
-import { Report } from '../types';
+import type { Report } from '../types';
 
 // Used when combining the report and dashboardItem/mapOverlay
 export const extractDataFromReport = (report: Report) => {

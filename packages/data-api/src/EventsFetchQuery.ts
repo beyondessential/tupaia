@@ -1,4 +1,4 @@
-import { TupaiaDatabase, SqlQuery } from '@tupaia/database';
+import { type TupaiaDatabase, SqlQuery } from '@tupaia/database';
 
 export type EventsFetchOptions = {
   organisationUnitCodes: string[];

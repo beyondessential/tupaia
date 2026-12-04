@@ -1,6 +1,6 @@
 import React from 'react';
 import { Checkbox } from '@tupaia/ui-components';
-import { CheckboxProps as MuiCheckboxProps } from '@material-ui/core/Checkbox/Checkbox';
+import type { CheckboxProps as MuiCheckboxProps } from '@material-ui/core/Checkbox/Checkbox';
 import styled from 'styled-components';
 import { useFormContext } from 'react-hook-form';
 

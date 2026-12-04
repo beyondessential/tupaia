@@ -1,5 +1,5 @@
 import React from 'react';
-import { SvgIcon, SvgIconProps } from '@material-ui/core';
+import { SvgIcon, type SvgIconProps } from '@material-ui/core';
 
 export const Error = (props: SvgIconProps) => (
   <SvgIcon

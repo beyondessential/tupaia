@@ -1,9 +1,9 @@
 import { DhisApi } from '@tupaia/dhis-api';
-import { createClassExtendingProxy } from '@tupaia/utils';
+import { createClassExtendingProxy } from './createClassExtendingProxy';
 import { DhisCodeToIdTranslator } from './translators';
-import { DataBrokerModelRegistry, DhisInstance } from '../../types';
-import { DataSource } from './types';
-import { DataServiceMapping } from '../DataServiceMapping';
+import type { DataBrokerModelRegistry, DhisInstance } from '../../types';
+import type { DataSource } from './types';
+import type { DataServiceMapping } from '../DataServiceMapping';
 
 const instances: Record<string, DhisApi> = {};
 
@@ -49,7 +49,7 @@ const getDhisInstanceByCode = async (
   dhisInstanceCode?: string,
 ): Promise<DhisInstance> => {
   if (!dhisInstanceCode) {
-    throw new Error(`No DHIS instance code specified`);
+    throw new Error('No DHIS instance code specified');
   }
   const dhisInstance = await models.dhisInstance.findOne({ code: dhisInstanceCode });
   if (!dhisInstance) {

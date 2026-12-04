@@ -1,4 +1,5 @@
-import { TestableServer } from '@tupaia/server-boilerplate';
+import { describe, it, expect, beforeAll, afterAll } from 'vitest';
+import type { TestableServer } from '@tupaia/server-boilerplate';
 
 import { grantAccessToCountries, revokeCountryAccess, setupTestApp } from '../testUtilities';
 import { COUNTRIES, getHierarchiesWithFields } from './fixtures';
@@ -21,8 +22,8 @@ describe('/hierarchies', () => {
         query: { fields: 'code,name' },
       });
 
-      expect(hierarchies).toBeArray();
-      expect(hierarchies).toIncludeSameMembers(
+      expect(hierarchies).toBeInstanceOf(Array);
+      expect(hierarchies).to.have.deep.members(
         getHierarchiesWithFields(['goldsilver', 'redblue'], ['code', 'name']),
       );
     });

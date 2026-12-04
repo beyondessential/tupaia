@@ -1,5 +1,5 @@
 import React from 'react';
-import { Polygon, PolygonProps as LeafletPolygonProps } from 'react-leaflet';
+import { Polygon, type PolygonProps as LeafletPolygonProps } from 'react-leaflet';
 import styled from 'styled-components';
 import { MAP_COLORS } from '../constants';
 

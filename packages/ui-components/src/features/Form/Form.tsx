@@ -1,5 +1,5 @@
-import React, { HTMLAttributes } from 'react';
-import { FieldValues, FormProvider, SubmitHandler, UseFormMethods } from 'react-hook-form';
+import React, { type HTMLAttributes } from 'react';
+import { type FieldValues, FormProvider, type SubmitHandler, type UseFormMethods } from 'react-hook-form';
 
 interface FormProps<TFieldValues extends FieldValues>
   extends Omit<HTMLAttributes<HTMLFormElement>, 'onSubmit'> {

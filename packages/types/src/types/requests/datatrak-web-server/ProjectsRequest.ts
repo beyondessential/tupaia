@@ -1,4 +1,4 @@
-import { ProjectResponse } from '../web-server';
+import type { ProjectResponse } from '../web-server';
 
 export type Params = Record<string, never>;
 

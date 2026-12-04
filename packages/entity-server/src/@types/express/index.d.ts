@@ -6,12 +6,10 @@ declare global {
     export interface Request {
       accessPolicy: AccessPolicy;
       models: EntityServerModelRegistry;
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
       ctx: any;
     }
 
     export interface Response {
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
       ctx: any;
     }
   }

@@ -1,9 +1,9 @@
-import {
+import type {
   ApiRequestLogModel as BaseApiRequestLogModel,
   ApiRequestLogRecord as BaseApiRequestLogRecord,
 } from '@tupaia/database';
-import { ApiRequestLog } from '@tupaia/types';
-import { Model } from './types';
+import type { ApiRequestLog } from '@tupaia/types';
+import type { Model } from './types';
 
 export interface ApiRequestLogRecord extends ApiRequestLog, BaseApiRequestLogRecord {}
 

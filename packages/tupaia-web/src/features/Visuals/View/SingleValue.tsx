@@ -1,7 +1,7 @@
 import React from 'react';
 import styled from 'styled-components';
 import { Typography } from '@material-ui/core';
-import { CssColor, SingleValueViewConfig, ViewConfig, ViewReport } from '@tupaia/types';
+import type { CssColor, SingleValueViewConfig, ViewConfig, ViewReport } from '@tupaia/types';
 
 const Text = styled(Typography)<{
   $dataColor?: CssColor;

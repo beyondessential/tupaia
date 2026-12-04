@@ -70,7 +70,7 @@ export const pullIncomingChanges = async (
         if (message?.error) {
           throw new Error(message.error);
         }
-        log.debug(`ClientSyncManager.pull.noMoreChanges`);
+        log.debug('ClientSyncManager.pull.noMoreChanges');
         break stream;
       default:
         log.warn('ClientSyncManager.pull.unknownMessageKind', { kind });

@@ -15,7 +15,7 @@ import {
   saveIncomingSnapshotChanges,
   insertSnapshotRecords,
   updateSnapshotRecords,
-  SyncSnapshotAttributes,
+  type SyncSnapshotAttributes,
   withDeferredSyncSafeguards,
   findLastSuccessfulSyncedProjects,
   incomingSyncHook,
@@ -24,11 +24,11 @@ import {
 import { objectIdToTimestamp } from '@tupaia/server-utils';
 import { SyncTickFlags, SyncFact } from '@tupaia/constants';
 import { generateId } from '@tupaia/database';
-import { SyncServerStartSessionRequest, SyncSession } from '@tupaia/types';
-import { AccessPolicy } from '@tupaia/access-policy';
+import { SyncServerStartSessionRequest, type SyncSession } from '@tupaia/types';
+import type { AccessPolicy } from '@tupaia/access-policy';
 
 import { updateLookupTable, updateSyncLookupPendingRecords } from './updateLookupTable';
-import {
+import type {
   GlobalClockResult,
   PrepareSessionResult,
   PullInitiationResult,
@@ -246,10 +246,9 @@ export class CentralSyncManager {
   async prepareSession(sessionId: string): Promise<PrepareSessionResult | void> {
     try {
       // if the sync_lookup table is enabled, don't allow syncs until it has finished its first update run
-      const syncLookupUpToTick =
-        await this.models.localSystemFact.get(SyncFact.LOOKUP_UP_TO_TICK);
+      const syncLookupUpToTick = await this.models.localSystemFact.get(SyncFact.LOOKUP_UP_TO_TICK);
       if (isNullish(syncLookupUpToTick)) {
-        throw new Error(`Sync lookup table has not yet built. Cannot initiate sync.`);
+        throw new Error('Sync lookup table has not yet built. Cannot initiate sync.');
       }
 
       await createSnapshotTable(this.models.database, sessionId);

@@ -31,9 +31,7 @@ from helpers.rds import (
     find_db_instances,
     get_all_db_instances,
     rename_db_instance,
-    set_db_instance_master_password,
 )
-from helpers.secrets import get_db_master_password
 from helpers.teardown import teardown_db_instance
 from helpers.utilities import get_db_tag
 
@@ -113,8 +111,5 @@ async def recreate_db(db_instance):
         extra_tags=db_instance["TagList"],
         security_group_id=security_group_id,
     )
-
-    # set master password
-    set_db_instance_master_password(db_id, get_db_master_password())
 
     print(f"Recreated database instance {db_id}")

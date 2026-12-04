@@ -5,7 +5,7 @@ export const getApiUrl = () => {
   }
 
   // if no env var, use sensible defaults based on the front end url
-  const { hostname } = window.location; // eslint-disable-line no-undef
+  const { hostname } = window.location;
   const version = 'v1';
 
   // localhost becomes http://localhost:8060

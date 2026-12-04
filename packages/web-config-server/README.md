@@ -16,11 +16,13 @@ yarn start-stack tupaia-web
 
 #### [index.js](src/index.js)
 
-Entry point for the app, using [Express](https://expressjs.com). Initialises server and sets middlewares’ use:
+Entry point for the app, using [Express](https://expressjs.com). Initialises server and sets
+middlewares’ use:
 
 - `morgan('dev')` → simple console logger
 - `bodyParser` → auto parse request body as JSON
-- `checkBadJson` → adequately deal with incorrect JSON requests (this should be tied in with error handler, and be logged via email)
+- `checkBadJson` → adequately deal with incorrect JSON requests (this should be tied in with error
+  handler, and be logged via email)
 - After that, initialise database and continue →
 - `authInit` → sets up cookie sessions
 - `auth` → check each request for appropriate authorisation
@@ -46,20 +48,22 @@ export default () => (req, res, next) => {
 
 Authentication functions.
 
-| :--------- | :----------------------------------------------------------------------------------------------------------------------------- |
-| `authInit` | first middleware for request, from 'client-sessions', deals with decrypting session and setting sessions further down the line |
+| :--------- |
+:-----------------------------------------------------------------------------------------------------------------------------
+| | `authInit` | first middleware for request, from 'client-sessions', deals with decrypting session
+and setting sessions further down the line |
 
 ### [./src/appServer](appServer)
 
 API connect for Tupaia App server.
 
-| :------------------------- | :---------------------------------------------------------------------- |
-| `auth`                     | Second middleware for request, checks to see if session (cookie) exists |
-| `authLogin`                | Checks user’s password, username matches DB                             |
-| `authCreateUser`           | Creates a new user using a set of fields                                |
-| `authChangePassword`       | Changes the password of an existing user                                |
-| `authGetCountryAccessList` | Gets the user’s access to the available countries                       |
-| `authRequestCountryAccess` | Requests user access to specified countries                             |
+| :------------------------- |
+:---------------------------------------------------------------------- | | `auth` | Second
+middleware for request, checks to see if session (cookie) exists | | `authLogin` | Checks user’s
+password, username matches DB | | `authCreateUser` | Creates a new user using a set of fields | |
+`authChangePassword` | Changes the password of an existing user | | `authGetCountryAccessList` |
+Gets the user’s access to the available countries | | `authRequestCountryAccess` | Requests user
+access to specified countries |
 
 ### [./src/dhis](src/dhis)
 
@@ -71,5 +75,7 @@ Deals with OAuth 2 authentication and request from DHIS2.
 
 1. Start the server: `yarn start-dev`.
 2. Open the **Debug** tab and select `nodemon` from the available configurations.
-3. Click the green arrow to `Start Debugging`. A list with currently running Node processes will pop up. Select the one that starts with `--inspect=9999`
-4. You are ready to start debugging! Add breakpoints to your code to inspect the program state. You can also enable breakpoints at `All Exceptions` to effectively debug errors.
+3. Click the green arrow to `Start Debugging`. A list with currently running Node processes will pop
+   up. Select the one that starts with `--inspect=9999`
+4. You are ready to start debugging! Add breakpoints to your code to inspect the program state. You
+   can also enable breakpoints at `All Exceptions` to effectively debug errors.

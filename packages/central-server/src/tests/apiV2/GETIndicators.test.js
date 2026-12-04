@@ -1,10 +1,8 @@
-import chai from 'chai';
+import { describe, it, beforeAll, afterEach, expect } from 'vitest';
 
 import { findOrCreateDummyRecord } from '@tupaia/database';
 import { BES_ADMIN_PERMISSION_GROUP, TUPAIA_ADMIN_PANEL_PERMISSION_GROUP } from '../../permissions';
 import { TestableApp } from '../testUtilities';
-
-const { expect } = chai;
 
 describe('Permissions checker for GETIndicators', async () => {
   const DEFAULT_POLICY = {
@@ -25,7 +23,7 @@ describe('Permissions checker for GETIndicators', async () => {
   let indicatorBId;
   let filterString;
 
-  before(async () => {
+  beforeAll(async () => {
     const indicatorA = await findOrCreateDummyRecord(models.indicator, {
       code: 'TEST_A',
       builder: 'arithmetic',

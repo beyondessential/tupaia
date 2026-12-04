@@ -1,6 +1,6 @@
 import { getArticle } from '../string';
 
-export const VALIDATION_TYPES = {
+export const VALIDATION_TYPES = /** @type {const} */ ({
   ARRAY: 'array',
   OBJECT: 'object',
   NUMBER: 'number',
@@ -8,7 +8,7 @@ export const VALIDATION_TYPES = {
   BOOLEAN: 'boolean',
   UNDEFINED: 'undefined',
   NULL: 'null',
-};
+});
 
 // Conditional taken from https://github.com/bttmly/is-pojo/blob/master/lib/index.js
 const isPojo = value =>
@@ -26,7 +26,6 @@ export const checkIsOfType = (value, type) => {
     case VALIDATION_TYPES.STRING:
     case VALIDATION_TYPES.BOOLEAN:
     case VALIDATION_TYPES.UNDEFINED:
-      // eslint-disable-next-line valid-typeof
       return typeof value === type;
     default:
       throw new Error(`Non supported type: ${type}`);

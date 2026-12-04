@@ -1,6 +1,6 @@
-import React, { ImgHTMLAttributes } from 'react';
+import React, { type ImgHTMLAttributes } from 'react';
 import MuiLink from '@material-ui/core/Link';
-import { Link as RouterLink, LinkProps as ReactRouterLinkProps } from 'react-router-dom';
+import { Link as RouterLink, type LinkProps as ReactRouterLinkProps } from 'react-router-dom';
 import styled from 'styled-components';
 
 const StyledLink = styled(MuiLink)`

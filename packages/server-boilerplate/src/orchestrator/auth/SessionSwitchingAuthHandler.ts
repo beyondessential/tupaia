@@ -1,7 +1,7 @@
-import { Request } from 'express';
+import type { Request } from 'express';
 import { createBasicHeader, getEnvVarOrDefault } from '@tupaia/utils';
-import { AuthHandler } from '@tupaia/api-client';
-import { SessionRecord } from '../models';
+import type { AuthHandler } from '@tupaia/api-client';
+import type { SessionRecord } from '../models';
 
 // Handles switching between microservice client and user login sessions
 export class SessionSwitchingAuthHandler implements AuthHandler {

@@ -1,5 +1,5 @@
-import { NextFunction, Request, Response } from 'express';
-import { Route as BaseRoute, ExpressRequest, ExpressResponse } from '@tupaia/server-boilerplate';
+import type { NextFunction, Request, Response } from 'express';
+import { Route as BaseRoute, type ExpressRequest, type ExpressResponse } from '@tupaia/server-boilerplate';
 import { EntityConnection, CentralConnection, ReportConnection } from '../connections';
 
 export class Route<

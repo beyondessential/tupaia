@@ -1,4 +1,4 @@
-import { EntityRecord } from '@tupaia/server-boilerplate';
+import type { EntityRecord } from '@tupaia/server-boilerplate';
 import { isNotNullish } from '@tupaia/tsutils';
 import { calculateOuterBounds } from '@tupaia/utils';
 

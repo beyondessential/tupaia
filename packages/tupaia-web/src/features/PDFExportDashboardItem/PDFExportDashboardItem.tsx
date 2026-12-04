@@ -1,11 +1,11 @@
 import { Typography } from '@material-ui/core';
-import { Property } from 'csstype';
-import { Moment } from 'moment';
+import type { Property } from 'csstype';
+import type { Moment } from 'moment';
 import React, { useEffect, useRef, useState } from 'react';
 import { useParams } from 'react-router';
 import styled, { css } from 'styled-components';
 
-import {
+import type {
   BaseReport,
   DashboardItemConfig,
   TupaiaWebExportDashboardRequest,
@@ -20,7 +20,7 @@ import {
 } from '@tupaia/utils';
 
 import { useProject, useReport } from '../../api/queries';
-import { Dashboard, DashboardItem, Entity } from '../../types';
+import type { Dashboard, DashboardItem, Entity } from '../../types';
 import { DashboardItemContent, DashboardItemContext } from '../DashboardItem';
 import { PDFExportHeader } from './PDFExportHeader';
 
@@ -54,12 +54,14 @@ const Description = styled(Typography)`
   color: ${({ theme }) => theme.palette.text.secondary};
   margin-block: 1rem;
   margin-inline: auto;
-  max-width: 70ch;
+  max-inline-size: 70ch;
   text-align: center;
+  white-space: pre-line;
 `;
 
 const ExportDescription = styled(Typography)`
   margin-bottom: 0.3rem;
+  white-space: pre-line;
   word-break: break-word;
 `;
 

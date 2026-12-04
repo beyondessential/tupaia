@@ -1,5 +1,6 @@
+import { describe, it, expect } from 'vitest';
 import { ApiResultTranslator } from '../../../services/weather/ApiResultTranslator';
-import { EntityRecord } from '../../../types';
+import type { EntityRecord } from '../../../types';
 
 describe('ApiResultTranslator', () => {
   const entity = { code: 'MELB', name: 'Melbourne' } as EntityRecord;

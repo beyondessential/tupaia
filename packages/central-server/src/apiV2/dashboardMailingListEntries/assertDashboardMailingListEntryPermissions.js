@@ -3,7 +3,7 @@ export const assertIsOwnEmail = async (userId, models, dashboardMailingListEmail
 
   // A user who is not logged in will have user_account record of Tupaia Server.
   if (user.email !== dashboardMailingListEmail) {
-    throw new Error(`Dashboard mailing list entry must belong to user`);
+    throw new Error('Dashboard mailing list entry must belong to user');
   }
 
   return true;

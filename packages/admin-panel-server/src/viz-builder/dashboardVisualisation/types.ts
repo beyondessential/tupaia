@@ -1,5 +1,5 @@
-import { Report as BaseReportType } from '@tupaia/types';
-import { CamelKeysToSnake, LegacyReport, Report, VizData } from '../types';
+import type { Report as BaseReportType } from '@tupaia/types';
+import type { CamelKeysToSnake, LegacyReport, Report, VizData } from '../types';
 
 // TODO: use DashboardItem['config']
 type Presentation = Record<string, unknown> & {

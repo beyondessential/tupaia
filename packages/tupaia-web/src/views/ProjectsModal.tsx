@@ -20,7 +20,7 @@ import {
   ProjectLoginLink,
   ProjectPendingLink,
 } from '../layout';
-import { SingleProject } from '../types';
+import type { SingleProject } from '../types';
 import { useModal } from '../utils';
 
 interface CountryAutocompleteOption {

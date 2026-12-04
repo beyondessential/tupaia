@@ -2,7 +2,7 @@ import React from 'react';
 import { Tooltip } from 'react-leaflet';
 import styled from 'styled-components';
 import { PopupDataItemList } from './PopupDataItemList';
-import { MeasureData, Series } from '../types';
+import type { MeasureData, Series } from '../types';
 
 const Heading = styled.span<{
   hasMeasureValue: boolean;

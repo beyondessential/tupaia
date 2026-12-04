@@ -1,8 +1,9 @@
-import { composePercentagesPerPeriod } from '/apiV1/dataBuilders';
-import * as ComposeDataPerPeriod from '/apiV1/dataBuilders/generic/compose/composeDataPerPeriod';
+import { describe, it, expect, vi } from 'vitest';
+import { composePercentagesPerPeriod } from '../../../../../apiV1/dataBuilders';
+import * as ComposeDataPerPeriod from '../../../../../apiV1/dataBuilders/generic/compose/composeDataPerPeriod';
 
 const stubComposeDataPerPeriod = expectedData =>
-  jest.spyOn(ComposeDataPerPeriod, 'composeDataPerPeriod').mockResolvedValue(expectedData);
+  vi.spyOn(ComposeDataPerPeriod, 'composeDataPerPeriod').mockResolvedValue(expectedData);
 
 describe('composePercentagesPerPeriod', () => {
   it('should call composeDataPerPeriod() with the correct arguments', async () => {
@@ -12,7 +13,11 @@ describe('composePercentagesPerPeriod', () => {
     const dhisApiStub = {};
 
     await composePercentagesPerPeriod(config, aggregatorStub, dhisApiStub);
-    expect(composeDataPerPeriodStub).toHaveBeenCalledOnceWith(config, aggregatorStub, dhisApiStub);
+    expect(composeDataPerPeriodStub).toHaveBeenCalledExactlyOnceWith(
+      config,
+      aggregatorStub,
+      dhisApiStub,
+    );
   });
 
   it('should compose period data for a single percentage definition', async () => {

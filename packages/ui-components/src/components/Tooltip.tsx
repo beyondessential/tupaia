@@ -1,6 +1,6 @@
 import React from 'react';
 import styled from 'styled-components';
-import MuiTooltip, { TooltipProps } from '@material-ui/core/Tooltip';
+import MuiTooltip, { type TooltipProps } from '@material-ui/core/Tooltip';
 
 const TOOLTIP_COLOR = '#002d47';
 

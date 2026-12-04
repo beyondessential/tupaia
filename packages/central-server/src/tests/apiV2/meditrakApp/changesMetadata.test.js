@@ -1,6 +1,6 @@
-import chai from 'chai';
+import { describe, it, beforeAll, afterAll, expect } from 'vitest';
 
-import { oneSecondSleep } from '@tupaia/utils';
+import { sleep } from '@tupaia/utils';
 import { MeditrakSyncQueue, createPermissionsBasedMeditrakSyncQueue } from '../../../database';
 import { TestableApp } from '../../testUtilities';
 import { PERMISSIONS_BASED_SYNC_MIN_APP_VERSION } from '../../../apiV2/meditrakApp/meditrakSync';
@@ -11,8 +11,6 @@ import {
   PERM_SYNC_PG_ADMIN,
   PERM_SYNC_PG_PUBLIC,
 } from './permissionsBasedSync.fixtures';
-
-const { expect } = chai;
 
 describe('GET /changes/metadata', async () => {
   const app = new TestableApp();
@@ -27,7 +25,7 @@ describe('GET /changes/metadata', async () => {
   let testStartTime;
   let dataImportedTime;
 
-  before(async () => {
+  beforeAll(async () => {
     await app.grantAccess(basicAccess);
 
     // Set up real sync queue for testing the /changes endpoint
@@ -41,7 +39,7 @@ describe('GET /changes/metadata', async () => {
     dataImportedTime = Date.now();
   });
 
-  after(() => {
+  afterAll(() => {
     meditrakSyncQueue.stopListeningForChanges();
     app.revokeAccess();
   });
@@ -173,7 +171,7 @@ describe('GET /changes/metadata', async () => {
         survey4.permission_group_id = publicPermissionGroupId;
         await survey4.save();
 
-        await oneSecondSleep();
+        await sleep(1000);
         await models.database.waitForAllChangeHandlers();
 
         app.revokeAccess();
@@ -203,7 +201,7 @@ describe('GET /changes/metadata', async () => {
         survey3.country_ids = [...survey3.country_ids, country1Id];
         await survey3.save();
 
-        await oneSecondSleep();
+        await sleep(1000);
         await models.database.waitForAllChangeHandlers();
 
         app.revokeAccess();

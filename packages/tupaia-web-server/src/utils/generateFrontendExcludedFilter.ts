@@ -1,7 +1,7 @@
 import { uniq } from 'es-toolkit';
 
-import { AccessPolicy } from '@tupaia/access-policy';
-import { TupaiaWebServerModelRegistry } from '../types';
+import type { AccessPolicy } from '@tupaia/access-policy';
+import type { TupaiaWebServerModelRegistry } from '../types';
 
 export const getTypesToExclude = async (
   models: TupaiaWebServerModelRegistry,

@@ -1,5 +1,4 @@
-import chai from 'chai';
-import sinon from 'sinon';
+import { describe, it, beforeAll, afterAll, beforeEach, afterEach, expect, vi } from 'vitest';
 
 import { buildAndInsertSurveys, populateTestData } from '@tupaia/database';
 import { EventPusher } from '../../../../../dhis/pushers/data/event/EventPusher';
@@ -16,8 +15,6 @@ import {
   SERVER_NAME,
 } from './EventPusher.fixtures';
 
-const { expect } = chai;
-
 // relatively simple tests in here as EventBuilder contains a lot of logic, and is tested separately
 describe('EventPusher', () => {
   const models = getModels();
@@ -25,14 +22,14 @@ describe('EventPusher', () => {
   const dataBroker = createDataBrokerStub();
 
   describe('push()', () => {
-    before(async () => {
-      sinon.stub(Pusher.prototype, 'logResults');
-      sinon.stub(EventBuilder.prototype, 'build');
+    beforeAll(async () => {
+      vi.spyOn(Pusher.prototype, 'logResults').mockReturnValue(undefined);
+      vi.spyOn(EventBuilder.prototype, 'build').mockReturnValue(undefined);
     });
 
-    after(() => {
-      Pusher.prototype.logResults.restore();
-      EventBuilder.prototype.build.restore();
+    afterAll(() => {
+      Pusher.prototype.logResults.mockRestore();
+      EventBuilder.prototype.build.mockRestore();
     });
 
     beforeEach(async () => {
@@ -54,9 +51,9 @@ describe('EventPusher', () => {
         const change = await models.dhisSyncQueue.findById(CHANGE.id);
         change.record_id = 'does_not_exist_xxxxxxxxx';
         const pusher = new EventPusher(models, change, dhisApi, dataBroker);
-        await expect(pusher.push()).to.eventually.be.false;
-        expect(pusher.logResults).to.have.been.calledWithMatch(
-          sinon.match({ errors: [sinon.match(/No survey response found/i)] }),
+        await expect(pusher.push()).resolves.toBe(false);
+        expect(pusher.logResults).to.have.been.calledWith(
+          expect.objectContaining({ errors: [expect.stringMatching(/No survey response found/i)] }),
         );
         expect(dataBroker.push).not.to.have.been.called;
         expect(dataBroker.delete).not.to.have.been.called;

@@ -1,7 +1,7 @@
-import { Request } from 'express';
+import type { Request } from 'express';
 
 import { Route } from '@tupaia/server-boilerplate';
-import { SyncServerPullRequest } from '@tupaia/types';
+import type { SyncServerPullRequest } from '@tupaia/types';
 import { SYNC_SESSION_DIRECTION } from '@tupaia/sync';
 import { streamSnapshotData } from '../sync/streamSnapshotData';
 

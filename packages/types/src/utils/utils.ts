@@ -48,7 +48,6 @@ export type ObjectLikeFields<T> = {
   [K in keyof T]: T[K] extends Record<string, unknown> ? T[K] : never;
 };
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
 type UnionToIntersection<U> = (U extends any ? (k: U) => void : never) extends (k: infer I) => void
   ? I
   : never;
@@ -56,7 +55,6 @@ type UnionToIntersection<U> = (U extends any ? (k: U) => void : never) extends (
 // Flattens nested object to shallow object with keys joined by J
 // eg. Flatten<{ cat: { cute: true } }, '_is_'> => { cat_is_cute: true }
 export type Flatten<
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   T extends Record<string, Record<string, any>>,
   J extends string = '.',
   K extends keyof T & string = keyof T & string,

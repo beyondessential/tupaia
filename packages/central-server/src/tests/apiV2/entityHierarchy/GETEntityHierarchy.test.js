@@ -1,4 +1,4 @@
-import chai from 'chai';
+import { describe, it, beforeAll, afterAll, afterEach, expect } from 'vitest';
 
 import { findOrCreateDummyCountryEntity, findOrCreateRecords, generateId } from '@tupaia/database';
 
@@ -8,8 +8,6 @@ import {
 } from '../../../permissions';
 import { TestableApp, resetTestData } from '../../testUtilities';
 import { stripUpdatedAtSyncTickFromArray, stripUpdatedAtSyncTickFromObject } from '@tupaia/utils';
-
-const { expect } = chai;
 
 describe('GET entity hierarchy', () => {
   const ALT_PERMISSION_GROUP = 'Alternative';
@@ -51,7 +49,7 @@ describe('GET entity hierarchy', () => {
     permission_groups: `{${ALT_PERMISSION_GROUP}}`,
   }));
 
-  before(async () => {
+  beforeAll(async () => {
     await resetTestData();
     const TO = await findOrCreateDummyCountryEntity(models, { code: 'TO' });
     const DL = await findOrCreateDummyCountryEntity(models, { code: 'DL' });
@@ -74,7 +72,7 @@ describe('GET entity hierarchy', () => {
     app.revokeAccess();
   });
 
-  after(async () => {
+  afterAll(async () => {
     await resetTestData();
   });
 

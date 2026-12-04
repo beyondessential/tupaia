@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import styled from 'styled-components';
 import { CheckCircle, Warning } from '@material-ui/icons';
 import Fade from '@material-ui/core/Fade';
-import MuiAlert, { AlertProps } from '@material-ui/lab/Alert';
+import MuiAlert, { type AlertProps } from '@material-ui/lab/Alert';
 
 const StyledAlert = styled(MuiAlert)`
   position: relative;

@@ -2,7 +2,6 @@ import React from 'react';
 import styled from 'styled-components';
 import Typography from '@material-ui/core/Typography';
 
-// eslint-disable-next-line @typescript-eslint/naming-convention
 export enum EMAIL_VERIFICATION_STATUS {
   SUCCESS = 'success',
   ERROR = 'error',

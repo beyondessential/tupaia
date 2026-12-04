@@ -1,7 +1,7 @@
 import { toArray } from '@tupaia/utils';
-import { AggregationList } from '../../../types';
+import type { AggregationList } from '../../../types';
 import { getExpressionParserInstance } from '../../../getExpressionParserInstance';
-import { AggregationDescriptor, AggregationSpecs, AnalyticArithmeticConfig } from './types';
+import type { AggregationDescriptor, AggregationSpecs, AnalyticArithmeticConfig } from './types';
 
 enum AggregationType {
   String, // 'SUM'

@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
-import { ProjectCountryAccessListRequest } from '@tupaia/types';
-import { ProjectCode } from '../../types';
+import type { ProjectCountryAccessListRequest } from '@tupaia/types';
+import type { ProjectCode } from '../../types';
 import { get } from '../api';
 
 export const useProjectCountryAccessList = (projectCode: ProjectCode) => {

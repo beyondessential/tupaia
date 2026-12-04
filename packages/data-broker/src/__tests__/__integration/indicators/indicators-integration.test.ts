@@ -1,5 +1,4 @@
-/* eslint-disable jest/expect-expect */
-
+import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import { getTestModels, setupTest } from '@tupaia/database';
 import type { FetchOptions } from '@tupaia/indicators';
 import {
@@ -7,7 +6,7 @@ import {
   eventCheckConditionsFixtures,
   indicatorApiFixtures,
 } from './fixtures';
-import { Analytic, DataBrokerModelRegistry } from '../../../types';
+import type { Analytic, DataBrokerModelRegistry } from '../../../types';
 import { DataBroker } from '../../../DataBroker';
 
 interface TestCase {
@@ -19,7 +18,7 @@ interface TestCase {
   throws?: boolean;
 }
 
-const models = (getTestModels() as unknown) as DataBrokerModelRegistry;
+const models = getTestModels() as unknown as DataBrokerModelRegistry;
 const dataBroker = new DataBroker();
 
 const runTestCase = async (testCase: TestCase) => {
@@ -35,7 +34,7 @@ const runTestCase = async (testCase: TestCase) => {
     return resultSet.analytics;
   };
   if (throws) {
-    return expect(run()).toBeRejectedWith(expected as string);
+    return expect(run()).rejects.toThrow(expected as string);
   }
   return expect(run()).resolves.toStrictEqual(expected);
 };

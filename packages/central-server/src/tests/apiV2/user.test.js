@@ -1,8 +1,6 @@
-import chai from 'chai';
-import { randomEmail } from '@tupaia/utils';
+import { describe, it, beforeAll, expect } from 'vitest';
+import { randomEmail } from '@tupaia/test-utils';
 import { getAuthorizationHeader, TestableApp } from '../testUtilities';
-
-const { expect } = chai;
 
 describe('/user', () => {
   const app = new TestableApp();
@@ -26,7 +24,7 @@ describe('/user', () => {
     const emailAddress = randomEmail();
     let userId;
 
-    before(async () => {
+    beforeAll(async () => {
       const userResponse = await app.post('user', {
         headers,
         body: {
@@ -44,7 +42,7 @@ describe('/user', () => {
     it('should have created the user', async () => {
       const user = await models.user.findById(userId);
       expect(user).to.exist;
-      return expect(user.getData()).to.eventually.include({
+      return expect(user.getData()).resolves.to.include({
         first_name: dummyFields.firstName,
         last_name: dummyFields.lastName,
         employer: dummyFields.employer,

@@ -1,9 +1,13 @@
 import { Router } from 'express';
 import { emailAfterTimeout } from '@tupaia/server-boilerplate';
 import { constructExportEmail } from '@tupaia/server-utils';
-import { appRequestCountryAccess, appResendEmail, appVerifyEmail } from '/appServer';
-import { oneTimeLogin } from '/authSession';
-import { exportChartHandler, ExportSurveyDataHandler, ExportSurveyResponsesHandler } from '/export';
+import { appRequestCountryAccess, appResendEmail, appVerifyEmail } from '../appServer';
+import { oneTimeLogin } from '../authSession';
+import {
+  exportChartHandler,
+  ExportSurveyDataHandler,
+  ExportSurveyResponsesHandler,
+} from '../export';
 import { getUser } from './getUser';
 import MeasuresHandler from './measures';
 import MeasuresDataHandler from './measureData';
@@ -45,11 +49,9 @@ export const getRoutesForApiV1 = () => {
  * All async routes need to be wrapped with an error catcher that simply passes the error to the
  * next() function, causing error handling middleware to be fired. Otherwise, async errors will be
  * swallowed.
+ * @see https://expressjs.com/en/4x/guide/error-handling/#catching-errors
  */
-const catchAsyncErrors = routeHandler => (res, req, next) => {
-  const returnValue = routeHandler(res, req, next);
-  if (returnValue && returnValue.catch) {
-    // Return value is a Promise, add an error handler
-    returnValue.catch(next);
-  }
+const catchAsyncErrors = routeHandler => (req, res, next) => {
+  // oxlint-disable-next-line promise/no-callback-in-promise
+  Promise.resolve(routeHandler(req, res, next)).catch(next);
 };

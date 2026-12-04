@@ -1,7 +1,7 @@
 import React from 'react';
 import styled from 'styled-components';
 import { Alert } from '@tupaia/ui-components';
-import { ViewReport } from '@tupaia/types';
+import type { ViewReport } from '@tupaia/types';
 import { useDownloadRawData } from '../../../../api/mutations';
 import { DownloadVisual } from './DownloadVisual';
 

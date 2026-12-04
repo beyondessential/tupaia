@@ -1,9 +1,9 @@
 import { useMutation } from '@tanstack/react-query';
 import downloadJs from 'downloadjs';
-import { LatLng } from 'leaflet';
-import { MapOverlay } from '@tupaia/types';
-import { LegendProps } from '@tupaia/ui-map-components';
-import { EntityCode, ProjectCode } from '../../types';
+import type { LatLng } from 'leaflet';
+import type { MapOverlay } from '@tupaia/types';
+import type { LegendProps } from '@tupaia/ui-map-components';
+import type { EntityCode, ProjectCode } from '../../types';
 import { API_URL, post } from '../api';
 import { downloadPDF } from '../../utils';
 
@@ -32,7 +32,7 @@ const buildExportBody = (body: ExportDashboardBody, format: 'pdf' | 'png') => {
 
   if (!projectCode || !entityCode || !mapOverlayCode) {
     throw new Error(
-      `Cannot export map overlay: missing required params (projectCode, entityCode, mapOverlayCode)`,
+      'Cannot export map overlay: missing required params (projectCode, entityCode, mapOverlayCode)',
     );
   }
 

@@ -1,5 +1,5 @@
 import React from 'react';
-import { FormProvider, SubmitHandler } from 'react-hook-form';
+import { FormProvider, type SubmitHandler } from 'react-hook-form';
 
 interface FormProps {
   formContext: any;

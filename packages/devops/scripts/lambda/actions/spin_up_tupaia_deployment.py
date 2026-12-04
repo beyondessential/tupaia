@@ -38,8 +38,6 @@ used, you need to tag the AMI and security groups with the codes you specify.
 
 from helpers.create_from_image import create_server_instance_from_image
 from helpers.creation import create_db_instance_from_snapshot
-from helpers.rds import set_db_instance_master_password
-from helpers.secrets import get_db_master_password
 from helpers.utilities import build_extra_tags, find_instances
 
 
@@ -114,10 +112,6 @@ def spin_up_tupaia_deployment(event):
         db_instance_type,
         extra_tags=db_extra_tags,
         security_group_code=security_group_code,
-    )
-    # set master password
-    set_db_instance_master_password(
-        f"tupaia-{deployment_name}", get_db_master_password()
     )
 
     print(f"Deployed branch ‘{branch}’ to deployment ‘{deployment_name}’")

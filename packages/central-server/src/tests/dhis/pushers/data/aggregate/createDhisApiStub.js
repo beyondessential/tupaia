@@ -1,4 +1,4 @@
-import sinon from 'sinon';
+import { createStubInstance } from '../../../../testUtilities/createStubInstance';
 import { DhisApi } from '@tupaia/dhis-api';
 import { ORGANISATION_UNIT_ID } from './AggregateDataPusher.fixtures';
 
@@ -15,8 +15,8 @@ const STUBBED_METHODS = {
 };
 
 export const resetDhisApiStubHistory = dhisApiStub =>
-  Object.keys(STUBBED_METHODS).forEach(methodName => dhisApiStub[methodName].resetHistory());
+  Object.keys(STUBBED_METHODS).forEach(methodName => dhisApiStub[methodName].mockClear());
 
 export const createDhisApiStub = () => {
-  return sinon.createStubInstance(DhisApi, STUBBED_METHODS);
+  return createStubInstance(DhisApi, STUBBED_METHODS);
 };

@@ -1,6 +1,6 @@
-import { Request } from 'express';
+import type { Request } from 'express';
 import { Route } from '@tupaia/server-boilerplate';
-import { TupaiaWebUnsubscribeDashboardRequest } from '@tupaia/types';
+import type { TupaiaWebUnsubscribeDashboardRequest } from '@tupaia/types';
 import { assertIsNotNullish } from '@tupaia/tsutils';
 
 export type UnsubscribeDashboardRequest = Request<

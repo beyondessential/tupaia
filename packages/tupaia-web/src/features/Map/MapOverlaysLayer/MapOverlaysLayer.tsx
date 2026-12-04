@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react';
 import { useMatch, useParams } from 'react-router';
 import { useMap } from 'react-leaflet';
-import { LegendProps } from '@tupaia/ui-map-components';
+import type { LegendProps } from '@tupaia/ui-map-components';
 import { useEntity } from '../../../api/queries';
 import { MAP_OVERLAY_EXPORT_ROUTE } from '../../../constants';
 import { useMapOverlayMapData } from '../utils';

@@ -1,6 +1,6 @@
 import type { ValueOf } from '@tupaia/types';
 import { BaseApi } from './BaseApi';
-import { PublicInterface } from './types';
+import type { PublicInterface } from './types';
 
 const CLAUSE_DELIMITER = ';';
 const NESTED_FIELD_DELIMITER = '_';

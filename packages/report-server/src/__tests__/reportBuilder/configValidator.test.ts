@@ -1,5 +1,4 @@
-/* eslint-disable jest/no-conditional-expect */
-
+import { describe, it, expect } from 'vitest';
 import { configValidator } from '../../reportBuilder/configValidator';
 
 describe('configValidator', () => {

@@ -1,9 +1,7 @@
 import React, { ReactNode } from 'react';
 import { UseMutationResult, QueryClient } from '@tanstack/react-query';
 import { MemoryRouter, Routes as Router } from 'react-router-dom';
-import { renderHook } from '@testing-library/react-hooks';
-import '@testing-library/jest-dom';
-import { render } from '@testing-library/react';
+import { render, renderHook } from '@tupaia/test-utils/browser';
 import { AppProviders } from '../../AppProviders';
 import { Routes, SurveyRoutes } from '../../routes';
 
@@ -42,7 +40,6 @@ export const renderMutation = (
   result: {
     current: UseMutationResult;
   };
-  waitFor: (callback: () => void) => Promise<void>;
 } => {
   const wrapper = ({ children }) => <AppProviders>{children}</AppProviders>;
   return renderHook(hook, { wrapper, ...options });

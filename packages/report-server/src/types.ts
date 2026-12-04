@@ -1,8 +1,8 @@
-import { Knex } from 'knex';
+import type { Knex } from 'knex';
 
-import { TupaiaApiClient } from '@tupaia/api-client';
-import { DashboardItemModel, ModelRegistry, TupaiaDatabase } from '@tupaia/database';
-import { ReportModel } from '@tupaia/server-boilerplate';
+import type { TupaiaApiClient } from '@tupaia/api-client';
+import type { DashboardItemModel, ModelRegistry, TupaiaDatabase } from '@tupaia/database';
+import type { ReportModel } from '@tupaia/server-boilerplate';
 
 export type RequestContext = {
   services: TupaiaApiClient;

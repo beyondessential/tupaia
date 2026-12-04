@@ -61,7 +61,6 @@ export const TABS = {
   TABLE: 'table',
 };
 
-// eslint-disable-next-line react/prop-types
 const Toggle = ({ value, onChange }) => (
   <ToggleButtonGroup value={value} onChange={onChange} exclusive>
     <ToggleButton value={TABS.TABLE}>
@@ -73,7 +72,6 @@ const Toggle = ({ value, onChange }) => (
   </ToggleButtonGroup>
 );
 
-/* eslint-disable react/prop-types */
 const ChartTable = ({
   report,
   config,

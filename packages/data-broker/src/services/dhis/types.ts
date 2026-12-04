@@ -1,4 +1,4 @@
-import {
+import type {
   DataElement as BaseDataElement,
   DataGroup as BaseDataGroup,
   DataSource as BaseDataSource,

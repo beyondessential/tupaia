@@ -1,6 +1,6 @@
 import type { DhisApi } from '@tupaia/dhis-api';
 import { getApiForDataSource, getApiFromServerName, getApisForDataSources } from './getDhisApi';
-import {
+import type {
   DataBrokerModelRegistry,
   DataElementMetadata,
   DataGroupMetadata,
@@ -22,13 +22,13 @@ import {
   DataGroupMetadataPuller,
   DeprecatedEventsPuller,
   EventsPuller,
-  PullAnalyticsOptions,
-  PullDataElementsOptions,
-  PullDataGroupsOptions,
-  PullEventsOptions,
+  type PullAnalyticsOptions,
+  type PullDataElementsOptions,
+  type PullDataGroupsOptions,
+  type PullEventsOptions,
 } from './pullers';
-import { DataElement, DataGroup, DataSource } from './types';
-import { DataServiceMapping } from '../DataServiceMapping';
+import type { DataElement, DataGroup, DataSource } from './types';
+import type { DataServiceMapping } from '../DataServiceMapping';
 
 type DataElementPushOptions = BasePushOptions & {
   type: 'dataElement';
@@ -168,7 +168,7 @@ export class DhisService extends Service {
         dataServiceMapping,
       );
       if (otherServerName !== serverName) {
-        throw new Error(`All data being pushed must be for the same DHIS2 instance`);
+        throw new Error('All data being pushed must be for the same DHIS2 instance');
       }
     }
   }

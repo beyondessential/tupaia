@@ -2,7 +2,7 @@ import React, { useReducer, useRef, useState } from 'react';
 import styled from 'styled-components';
 import { Table, TableBody, TableContainer } from '@material-ui/core';
 import { MatrixHeader } from './MatrixHeader';
-import { MatrixContext, MatrixDispatchContext, MatrixProps, matrixReducer } from './MatrixContext';
+import { MatrixContext, MatrixDispatchContext, type MatrixProps, matrixReducer } from './MatrixContext';
 import { MatrixRow } from './MatrixRow';
 import { MatrixLegend } from './MatrixLegend';
 import { MatrixPagination } from './MatrixPagination';

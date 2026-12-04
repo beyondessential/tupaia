@@ -1,7 +1,5 @@
-/* eslint-disable @typescript-eslint/naming-convention */
-
 import { EntityModel, EntityRecord as BaseEntityRecord, RECORDS } from '@tupaia/database';
-import { DataElement, DataGroup, Entity, EntityRecord } from '../../types';
+import type { DataElement, DataGroup, Entity, EntityRecord } from '../../types';
 
 const createInstances = <K extends string, T, S>(
   fieldsByKey: Record<K, T>,
@@ -29,7 +27,7 @@ export const dataElement = (fields: DataElementFields): DataElement => {
   return { code, service_type, config, dataElementCode, permission_groups };
 };
 export const dataElementType = (fields: DataElementFields) =>
-  ({ ...dataElement(fields), databaseRecord: RECORDS.DATA_ELEMENT } as DataElement);
+  ({ ...dataElement(fields), databaseRecord: RECORDS.DATA_ELEMENT }) as DataElement;
 export const dataElements = <K extends string>(fieldsByKey: Record<K, DataElementFields>) =>
   createInstances(fieldsByKey, dataElement);
 export const dataElementTypes = <K extends string>(fieldsByKey: Record<K, DataElementFields>) =>
@@ -45,7 +43,7 @@ export const dataGroup = (fields: DataGroupFields): DataGroup => {
   return { code, service_type, config };
 };
 export const dataGroupType = (fields: DataGroupFields) =>
-  ({ ...dataGroup(fields), databaseRecord: RECORDS.DATA_GROUP } as DataGroup);
+  ({ ...dataGroup(fields), databaseRecord: RECORDS.DATA_GROUP }) as DataGroup;
 export const dataGroups = <K extends string>(fieldsByKey: Record<K, DataGroupFields>) =>
   createInstances(fieldsByKey, dataGroup);
 export const dataGroupTypes = <K extends string>(fieldsByKey: Record<K, DataGroupFields>) =>

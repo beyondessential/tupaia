@@ -1,10 +1,10 @@
-import { AccessPolicy } from '@tupaia/access-policy';
-import { Project } from '@tupaia/types';
-import {
+import type { AccessPolicy } from '@tupaia/access-policy';
+import type { Project } from '@tupaia/types';
+import type {
   ProjectModel as BaseProjectModel,
   ProjectRecord as BaseProjectRecord,
 } from '@tupaia/database';
-import { Model } from './types';
+import type { Model } from './types';
 
 export interface ProjectRecord extends Project, BaseProjectRecord {}
 

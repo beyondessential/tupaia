@@ -6,7 +6,6 @@ import { getPluralForm } from '../../pages/resources/resourceName';
 
 const RESOURCE_NAME = { singular: 'user' };
 
-// eslint-disable-next-line react/prop-types
 const VerifiedCell = ({ value }) => {
   if (value === 'verified') {
     return 'Yes';

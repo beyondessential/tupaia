@@ -1,4 +1,5 @@
-import sinon from 'sinon';
+import { expect, vi } from 'vitest';
+import { createStubInstance } from '../../../testUtilities/createStubInstance';
 
 import { DhisApi, DHIS2_RESOURCE_TYPES } from '@tupaia/dhis-api';
 import { createModelsStub as baseCreateModelsStub } from '@tupaia/database';
@@ -20,7 +21,7 @@ export const createEntityStub = (
     fetchNearestOrgUnitAncestor: () => closestOrgUnit,
     getDhisTrackedEntityId: () => trackedEntityId,
     hasDhisTrackedEntityId: () => !!trackedEntityId,
-    setDhisTrackedEntityId: setDhisTrackedEntityId || sinon.stub().returnsArg(0),
+    setDhisTrackedEntityId: setDhisTrackedEntityId || vi.fn().mockImplementation(arg => arg),
     getData: () => ({ id, code, metadata, name, type }),
   };
 };
@@ -43,14 +44,14 @@ export const createDhisApiStub = ({
   deleteRecordById,
   updateRecord,
 }) => {
-  const getRecordStub = sinon.stub();
+  const getRecordStub = vi.fn();
   stubOrganisationUnit(getRecordStub, organisationUnit);
   stubEntityAttributeResponse(getRecordStub, entityAttributes);
 
-  const getRecordsStub = sinon.stub();
+  const getRecordsStub = vi.fn();
   stubEntityTypeResponse(getRecordsStub, entityType);
 
-  return sinon.createStubInstance(DhisApi, {
+  return createStubInstance(DhisApi, {
     getRecord: getRecordStub,
     getRecords: getRecordsStub,
     deleteRecordById,
@@ -60,36 +61,36 @@ export const createDhisApiStub = ({
 
 const stubOrganisationUnit = (stubMethod, organisationUnit) => {
   let result = null;
-  let args = sinon.match.has('type', ORGANISATION_UNIT);
+  let args = { type: ORGANISATION_UNIT };
   if (organisationUnit) {
-    args = args.and(sinon.match.has('code', organisationUnit.code));
+    args = { ...args, code: organisationUnit.code };
     result = organisationUnit;
   }
 
-  stubMethod.withArgs(args).returns(result);
+  vi.when(stubMethod).calledWith(expect.objectContaining(args)).thenReturn(result);
 };
 
 const stubEntityAttributeResponse = (stubMethod, entityAttributes = []) => {
-  const typeMatcher = sinon.match.has('type', TRACKED_ENTITY_ATTRIBUTE);
+  const typeArgs = { type: TRACKED_ENTITY_ATTRIBUTE };
   if (entityAttributes.length > 0) {
     entityAttributes.forEach(attribute => {
       const { code: attributeCode } = attribute;
-      stubMethod
-        .withArgs(typeMatcher.and(sinon.match.has('code', attributeCode)))
-        .returns(attribute);
+      vi.when(stubMethod)
+        .calledWith(expect.objectContaining({ ...typeArgs, code: attributeCode }))
+        .thenReturn(attribute);
     });
   } else {
-    stubMethod.withArgs(typeMatcher).returns(null);
+    vi.when(stubMethod).calledWith(expect.objectContaining(typeArgs)).thenReturn(null);
   }
 };
 
 const stubEntityTypeResponse = (stubMethod, entityType) => {
   const results = [];
-  let args = sinon.match.has('type', TRACKED_ENTITY_TYPE);
+  let args = { type: TRACKED_ENTITY_TYPE };
   if (entityType) {
-    args = args.and(sinon.match.has('filter', { displayName: entityType.displayName }));
+    args = { ...args, filter: { displayName: entityType.displayName } };
     results.push(entityType);
   }
 
-  stubMethod.withArgs(args).returns(results);
+  vi.when(stubMethod).calledWith(expect.objectContaining(args)).thenReturn(results);
 };

@@ -1,5 +1,5 @@
-import { Context } from '../../context';
-import { TransformTable } from '../table';
+import type { Context } from '../../context';
+import type { TransformTable } from '../table';
 import {
   buildExcludeColumns,
   paramsValidator as excludeColumnsParamsValidator,

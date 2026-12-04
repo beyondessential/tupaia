@@ -1,3 +1,4 @@
+import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import { constructAccessToken } from '@tupaia/auth';
 import {
   buildAndInsertSurveyResponses,
@@ -6,9 +7,9 @@ import {
   getTestDatabase,
   getTestModels,
 } from '@tupaia/database';
-import { TestableServer } from '@tupaia/server-boilerplate';
+import type { TestableServer } from '@tupaia/server-boilerplate';
 import { createBearerHeader } from '@tupaia/utils';
-import { TestModelRegistry } from '../types';
+import type { TestModelRegistry } from '../types';
 import { grantUserAccess, revokeAccess, setupTestApp, setupTestUser } from '../utilities';
 import { CAT_QUESTION, CAT_SURVEY } from './fixtures';
 

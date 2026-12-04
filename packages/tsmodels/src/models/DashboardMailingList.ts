@@ -1,9 +1,9 @@
-import {
+import type {
   DashboardMailingListModel as BaseDashboardMailingListModel,
   DashboardMailingListRecord as BaseDashboardMailingListRecord,
 } from '@tupaia/database';
-import { DashboardMailingList } from '@tupaia/types';
-import { Model } from './types';
+import type { DashboardMailingList } from '@tupaia/types';
+import type { Model } from './types';
 
 export interface DashboardMailingListRecord
   extends DashboardMailingList,

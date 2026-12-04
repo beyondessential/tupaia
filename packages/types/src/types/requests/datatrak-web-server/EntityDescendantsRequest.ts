@@ -1,5 +1,5 @@
-import { Country, Entity, Project } from '../../models';
-import { KeysToCamelCase } from '../../../utils/casing';
+import type { Country, Entity, Project } from '../../models';
+import type { KeysToCamelCase } from '../../../utils/casing';
 
 export interface EntityResponse
   extends KeysToCamelCase<

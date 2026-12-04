@@ -1,4 +1,4 @@
-import { DashboardItemType } from '../common';
+import type { DashboardItemType } from '../common';
 import type { BaseConfig } from './common';
 
 enum VizComponentName {

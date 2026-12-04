@@ -2,7 +2,7 @@ import React from 'react';
 import moment from 'moment';
 import { MenuItem } from '../Inputs';
 import { DatePicker } from './DatePicker';
-import { BaseDatePickerProps } from '../../types';
+import type { BaseDatePickerProps } from '../../types';
 
 export const MonthPicker = ({
   momentDateValue,

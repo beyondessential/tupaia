@@ -1,4 +1,4 @@
-import chai from 'chai';
+import { describe, it, beforeAll, afterEach, expect } from 'vitest';
 
 import {
   addBaselineTestCountries,
@@ -7,8 +7,6 @@ import {
 } from '@tupaia/database';
 import { BES_ADMIN_PERMISSION_GROUP, TUPAIA_ADMIN_PANEL_PERMISSION_GROUP } from '../../permissions';
 import { TestableApp, setupDashboardTestData } from '../testUtilities';
-
-const { expect } = chai;
 
 describe('Permissions checker for GETLegacyReports', async () => {
   const DEFAULT_POLICY = {
@@ -33,7 +31,7 @@ describe('Permissions checker for GETLegacyReports', async () => {
   let projectLegacyReport1;
   let filterString;
 
-  before(async () => {
+  beforeAll(async () => {
     // Still create these existing entities just in case test database for some reasons do not have these records.
     await findOrCreateDummyRecord(models.entity, {
       code: 'KI_Phoenix Islands',

@@ -1,6 +1,6 @@
 import React from 'react';
 import styled from 'styled-components';
-import { useForm, SubmitHandler } from 'react-hook-form';
+import { useForm, type SubmitHandler } from 'react-hook-form';
 import Typography from '@material-ui/core/Typography';
 import { useRegister } from '../../api/mutations';
 import {

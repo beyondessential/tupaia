@@ -1,10 +1,10 @@
-import { NextFunction, Response } from 'express';
+import type { NextFunction, Response } from 'express';
 
-import { Writable } from '@tupaia/types';
+import type { Writable } from '@tupaia/types';
 import { extractEntityFilterFromQuery } from '@tupaia/tsmodels';
 
 import { extractEntityFieldFromQuery } from '../middleware/fields';
-import {
+import type {
   RelationshipsRequest,
   MultiEntityRelationshipsRequest,
   RelationshipsQuery,

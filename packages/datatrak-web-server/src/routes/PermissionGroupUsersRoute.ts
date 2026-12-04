@@ -1,7 +1,7 @@
-import { Request } from 'express';
+import type { Request } from 'express';
 
 import { Route } from '@tupaia/server-boilerplate';
-import { DatatrakWebUsersRequest } from '@tupaia/types';
+import type { DatatrakWebUsersRequest } from '@tupaia/types';
 import { NotFoundError, ValidationError } from '@tupaia/utils';
 
 export interface PermissionGroupUsersRequest

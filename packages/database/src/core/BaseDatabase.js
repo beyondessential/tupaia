@@ -5,6 +5,15 @@
  * @typedef {import('../core/constants').DatabaseSchemaName} DatabaseSchemaName
  */
 
+/**
+ * @typedef {object} ConnectionOptions
+ * @property {Knex.Config['client']} client
+ * @property {() => Knex.Config['connection']} getConnectionConfig Called only when opening a new
+ * connection (i.e. not for transaction-scoped instances).
+ * @property {Knex.PoolConfig} [pool] Omit for clients which manage their own pool. (knex-pglite
+ * throws if given one, because PGlite supports only a single connection.)
+ */
+
 import knex from 'knex';
 import autobind from 'react-autobind';
 import winston from 'winston';
@@ -85,6 +94,7 @@ const supportedFunctions = /** @type {const} */ (['ST_AsGeoJSON', 'COALESCE', 'T
 
 const RAW_INPUT_PATTERN = /(^CASE)|(^to_timestamp)/;
 
+/** @abstract */
 export class BaseDatabase {
   static IS_CHANGE_HANDLER_SUPPORTED = false;
 
@@ -93,13 +103,13 @@ export class BaseDatabase {
    * allow the vast majority of queries through. Only COUNT queries on survey_response from accounts
    * without admin privileges are really expected to time out.
    */
-  #fastCountTimeoutMs = Number.parseInt(getEnvVarOrDefault('FAST_DB_COUNT_TIMEOUT_MS', '400'));
+  #fastCountTimeoutMs = Number.parseInt(getEnvVarOrDefault('FAST_DB_COUNT_TIMEOUT_MS', '400'), 10);
 
   /**
    * If true, always uses `count()` method, even when `countFast()` is called.
    * @type {boolean}
    */
-  #forceTrueCount = !!getEnvVarOrDefault('FORCE_TRUE_DB_COUNT', '');
+  #forceTrueCount = Boolean(getEnvVarOrDefault('FORCE_TRUE_DB_COUNT', ''));
 
   /** @type {Knex} */
   connection;
@@ -107,14 +117,16 @@ export class BaseDatabase {
   /** @type {Promise<true>} */
   connectionPromise;
 
-  constructor(transactingConnection, transactingChangeChannel, clientType, getConnectionConfigFn) {
+  /**
+   * @param {Knex.Transaction} [transactingConnection]
+   * @param {ConnectionOptions} connectionOptions
+   */
+  constructor(transactingConnection, { client, getConnectionConfig, pool }) {
     if (this.constructor === BaseDatabase) {
       throw new Error('Cannot instantiate abstract BaseDatabase class');
     }
 
     autobind(this);
-    this.transactingChangeChannel = transactingChangeChannel;
-    this.changeChannelPromise = null;
 
     // If this instance is not for a specific transaction, it is the singleton instance
     this.isSingleton = !transactingConnection;
@@ -126,15 +138,16 @@ export class BaseDatabase {
       /** @returns {Promise<true>} */
       const connectToDatabase = async () => {
         this.connection = knex({
-          client: clientType,
-          connection: getConnectionConfigFn(),
+          client,
+          connection: getConnectionConfig(),
+          ...(pool && { pool }),
         });
         return true;
       };
       this.connectionPromise = connectToDatabase();
     }
 
-    this.setCustomTypeParsers();
+    void this.setCustomTypeParsers();
   }
 
   maxBindingsPerQuery = MAX_BINDINGS_PER_QUERY;

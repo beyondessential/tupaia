@@ -401,6 +401,8 @@ export class UserModel extends DatabaseModel {
 
   /**
    * @param {UserAccount} userData
+   * @param {object | null} [project]
+   * @param {object | null} [country]
    */
   async transformUserData(userData, project = null, country = null) {
     const {

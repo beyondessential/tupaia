@@ -1,7 +1,7 @@
 import React from 'react';
 import { ReferenceLine } from 'recharts';
 import { formatDataValueByType } from '@tupaia/utils';
-import { CartesianChartConfig, ChartReport, ChartType } from '@tupaia/types';
+import { type CartesianChartConfig, type ChartReport, ChartType } from '@tupaia/types';
 import { TUPAIA_ORANGE } from '../../constants';
 import { ReferenceLabel } from './ReferenceLabel';
 

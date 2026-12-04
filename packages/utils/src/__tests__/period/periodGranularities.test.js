@@ -1,15 +1,15 @@
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import moment from 'moment';
-import sinon from 'sinon';
 import { roundStartEndDates, getDefaultDates, getLimits } from '../../period/periodGranularities';
 
 const DEFAULT_NOW_TIMESTAMP = 1549360800000; // 2019-02-05T10:00:00.000Z
 
 const mockNow = (whenIsNow = DEFAULT_NOW_TIMESTAMP) => {
-  sinon.useFakeTimers(whenIsNow);
+  vi.useFakeTimers({ now: whenIsNow });
 };
 
 const resetMocks = () => {
-  sinon.restore();
+  vi.useRealTimers();
 };
 
 describe('chartGranularities', () => {
@@ -194,7 +194,7 @@ describe('chartGranularities', () => {
         expect(endDate.format()).toEqual('2020-01-31T23:59:59+11:00');
       });
 
-      it('calculates current period if negative offset is provided ', () => {
+      it('calculates current period if negative offset is provided', () => {
         // e.g. if we are in feb 2019, and we want to see march-feb
         const { startDate, endDate } = getDefaultDates({
           periodGranularity: 'one_year_at_a_time',

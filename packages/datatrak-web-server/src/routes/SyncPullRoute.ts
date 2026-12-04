@@ -1,7 +1,7 @@
-import { Request } from 'express';
+import type { Request } from 'express';
 
 import { Route } from '@tupaia/server-boilerplate';
-import { DatatrakWebSyncPullRequest } from '@tupaia/types';
+import type { DatatrakWebSyncPullRequest } from '@tupaia/types';
 
 export type SyncPullRequest = Request<
   DatatrakWebSyncPullRequest.Params,

@@ -36,7 +36,6 @@ const FIELDS = {
     source: 'url_segment',
     required: true,
     // format the value to include the URL prefix in the table, and display as a clickable link
-    // eslint-disable-next-line react/prop-types
     Cell: ({ value }) => (
       <Link href={`${URL_PREFIX}/${value}`} target="_blank">{`${DISPLAY_URL_PREFIX}${value}`}</Link>
     ),

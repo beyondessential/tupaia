@@ -63,7 +63,7 @@ export const legacy_getDhisConfig = ({
   isDataRegional = true,
 } = {}) => {
   const serverName = legacy_getDhisServerName({
-    serverName,
+    serverName: serverNameInput,
     entityCode,
     entityCodes,
     isDataRegional,
@@ -79,7 +79,7 @@ export const legacy_getDhisConfig = ({
  *
  * Convenience function that allows us to only get the server name, same input as above.
  */
-export const legacy_getDhisServerName = ({
+const legacy_getDhisServerName = ({
   serverName: serverNameInput,
   entityCode = '',
   entityCodes,

@@ -1,7 +1,7 @@
-import { Request } from 'express';
+import type { Request } from 'express';
 
 import { Route } from '@tupaia/server-boilerplate';
-import { DatatrakWebTasksRequest } from '@tupaia/types';
+import type { DatatrakWebTasksRequest } from '@tupaia/types';
 import { formatFilters } from '@tupaia/tsutils';
 import { TASKS_QUERY_FIELDS } from '@tupaia/constants';
 

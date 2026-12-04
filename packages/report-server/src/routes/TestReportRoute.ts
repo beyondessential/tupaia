@@ -1,12 +1,12 @@
-import { Request } from 'express';
+import type { Request } from 'express';
 
 import { Route } from '@tupaia/server-boilerplate';
 import { Aggregator } from '@tupaia/aggregator';
 import { DataBroker } from '@tupaia/data-broker';
 
 import { ReportServerAggregator } from '../aggregator';
-import { ReportBuilder, Row, BuiltReport } from '../reportBuilder';
-import { ReportRouteQuery, ReportRouteBody } from './types';
+import { ReportBuilder, type Row, type BuiltReport } from '../reportBuilder';
+import type { ReportRouteQuery, ReportRouteBody } from './types';
 import { parseOrgUnitCodes } from './parseOrgUnitCodes';
 
 export type TestReportRequest = Request<

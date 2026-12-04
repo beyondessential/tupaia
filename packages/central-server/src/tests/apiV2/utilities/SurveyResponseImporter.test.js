@@ -1,6 +1,5 @@
-import chai from 'chai';
+import { describe, it, beforeAll, afterAll, beforeEach, expect, vi } from 'vitest';
 import { flatten } from 'es-toolkit/compat';
-import sinon from 'sinon';
 
 import {
   createModelsStub as baseCreateModelsStub,
@@ -8,8 +7,6 @@ import {
   SurveyResponseModel,
 } from '@tupaia/database';
 import { SurveyResponseImporter } from '../../../apiV2/utilities';
-
-const { expect } = chai;
 
 const ENTITY_IDS = {
   1989: generateId(),
@@ -62,25 +59,23 @@ const createResponseExtractors = () => {
   return { [SHEET1]: responseExtractor, [SHEET2]: responseExtractor };
 };
 
-let clock;
-
 describe('SurveyResponseImporter', () => {
   describe('import()', () => {
     let modelsStub;
     let extractors;
     let importer;
 
-    before(() => {
-      clock = sinon.useFakeTimers({ now: TIMESTAMP, toFake: ['Date'] });
-      sinon
-        .stub(SurveyResponseModel, 'upsertEntitiesAndOptions')
-        .callsFake((models, responses) => {});
-      sinon
-        .stub(SurveyResponseModel, 'validateSurveyResponses')
-        .callsFake((models, responses) => {});
-      sinon
-        .stub(SurveyResponseModel, 'saveResponsesToDatabase')
-        .callsFake((models, userId, responses) => RESULTS_BY_SURVEY_ID[responses[0].survey_id]);
+    beforeAll(() => {
+      vi.useFakeTimers({ now: TIMESTAMP, toFake: ['Date'] });
+      vi.spyOn(SurveyResponseModel, 'upsertEntitiesAndOptions').mockImplementation(
+        (models, responses) => {},
+      );
+      vi.spyOn(SurveyResponseModel, 'validateSurveyResponses').mockImplementation(
+        (models, responses) => {},
+      );
+      vi.spyOn(SurveyResponseModel, 'saveResponsesToDatabase').mockImplementation(
+        (models, userId, responses) => RESULTS_BY_SURVEY_ID[responses[0].survey_id],
+      );
 
       modelsStub = createModelsStub();
       extractors = createResponseExtractors();
@@ -88,21 +83,23 @@ describe('SurveyResponseImporter', () => {
     });
 
     beforeEach(() => {
-      SurveyResponseModel.saveResponsesToDatabase.resetHistory();
+      SurveyResponseModel.saveResponsesToDatabase.mockClear();
     });
 
-    after(() => {
-      SurveyResponseModel.upsertEntitiesAndOptions.restore();
-      SurveyResponseModel.validateSurveyResponses.restore();
-      SurveyResponseModel.saveResponsesToDatabase.restore();
-      clock.restore();
+    afterAll(() => {
+      SurveyResponseModel.upsertEntitiesAndOptions.mockRestore();
+      SurveyResponseModel.validateSurveyResponses.mockRestore();
+      SurveyResponseModel.saveResponsesToDatabase.mockRestore();
+      vi.useRealTimers();
     });
 
     it('should use the provided user id for the survey submissions', async () => {
       await importer.import(ROWS_BY_SURVEY, USER_ID);
       expect(SurveyResponseModel.saveResponsesToDatabase).to.have.been.calledWith(
-        sinon.match.any,
+        expect.anything(),
         USER_ID,
+        expect.anything(),
+        expect.anything(),
       );
     });
 
@@ -111,8 +108,8 @@ describe('SurveyResponseImporter', () => {
 
       expect(SurveyResponseModel.saveResponsesToDatabase).to.have.been.calledTwice;
       expect(SurveyResponseModel.saveResponsesToDatabase).to.have.been.calledWith(
-        sinon.match.any,
-        sinon.match.any,
+        expect.anything(),
+        expect.anything(),
         [
           {
             entity_id: ENTITY_IDS['1989'],
@@ -127,10 +124,11 @@ describe('SurveyResponseImporter', () => {
             answers: { year: '1993' },
           },
         ],
+        expect.anything(),
       );
       expect(SurveyResponseModel.saveResponsesToDatabase).to.have.been.calledWith(
-        sinon.match.any,
-        sinon.match.any,
+        expect.anything(),
+        expect.anything(),
         [
           {
             entity_id: ENTITY_IDS.September,
@@ -145,10 +143,11 @@ describe('SurveyResponseImporter', () => {
             answers: { month: 'April' },
           },
         ],
+        expect.anything(),
       );
     });
 
     it('should return the resulting response ids and answers', () =>
-      expect(importer.import(ROWS_BY_SURVEY, USER_ID)).to.eventually.have.members(ALL_RESULTS));
+      expect(importer.import(ROWS_BY_SURVEY, USER_ID)).resolves.to.have.members(ALL_RESULTS));
   });
 });

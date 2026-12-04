@@ -1,5 +1,5 @@
-import { Country, Entity, Project } from '../models';
-import { EntityType } from './entityType';
+import type { Country, Entity, Project } from '../models';
+import type { EntityType } from './entityType';
 
 type RecentEntitiesForCountry = Partial<Record<EntityType, Entity['id'][]>>;
 

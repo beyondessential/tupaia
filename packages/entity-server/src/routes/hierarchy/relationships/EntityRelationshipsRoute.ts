@@ -1,5 +1,5 @@
 import { Route } from '@tupaia/server-boilerplate';
-import { RelationshipsRequest } from './types';
+import type { RelationshipsRequest } from './types';
 import { ResponseBuilder } from './ResponseBuilder';
 
 export class EntityRelationshipsRoute extends Route<RelationshipsRequest> {

@@ -2,7 +2,7 @@ import { useState } from 'react';
 import download from 'downloadjs';
 import JSZip from 'jszip';
 import { generateQrCodeDataUrl } from './generateQrCodeDataUrl';
-import { Data } from '../../../types';
+import type { Data } from '../../../types';
 
 type GeneratedQrCodes = {
   url: string;

@@ -1,4 +1,4 @@
-import { Request } from 'express';
+import type { Request } from 'express';
 import {
   OrchestratorApiBuilder,
   RequiresSessionAuthHandler,
@@ -6,26 +6,26 @@ import {
 } from '@tupaia/server-boilerplate';
 import { TupaiaDatabase } from '@tupaia/database';
 import {
-  SaveWeeklyReportRequest,
+  type SaveWeeklyReportRequest,
   SaveWeeklyReportRoute,
   FetchAlertsRoute,
-  FetchAlertsRequest,
+  type FetchAlertsRequest,
   FetchConfirmedWeeklyReportRoute,
-  FetchConfirmedWeeklyReportRequest,
+  type FetchConfirmedWeeklyReportRequest,
   FetchCountries,
-  FetchCountriesRequest,
+  type FetchCountriesRequest,
   FetchCountrySites,
-  FetchCountrySitesRequest,
+  type FetchCountrySitesRequest,
   FetchWeeklyReportRoute,
-  FetchWeeklyReportRequest,
+  type FetchWeeklyReportRequest,
   ConfirmWeeklyReportRoute,
-  ConfirmWeeklyReportRequest,
+  type ConfirmWeeklyReportRequest,
   ProcessAlertActionRoute,
-  ProcessAlertActionRequest,
+  type ProcessAlertActionRequest,
   DeleteWeeklyReportRoute,
-  DeleteWeeklyReportRequest,
+  type DeleteWeeklyReportRequest,
   DeleteAlertRoute,
-  DeleteAlertRequest,
+  type DeleteAlertRequest,
 } from '../routes';
 import { PsssSessionModel } from '../models';
 import { hasPSSSAccess } from '../utils';

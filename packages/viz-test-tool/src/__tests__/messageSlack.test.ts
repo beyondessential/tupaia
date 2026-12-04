@@ -1,3 +1,4 @@
+import { describe, it, expect, vi } from 'vitest';
 import {
   VIZ_TEST_TOOL_CHANNEL_ID,
   VIZ_TEST_TOOL_CHANNEL_NAME,
@@ -14,7 +15,7 @@ type UploadPayload = {
 const messages: MessagePayload[] = [];
 const uploads: UploadPayload[] = [];
 
-jest.mock('@slack/web-api', () => ({
+vi.mock('@slack/web-api', () => ({
   WebClient: class {
     public readonly chat = {
       postMessage: async (messagePayload: MessagePayload) => {

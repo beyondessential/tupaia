@@ -1,12 +1,10 @@
-import chai from 'chai';
+import { describe, it, beforeAll, afterAll, afterEach, expect } from 'vitest';
 import { addBaselineTestCountries, buildAndInsertProjectsAndHierarchies } from '@tupaia/database';
 import {
   TUPAIA_ADMIN_PANEL_PERMISSION_GROUP,
   BES_ADMIN_PERMISSION_GROUP,
 } from '../../../permissions';
 import { TestableApp, resetTestData, setupMapOverlayTestData } from '../../testUtilities';
-
-const { expect } = chai;
 
 describe('Permissions checker for GETMapOverlayGroups', async () => {
   const DEFAULT_POLICY = {
@@ -28,7 +26,7 @@ describe('Permissions checker for GETMapOverlayGroups', async () => {
   let projectLevelMapOverlayGroup1;
   let filterString;
 
-  before(async () => {
+  beforeAll(async () => {
     await resetTestData();
     // Still create these existing entities just in case test database for some reasons do not have these records.
     await addBaselineTestCountries(models);
@@ -50,7 +48,7 @@ describe('Permissions checker for GETMapOverlayGroups', async () => {
     app.revokeAccess();
   });
 
-  after(async () => {
+  afterAll(async () => {
     await resetTestData();
   });
 
@@ -91,7 +89,7 @@ describe('Permissions checker for GETMapOverlayGroups', async () => {
   });
 
   describe('GET /mapOverlayGroups', async () => {
-    before(async () => {
+    beforeAll(async () => {
       const mapOverlayGroupIds = [
         nationalMapOverlayGroup1.id,
         nationalMapOverlayGroup2.id,

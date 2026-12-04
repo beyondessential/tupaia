@@ -1,8 +1,8 @@
 import { pick } from 'es-toolkit/compat';
-import { MatrixEntityCell } from '@tupaia/types';
-import { TransformTable } from '../../../transform';
-import { Row } from '../../../types';
-import { MatrixParams, Matrix } from './types';
+import type { MatrixEntityCell } from '@tupaia/types';
+import type { TransformTable } from '../../../transform';
+import type { Row } from '../../../types';
+import type { MatrixParams, Matrix } from './types';
 
 function isMatrixEntityCell(cell: unknown): cell is MatrixEntityCell {
   return typeof cell === 'object' && cell !== null && 'entityLabel' in cell && 'entityCode' in cell;

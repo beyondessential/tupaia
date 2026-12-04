@@ -1,13 +1,11 @@
-import chai from 'chai';
+import { describe, it, beforeAll, afterAll, expect } from 'vitest';
 
 import {
   buildAndInsertSurveys,
   generateId,
   findOrCreateDummyCountryEntity,
 } from '@tupaia/database';
-import { TestableApp, upsertEntity } from '../../../testUtilities';
-
-const { expect } = chai;
+import { sortArraysDeep, TestableApp, upsertEntity } from '../../../testUtilities';
 
 const DEFAULT_POLICY = {
   PG: ['Public'],
@@ -100,7 +98,7 @@ describe('POST /import/striveLabResults', async () => {
   const { models } = app;
   let response;
 
-  before(async () => {
+  beforeAll(async () => {
     const publicPermissionGroup = await models.permissionGroup.findOne({ name: 'Public' });
     const { country: pgCountry } = await findOrCreateDummyCountryEntity(models, {
       code: 'PG',
@@ -119,7 +117,7 @@ describe('POST /import/striveLabResults', async () => {
     response = await importLabResults(app);
   });
 
-  after(() => {
+  afterAll(() => {
     app.revokeAccess();
   });
 
@@ -137,12 +135,13 @@ describe('POST /import/striveLabResults', async () => {
     const answersPerLabResult = await Promise.all(
       surveyResponses.map(async ({ id: surveyResponseId }) => {
         const newAnswers = await fetchCreatedAnswerRecords(models, surveyResponseId);
-        // eslint-disable-next-line camelcase
         return newAnswers.map(({ question_id, text }) => ({ question_id, text }));
       }),
     );
 
-    expect(answersPerLabResult).to.deep.equalInAnyOrder(EXPECTED_ANSWERS_PER_LAB_RESULT);
+    expect(sortArraysDeep(answersPerLabResult)).to.deep.equal(
+      sortArraysDeep(EXPECTED_ANSWERS_PER_LAB_RESULT),
+    );
   });
 
   it('should include the survey response count in the response', () => {
@@ -159,6 +158,6 @@ describe('POST /import/striveLabResults', async () => {
     );
 
     expect(response).to.have.nested.property('body.results');
-    expect(response.body.results).to.deep.equalInAnyOrder(expectedResults);
+    expect(sortArraysDeep(response.body.results)).to.deep.equal(sortArraysDeep(expectedResults));
   });
 });

@@ -2,7 +2,7 @@ import React from 'react';
 import { useSearchParams } from 'react-router-dom';
 import styled from 'styled-components';
 import { ErrorBoundary } from '@tupaia/ui-components';
-import { Legend as LegendComponent, LegendProps } from '@tupaia/ui-map-components';
+import { Legend as LegendComponent, type LegendProps } from '@tupaia/ui-map-components';
 import { MOBILE_BREAKPOINT, URL_SEARCH_PARAMS } from '../../../constants';
 import { useMapOverlayMapData } from '../utils';
 import { MobileMapLegend } from './MobileMapLegend';

@@ -83,7 +83,6 @@
     "upserts",
     "vars"
   ],
-  "eslint.validate": ["typescript", "typescriptreact"],
   "editor.defaultFormatter": "esbenp.prettier-vscode",
   "files.exclude": {
     ".yarn/": true

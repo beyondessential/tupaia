@@ -1,4 +1,4 @@
-import React, { ComponentType } from 'react';
+import React, { type ComponentType } from 'react';
 import { InfoOutlined } from '@material-ui/icons';
 import styled from 'styled-components';
 import { Tooltip as BaseTooltip } from './Tooltip';

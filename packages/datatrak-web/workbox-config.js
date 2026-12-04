@@ -9,7 +9,6 @@ module.exports = {
    */
   globPatterns: ['**/*.{avif,data,gif,htm,html,ico,jpeg,jpg,js,json,jxl,png,svg,txt,wasm,webp}'],
   globIgnores: [
-    'mockServiceWorker.js', // MSW test fixture, and a rival service worker script
     'screenshots/**', // Read by the OS install prompt, which only happens online
     'social-preview.png', // Open Graph image, only ever fetched by link crawlers
   ],

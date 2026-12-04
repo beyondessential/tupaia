@@ -1,3 +1,4 @@
+import { describe, test, expect } from 'vitest';
 import { wrapText } from '../../../../components/QrCode/utils/wrapText';
 
 describe('wrapText', () => {

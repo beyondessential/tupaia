@@ -1,5 +1,5 @@
-import React, { ReactNode } from 'react';
-import { Link, LinkProps } from 'react-router-dom-v6';
+import React, { type ReactNode } from 'react';
+import { Link, type LinkProps } from 'react-router-dom-v6';
 
 interface RouterLinkProps extends Record<string, any> {
   to: LinkProps['to'];

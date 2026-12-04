@@ -1,6 +1,6 @@
 import { getSortByKey, reduceToDictionary } from '@tupaia/utils';
-import { Analytic, RawAnalyticResults } from '../../../types';
-import { AnalyticDimension, DhisAnalytics, ValueType } from '../types';
+import type { Analytic, RawAnalyticResults } from '../../../types';
+import type { AnalyticDimension, DhisAnalytics, ValueType } from '../types';
 import { sanitizeValue } from './sanitizeValue';
 
 const DIMENSION_TRANSLATION: Partial<Record<AnalyticDimension, keyof Analytic>> = {

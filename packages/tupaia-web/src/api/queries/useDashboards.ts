@@ -1,6 +1,6 @@
-import { useQuery, UseQueryOptions } from '@tanstack/react-query';
-import { TupaiaWebDashboardsRequest } from '@tupaia/types';
-import { EntityCode, ProjectCode } from '../../types';
+import { useQuery, type UseQueryOptions } from '@tanstack/react-query';
+import type { TupaiaWebDashboardsRequest } from '@tupaia/types';
+import type { EntityCode, ProjectCode } from '../../types';
 import { get } from '../api';
 
 // Returns all dashboards for a project and entity, and also the active dashboard

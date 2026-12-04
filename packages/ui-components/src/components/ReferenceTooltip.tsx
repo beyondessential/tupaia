@@ -3,7 +3,7 @@ import InfoRoundedIcon from '@material-ui/icons/InfoRounded';
 import React from 'react';
 import styled from 'styled-components';
 
-import {
+import type {
   LinkReferenceProps,
   PlaintextReferenceProps,
   ReferenceProps,

@@ -1,6 +1,6 @@
+import { describe, it, expect } from 'vitest';
+import { page, userEvent } from 'vitest/browser';
 import React from 'react';
-import { screen, waitFor } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
 import { render } from '../../../helpers/testingRenderer';
 import { Toast } from '../../components/Toast';
 
@@ -11,29 +11,24 @@ describe('toast', () => {
   it('renders', async () => {
     render(<Toast>{exampleString}</Toast>);
 
-    expect(screen.getByText(exampleStringRegex)).toBeInTheDocument();
+    await expect.element(page.getByText(exampleStringRegex)).toBeInTheDocument();
   });
 
   it('disappears when the close button is clicked', async () => {
     render(<Toast>{exampleString}</Toast>);
 
-    expect(screen.getByText(exampleStringRegex)).toBeVisible();
+    await expect.element(page.getByText(exampleStringRegex)).toBeVisible();
 
-    const closeBtn = screen.getByRole('button', { name: /close/i });
-    userEvent.click(closeBtn);
+    await userEvent.click(page.getByRole('button', { name: /close/i }));
 
-    await waitFor(() => {
-      expect(screen.queryByText(exampleStringRegex)).not.toBeVisible();
-    });
+    await expect.element(page.getByText(exampleStringRegex)).not.toBeVisible();
   });
 
   it('disappears when the timeout is set', async () => {
     render(<Toast timeout={300}>{exampleString}</Toast>);
 
-    expect(screen.getByText(exampleStringRegex)).toBeVisible();
+    await expect.element(page.getByText(exampleStringRegex)).toBeVisible();
 
-    await waitFor(() => {
-      expect(screen.queryByText(exampleStringRegex)).not.toBeVisible();
-    });
+    await expect.element(page.getByText(exampleStringRegex)).not.toBeVisible();
   });
 });

@@ -1,3 +1,4 @@
+import { describe, it, expect } from 'vitest';
 import { getPeriodsInRange, PERIOD_TYPES } from '../../../period/period';
 
 const { DAY, WEEK, MONTH, QUARTER, YEAR } = PERIOD_TYPES;
@@ -7,10 +8,12 @@ const MONTHS_IN_YEAR = 12;
 const indexToString = index => `${index + 1}`.padStart(2, '0');
 
 const getMonthPeriodsInYear = year =>
-  [...new Array(MONTHS_IN_YEAR)].map((_, monthIndex) => `${year}${indexToString(monthIndex)}`);
+  new Array(MONTHS_IN_YEAR).fill().map((_, monthIndex) => `${year}${indexToString(monthIndex)}`);
 
 const getDayPeriodsInMonth = (monthPeriod, dayCountForMonth) =>
-  [...new Array(dayCountForMonth)].map((_, dayIndex) => `${monthPeriod}${indexToString(dayIndex)}`);
+  new Array(dayCountForMonth)
+    .fill()
+    .map((_, dayIndex) => `${monthPeriod}${indexToString(dayIndex)}`);
 
 const createWeekPeriods = (year, startWeekIndex, endWeekIndex) => {
   const weeks = [];

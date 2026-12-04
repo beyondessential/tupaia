@@ -100,7 +100,6 @@ export class JsonEditor extends Component {
     });
   }
 
-  // eslint-disable-next-line react/sort-comp
   componentDidUpdate({
     allowedModes,
     schema,

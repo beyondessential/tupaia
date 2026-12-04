@@ -1,14 +1,14 @@
 import { groupBy, keyBy } from 'es-toolkit/compat';
-import { Request } from 'express';
+import type { Request } from 'express';
 
 import { RECORDS } from '@tupaia/database';
 import { Route } from '@tupaia/server-boilerplate';
-import { MeditrakSyncQueue } from '@tupaia/types';
+import type { MeditrakSyncQueue } from '@tupaia/types';
 import { DatabaseError } from '@tupaia/utils';
 
 import { getSupportedModels, getUnsupportedModelFields } from '../../../sync';
 import { getSyncRecordTranslator } from '../../../sync/appSupportedModels';
-import { MeditrakAppServerModelRegistry } from '../../../types';
+import type { MeditrakAppServerModelRegistry } from '../../../types';
 import { buildMeditrakSyncQuery } from './meditrakSyncQuery';
 import { buildPermissionsBasedMeditrakSyncQuery } from './permissionsBasedMeditrakSyncQuery';
 import { supportsPermissionsBasedSync } from './supportsPermissionsBasedSync';

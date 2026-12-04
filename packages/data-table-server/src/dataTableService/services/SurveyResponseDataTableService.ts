@@ -1,6 +1,6 @@
-import { TupaiaApiClient } from '@tupaia/api-client';
+import type { TupaiaApiClient } from '@tupaia/api-client';
 import { yup } from '@tupaia/utils';
-import { Country, Entity, Survey, SurveyResponse } from '@tupaia/types';
+import type { Country, Entity, Survey, SurveyResponse } from '@tupaia/types';
 import { DataTableService } from '../DataTableService';
 
 const requiredParamsSchema = yup.object().shape({

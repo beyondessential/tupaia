@@ -1,4 +1,4 @@
-import { AuthHandler } from '../types';
+import type { AuthHandler } from '../types';
 import { createBasicHeader } from '@tupaia/utils';
 
 export class BasicAuthHandler implements AuthHandler {

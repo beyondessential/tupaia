@@ -1,7 +1,7 @@
-import { Request } from 'express';
+import type { Request } from 'express';
 
 import { Route } from '@tupaia/server-boilerplate';
-import { DatatrakWebSyncStartSessionRequest } from '@tupaia/types';
+import type { DatatrakWebSyncStartSessionRequest } from '@tupaia/types';
 
 export type SyncStartSessionRequest = Request<
   DatatrakWebSyncStartSessionRequest.Params,

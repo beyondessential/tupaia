@@ -1,6 +1,6 @@
-import { Request } from 'express';
+import type { Request } from 'express';
 import { Route } from '@tupaia/server-boilerplate';
-import { TupaiaWebExportMapOverlayRequest } from '@tupaia/types';
+import type { TupaiaWebExportMapOverlayRequest } from '@tupaia/types';
 import { stringifyQuery } from '@tupaia/utils';
 import { downloadPageAsPdf, downloadPageAsImage } from '@tupaia/server-utils';
 
@@ -52,7 +52,7 @@ export class ExportMapOverlayRoute extends Route<ExportMapOverlayRequest> {
     const { cookie } = this.req.headers;
 
     if (!cookie) {
-      throw new Error(`Must have a valid session to export a map overlay`);
+      throw new Error('Must have a valid session to export a map overlay');
     }
 
     const pageUrl = buildExportPageUrl(

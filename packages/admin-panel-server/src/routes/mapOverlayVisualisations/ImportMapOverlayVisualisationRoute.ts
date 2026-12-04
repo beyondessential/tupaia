@@ -1,5 +1,5 @@
 import assert from 'assert';
-import { Request } from 'express';
+import type { Request } from 'express';
 
 import { Route } from '@tupaia/server-boilerplate';
 import { ValidationError, reduceToDictionary, snakeKeys, UploadError, yup } from '@tupaia/utils';

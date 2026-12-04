@@ -1,5 +1,5 @@
 import { isEqual } from 'es-toolkit/compat';
-import { DataSource, ServiceType } from '../types';
+import type { DataSource, ServiceType } from '../types';
 
 export type DataServiceMappingEntry = {
   dataSource: DataSource;

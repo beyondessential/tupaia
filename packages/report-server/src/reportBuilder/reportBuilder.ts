@@ -1,11 +1,11 @@
 import type { Report } from '@tupaia/types';
 import { configValidator } from './configValidator';
-import { buildContext, ReqContext } from './context';
+import { buildContext, type ReqContext } from './context';
 import { buildTransform, TransformTable } from './transform';
 import { buildOutput } from './output';
-import { Row } from './types';
-import { OutputType } from './output/functions/outputBuilders';
-import { CustomReportOutputType, customReports } from './customReports';
+import type { Row } from './types';
+import type { OutputType } from './output/functions/outputBuilders';
+import { type CustomReportOutputType, customReports } from './customReports';
 
 export interface BuiltReport {
   results: OutputType | CustomReportOutputType;

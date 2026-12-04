@@ -1,7 +1,7 @@
 import React from 'react';
 import { List as MuiList } from '@material-ui/core';
 import { ListItem as Item, ListItemSkeleton } from './ListItem';
-import { ListItemType } from './types';
+import type { ListItemType } from './types';
 
 interface SelectListProps {
   items?: ListItemType[];

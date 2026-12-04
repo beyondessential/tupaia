@@ -1,20 +1,10 @@
-/* eslint-disable no-underscore-dangle */
-
 /**
  * Taken from https://github.com/facebook/react-native/blob/master/local-cli/templates/HelloNavigation/components/KeyboardSpacer.js
  */
 
-import React from 'react';
-import { Platform, View, Keyboard, LayoutAnimation } from 'react-native';
 import PropTypes from 'prop-types';
-
-type Props = {
-  offset?: number,
-};
-
-type State = {
-  keyboardHeight: number,
-};
+import React from 'react';
+import { Keyboard, LayoutAnimation, Platform, View } from 'react-native';
 
 // Consider contributing this to the popular library:
 // https://github.com/Andr3wHur5t/react-native-keyboard-spacer
@@ -40,7 +30,7 @@ type State = {
  */
 export const KeyboardSpacer = () => (Platform.OS === 'ios' ? <KeyboardSpacerIOS /> : null);
 
-class KeyboardSpacerIOS extends React.Component<Props, Props, State> {
+class KeyboardSpacerIOS extends React.Component {
   static propTypes = {
     offset: PropTypes.number,
   };
@@ -49,7 +39,7 @@ class KeyboardSpacerIOS extends React.Component<Props, Props, State> {
     offset: 0,
   };
 
-  state: State = {
+  state = {
     keyboardHeight: 0,
   };
 
@@ -61,9 +51,9 @@ class KeyboardSpacerIOS extends React.Component<Props, Props, State> {
     this._unRegisterEvents();
   }
 
-  _keyboardWillShowSubscription: { remove: Function };
+  _keyboardWillShowSubscription;
 
-  _keyboardWillHideSubscription: { remove: Function };
+  _keyboardWillHideSubscription;
 
   _registerEvents = () => {
     this._keyboardWillShowSubscription = Keyboard.addListener(
@@ -91,7 +81,7 @@ class KeyboardSpacerIOS extends React.Component<Props, Props, State> {
     });
   };
 
-  _keyboardWillShow = (e: any) => {
+  _keyboardWillShow = e => {
     this._configureLayoutAnimation();
     this.setState({
       keyboardHeight: e.endCoordinates.height - (this.props.offset || 0),

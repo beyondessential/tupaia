@@ -505,6 +505,10 @@ export class DhisApi {
     return query.paging ? { organisationUnits, pager } : organisationUnits;
   }
 
+  /**
+   * @param {string[]} dataElementCodes
+   * @param {{ additionalFields?: string[], includeOptions?: boolean }} [options]
+   */
   async fetchDataElements(dataElementCodes, { additionalFields = [], includeOptions } = {}) {
     if (dataElementCodes.length === 0) {
       return [];

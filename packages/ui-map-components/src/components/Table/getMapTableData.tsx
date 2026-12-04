@@ -1,7 +1,7 @@
 import React, { useMemo } from 'react';
 import styled from 'styled-components';
 import { getFormattedInfo } from '../../utils';
-import { MeasureData, Series } from '../../types';
+import type { MeasureData, Series } from '../../types';
 
 const FirstColumnCell = styled.span`
   font-weight: 500;
@@ -28,7 +28,6 @@ const processColumns = (serieses: Series[]) => {
     {
       Header: 'Name',
       accessor: 'name',
-      // eslint-disable-next-line react/prop-types
       Cell: (value: { value: string | number | boolean | undefined }) => {
         <FirstColumnCell>{String(value)}</FirstColumnCell>;
       },

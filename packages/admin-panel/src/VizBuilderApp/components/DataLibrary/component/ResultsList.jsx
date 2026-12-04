@@ -32,7 +32,6 @@ export const ResultsList = ({
             });
             const isSelected =
               value.find(selectedItem => selectedItem.code === option.code) !== undefined;
-            // eslint-disable-next-line no-nested-ternary
             const onSelect = allowAddMultipleTimes
               ? event => onChange(event, [...value, option])
               : isSelected

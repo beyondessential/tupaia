@@ -1,5 +1,5 @@
-import { RequestHandler } from 'express';
-import { ServerBoilerplateModelRegistry } from '../../types';
+import type { RequestHandler } from 'express';
+import type { ServerBoilerplateModelRegistry } from '../../types';
 
 export const logApiRequest =
   (models: ServerBoilerplateModelRegistry, apiName: string, version: number): RequestHandler =>

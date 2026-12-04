@@ -1,7 +1,4 @@
-/* eslint-disable camelcase */
-
-import chai from 'chai';
-
+import { it, beforeAll, afterAll, beforeEach, afterEach, expect } from 'vitest';
 import {
   buildAndInsertSurveys,
   findOrCreateDummyCountryEntity,
@@ -10,8 +7,6 @@ import {
 } from '@tupaia/database';
 import { TestableApp } from '../../../testUtilities';
 import { importFile } from './helpers';
-
-const { expect } = chai;
 
 const SURVEYS = {
   // Survey details match the import spreadsheet
@@ -73,7 +68,7 @@ export const testOutdatedStatusUpdate = () => {
     }
   };
 
-  before(async () => {
+  beforeAll(async () => {
     await app.grantFullAccess();
     await buildAndInsertSurveys(models, Object.values(SURVEYS));
     await findOrCreateDummyCountryEntity(models, { code: 'TO', name: 'Tonga' });
@@ -89,7 +84,7 @@ export const testOutdatedStatusUpdate = () => {
     surveyResponseOutdater.stopListeningForChanges();
   });
 
-  after(() => {
+  afterAll(() => {
     app.revokeAccess();
   });
 

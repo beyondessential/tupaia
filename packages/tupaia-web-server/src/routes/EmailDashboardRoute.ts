@@ -1,7 +1,7 @@
-import { Request } from 'express';
+import type { Request } from 'express';
 import { Route } from '@tupaia/server-boilerplate';
 import { generateUnsubscribeToken, sendEmail } from '@tupaia/server-utils';
-import {
+import type {
   Dashboard,
   DashboardMailingList,
   DashboardMailingListEntry,
@@ -26,7 +26,7 @@ export class EmailDashboardRoute extends Route<EmailDashboardRequest> {
     const { cookie } = this.req.headers;
 
     if (!cookie) {
-      throw new Error(`Must have a valid session to export a dashboard`);
+      throw new Error('Must have a valid session to export a dashboard');
     }
 
     const [project] = (await this.req.ctx.services.central.fetchResources('projects', {

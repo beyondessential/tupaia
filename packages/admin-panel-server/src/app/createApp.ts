@@ -1,4 +1,4 @@
-import { NextFunction, Request, RequestHandler, Response } from 'express';
+import type { NextFunction, Request, RequestHandler, Response } from 'express';
 
 import { TupaiaDatabase } from '@tupaia/database';
 import {
@@ -12,46 +12,46 @@ import { getEnvVarOrDefault } from '@tupaia/utils';
 import { upload } from '../middleware';
 import { AdminPanelSessionModel } from '../models';
 import {
-  ExportDashboardVisualisationRequest,
+  type ExportDashboardVisualisationRequest,
   ExportDashboardVisualisationRoute,
-  ExportDataTableRequest,
+  type ExportDataTableRequest,
   ExportDataTableRoute,
-  ExportEntityHierarchiesRequest,
+  type ExportEntityHierarchiesRequest,
   ExportEntityHierarchiesRoute,
-  ExportMapOverlayVisualisationRequest,
+  type ExportMapOverlayVisualisationRequest,
   ExportMapOverlayVisualisationRoute,
-  FetchDashboardVisualisationRequest,
+  type FetchDashboardVisualisationRequest,
   FetchDashboardVisualisationRoute,
-  FetchDataTableBuiltInParamsRequest,
+  type FetchDataTableBuiltInParamsRequest,
   FetchDataTableBuiltInParamsRoute,
-  FetchDataTablePreviewDataRequest,
+  type FetchDataTablePreviewDataRequest,
   FetchDataTablePreviewDataRoute,
-  FetchHierarchyEntitiesRequest,
+  type FetchHierarchyEntitiesRequest,
   FetchHierarchyEntitiesRoute,
-  FetchMapOverlayVisualisationRequest,
+  type FetchMapOverlayVisualisationRequest,
   FetchMapOverlayVisualisationRoute,
-  FetchReportPreviewDataRequest,
+  type FetchReportPreviewDataRequest,
   FetchReportPreviewDataRoute,
-  FetchTransformSchemasRequest,
+  type FetchTransformSchemasRequest,
   FetchTransformSchemasRoute,
-  ImportDashboardVisualisationRequest,
+  type ImportDashboardVisualisationRequest,
   ImportDashboardVisualisationRoute,
-  ImportDataTableRequest,
+  type ImportDataTableRequest,
   ImportDataTableRoute,
-  ImportMapOverlayVisualisationRequest,
+  type ImportMapOverlayVisualisationRequest,
   ImportMapOverlayVisualisationRoute,
-  PresentationOptionsPromptRequest,
+  type PresentationOptionsPromptRequest,
   PresentationOptionsPromptRoute,
-  SaveDashboardVisualisationRequest,
+  type SaveDashboardVisualisationRequest,
   SaveDashboardVisualisationRoute,
-  SaveMapOverlayVisualisationRequest,
+  type SaveMapOverlayVisualisationRequest,
   SaveMapOverlayVisualisationRoute,
-  UploadTestDataRequest,
+  type UploadTestDataRequest,
   UploadTestDataRoute,
   UserRoute,
 } from '../routes';
 import { hasTupaiaAdminPanelAccess } from '../utils';
-import { PromptManager } from '../viz-builder/prompts/PromptManager';
+import type { PromptManager } from '../viz-builder/prompts/PromptManager';
 
 export const addPromptManagerToContext =
   (promptManager: PromptManager) => (req: Request, _res: Response, next: NextFunction) => {

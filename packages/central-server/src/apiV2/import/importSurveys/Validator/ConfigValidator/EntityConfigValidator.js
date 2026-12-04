@@ -127,11 +127,11 @@ export class EntityConfigValidator extends JsonFieldValidator {
       const question = this.findOtherQuestion(questionCode, rowIndex, this.questions.length);
 
       if (!question) {
-        throw new ValidationError(`Should reference another code generator question in the survey`);
+        throw new ValidationError('Should reference another code generator question in the survey');
       }
 
       if (question.type !== 'CodeGenerator') {
-        throw new ValidationError(`Referenced question should be a code generator question`);
+        throw new ValidationError('Referenced question should be a code generator question');
       }
 
       return true;
@@ -144,18 +144,18 @@ export class EntityConfigValidator extends JsonFieldValidator {
       const question = this.findOtherQuestion(questionCode, rowIndex, this.questions.length);
 
       if (!question) {
-        throw new ValidationError(`Should reference another question in the survey`);
+        throw new ValidationError('Should reference another question in the survey');
       }
 
       if (!question.validationCriteria) {
-        throw new ValidationError(`Referenced question should be mandatory`);
+        throw new ValidationError('Referenced question should be mandatory');
       }
 
       const { validationCriteria } = question;
       const parsedValidationCriteria = convertCellToJson(validationCriteria);
 
       if (!parsedValidationCriteria.mandatory || parsedValidationCriteria.mandatory !== 'true') {
-        throw new ValidationError(`Referenced question should be mandatory`);
+        throw new ValidationError('Referenced question should be mandatory');
       }
 
       return true;
@@ -168,7 +168,7 @@ export class EntityConfigValidator extends JsonFieldValidator {
       const question = this.findOtherQuestion(questionCode, rowIndex, rowIndex);
 
       if (!isEntityQuestion(question)) {
-        throw new Error(`Should reference a preceding entity question`);
+        throw new Error('Should reference a preceding entity question');
       }
 
       return true;

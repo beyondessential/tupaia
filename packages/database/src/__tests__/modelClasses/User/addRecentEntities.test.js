@@ -1,3 +1,4 @@
+import { describe, it, expect, beforeAll, beforeEach } from 'vitest';
 import { addRecentEntities } from '../../../core/modelClasses/User/addRecentEntities';
 import { getTestModels, upsertDummyRecord } from '../../../server';
 

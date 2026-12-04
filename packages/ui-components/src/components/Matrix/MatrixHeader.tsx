@@ -2,7 +2,7 @@ import React, { useContext } from 'react';
 import { darken, TableHead, TableRow } from '@material-ui/core';
 import styled from 'styled-components';
 import { Link as RouterLink } from 'react-router-dom-v6';
-import { MatrixColumnType } from '../../types';
+import type { MatrixColumnType } from '../../types';
 import { MatrixContext } from './MatrixContext';
 import { HeaderCell } from './Cell';
 import { MatrixSearchRow } from './MatrixSearchRow';

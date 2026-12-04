@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 import { useLocation } from 'react-router-dom';
-import { SingleProject } from '../../types';
+import type { SingleProject } from '../../types';
 import { get } from '../api';
 import { useUser } from './useUser';
 import { useModal } from '../../utils';

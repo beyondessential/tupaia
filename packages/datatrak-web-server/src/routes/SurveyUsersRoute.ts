@@ -1,6 +1,6 @@
-import { Request } from 'express';
+import type { Request } from 'express';
 import { Route } from '@tupaia/server-boilerplate';
-import { DatatrakWebUsersRequest } from '@tupaia/types';
+import type { DatatrakWebUsersRequest } from '@tupaia/types';
 
 export type SurveyUsersRequest = Request<
   DatatrakWebUsersRequest.Params,

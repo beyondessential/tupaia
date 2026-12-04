@@ -1,7 +1,7 @@
 import React from 'react';
 import styled from 'styled-components';
 import { Typography } from '@material-ui/core';
-import { ProjectCountryAccessListRequest, WebServerProjectRequest } from '@tupaia/types';
+import type { ProjectCountryAccessListRequest, WebServerProjectRequest } from '@tupaia/types';
 import { ProjectAccessForm } from './ProjectAccessForm';
 import { Alert, SpinningLoader } from '../../components';
 

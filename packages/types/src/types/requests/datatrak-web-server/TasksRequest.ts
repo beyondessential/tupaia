@@ -1,5 +1,5 @@
-import { KeysToCamelCase } from '../../../utils/casing';
-import { Country, Entity, Survey, Task, TaskStatus } from '../../models';
+import type { KeysToCamelCase } from '../../../utils/casing';
+import type { Country, Entity, Survey, Task, TaskStatus } from '../../models';
 
 export type Params = Record<string, never>;
 

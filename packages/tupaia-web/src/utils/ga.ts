@@ -5,7 +5,6 @@ type WindowWithGa = Window & {
 const ga = ((window as unknown) as WindowWithGa).ga || (() => {});
 
 if (!((window as unknown) as WindowWithGa).ga) {
-  // eslint-disable-next-line no-console
   console.warn('Google Analytics library not found');
 }
 

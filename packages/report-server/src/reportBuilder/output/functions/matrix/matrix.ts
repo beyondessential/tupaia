@@ -1,8 +1,8 @@
 import { yup } from '@tupaia/utils';
-import { TransformTable } from '../../../transform';
+import type { TransformTable } from '../../../transform';
 
 import { MatrixBuilder } from './matrixBuilder';
-import { Matrix, MatrixParams } from './types';
+import type { Matrix, MatrixParams } from './types';
 
 const paramsValidator = yup.object().shape(
   {

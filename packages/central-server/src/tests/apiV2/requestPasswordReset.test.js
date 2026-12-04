@@ -1,11 +1,10 @@
-import chai from 'chai';
+import { describe, it, beforeAll, expect } from 'vitest';
 
-import { createBearerHeader, randomEmail, randomString } from '@tupaia/utils';
+import { randomEmail, randomString } from '@tupaia/test-utils';
+import { createBearerHeader } from '@tupaia/utils';
 
 import { configureEnv } from '../../configureEnv';
 import { getAuthorizationHeader, TestableApp } from '../testUtilities';
-
-const { expect } = chai;
 
 configureEnv();
 
@@ -31,7 +30,7 @@ describe('Reset Password', () => {
 
   let userId;
 
-  before(async () => {
+  beforeAll(async () => {
     const userResponse = await app.post('user', {
       headers,
       body: {

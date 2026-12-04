@@ -1,4 +1,4 @@
-import { SyncSessionModel, TupaiaDatabase } from '@tupaia/database';
+import type { SyncSessionModel, TupaiaDatabase } from '@tupaia/database';
 import { dropSnapshotTable } from './manageSnapshotTable';
 
 export const completeSyncSession = async (
