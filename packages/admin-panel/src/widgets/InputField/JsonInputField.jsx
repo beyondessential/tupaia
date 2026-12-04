@@ -13,7 +13,7 @@ const getJsonFieldValues = value => {
     if (typeof value === 'string') {
       try {
         return JSON.parse(value);
-      } catch (error) {
+      } catch  {
         // If the field value is not valid json, ignore it.
       }
     } else {

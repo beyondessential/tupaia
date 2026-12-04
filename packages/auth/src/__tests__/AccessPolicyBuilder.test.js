@@ -77,13 +77,13 @@ describe('AccessPolicyBuilder', () => {
       const builder = new AccessPolicyBuilder(models);
       try {
         await builder.getPolicyForUser(userId); // built once
-      } catch (error) {
+      } catch  {
         // Error expected
       }
 
       try {
         await builder.getPolicyForUser(userId); // built second time since it fails to build
-      } catch (error) {
+      } catch  {
         // Error expected
       }
 

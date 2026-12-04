@@ -55,7 +55,7 @@ const fetchSocialFeed =
         shouldPrependItems: shouldPrepend,
         hasMorePages,
       });
-    } catch (error) {
+    } catch  {
       dispatch({
         type: SOCIAL_FEED_FAILURE,
         errorMessage: 'Currently offline, connect to the Internet to see latest activity',

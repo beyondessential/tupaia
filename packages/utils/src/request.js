@@ -96,7 +96,7 @@ export const verifyResponseStatus = async response => {
     let responseJson;
     try {
       responseJson = await response.json();
-    } catch (error) {
+    } catch  {
       throw new Error(`Network error ${response.status}`);
     }
     if (

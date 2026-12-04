@@ -15,7 +15,7 @@ export const useShare = () => {
         text: `Tupaia Survey: ${survey?.name}`,
         url: link,
       });
-    } catch (err) {
+    } catch  {
       // Swallow the error
       // Note that closing the share dialog will trigger the catch block
     }

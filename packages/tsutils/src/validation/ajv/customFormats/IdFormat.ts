@@ -7,7 +7,7 @@ export const IdFormat = {
       try {
         takesIdForm(data);
         return true;
-      } catch (e) {
+      } catch  {
         return false;
       }
     },

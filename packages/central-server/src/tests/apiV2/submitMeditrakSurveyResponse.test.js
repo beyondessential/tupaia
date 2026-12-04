@@ -68,7 +68,7 @@ const BUCKET_URL = 'https://s3-ap-southeast-2.amazonaws.com';
 function expectEqualStrings(a, b, key = '?') {
   try {
     return expect(a.toString()).to.equal(b.toString(), `Failed expectEqualStrings with "${key}"`);
-  } catch (e) {
+  } catch  {
     // Errors are thrown by the toString() method.
     return assert.fail(
       a,

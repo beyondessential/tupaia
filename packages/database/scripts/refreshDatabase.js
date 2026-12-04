@@ -81,7 +81,7 @@ class RefreshDatabaseScript extends Script {
   verifyPsql() {
     try {
       this.exec('psql --version');
-    } catch (error) {
+    } catch  {
       this.logError('No PostgreSQL installation found');
       this.exit(false);
     }

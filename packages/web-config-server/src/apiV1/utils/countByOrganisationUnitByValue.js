@@ -9,7 +9,7 @@ export const countByOrganisationUnitByValue = (results, entities, valuesOfIntere
       try {
         const { name } = entities.find(e => e.code === organisationUnitCode);
         countsByOrganisationUnit[organisationUnitCode] = { name, total: 0 };
-      } catch (err) {
+      } catch  {
         throw new Error(`Could not find organisation with code: ${organisationUnitCode}`);
       }
     }

@@ -45,7 +45,7 @@ export const ArchiveAlertModal = ({ isOpen, onClose, alertId }) => {
     setStatus(STATUS.LOADING);
     try {
       await archiveAlert();
-    } catch (e) {
+    } catch  {
       setStatus(STATUS.ERROR);
       return;
     }

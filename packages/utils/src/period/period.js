@@ -1,5 +1,5 @@
 import { get } from 'es-toolkit/compat';
-import { Moment } from 'moment'; // Used in jsdoc
+ // Used in jsdoc
 
 import { utcMoment } from '../datetime';
 import { reduceToDictionary } from '../object';

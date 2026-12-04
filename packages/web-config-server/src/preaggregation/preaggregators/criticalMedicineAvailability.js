@@ -68,7 +68,7 @@ export const criticalMedicineAvailability = async (aggregator, dhisApi) => {
 
       // Send the values to the DHIS2 server
       await postAggregatedValues(aggregator, aggregatedValues);
-    } catch (error) {
+    } catch  {
       winston.error('Error while calculating critical availability', { country: country.name });
     }
   }

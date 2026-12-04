@@ -59,7 +59,7 @@ class TableOfDataValuesWithCalcBuilder extends TableOfDataValuesBuilder {
             );
             try {
               dataElementCodes.push(TRANSFORMATIONS[cell.action](transformData));
-            } catch (error) {
+            } catch  {
               throw new CustomError({
                 type: 'Transformation not found',
                 description: `Transformation not found ${cell.action} not found`,

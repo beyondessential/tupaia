@@ -21,7 +21,7 @@ export const useDashboardItemsExportToPDF = options => {
         responseType: 'blob',
       });
       downloadJs(response, `${fileName}.pdf`);
-    } catch (e) {
+    } catch  {
       setErrorMessage('Network Error. Please try again');
     }
 

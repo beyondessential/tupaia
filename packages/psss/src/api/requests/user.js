@@ -13,7 +13,7 @@ export const loginUser = credentials =>
 export const logoutUser = async () => {
   try {
     await post('logout');
-  } catch (e) {
+  } catch  {
     // don't display logout error
     console.warn('There was an error clearing the session cookie');
   }

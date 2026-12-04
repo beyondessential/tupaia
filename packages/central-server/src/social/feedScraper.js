@@ -143,7 +143,7 @@ const getLastFeedItemOfType = async (models, type) => {
 
   try {
     return models.feedItem.findOne(whereConditions, queryOptions);
-  } catch (e) {
+  } catch  {
     winston.warn('Did not find feed item', { type });
     return null;
   }

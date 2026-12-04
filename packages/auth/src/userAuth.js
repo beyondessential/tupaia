@@ -70,7 +70,7 @@ export function getUserAndPassFromBasicAuth(authHeader) {
   let usernamePassword;
   try {
     usernamePassword = Buffer.from(authHeader.split(' ')[1], 'base64').toString();
-  } catch (error) {
+  } catch  {
     throw new UnauthenticatedError('Invalid Basic auth credentials');
   }
 

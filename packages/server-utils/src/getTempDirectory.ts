@@ -7,7 +7,7 @@ export function getTempDirectory(name: string) {
 
   try {
     fs.statSync(directoryPath);
-  } catch (e) {
+  } catch  {
     fs.mkdirSync(directoryPath, { recursive: true });
   }
   return directoryPath;

@@ -87,7 +87,7 @@ async function addCoordinatesToEntity(
         mkdirSync(directoryPath, { recursive: true });
       }
       writeFileSync(filePath, JSON.stringify(geojson));
-    } catch (error) {
+    } catch  {
       throw new Error(
         `Failed to automatically fetch geoJSON for ${name}, ${countryName}. Please add manually in the "geojson" import column and turn off "Automatically fetch GeoJSON".`,
       );
