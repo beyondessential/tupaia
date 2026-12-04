@@ -80,12 +80,9 @@ export class LocalSystemFactModel extends DatabaseModel {
           VALUES (?, ?, jsonb_build_array(?::text)::text)
         ON CONFLICT (key)
           DO UPDATE SET
-            value = (
-              CASE WHEN coalesce(NULLIF (fact.value, ''), '[]')::jsonb @> EXCLUDED.value::jsonb THEN
-                coalesce(NULLIF (fact.value, ''), '[]')::jsonb
-              ELSE
-                coalesce(NULLIF (fact.value, ''), '[]')::jsonb || EXCLUDED.value::jsonb
-              END)::text;
+            value = (coalesce(NULLIF (fact.value, ''), '[]')::jsonb || EXCLUDED.value::jsonb)::text
+          WHERE
+            NOT (coalesce(NULLIF (fact.value, ''), '[]')::jsonb @> EXCLUDED.value::jsonb);
       `,
       [generateId(), SyncFact.PROJECTS_IN_SYNC, projectId],
     );
