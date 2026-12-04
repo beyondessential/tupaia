@@ -15,7 +15,7 @@ const createWatcher = () => {
   const client = {
     pool,
     // Resolves when the test gives the connection
-    acquireConnection: vi.fn(
+    acquireConnection: vi.fn<() => Promise<string>>(
       () =>
         new Promise<string>(resolve => {
           giveConnection = () => resolve('connection');
