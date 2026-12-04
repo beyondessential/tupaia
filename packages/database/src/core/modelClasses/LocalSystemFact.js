@@ -7,7 +7,6 @@ import { SyncFact, SyncDirections } from '@tupaia/constants';
 import { DatabaseModel } from '../DatabaseModel';
 import { DatabaseRecord } from '../DatabaseRecord';
 import { RECORDS } from '../records';
-import { generateId } from '../utilities';
 
 export class LocalSystemFactRecord extends DatabaseRecord {
   static databaseRecord = RECORDS.LOCAL_SYSTEM_FACT;
@@ -35,12 +34,7 @@ export class LocalSystemFactModel extends DatabaseModel {
    * @param {string | null} value
    */
   async set(key, value) {
-    const existing = await this.findOne({ key });
-    if (existing) {
-      await this.update({ key }, { value });
-    } else {
-      await this.create({ id: generateId(), key, value });
-    }
+    await this.updateOrCreate({ key }, { value });
   }
 
   /**
