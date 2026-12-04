@@ -51,7 +51,7 @@ export const changesWithPermissions = (countryIds, permissionGroups, since) => {
     query = query.concat(` AND permission_groups && ${SqlQuery.array(permissionGroups, 'text')}`);
     params.push(...permissionGroups);
   } else {
-    query = query.concat(` AND permission_groups IS NULL`);
+    query = query.concat(' AND permission_groups IS NULL');
   }
 
   return {

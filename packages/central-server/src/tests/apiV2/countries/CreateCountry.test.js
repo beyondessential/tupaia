@@ -1,4 +1,4 @@
-import { expect } from 'chai';
+import { describe, it, beforeAll, afterEach, expect } from 'vitest';
 import { findOrCreateDummyRecord } from '@tupaia/database';
 import { BES_ADMIN_PERMISSION_GROUP, TUPAIA_ADMIN_PANEL_PERMISSION_GROUP } from '../../../permissions';
 import { TestableApp } from '../../testUtilities';
@@ -21,7 +21,7 @@ describe('CreateCountry: POST /countries', () => {
     await models.country.delete({ code: NEW_COUNTRY.code });
   };
 
-  before(async () => {
+  beforeAll(async () => {
     await findOrCreateDummyRecord(models.entity, { code: 'World', type: 'world' });
     await cleanup();
   });

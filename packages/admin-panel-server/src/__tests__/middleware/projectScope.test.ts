@@ -1,3 +1,4 @@
+import { describe, it, expect, vi } from 'vitest';
 import { NextFunction, Request, Response } from 'express';
 
 import { applyProjectScope } from '../../middleware/projectScope';
@@ -8,7 +9,7 @@ const buildReq = (url: string, project: unknown) => ({
   method: 'GET',
   body: {},
   is: () => false,
-  models: { project: { findOne: jest.fn().mockResolvedValue(project) } },
+  models: { project: { findOne: vi.fn().mockResolvedValue(project) } },
 });
 
 const parseForwardedFilter = (req: { url: string }) => {
@@ -24,7 +25,7 @@ describe('applyProjectScope — entities list filter', () => {
       countries: async () => [{ code: 'TO' }, { code: 'VU' }],
     };
     const req = buildReq('/entities?projectCode=test_project', project);
-    const next: NextFunction = jest.fn();
+    const next: NextFunction = vi.fn();
 
     await applyProjectScope(req as unknown as Request, {} as Response, next);
 

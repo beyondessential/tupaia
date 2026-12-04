@@ -1,3 +1,4 @@
+import { describe, it, expect } from 'vitest';
 import { buildCategoryData } from '../../../../../../../apiV1/dataBuilders/generic/table/tableOfDataValues/helpers';
 
 const rows = [

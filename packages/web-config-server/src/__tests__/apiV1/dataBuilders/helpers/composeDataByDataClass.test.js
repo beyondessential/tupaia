@@ -1,3 +1,4 @@
+import { describe, it, expect } from 'vitest';
 import { composeDataByDataClass } from '../../../../apiV1/dataBuilders/helpers/composeDataByDataClass';
 
 describe('composeDataByDataClass', () => {

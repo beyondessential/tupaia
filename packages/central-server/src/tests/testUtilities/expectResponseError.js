@@ -1,6 +1,4 @@
-import chai from 'chai';
-
-const { expect } = chai;
+import { expect } from 'vitest';
 
 export const expectResponseError = (response, match, expectedStatusCode) => {
   const { body, statusCode } = response;

@@ -1,7 +1,5 @@
 import { getHookAnswerValues, parseCoordinates } from './utilities';
 
-/* eslint-disable camelcase */
-
 async function getEntityInfoFromSurveyResponse(surveyResponse) {
   const answerValues = await getHookAnswerValues(surveyResponse, 'entityCreate', 'code');
 
@@ -35,7 +33,6 @@ async function createNewEntity(answerValues, parent, models) {
       const coordinates = parseCoordinates(location);
       await models.entity.updatePointCoordinates(entity.id, coordinates);
     } catch (e) {
-      // eslint-disable-next-line no-console
       console.error(e);
     }
   }
@@ -85,8 +82,6 @@ function entityUpdater(func) {
 //  - they fail silently
 //  - they work off the entity indicated by the "code" answer
 //    rather than the entity the survey was submitted against
-
-/* eslint-disable no-param-reassign */
 
 export const entityCreate_name = entityUpdater((entity, answer) => {
   entity.name = answer.text;

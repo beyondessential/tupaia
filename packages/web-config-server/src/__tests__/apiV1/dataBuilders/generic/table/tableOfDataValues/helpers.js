@@ -1,7 +1,9 @@
-import { when } from 'jest-when';
+import { expect } from 'vitest';
+import { createMockInstance } from '@tupaia/test-utils';
+import { Aggregator } from '@tupaia/aggregator';
+import { DhisApi } from '@tupaia/dhis-api';
 import { pickBy } from 'es-toolkit/compat';
 
-import { createJestMockInstance } from '@tupaia/utils';
 import { DATA_ELEMENTS, ORG_UNITS } from './tableOfDataValues.fixtures';
 
 const query = { organisationUnitCode: 'TO' };
@@ -12,44 +14,37 @@ const period = {
   latestAvailable: '20200406',
 };
 
-const createAggregatorStub = dataValues => {
-  const fetchAnalytics = jest.fn();
-  when(fetchAnalytics)
-    .calledWith(
-      expect.anything(),
-      expect.objectContaining({ dataServices }),
-      expect.objectContaining(query),
-      expect.anything(),
-    )
-    .mockImplementation(dataElementCodes => ({
+const FETCH_ANALYTICS_ARGS = [
+  expect.anything(),
+  expect.objectContaining({ dataServices }),
+  expect.objectContaining(query),
+  expect.anything(),
+];
+
+const FETCH_DATA_ELEMENTS_ARGS = [
+  expect.anything(),
+  expect.objectContaining({
+    organisationUnitCode: query.organisationUnitCode,
+    dataServices,
+    includeOptions: true,
+  }),
+];
+
+const createAggregatorStub = dataValues =>
+  createMockInstance(Aggregator, {
+    aggregationTypes: {
+      SUM_MOST_RECENT_PER_FACILITY: 'SUM_MOST_RECENT_PER_FACILITY',
+    },
+    fetchAnalytics: dataElementCodes => ({
       results: Object.values(dataValues).filter(({ dataElement }) =>
         dataElementCodes.includes(dataElement),
       ),
       period,
-    }));
-
-  const fetchDataElements = jest.fn();
-  when(fetchDataElements)
-    .calledWith(
-      expect.anything(),
-      expect.objectContaining({
-        organisationUnitCode: query.organisationUnitCode,
-        dataServices,
-        includeOptions: true,
-      }),
-    )
-    .mockImplementation(codes => pickBy(DATA_ELEMENTS, ({ code }) => codes.includes(code)));
-
-  return createJestMockInstance('@tupaia/aggregator', 'Aggregator', {
-    aggregationTypes: {
-      SUM_MOST_RECENT_PER_FACILITY: 'SUM_MOST_RECENT_PER_FACILITY',
-    },
-    fetchAnalytics,
-    fetchDataElements,
+    }),
+    fetchDataElements: codes => pickBy(DATA_ELEMENTS, ({ code }) => codes.includes(code)),
   });
-};
 
-const dhisApi = createJestMockInstance('@tupaia/dhis-api', 'DhisApi');
+const dhisApi = createMockInstance(DhisApi);
 
 const models = {
   entity: {
@@ -63,6 +58,8 @@ export const createAssertTableResults = (table, availableDataValues) => {
   return async (tableConfig, expectedResults) => {
     const dataBuilderConfig = { ...tableConfig, dataServices };
     const results = await table({ models, dataBuilderConfig, query }, aggregator, dhisApi);
+    expect(aggregator.fetchAnalytics).toHaveBeenCalledWith(...FETCH_ANALYTICS_ARGS);
+    expect(aggregator.fetchDataElements).toHaveBeenCalledWith(...FETCH_DATA_ELEMENTS_ARGS);
     return expect(results).toStrictEqual({ period, ...expectedResults });
   };
 };
@@ -72,8 +69,8 @@ export const createAssertErrorIsThrown = (table, availableDataValues) => {
 
   return async (tableConfig, expectedError) => {
     const dataBuilderConfig = { ...tableConfig, dataServices };
-    return expect(
-      table({ models, dataBuilderConfig, query }, aggregator, dhisApi),
-    ).toBeRejectedWith(expectedError);
+    return expect(table({ models, dataBuilderConfig, query }, aggregator, dhisApi)).rejects.toThrow(
+      expectedError,
+    );
   };
 };

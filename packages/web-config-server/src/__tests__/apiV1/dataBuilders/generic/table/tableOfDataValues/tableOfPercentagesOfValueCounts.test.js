@@ -1,3 +1,4 @@
+import { describe, it } from 'vitest';
 import { createAssertTableResults } from './helpers';
 import { DATA_VALUES } from './tableOfPercentagesOfValueCounts.fixtures';
 import { tableOfPercentagesOfValueCounts } from '../../../../../../apiV1/dataBuilders';
@@ -70,7 +71,7 @@ describe('tableOfPercentagesOfDataCounts', () => {
   });
 
   describe('categories', () => {
-    it('2 categories x 2 rows, 1 category x 2 columns, ', () =>
+    it('2 categories x 2 rows, 1 category x 2 columns,', () =>
       assertTableResults(
         {
           rows: [

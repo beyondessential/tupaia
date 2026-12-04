@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { expect } from 'chai';
+import { describe, it, beforeAll, afterEach, expect } from 'vitest';
 import { TestableApp, resetTestData } from '../../../testUtilities';
 import {
   BES_ADMIN_PERMISSION_GROUP,
@@ -48,7 +48,7 @@ describe('importEntityPolygons(): POST /import/entityPolygons', () => {
   const app = new TestableApp();
   const { models } = app;
 
-  before(async () => {
+  beforeAll(async () => {
     await resetTestData();
   });
 

@@ -77,12 +77,10 @@ exports.up = async function (db) {
   // 2. Add entity filters to dashboard reports
   const updateConfig = config => {
     if (!config.entityAggregation) {
-      // eslint-disable-next-line no-param-reassign
       config.entityAggregation = {};
     }
     // don't override if already set
     if (!config.entityAggregation.dataSourceEntityType) {
-      // eslint-disable-next-line no-param-reassign
       config.entityAggregation.dataSourceEntityType = 'facility';
     }
   };

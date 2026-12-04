@@ -97,13 +97,11 @@ export const DataCardTabs = ({ data }: { data: { label: string; content: ReactNo
     <CardTabs>
       <CardTabList>
         {data.map((tab, index) => (
-          // eslint-disable-next-line react/no-array-index-key
           <CardTab key={index}>{tab.label}</CardTab>
         ))}
       </CardTabList>
       <CardTabPanels>
         {data.map((tab, index) => (
-          // eslint-disable-next-line react/no-array-index-key
           <CardTabPanel key={index}>{tab.content}</CardTabPanel>
         ))}
       </CardTabPanels>

@@ -181,7 +181,6 @@ export const CheckboxList = <ListItem extends ListItemProps>({
           const { name, disabled, tooltip, valueKey = 'code' } = item;
           const value = item[valueKey];
           return (
-            // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
             <ListItem key={value as Key}>
               <FormControl disabled={disabled}>
                 <FormControlLabel

@@ -1,3 +1,4 @@
+import { describe, it } from 'vitest';
 import { createAssertTableResults, createAssertErrorIsThrown } from './helpers';
 import { DATA_VALUES } from './tableOfDataValues.fixtures';
 import { tableOfDataValues } from '../../../../../../apiV1/dataBuilders';
@@ -392,7 +393,7 @@ export const testTotals = () => {
         },
       ));
 
-    it('row category and  whole column totals ', async () =>
+    it('row category and  whole column totals', async () =>
       assertTableResults(
         {
           rows: [
@@ -429,7 +430,7 @@ export const testTotals = () => {
         },
       ));
 
-    it('column category and whole row totals ', async () =>
+    it('column category and whole row totals', async () =>
       assertTableResults(
         {
           rows: ['Female', 'Male'],

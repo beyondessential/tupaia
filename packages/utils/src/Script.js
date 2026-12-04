@@ -20,7 +20,7 @@ import { getLoggerInstance } from './getLoggerInstance';
 /**
  * @param {ScriptConfig} scriptConfig
  */
-export const getArgs = scriptConfig => {
+const getArgs = scriptConfig => {
   const allowedYargsKeys = ['scriptName', 'command', 'options', 'usage', 'version'];
 
   const yargs = require('yargs');

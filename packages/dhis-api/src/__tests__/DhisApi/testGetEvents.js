@@ -1,11 +1,11 @@
-import { when } from 'jest-when';
+import { it, expect, vi } from 'vitest';
 
 import { createDhisApi } from './helpers';
 import { DATA_ELEMENTS, PROGRAM } from './testGetEventAnalytics.fixtures';
 
 const createFetchStub = () => {
-  const fetchStub = jest.fn();
-  when(fetchStub)
+  const fetchStub = vi.fn();
+  vi.when(fetchStub)
     .calledWith(
       'programs',
       {
@@ -14,7 +14,7 @@ const createFetchStub = () => {
       },
       undefined,
     )
-    .mockResolvedValue({ programs: [{ id: PROGRAM.id }] })
+    .thenResolve({ programs: [{ id: PROGRAM.id }] })
     .calledWith(
       'dataElements',
       {
@@ -29,7 +29,7 @@ const createFetchStub = () => {
       },
       undefined,
     )
-    .mockResolvedValue({ dataElements: DATA_ELEMENTS })
+    .thenResolve({ dataElements: DATA_ELEMENTS })
     .calledWith(
       'organisationUnits',
       {
@@ -40,9 +40,9 @@ const createFetchStub = () => {
       },
       undefined,
     )
-    .mockResolvedValue({ organisationUnits: [{ id: 'to_dhisId' }] })
+    .thenResolve({ organisationUnits: [{ id: 'to_dhisId' }] })
     .calledWith('events/dhis_event_id1', expect.anything(), undefined)
-    .mockResolvedValue({ dataValues: {} });
+    .thenResolve({ dataValues: {} });
 
   return fetchStub;
 };
@@ -81,7 +81,7 @@ export const testGetEvents = () => {
       organisationUnitId: 'to_dhisId',
       eventId: 'dhis_event_id1',
     });
-    return expect(dhisApi.fetcher.fetch).toHaveBeenCalledOnceWith(
+    return expect(dhisApi.fetcher.fetch).toHaveBeenCalledExactlyOnceWith(
       'events/dhis_event_id1',
       {
         program: PROGRAM.id,

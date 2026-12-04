@@ -9,11 +9,11 @@ const isPermissionAssertionValid = (flagPermissionsChecked, assertion) => {
 
   if (!isFlaggerValid) {
     // Differential for null vs “real” object
-    const suffix = flagPermissionsChecked === null ? `is null` : `has type '${flaggerType}'`;
+    const suffix = flagPermissionsChecked === null ? 'is null' : `has type '${flaggerType}'`;
     winston.warn(`flagPermissionsChecked should be a function, but ${suffix}`);
   }
   if (!isAssertionValid) {
-    const suffix = assertion === null ? `is null` : `has type '${assertionType}'`;
+    const suffix = assertion === null ? 'is null' : `has type '${assertionType}'`;
     winston.warn(`assertion should be a function, but ${suffix}`);
   }
 

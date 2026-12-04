@@ -169,7 +169,6 @@ export class TransformTable {
       const indexOfColumn = newTable.indexOfColumn(columnName);
       newTable.columns.splice(indexOfColumn, 1);
       newTable.rows.forEach(row => {
-        // eslint-disable-next-line no-param-reassign
         delete row[columnName];
       });
     });

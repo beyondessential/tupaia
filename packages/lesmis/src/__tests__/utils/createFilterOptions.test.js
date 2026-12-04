@@ -1,3 +1,4 @@
+import { describe, it, expect } from 'vitest';
 import { createFilterOptions } from '../../utils/useAutocomplete';
 import options from './exampleOptions.json';
 

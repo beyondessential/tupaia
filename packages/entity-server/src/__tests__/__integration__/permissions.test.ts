@@ -1,3 +1,4 @@
+import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import type { TestableServer } from '@tupaia/server-boilerplate';
 import { grantAccess, revokeCountryAccess, setupTestApp } from '../testUtilities';
 import { getEntitiesWithFields } from './fixtures';
@@ -47,8 +48,8 @@ describe('permissions', () => {
         body: { entities: ['KANTO', 'VIRIDIAN', 'ECRUTEAK', 'SLOWPOKE_WELL'] },
       });
 
-      expect(entities).toBeArray();
-      expect(entities).toIncludeSameMembers(
+      expect(entities).toBeInstanceOf(Array);
+      expect(entities).to.have.deep.members(
         getEntitiesWithFields(['ECRUTEAK', 'SLOWPOKE_WELL'], ['code', 'name', 'type']),
       );
     });
@@ -59,8 +60,8 @@ describe('permissions', () => {
         body: { entities: ['LAVENDER', 'ECRUTEAK'] },
       });
 
-      expect(entities).toBeArray();
-      expect(entities).toIncludeSameMembers(
+      expect(entities).toBeInstanceOf(Array);
+      expect(entities).to.have.deep.members(
         getEntitiesWithFields(['BELL_TOWER', 'BURNED_TOWER'], ['code', 'name', 'type']),
       );
     });
@@ -71,8 +72,8 @@ describe('permissions', () => {
         body: { entities: ['LAVENDER', 'ECRUTEAK'] },
       });
 
-      expect(entities).toBeArray();
-      expect(entities).toIncludeSameMembers(
+      expect(entities).toBeInstanceOf(Array);
+      expect(entities).to.have.deep.members(
         getEntitiesWithFields(
           ['LAVENDER_RADIO_TOWER', 'BELL_TOWER', 'BURNED_TOWER'],
           ['code', 'name', 'type'],
@@ -86,8 +87,8 @@ describe('permissions', () => {
         body: { entities: ['LAVENDER', 'ECRUTEAK'] },
       });
 
-      expect(entities).toBeArray();
-      expect(entities).toIncludeSameMembers(
+      expect(entities).toBeInstanceOf(Array);
+      expect(entities).to.have.deep.members(
         getEntitiesWithFields(
           ['JOHTO', 'ECRUTEAK', 'BELL_TOWER', 'BURNED_TOWER'],
           ['code', 'name', 'type'],

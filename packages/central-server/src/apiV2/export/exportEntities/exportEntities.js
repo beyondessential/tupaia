@@ -1,4 +1,4 @@
-import xlsx from 'xlsx';
+import xlsx from '../../../utilities/xlsx';
 import { respondWithDownload, toFilename } from '@tupaia/utils';
 import { getExportPathForUser } from '@tupaia/server-utils';
 import { getAdminPanelAllowedCountryCodes } from '../../utilities';

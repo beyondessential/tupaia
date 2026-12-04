@@ -1,4 +1,3 @@
-/* eslint-disable camelcase */
 import { SurveyResponseModel } from '@tupaia/database';
 import { respond } from '@tupaia/utils';
 import { ANSWER_BODY_PARSERS } from '../../dataAccessors';

@@ -146,11 +146,10 @@ function getMostCommon(elements) {
 // overridden value on the legend, rather than the default value.
 function updateLegendFromDisplayedValueKey(measureOption, dataElements) {
   // Update the value in-place as in this case it's much cleaner
-  // eslint-disable-next-line no-param-reassign
   measureOption.values = measureOption.values.map(({ name, value, ...rest }) => {
     const matchingElements = dataElements
       // use a weakly typed comparison here to match how the frontend does it
-      .filter(e => e[measureOption.key] == value) // eslint-disable-line
+      .filter(e => e[measureOption.key] == value)
       .map(e => e[measureOption.displayedValueKey]);
     return { name: getMostCommon(matchingElements) || name, value, ...rest };
   });

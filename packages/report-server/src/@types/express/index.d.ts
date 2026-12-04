@@ -6,12 +6,10 @@ declare global {
     export interface Request {
       accessPolicy: AccessPolicy;
       models: ReportServerModelRegistry;
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
       ctx: RequestContext;
     }
 
     export interface Response {
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
       ctx: RequestContext;
     }
   }

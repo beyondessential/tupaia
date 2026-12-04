@@ -5,9 +5,8 @@
   },
   "include": [
     "src/**/*",
-    "jest.config.ts",
-    "jest.setup.ts",
-    "global.d.ts",
+    "vitest.config.mts",
+    "vitest.setup.ts",
     "scripts/patchMvRefresh.ts",
   ]
 }

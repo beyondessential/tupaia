@@ -15,7 +15,6 @@ const COMPARISON_TYPES = {
 };
 const OPERATION_TYPES = {
   GT: (leftOperand, rightOperand) => leftOperand > rightOperand,
-  // eslint-disable-next-line eqeqeq
   EQ: (leftOperand, rightOperand) => leftOperand == rightOperand,
   IN: (leftOperand, rightOperand) => rightOperand.includes(leftOperand),
 };
@@ -209,7 +208,7 @@ export class PercentagesOfValueCountsBuilder extends DataBuilder {
       return countAnalyticsGroupsThatSatisfyConditions(groupedAnalytics, fraction);
     }
     if (fraction === ORG_UNIT_COUNT || fraction.key === ORG_UNIT_COUNT) {
-      const orgUnitCount = [...new Set(analytics.map(data => data.organisationUnit))].length;
+      const orgUnitCount = new Set(analytics.map(data => data.organisationUnit)).size;
 
       if (fraction.key === ORG_UNIT_COUNT) {
         return this.operateOrgUnitCount(orgUnitCount, fraction);

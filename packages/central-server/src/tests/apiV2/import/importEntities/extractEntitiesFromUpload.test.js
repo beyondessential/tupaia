@@ -1,8 +1,8 @@
-import { expect } from 'chai';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import xlsx from 'xlsx';
+import { describe, it, expect } from 'vitest';
+import xlsx from '../../../../utilities/xlsx';
 
 import { extractEntitiesFromUpload } from '../../../../apiV2/import/importEntities/extractEntitiesFromUpload';
 

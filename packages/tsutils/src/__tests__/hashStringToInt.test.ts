@@ -1,3 +1,4 @@
+import { describe, it, expect } from 'vitest';
 import { hashStringToInt } from '../hashStringToInt';
 
 const MAX_INPUT_LENGTH = 1000;

@@ -1,3 +1,4 @@
+import { describe, it, expect, vi } from 'vitest';
 import assert from 'assert';
 
 import { AccessPolicy } from '@tupaia/access-policy';
@@ -11,14 +12,21 @@ import { stubCreateService, createModelsStub, MockService } from './DataBroker.s
 
 const mockModels = createModelsStub();
 
-jest.mock('@tupaia/database', () => ({
-  TupaiaDatabase: jest.fn().mockImplementation(() => {}),
-  ModelRegistry: jest.fn().mockImplementation(() => mockModels),
-  createModelsStub: jest.requireActual('@tupaia/database').createModelsStub, // don't mock needed testUtility
-  RECORDS: jest.requireActual('@tupaia/database').RECORDS, // don't mock needed type
-}));
+vi.mock('@tupaia/database', async importOriginal => {
+  const actual = await importOriginal<typeof import('@tupaia/database')>();
+  return {
+    TupaiaDatabase: vi.fn().mockImplementation(function () {
+      return {};
+    }),
+    ModelRegistry: vi.fn().mockImplementation(function () {
+      return mockModels;
+    }),
+    createModelsStub: actual.createModelsStub, // don't mock needed testUtility
+    RECORDS: actual.RECORDS, // don't mock needed type
+  };
+});
 
-jest.mock('../../DataBroker/fetchDataSources', () => ({
+vi.mock('../../DataBroker/fetchDataSources', () => ({
   fetchDataElements: async (_models: DataBrokerModelRegistry, codes: string[]) => {
     assert(codes.length > 0);
     const results = Object.values(DATA_ELEMENTS).filter(({ code }) => codes.includes(code));
@@ -81,7 +89,7 @@ describe('DataBroker', () => {
           // The default service being the one specified on the de/dg rather than the country mapping tables
           const dataBroker = new DataBroker();
           await dataBroker[methodUnderTest](inputArgs[0], inputArgs[1], inputArgs[2]);
-          expect(createServiceMock).toHaveBeenCalledOnceWith(
+          expect(createServiceMock).toHaveBeenCalledExactlyOnceWith(
             expect.anything(),
             expectedServiceNameUsed,
             expect.anything(),
@@ -116,7 +124,7 @@ describe('DataBroker', () => {
           // The default service being the one specified on the de/dg rather than the country mapping tables
           const dataBroker = new DataBroker();
           await dataBroker[methodUnderTest](inputArgs[0], inputArgs[1], inputArgs[2]);
-          expect(createServiceMock).toHaveBeenCalledOnceWith(
+          expect(createServiceMock).toHaveBeenCalledExactlyOnceWith(
             expect.anything(),
             expectedServiceNameUsed,
             expect.anything(),
@@ -146,7 +154,7 @@ describe('DataBroker', () => {
         it(`resolves the data service based on mapping: ${methodUnderTest}`, async () => {
           const dataBroker = new DataBroker();
           await dataBroker[methodUnderTest](inputArgs[0], inputArgs[1], inputArgs[2]);
-          expect(createServiceMock).toHaveBeenCalledOnceWith(
+          expect(createServiceMock).toHaveBeenCalledExactlyOnceWith(
             expect.anything(),
             expectedServiceType,
             expect.anything(),
@@ -164,7 +172,7 @@ describe('DataBroker', () => {
         ]);
 
         await dataBroker.push({ code: 'DHIS_01', type: 'dataElement' }, [{ value: 2 }], TO_OPTIONS);
-        expect(SERVICES.dhis.push).toHaveBeenCalledOnceWith(
+        expect(SERVICES.dhis.push).toHaveBeenCalledExactlyOnceWith(
           expect.anything(),
           expect.anything(),
           expect.objectContaining({ dataServiceMapping: expectedMapping }),
@@ -177,7 +185,7 @@ describe('DataBroker', () => {
         ]);
 
         await dataBroker.delete({ code: 'DHIS_01', type: 'dataElement' }, { value: 2 }, TO_OPTIONS);
-        expect(SERVICES.dhis.delete).toHaveBeenCalledOnceWith(
+        expect(SERVICES.dhis.delete).toHaveBeenCalledExactlyOnceWith(
           expect.anything(),
           expect.anything(),
           expect.objectContaining({ dataServiceMapping: expectedMapping }),
@@ -190,7 +198,7 @@ describe('DataBroker', () => {
         ]);
 
         await dataBroker.pullAnalytics(['DHIS_01'], TO_OPTIONS);
-        expect(SERVICES.dhis.pullAnalytics).toHaveBeenCalledOnceWith(
+        expect(SERVICES.dhis.pullAnalytics).toHaveBeenCalledExactlyOnceWith(
           expect.anything(),
           expect.objectContaining({ dataServiceMapping: expectedMapping }),
         );
@@ -202,7 +210,7 @@ describe('DataBroker', () => {
         ]);
 
         await dataBroker.pullDataElements(['DHIS_01'], TO_OPTIONS);
-        expect(SERVICES.dhis.pullMetadata).toHaveBeenCalledOnceWith(
+        expect(SERVICES.dhis.pullMetadata).toHaveBeenCalledExactlyOnceWith(
           expect.anything(),
           'dataElement',
           expect.objectContaining({ dataServiceMapping: expectedMapping }),
@@ -216,7 +224,7 @@ describe('DataBroker', () => {
         );
 
         await dataBroker.pullDataGroup('DHIS_PROGRAM_01', TO_OPTIONS);
-        expect(SERVICES.dhis.pullMetadata).toHaveBeenCalledOnceWith(
+        expect(SERVICES.dhis.pullMetadata).toHaveBeenCalledExactlyOnceWith(
           expect.anything(),
           'dataGroup',
           expect.objectContaining({ dataServiceMapping: expectedMapping }),
@@ -243,7 +251,7 @@ describe('DataBroker', () => {
         dataElements: DataElement[],
         expectedOrganisationUnitCodes: string[],
       ) =>
-        expect(service.pullAnalytics).toHaveBeenCalledOnceWith(
+        expect(service.pullAnalytics).toHaveBeenCalledExactlyOnceWith(
           dataElements,
           expect.objectContaining({
             organisationUnitCodes: expect.arrayContaining(expectedOrganisationUnitCodes),
@@ -289,15 +297,15 @@ describe('DataBroker', () => {
       const dataBroker = new DataBroker();
       return expect(
         dataBroker.push({ code: ['DHIS_01', 'TUPAIA_01'], type: 'dataElement' }, data),
-      ).toBeRejectedWith('Multiple data service types found, only a single service type expected');
+      ).rejects.toThrow('Multiple data service types found, only a single service type expected');
     });
 
     it('single code', async () => {
       const data = [{ value: 2 }];
       const dataBroker = new DataBroker();
       await dataBroker.push({ code: 'DHIS_01', type: 'dataElement' }, data);
-      expect(createServiceMock).toHaveBeenCalledOnceWith(mockModels, 'dhis', dataBroker);
-      expect(SERVICES.dhis.push).toHaveBeenCalledOnceWith(
+      expect(createServiceMock).toHaveBeenCalledExactlyOnceWith(mockModels, 'dhis', dataBroker);
+      expect(SERVICES.dhis.push).toHaveBeenCalledExactlyOnceWith(
         [DATA_ELEMENTS.DHIS_01],
         data,
         expect.objectContaining({ type: 'dataElement' }),
@@ -308,8 +316,8 @@ describe('DataBroker', () => {
       const data = [{ value: 1 }, { value: 2 }];
       const dataBroker = new DataBroker();
       await dataBroker.push({ code: ['DHIS_01', 'DHIS_02'], type: 'dataElement' }, data);
-      expect(createServiceMock).toHaveBeenCalledOnceWith(mockModels, 'dhis', dataBroker);
-      expect(SERVICES.dhis.push).toHaveBeenCalledOnceWith(
+      expect(createServiceMock).toHaveBeenCalledExactlyOnceWith(mockModels, 'dhis', dataBroker);
+      expect(SERVICES.dhis.push).toHaveBeenCalledExactlyOnceWith(
         [DATA_ELEMENTS.DHIS_01, DATA_ELEMENTS.DHIS_02],
         data,
         expect.objectContaining({ type: 'dataElement' }),
@@ -322,8 +330,8 @@ describe('DataBroker', () => {
       const data = { value: 2 };
       const dataBroker = new DataBroker();
       await dataBroker.delete({ code: 'DHIS_01', type: 'dataElement' }, data, options);
-      expect(createServiceMock).toHaveBeenCalledOnceWith(mockModels, 'dhis', dataBroker);
-      expect(SERVICES.dhis.delete).toHaveBeenCalledOnceWith(
+      expect(createServiceMock).toHaveBeenCalledExactlyOnceWith(mockModels, 'dhis', dataBroker);
+      expect(SERVICES.dhis.delete).toHaveBeenCalledExactlyOnceWith(
         DATA_ELEMENTS.DHIS_01,
         data,
         expect.objectContaining({
@@ -341,7 +349,7 @@ describe('DataBroker', () => {
           ['RESTRICTED_01'],
           {},
         ),
-      ).toBeRejectedWith('Missing permissions to the following data elements: RESTRICTED_01');
+      ).rejects.toThrow('Missing permissions to the following data elements: RESTRICTED_01');
     });
 
     it("throws an error if fetching for a data element in an entity the user doesn't have required permissions for", async () => {
@@ -350,7 +358,7 @@ describe('DataBroker', () => {
           ['RESTRICTED_01'],
           { organisationUnitCodes: ['TO'] },
         ),
-      ).toBeRejectedWith('Missing permissions to the following data elements:\nRESTRICTED_01');
+      ).rejects.toThrow('Missing permissions to the following data elements:\nRESTRICTED_01');
     });
 
     it("throws an error if any of data elements in fetch the user doesn't have required permissions for", async () => {
@@ -359,7 +367,7 @@ describe('DataBroker', () => {
           ['TUPAIA_01', 'RESTRICTED_01'],
           { organisationUnitCodes: ['TO'] },
         ),
-      ).toBeRejectedWith(`Missing permissions to the following data elements:\nRESTRICTED_01`);
+      ).rejects.toThrow('Missing permissions to the following data elements:\nRESTRICTED_01');
     });
 
     it("doesn't throw if the user has BES Admin access", async () => {
@@ -368,7 +376,7 @@ describe('DataBroker', () => {
           ['RESTRICTED_01'],
           { organisationUnitCodes: ['TO'] },
         ),
-      ).toResolve();
+      ).resolves.not.toThrow();
     });
 
     it("doesn't throw if the user has access to the data element in the requested entity", async () => {
@@ -425,8 +433,8 @@ describe('DataBroker', () => {
       const dataBroker = new DataBroker();
       const data = await dataBroker.pullAnalytics(['DHIS_01', 'DHIS_02'], options);
 
-      expect(createServiceMock).toHaveBeenCalledOnceWith(mockModels, 'dhis', dataBroker);
-      expect(SERVICES.dhis.pullAnalytics).toHaveBeenCalledOnceWith(
+      expect(createServiceMock).toHaveBeenCalledExactlyOnceWith(mockModels, 'dhis', dataBroker);
+      expect(SERVICES.dhis.pullAnalytics).toHaveBeenCalledExactlyOnceWith(
         [DATA_ELEMENTS.DHIS_01, DATA_ELEMENTS.DHIS_02],
         expect.objectContaining(options),
       );
@@ -453,11 +461,11 @@ describe('DataBroker', () => {
       expect(createServiceMock).toHaveBeenCalledTimes(2);
       expect(createServiceMock).toHaveBeenCalledWith(mockModels, 'dhis', dataBroker);
       expect(createServiceMock).toHaveBeenCalledWith(mockModels, 'tupaia', dataBroker);
-      expect(SERVICES.dhis.pullAnalytics).toHaveBeenCalledOnceWith(
+      expect(SERVICES.dhis.pullAnalytics).toHaveBeenCalledExactlyOnceWith(
         [DATA_ELEMENTS.DHIS_01, DATA_ELEMENTS.DHIS_02],
         expect.objectContaining(options),
       );
-      expect(SERVICES.tupaia.pullAnalytics).toHaveBeenCalledOnceWith(
+      expect(SERVICES.tupaia.pullAnalytics).toHaveBeenCalledExactlyOnceWith(
         [DATA_ELEMENTS.TUPAIA_01],
         expect.objectContaining(options),
       );
@@ -488,8 +496,8 @@ describe('DataBroker', () => {
       const dataBroker = new DataBroker();
       const data = await dataBroker.pullEvents(['DHIS_PROGRAM_01', 'DHIS_PROGRAM_02'], options);
 
-      expect(createServiceMock).toHaveBeenCalledOnceWith(mockModels, 'dhis', dataBroker);
-      expect(SERVICES.dhis.pullEvents).toHaveBeenCalledOnceWith(
+      expect(createServiceMock).toHaveBeenCalledExactlyOnceWith(mockModels, 'dhis', dataBroker);
+      expect(SERVICES.dhis.pullEvents).toHaveBeenCalledExactlyOnceWith(
         [DATA_GROUPS.DHIS_PROGRAM_01, DATA_GROUPS.DHIS_PROGRAM_02],
         expect.objectContaining(options),
       );
@@ -509,11 +517,11 @@ describe('DataBroker', () => {
       expect(createServiceMock).toHaveBeenCalledTimes(2);
       expect(createServiceMock).toHaveBeenCalledWith(mockModels, 'dhis', dataBroker);
       expect(createServiceMock).toHaveBeenCalledWith(mockModels, 'tupaia', dataBroker);
-      expect(SERVICES.dhis.pullEvents).toHaveBeenCalledOnceWith(
+      expect(SERVICES.dhis.pullEvents).toHaveBeenCalledExactlyOnceWith(
         [DATA_GROUPS.DHIS_PROGRAM_01, DATA_GROUPS.DHIS_PROGRAM_02],
         expect.objectContaining(options),
       );
-      expect(SERVICES.tupaia.pullEvents).toHaveBeenCalledOnceWith(
+      expect(SERVICES.tupaia.pullEvents).toHaveBeenCalledExactlyOnceWith(
         [DATA_GROUPS.TUPAIA_PROGRAM_01],
         expect.objectContaining(options),
       );
@@ -528,7 +536,7 @@ describe('DataBroker', () => {
   describe('pullDataElements()', () => {
     it('throws if the data elements belong to multiple services', async () => {
       const dataBroker = new DataBroker();
-      await expect(dataBroker.pullDataElements(['DHIS_01', 'TUPAIA_01'])).toBeRejectedWith(
+      await expect(dataBroker.pullDataElements(['DHIS_01', 'TUPAIA_01'])).rejects.toThrow(
         'Multiple data service types found, only a single service type expected',
       );
     });
@@ -537,8 +545,8 @@ describe('DataBroker', () => {
       const dataBroker = new DataBroker();
       await dataBroker.pullDataElements(['DHIS_01', 'DHIS_02'], options);
 
-      expect(createServiceMock).toHaveBeenCalledOnceWith(mockModels, 'dhis', dataBroker);
-      expect(SERVICES.dhis.pullMetadata).toHaveBeenCalledOnceWith(
+      expect(createServiceMock).toHaveBeenCalledExactlyOnceWith(mockModels, 'dhis', dataBroker);
+      expect(SERVICES.dhis.pullMetadata).toHaveBeenCalledExactlyOnceWith(
         [DATA_ELEMENTS.DHIS_01, DATA_ELEMENTS.DHIS_02],
         'dataElement',
         expect.objectContaining(options),
@@ -551,8 +559,8 @@ describe('DataBroker', () => {
       const dataBroker = new DataBroker();
       await dataBroker.pullDataGroup('DHIS_PROGRAM_01', options);
 
-      expect(createServiceMock).toHaveBeenCalledOnceWith(mockModels, 'dhis', dataBroker);
-      expect(SERVICES.dhis.pullMetadata).toHaveBeenCalledOnceWith(
+      expect(createServiceMock).toHaveBeenCalledExactlyOnceWith(mockModels, 'dhis', dataBroker);
+      expect(SERVICES.dhis.pullMetadata).toHaveBeenCalledExactlyOnceWith(
         [DATA_GROUPS.DHIS_PROGRAM_01],
         'dataGroup',
         expect.objectContaining(options),

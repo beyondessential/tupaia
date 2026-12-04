@@ -1,4 +1,4 @@
-import { when } from 'jest-when';
+import { describe, it, expect, vi } from 'vitest';
 
 import { groupEventsPerOrgUnit } from '../../../apiV1/measureBuilders/groupEventsPerOrgUnit';
 
@@ -84,8 +84,8 @@ const events = [
 ];
 
 const createAggregator = () => {
-  const fetchEvents = jest.fn();
-  when(fetchEvents)
+  const fetchEvents = vi.fn();
+  vi.when(fetchEvents)
     .calledWith(programCode, {
       dataServices,
       entityAggregation: config.entityAggregation,
@@ -96,7 +96,7 @@ const createAggregator = () => {
       trackedEntityInstance: undefined,
       eventId: undefined,
     })
-    .mockResolvedValue(events);
+    .thenResolve(events);
 
   return {
     fetchEvents,
@@ -153,8 +153,8 @@ describe('groupEventsPerOrgUnit', () => {
       },
     };
 
-    expect(
+    await expect(
       groupEventsPerOrgUnit(models, aggregator, {}, query, newConfig, entity),
-    ).toBeRejectedWith("Unknown operator: 'no-op'");
+    ).rejects.toThrow("Unknown operator: 'no-op'");
   });
 });

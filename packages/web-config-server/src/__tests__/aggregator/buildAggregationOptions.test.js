@@ -1,4 +1,4 @@
-import { when } from 'jest-when';
+import { describe, it, expect, vi } from 'vitest';
 
 import { Aggregator } from '@tupaia/aggregator';
 
@@ -11,10 +11,10 @@ const BASIC_ENTITY_AGGREGATION_OPTIONS = {
 };
 const BASIC_DATA_SOURCE_ENTITIES = [{ code: 'f1', name: 'Facility 1', type: 'facility' }];
 
-const mockFetchAncestorDetailsByDescendantCode = jest.fn();
-when(mockFetchAncestorDetailsByDescendantCode)
+const mockFetchAncestorDetailsByDescendantCode = vi.fn();
+vi.when(mockFetchAncestorDetailsByDescendantCode)
   .calledWith(['f1'], HIERARCHY_ID, 'district')
-  .mockResolvedValue({
+  .thenResolve({
     f1: {
       code: 'd9',
       name: 'District 9',

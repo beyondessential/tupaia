@@ -1,5 +1,5 @@
 import fs from 'node:fs';
-import { expect } from 'chai';
+import { describe, it, beforeAll, afterEach, expect } from 'vitest';
 import { TestableApp, resetTestData } from '../../testUtilities';
 import {
   BES_ADMIN_PERMISSION_GROUP,
@@ -39,7 +39,7 @@ describe('exportEntityPolygons: GET /export/entityPolygons/:id', () => {
   const { models } = app;
   const downloadedFiles = [];
 
-  before(async () => {
+  beforeAll(async () => {
     await resetTestData();
   });
 

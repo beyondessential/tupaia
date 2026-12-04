@@ -35,12 +35,7 @@ export class LocalSystemFactModel extends DatabaseModel {
    * @param {string | null} value
    */
   async set(key, value) {
-    const existing = await this.findOne({ key });
-    if (existing) {
-      await this.update({ key }, { value });
-    } else {
-      await this.create({ id: generateId(), key, value });
-    }
+    await this.updateOrCreate({ key }, { value });
   }
 
   /**
@@ -78,12 +73,18 @@ export class LocalSystemFactModel extends DatabaseModel {
       throw new Error('Project ID is required');
     }
 
-    /** @type {LocalSystemFactRecord | null} */
-    const existing = await this.findOne({ key: SyncFact.PROJECTS_IN_SYNC });
-    /** @type {Project['id'][]} */
-    const syncedProjects = existing?.value ? JSON.parse(existing.value) : [];
-    /** @type {Project['id'][]} */
-    const newSyncedProjects = [...new Set([...syncedProjects, projectId])];
-    await this.set(SyncFact.PROJECTS_IN_SYNC, JSON.stringify(newSyncedProjects));
+    // Add `projectId` to `projectsInSync` array, if not already in it (set semantics)
+    await this.database.executeSql(
+      `
+        INSERT INTO local_system_fact AS fact (id, key, value)
+          VALUES (?, ?, jsonb_build_array(?::text)::text)
+        ON CONFLICT (key)
+          DO UPDATE SET
+            value = (coalesce(NULLIF (fact.value, ''), '[]')::jsonb || EXCLUDED.value::jsonb)::text
+          WHERE
+            NOT (coalesce(NULLIF (fact.value, ''), '[]')::jsonb @> EXCLUDED.value::jsonb);
+      `,
+      [generateId(), SyncFact.PROJECTS_IN_SYNC, projectId],
+    );
   }
 }

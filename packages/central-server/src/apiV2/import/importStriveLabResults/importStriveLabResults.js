@@ -1,6 +1,5 @@
-import xlsx from 'xlsx';
-
 import { mapKeys, respond, UploadError, WorkBookParser } from '@tupaia/utils';
+import xlsx from '../../../utilities/xlsx';
 import { assertAnyPermissions, assertBESAdminAccess } from '../../../permissions';
 import { SurveyResponseImporter } from '../../utilities';
 import SURVEYS from './surveys.json';

@@ -1,5 +1,5 @@
-import xlsx from 'xlsx';
-import { expect } from 'chai';
+import { describe, it, beforeAll, afterEach, expect } from 'vitest';
+import xlsx from '../../../utilities/xlsx';
 import { buildAndInsertProjectsAndHierarchies, findOrCreateDummyRecord } from '@tupaia/database';
 import { TestableApp, resetTestData } from '../../testUtilities';
 import {
@@ -37,7 +37,7 @@ describe('exportEntities: GET /export/entities/:projectCode', () => {
   const app = new TestableApp();
   const { models } = app;
 
-  before(async () => {
+  beforeAll(async () => {
     await resetTestData();
     await buildAndInsertProjectsAndHierarchies(models, [
       {

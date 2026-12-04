@@ -1,3 +1,4 @@
+import { describe, it, expect, beforeAll } from 'vitest';
 import type { TestableServer } from '@tupaia/server-boilerplate';
 import { setupTestApp } from '../utilities';
 
@@ -17,7 +18,7 @@ describe('user', () => {
   });
 
   describe('/user (register user)', () => {
-    it('it invokes registerUser() on the CentralApi', async () => {
+    it('invokes registerUser() on the CentralApi', async () => {
       const userId = '1234';
       const user = { id: userId };
       const response = await app.post('user', {

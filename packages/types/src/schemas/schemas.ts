@@ -22518,7 +22518,7 @@ export const ViewPresentationOptionsSchema = {
 	]
 }
 export const DashboardItemConfigSchema = {
-	"description": "The master list of viz types.\nPlease also keep ../../utils/vizTypes up to date when making changes",
+	"description": "The master list of viz types.",
 	"anyOf": [
 		{
 			"description": "Matrix viz type",
@@ -50080,7 +50080,7 @@ export const DashboardItemSchema = {
 			"type": "string"
 		},
 		"config": {
-			"description": "The master list of viz types.\nPlease also keep ../../utils/vizTypes up to date when making changes",
+			"description": "The master list of viz types.",
 			"anyOf": [
 				{
 					"description": "Matrix viz type",
@@ -59123,7 +59123,7 @@ export const DashboardItemCreateSchema = {
 			"type": "string"
 		},
 		"config": {
-			"description": "The master list of viz types.\nPlease also keep ../../utils/vizTypes up to date when making changes",
+			"description": "The master list of viz types.",
 			"anyOf": [
 				{
 					"description": "Matrix viz type",
@@ -68160,7 +68160,7 @@ export const DashboardItemUpdateSchema = {
 			"type": "string"
 		},
 		"config": {
-			"description": "The master list of viz types.\nPlease also keep ../../utils/vizTypes up to date when making changes",
+			"description": "The master list of viz types.",
 			"anyOf": [
 				{
 					"description": "Matrix viz type",
@@ -103778,7 +103778,7 @@ export const DashboardWithMetadataSchema = {
 						"type": "string"
 					},
 					"config": {
-						"description": "The master list of viz types.\nPlease also keep ../../utils/vizTypes up to date when making changes",
+						"description": "The master list of viz types.",
 						"anyOf": [
 							{
 								"description": "Matrix viz type",

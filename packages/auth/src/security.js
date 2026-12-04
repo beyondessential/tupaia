@@ -22,7 +22,7 @@ export function getJwtToken(authHeader) {
   }
   if (!token) {
     throw new MalformedAuthorizationHeaderError(
-      `Invalid Authorization header: missing JSON Web Token`,
+      'Invalid Authorization header: missing JSON Web Token',
     );
   }
 

@@ -1,5 +1,4 @@
-import chai from 'chai';
-import sinon from 'sinon';
+import { describe, it, beforeAll, afterAll, afterEach, expect, vi } from 'vitest';
 import xlsx from 'xlsx';
 import {
   findOrCreateDummyRecord,
@@ -10,8 +9,6 @@ import {
 import { resetTestData, TestableApp } from '../../../testUtilities';
 import { TUPAIA_ADMIN_PANEL_PERMISSION_GROUP } from '../../../../permissions';
 import { INFO_COLUMN_HEADERS } from '../../../../apiV2/export/exportSurveyResponses';
-
-const { expect } = chai;
 
 const DEFAULT_POLICY = {
   DL: ['Public'],
@@ -47,10 +44,10 @@ describe('exportSurveyResponses(): GET export/surveysResponses', () => {
   let survey2;
   let user;
 
-  before(async () => {
+  beforeAll(async () => {
     await resetTestData();
 
-    sinon.stub(xlsx.utils, 'aoa_to_sheet');
+    vi.spyOn(xlsx.utils, 'aoa_to_sheet').mockReturnValue(undefined);
 
     user = await findOrCreateDummyRecord(models.user, {
       email: 'test_user@email.com',
@@ -154,13 +151,13 @@ describe('exportSurveyResponses(): GET export/surveysResponses', () => {
     ]);
   });
 
-  after(() => {
-    xlsx.utils.aoa_to_sheet.restore();
+  afterAll(() => {
+    xlsx.utils.aoa_to_sheet.mockRestore();
   });
 
   afterEach(() => {
     app.revokeAccess();
-    xlsx.utils.aoa_to_sheet.resetHistory();
+    xlsx.utils.aoa_to_sheet.mockClear();
   });
 
   describe('Test permissions when exporting survey responses', async () => {
@@ -173,7 +170,7 @@ describe('exportSurveyResponses(): GET export/surveysResponses', () => {
 
         expect(xlsx.utils.aoa_to_sheet).to.have.been.calledOnce;
 
-        const exportData = xlsx.utils.aoa_to_sheet.getCall(0).args[0];
+        const exportData = xlsx.utils.aoa_to_sheet.mock.calls[0][0];
         expectAccessibleExportDataHeaderRow(exportData);
       });
 
@@ -186,8 +183,8 @@ describe('exportSurveyResponses(): GET export/surveysResponses', () => {
         // Has access to both survey1 and survey2
         expect(xlsx.utils.aoa_to_sheet).to.have.been.calledTwice;
 
-        for (let i = 0; i < xlsx.utils.aoa_to_sheet.callCount; i++) {
-          const exportData = xlsx.utils.aoa_to_sheet.getCall(i).args[0];
+        for (let i = 0; i < xlsx.utils.aoa_to_sheet.mock.calls.length; i++) {
+          const exportData = xlsx.utils.aoa_to_sheet.mock.calls[i][0];
           expectAccessibleExportDataHeaderRow(exportData);
         }
       });
@@ -221,7 +218,7 @@ describe('exportSurveyResponses(): GET export/surveysResponses', () => {
         expect(xlsx.utils.aoa_to_sheet).to.have.been.calledOnce;
 
         // Check the permissions error message in survey1 sheet
-        const exportData = xlsx.utils.aoa_to_sheet.getCall(0).args[0];
+        const exportData = xlsx.utils.aoa_to_sheet.mock.calls[0][0];
         expect(exportData).to.be.deep.equal([[`You do not have export access to ${survey1.name}`]]);
       });
 
@@ -243,8 +240,8 @@ describe('exportSurveyResponses(): GET export/surveysResponses', () => {
 
         // Sheet order is non-deterministic
         const sheetExportData = [
-          xlsx.utils.aoa_to_sheet.getCall(0).args[0],
-          xlsx.utils.aoa_to_sheet.getCall(1).args[0],
+          xlsx.utils.aoa_to_sheet.mock.calls[0][0],
+          xlsx.utils.aoa_to_sheet.mock.calls[1][0],
         ];
 
         // Use length of response to make an informed guess which survey is in each sheet
@@ -273,7 +270,7 @@ describe('exportSurveyResponses(): GET export/surveysResponses', () => {
 
       expect(xlsx.utils.aoa_to_sheet).to.have.been.calledOnce;
 
-      const exportData = xlsx.utils.aoa_to_sheet.getCall(0).args[0];
+      const exportData = xlsx.utils.aoa_to_sheet.mock.calls[0][0];
 
       const userAnswerRow = exportData.find(row => row[1] === 'User');
       expect(userAnswerRow.includes('Test User (test_user)')).to.be.true;
@@ -287,7 +284,7 @@ describe('exportSurveyResponses(): GET export/surveysResponses', () => {
 
       expect(xlsx.utils.aoa_to_sheet).to.have.been.calledOnce;
 
-      const exportData = xlsx.utils.aoa_to_sheet.getCall(0).args[0];
+      const exportData = xlsx.utils.aoa_to_sheet.mock.calls[0][0];
 
       const userAnswerRow = exportData.find(row => row[1] === 'User');
 
@@ -303,7 +300,7 @@ describe('exportSurveyResponses(): GET export/surveysResponses', () => {
 
     expect(xlsx.utils.aoa_to_sheet).to.have.been.calledOnce;
 
-    const exportData = xlsx.utils.aoa_to_sheet.getCall(0).args[0];
+    const exportData = xlsx.utils.aoa_to_sheet.mock.calls[0][0];
 
     const entityNameRow = exportData.find(row => row.includes('Entity Name'));
     expect(entityNameRow.includes(gsCountry.name)).to.be.true;

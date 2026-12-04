@@ -12,15 +12,18 @@
   "main": "dist/index.js",
   "scripts": {
     "build": "rimraf dist && tsc",
-    "lint": "yarn package:lint",
-    "lint:fix": "yarn lint --fix",
+    "lint": "yarn run package:lint",
+    "lint:fix": "yarn run lint --fix",
     "start": "node dist",
     "start-dev": "yarn package:start:backend-start-dev 9997",
     "start-verbose": "LOG_LEVEL=debug yarn start-dev",
     "setup-test": "yarn workspace @tupaia/database setup-test-database",
-    "test": "yarn package:test:withdb",
+    "test": "yarn run package:test:withdb",
     "test:coverage": "yarn test --coverage"
   },
+  "browserslist": [
+    "node 26"
+  ],
   "dependencies": {
     "@tupaia/access-policy": "workspace:*",
     "@tupaia/aggregator": "workspace:*",
@@ -38,7 +41,7 @@
     "compression": "^1.8.2",
     "cookie-parser": "^1.4.7",
     "cors": "^2.8.5",
-    "es-toolkit": "^1.46.0",
+    "es-toolkit": "^1.53.2",
     "express": "^4.22.3",
     "moment": "^2.24.0",
     "moment-timezone": "^0.5.45",
@@ -47,9 +50,11 @@
     "xlsx": "file:../../vendor/xlsx-0.20.3.tgz"
   },
   "devDependencies": {
-    "jest": "^29.7.0",
-    "jest-when": "^3.6.0",
+    "@tupaia/test-utils": "workspace:*",
+    "@types/node": "^26.6.6",
     "rimraf": "^6.1.4",
-    "typescript": "~6.0.3"
+    "typescript": "~6.0.3",
+    "vite": "^8.3.8",
+    "vitest": "^5.1.1"
   }
 }

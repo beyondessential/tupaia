@@ -1,12 +1,10 @@
-import chai from 'chai';
+import { describe, it, beforeAll, afterAll, afterEach, expect } from 'vitest';
 import { findOrCreateDummyRecord, generateId } from '@tupaia/database';
 import {
   TUPAIA_ADMIN_PANEL_PERMISSION_GROUP,
   BES_ADMIN_PERMISSION_GROUP,
 } from '../../../permissions';
 import { TestableApp } from '../../testUtilities';
-
-const { expect } = chai;
 
 describe("Editing an entity's name", async () => {
   const BES_ADMIN_POLICY = {
@@ -26,7 +24,7 @@ describe("Editing an entity's name", async () => {
     name: 'original_name',
     country_code: 'SB',
   };
-  before(async () => {
+  beforeAll(async () => {
     await findOrCreateDummyRecord(models.entity, ENTITY);
   });
 
@@ -141,7 +139,7 @@ describe("Syncing an entity's bounds with its GIS polygon", async () => {
     return row.matches;
   };
 
-  before(async () => {
+  beforeAll(async () => {
     await findOrCreateDummyRecord(models.entity, ENTITY);
     // Seed a stale bounds, as if left over from a previously linked polygon.
     await models.database.executeSql(
@@ -159,7 +157,7 @@ describe("Syncing an entity's bounds with its GIS polygon", async () => {
     polygonId = id;
   });
 
-  after(async () => {
+  afterAll(async () => {
     await models.entity.delete({ id: ENTITY.id });
     await models.database.executeSql('DELETE FROM entity_polygon WHERE id = ?;', [polygonId]);
   });

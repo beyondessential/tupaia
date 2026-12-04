@@ -1,14 +1,15 @@
+import { describe, it, beforeEach, expect, vi } from 'vitest';
 import { NextFunction } from 'express';
 
-jest.mock('../utils/generateFrontendExcludedFilter', () => ({
-  generateFrontendExcludedFilter: jest.fn().mockResolvedValue({}),
-  getTypesToExclude: jest.fn().mockResolvedValue([]),
+vi.mock('../utils/generateFrontendExcludedFilter', () => ({
+  generateFrontendExcludedFilter: vi.fn().mockResolvedValue({}),
+  getTypesToExclude: vi.fn().mockResolvedValue([]),
 }));
 
 import { EntitiesRoute } from '../routes/EntitiesRoute';
 
-const getDescendantsOfEntity = jest.fn().mockResolvedValue([]);
-const findById = jest.fn();
+const getDescendantsOfEntity = vi.fn().mockResolvedValue([]);
+const findById = vi.fn();
 
 const makeMockRequest = (overwrites: any) => ({
   params: { projectCode: 'explore', rootEntityCode: 'WS' },
@@ -25,8 +26,8 @@ const makeMockRequest = (overwrites: any) => ({
   ...overwrites,
 });
 
-const mockResponse: any = { json: jest.fn(), status: jest.fn() };
-const mockNext: NextFunction = jest.fn();
+const mockResponse: any = { json: vi.fn(), status: vi.fn() };
+const mockNext: NextFunction = vi.fn();
 
 class TestableEntitiesRoute extends EntitiesRoute {
   public constructor(params: any) {
@@ -37,7 +38,7 @@ class TestableEntitiesRoute extends EntitiesRoute {
 }
 
 describe('EntitiesRoute', () => {
-  beforeEach(() => jest.clearAllMocks());
+  beforeEach(() => vi.clearAllMocks());
 
   it('resolves an in-project scan directly, skipping the code fallback', async () => {
     getDescendantsOfEntity.mockResolvedValue([

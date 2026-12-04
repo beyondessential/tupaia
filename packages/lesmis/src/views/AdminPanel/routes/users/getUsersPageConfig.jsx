@@ -5,7 +5,6 @@ import { getColumnFilter, getVerifiedFilter } from '../../table/columnTypes';
 import { getBaseEditorConfigs, getCreateConfigs, getImportConfigs } from '../helpers';
 
 export const getUsersPageConfig = translate => {
-  // eslint-disable-next-line react/prop-types
   const VerifiedCell = ({ value }) => {
     if (value === 'verified') {
       return translate('admin.yes');

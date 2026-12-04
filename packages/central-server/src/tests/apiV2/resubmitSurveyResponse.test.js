@@ -1,10 +1,8 @@
-import chai from 'chai';
+import { describe, it, beforeAll, afterAll, expect } from 'vitest';
 
 import { buildAndInsertSurveyResponses, buildAndInsertSurveys, generateId } from '@tupaia/database';
 import { EntityTypeEnum, QuestionType } from '@tupaia/types';
 import { TestableApp, expectSuccess, upsertEntity } from '../testUtilities';
-
-const { expect } = chai;
 
 const ENTITY_ID = generateId();
 
@@ -16,7 +14,7 @@ describe('resubmit surveyResponse endpoint', () => {
   const app = new TestableApp();
   const { models } = app;
 
-  before(async () => {
+  beforeAll(async () => {
     await app.grantFullAccess();
 
     await upsertEntity({
@@ -50,7 +48,7 @@ describe('resubmit surveyResponse endpoint', () => {
     surveyId = survey.id;
   });
 
-  after(() => {
+  afterAll(() => {
     app.revokeAccess();
   });
 

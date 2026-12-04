@@ -1,4 +1,4 @@
-import chai from 'chai';
+import { describe, it, beforeAll, afterEach, expect } from 'vitest';
 import {
   buildAndInsertSurvey,
   findOrCreateDummyRecord,
@@ -16,8 +16,6 @@ import {
   BES_ADMIN_PERMISSION_GROUP,
 } from '../../../permissions';
 import { expectPermissionError } from '../../testUtilities/expectResponseError';
-
-const { expect } = chai;
 
 const DEFAULT_POLICY = {
   DL: ['Public'],
@@ -64,7 +62,7 @@ describe('Create and Edit Surveys', () => {
   let project1;
   let project2;
 
-  before(async () => {
+  beforeAll(async () => {
     await resetTestData();
 
     adminPermissionGroup = await findOrCreateDummyRecord(models.permissionGroup, {
@@ -364,7 +362,7 @@ describe('Create and Edit Surveys', () => {
         await app.grantAccess(DEFAULT_POLICY);
 
         const response = await app.multipartPost({
-          endpoint: `surveys`,
+          endpoint: 'surveys',
           payload: {
             ...BASIC_SURVEY_CREATE_PAYLOAD,
             name: 'NEW_TEST_SURVEY_1', // must be unique
@@ -384,7 +382,7 @@ describe('Create and Edit Surveys', () => {
         await app.grantAccess(BES_ADMIN_POLICY);
 
         const response = await app.multipartPost({
-          endpoint: `surveys`,
+          endpoint: 'surveys',
           payload: {
             ...BASIC_SURVEY_CREATE_PAYLOAD,
             name: 'NEW_TEST_SURVEY_2', // must be unique
@@ -412,7 +410,7 @@ describe('Create and Edit Surveys', () => {
         await app.grantAccess(policy);
 
         const response = await app.multipartPost({
-          endpoint: `surveys`,
+          endpoint: 'surveys',
           payload: {
             ...BASIC_SURVEY_CREATE_PAYLOAD,
             name: 'NEW_TEST_SURVEY_3', // must be unique
@@ -430,7 +428,7 @@ describe('Create and Edit Surveys', () => {
         await app.grantAccess(DEFAULT_POLICY);
 
         const response = await app.multipartPost({
-          endpoint: `surveys`,
+          endpoint: 'surveys',
           payload: {
             ...BASIC_SURVEY_CREATE_PAYLOAD,
             name: 'NEW_TEST_SURVEY_3', // must be unique
@@ -455,7 +453,7 @@ describe('Create and Edit Surveys', () => {
       await app.grantAccess(DEFAULT_POLICY);
 
       const response = await app.multipartPost({
-        endpoint: `surveys`,
+        endpoint: 'surveys',
         payload: {
           ...BASIC_SURVEY_CREATE_PAYLOAD,
           name: 'new_survey_import_1_test', // must be unique

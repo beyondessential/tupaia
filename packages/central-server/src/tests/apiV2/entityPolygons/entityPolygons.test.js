@@ -1,4 +1,4 @@
-import { expect } from 'chai';
+import { describe, it, beforeAll, afterEach, expect } from 'vitest';
 import { TestableApp, resetTestData } from '../../testUtilities';
 import { BES_ADMIN_PERMISSION_GROUP, TUPAIA_ADMIN_PANEL_PERMISSION_GROUP } from '../../../permissions';
 
@@ -34,7 +34,7 @@ describe('entityPolygons CRUD', () => {
   const app = new TestableApp();
   const { models } = app;
 
-  before(async () => {
+  beforeAll(async () => {
     await resetTestData();
   });
 

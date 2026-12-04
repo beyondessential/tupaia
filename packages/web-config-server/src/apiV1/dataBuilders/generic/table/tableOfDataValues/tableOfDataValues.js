@@ -71,7 +71,6 @@ export class TableOfDataValuesBuilder extends DataBuilder {
       const excludedValue = this.config[EXCLUDED_VALUE];
       newData.rows.forEach(row => {
         Object.entries(row).forEach(([key, value]) => {
-          // eslint-disable-next-line no-param-reassign
           if (value === excludedValue) delete row[key];
         });
       });

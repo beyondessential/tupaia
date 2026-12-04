@@ -1,12 +1,10 @@
-import chai from 'chai';
+import { describe, it, beforeAll, afterAll, afterEach, expect } from 'vitest';
 import { buildAndInsertProjectsAndHierarchies, clearTestData } from '@tupaia/database';
 import {
   BES_ADMIN_PERMISSION_GROUP,
   TUPAIA_ADMIN_PANEL_PERMISSION_GROUP,
 } from '../../../permissions';
 import { TestableApp, resetTestData, setupDashboardTestData } from '../../testUtilities';
-
-const { expect } = chai;
 
 describe('Permissions checker for CreateDashboardMailingList', async () => {
   const DEFAULT_POLICY = {
@@ -26,7 +24,7 @@ describe('Permissions checker for CreateDashboardMailingList', async () => {
   let nationalDashboard1;
   let nationalDashboard2;
 
-  before(async () => {
+  beforeAll(async () => {
     await resetTestData();
 
     [{ project, entities }] = await buildAndInsertProjectsAndHierarchies(models, [
@@ -50,7 +48,7 @@ describe('Permissions checker for CreateDashboardMailingList', async () => {
     app.revokeAccess();
   });
 
-  after(async () => {
+  afterAll(async () => {
     await clearTestData(models.database);
   });
 
@@ -63,7 +61,7 @@ describe('Permissions checker for CreateDashboardMailingList', async () => {
           LA: ['Public'],
         });
 
-        const { body: result } = await app.post(`dashboardMailingLists`, {
+        const { body: result } = await app.post('dashboardMailingLists', {
           body: {
             dashboard_id: nationalDashboard2.id,
             project_id: project.id,
@@ -78,7 +76,7 @@ describe('Permissions checker for CreateDashboardMailingList', async () => {
     describe('Sufficient permission', async () => {
       it('Allow creation of a dashboard mailing list entry for a dashboard we have permission for', async () => {
         await app.grantAccess(DEFAULT_POLICY);
-        await app.post(`dashboardMailingLists`, {
+        await app.post('dashboardMailingLists', {
           body: {
             dashboard_id: nationalDashboard1.id,
             project_id: project.id,
@@ -95,7 +93,7 @@ describe('Permissions checker for CreateDashboardMailingList', async () => {
 
       it('Allow creation of a dashboard mailing list by Tupaia Admin user', async () => {
         await app.grantAccess(BES_ADMIN_POLICY);
-        await app.post(`dashboardMailingLists`, {
+        await app.post('dashboardMailingLists', {
           body: {
             dashboard_id: nationalDashboard2.id,
             project_id: project.id,
@@ -114,7 +112,7 @@ describe('Permissions checker for CreateDashboardMailingList', async () => {
     describe('Invalid input', async () => {
       it('Throw a input validation error if we do not have dashboard_id', async () => {
         await app.grantAccess(DEFAULT_POLICY);
-        const { body: result } = await app.post(`dashboardMailingLists`, {
+        const { body: result } = await app.post('dashboardMailingLists', {
           body: {
             project_id: project.id,
             entity_id: entities.find(({ code }) => code === 'KI').id,
@@ -126,7 +124,7 @@ describe('Permissions checker for CreateDashboardMailingList', async () => {
 
       it('Throw a input validation error if we do not have project_id', async () => {
         await app.grantAccess(DEFAULT_POLICY);
-        const { body: result } = await app.post(`dashboardMailingLists`, {
+        const { body: result } = await app.post('dashboardMailingLists', {
           body: {
             dashboard_id: nationalDashboard1.id,
             entity_id: entities.find(({ code }) => code === 'KI').id,
@@ -138,7 +136,7 @@ describe('Permissions checker for CreateDashboardMailingList', async () => {
 
       it('Throw a input validation error if we do not have entity_id', async () => {
         await app.grantAccess(DEFAULT_POLICY);
-        const { body: result } = await app.post(`dashboardMailingLists`, {
+        const { body: result } = await app.post('dashboardMailingLists', {
           body: {
             dashboard_id: nationalDashboard1.id,
             project_id: project.id,

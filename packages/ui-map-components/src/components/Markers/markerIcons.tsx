@@ -1,5 +1,3 @@
-/* eslint-disable react/prop-types */
-
 import L from 'leaflet';
 import React, { type ElementType } from 'react';
 import ReactDOMServer from 'react-dom/server';

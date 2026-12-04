@@ -1,49 +1,51 @@
+import { describe, it, beforeEach, expect, vi } from 'vitest';
+import type { MockedFunction } from 'vitest';
 import { ClientSyncManager } from '../../sync/ClientSyncManager';
 import { clearDatabase } from '../../database/clearDatabase';
 import { getDataVersionAction, stampDataVersion } from '../../sync/dataVersion';
 import { hasOutgoingChanges } from '../../sync/hasOutgoingChanges';
 import { DatatrakWebModelRegistry } from '../../types';
 
-jest.mock('../../sync/dataVersion', () => ({
-  getDataVersionAction: jest.fn(),
-  stampDataVersion: jest.fn(),
+vi.mock('../../sync/dataVersion', () => ({
+  getDataVersionAction: vi.fn(),
+  stampDataVersion: vi.fn(),
 }));
-jest.mock('../../database/clearDatabase', () => ({
-  clearDatabase: jest.fn(),
+vi.mock('../../database/clearDatabase', () => ({
+  clearDatabase: vi.fn(),
 }));
-jest.mock('../../sync/hasOutgoingChanges', () => ({
-  hasOutgoingChanges: jest.fn(),
+vi.mock('../../sync/hasOutgoingChanges', () => ({
+  hasOutgoingChanges: vi.fn(),
 }));
-jest.mock('@tupaia/sync', () => ({
-  ...jest.requireActual('@tupaia/sync'),
-  getModelsForPush: jest.fn(() => []),
+vi.mock('@tupaia/sync', async () => ({
+  ...(await vi.importActual('@tupaia/sync')),
+  getModelsForPush: vi.fn(() => []),
 }));
 
-const mockGetDataVersionAction = getDataVersionAction as jest.MockedFunction<
+const mockGetDataVersionAction = getDataVersionAction as MockedFunction<
   typeof getDataVersionAction
 >;
-const mockStampDataVersion = stampDataVersion as jest.MockedFunction<typeof stampDataVersion>;
-const mockClearDatabase = clearDatabase as jest.MockedFunction<typeof clearDatabase>;
-const mockHasOutgoingChanges = hasOutgoingChanges as jest.MockedFunction<typeof hasOutgoingChanges>;
+const mockStampDataVersion = stampDataVersion as MockedFunction<typeof stampDataVersion>;
+const mockClearDatabase = clearDatabase as MockedFunction<typeof clearDatabase>;
+const mockHasOutgoingChanges = hasOutgoingChanges as MockedFunction<typeof hasOutgoingChanges>;
 
 const SESSION_ID = 'session-1';
 const STARTED_AT_TICK = 42;
 
 const createManager = () => {
-  const addProjectForSync = jest.fn().mockResolvedValue(undefined);
+  const addProjectForSync = vi.fn().mockResolvedValue(undefined);
   const models = {
     database: {},
     localSystemFact: { addProjectForSync },
-    getModels: jest.fn(() => []),
-    clearCache: jest.fn(),
+    getModels: vi.fn(() => []),
+    clearCache: vi.fn(),
   } as unknown as DatatrakWebModelRegistry;
 
   const manager = new ClientSyncManager(models, 'device-1');
-  const pushChanges = jest.spyOn(manager, 'pushChanges').mockResolvedValue(undefined);
-  const getProjectsInSync = jest
+  const pushChanges = vi.spyOn(manager, 'pushChanges').mockResolvedValue(undefined);
+  const getProjectsInSync = vi
     .spyOn(manager, 'getProjectsInSync')
     .mockResolvedValue(['projectA', 'projectB']);
-  jest.spyOn(manager, 'setProgress').mockImplementation(() => {});
+  vi.spyOn(manager, 'setProgress').mockImplementation(() => {});
 
   // ensureDataVersion is private; call it through a typed accessor.
   const ensureDataVersion = (): Promise<boolean> =>
@@ -54,7 +56,7 @@ const createManager = () => {
 
 describe('ClientSyncManager.ensureDataVersion', () => {
   beforeEach(() => {
-    jest.clearAllMocks();
+    vi.clearAllMocks();
     mockHasOutgoingChanges.mockResolvedValue(false);
   });
 

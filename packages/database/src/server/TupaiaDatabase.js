@@ -20,18 +20,26 @@ export class TupaiaDatabase extends BaseDatabase {
   static #handlerDebounceDurationMs = 250;
 
   /**
-   * @param {TupaiaDatabase} [transactingConnection]
+   * @param {Knex.Transaction} [transactingConnection]
    * @param {DatabaseChangeChannel} [transactingChangeChannel]
-
    */
   constructor(transactingConnection, transactingChangeChannel) {
-    super(transactingConnection, transactingChangeChannel, 'pg', getConnectionConfig);
+    super(transactingConnection, {
+      client: 'pg',
+      getConnectionConfig,
+      // Knex defaults to { min: 2, max: 10 }. With several pools per server process, the min-2
+      // floor holds dozens of idle connections open per app server (including old servers
+      // mid-redeploy), so let idle pools drain to zero.
+      pool: { min: 0, max: 10 },
+    });
 
     autobind(this);
 
     this.changeHandlers = {};
     this.handlerLock = new Multilock();
+    this.transactingChangeChannel = transactingChangeChannel;
     this.changeChannel = null; // changeChannel is lazily instantiated - not every database needs it
+    this.changeChannelPromise = null;
   }
 
   /** @override */

@@ -1,4 +1,4 @@
-import { expect } from 'chai';
+import { describe, it, beforeAll, afterEach, expect } from 'vitest';
 import { RECORDS, buildAndInsertProjectsAndHierarchies, generateId } from '@tupaia/database';
 import { canonicaliseEntityParentIds } from '../../../apiV2/meditrakApp/meditrakSync/canonicaliseParentIds';
 import { TestableApp, resetTestData } from '../../testUtilities';
@@ -28,7 +28,7 @@ describe('canonicaliseEntityParentIds', () => {
   let projectA;
   let projectB;
 
-  before(async () => {
+  beforeAll(async () => {
     await resetTestData();
     const created = await buildAndInsertProjectsAndHierarchies(models, [
       { code: 'mc_canon_project_a', name: 'mc canon A', entities: [] },

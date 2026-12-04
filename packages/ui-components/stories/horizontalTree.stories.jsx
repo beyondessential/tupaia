@@ -1,4 +1,5 @@
-import { randomIntBetween, sleep } from '@tupaia/utils';
+import { sleep } from '@tupaia/utils';
+import { randomInt } from 'es-toolkit/math';
 import React from 'react';
 import styled from 'styled-components';
 import { HorizontalTree } from '../src/components';
@@ -14,12 +15,12 @@ const Container = styled.div`
 `;
 
 const fetchRoot = async () => {
-  await sleep(randomIntBetween(200, 1200));
+  await sleep(randomInt(200, 1200));
   return getHierarchies();
 };
 
 const fetchBranch = async (rootNode, node) => {
-  await sleep(randomIntBetween(200, 1200));
+  await sleep(randomInt(200, 1200));
   return getEntityDescendants(rootNode.code, node.code);
 };
 

@@ -1,3 +1,4 @@
+import { describe, it, expect } from 'vitest';
 import { buildAnalyticsFromDhisEventAnalytics } from '../../../../services/dhis/builders/buildAnalyticsFromDhisEventAnalytics';
 import { EVENT_ANALYTICS } from './buildAnalytics.fixtures';
 import { createModelsStub } from '../DhisService.stubs';
@@ -7,13 +8,13 @@ import type { Analytic } from '../../../../types';
 describe('buildAnalyticsFromDhisEventAnalytics', () => {
   const models = createModelsStub();
 
-  it('allows empty data element codes', () => {
-    expect(
+  it('allows empty data element codes', async () => {
+    await expect(
       buildAnalyticsFromDhisEventAnalytics(models, EVENT_ANALYTICS.withDataValues),
-    ).toResolve();
-    expect(
+    ).resolves.not.toThrow();
+    await expect(
       buildAnalyticsFromDhisEventAnalytics(models, EVENT_ANALYTICS.withDataValues, []),
-    ).toResolve();
+    ).resolves.not.toThrow();
   });
 
   it('returns an object with `results` and `metadata` fields', async () => {
@@ -21,7 +22,7 @@ describe('buildAnalyticsFromDhisEventAnalytics', () => {
       models,
       EVENT_ANALYTICS.withDataValues,
     );
-    expect(response).toContainKeys(['results', 'metadata']);
+    expect(response).to.include.all.keys(['results', 'metadata']);
   });
 
   describe('`results`', () => {

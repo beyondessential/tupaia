@@ -1,3 +1,4 @@
+import { describe, it, expect, beforeAll, beforeEach, afterAll, afterEach, vi } from 'vitest';
 import { createServer } from 'node:http';
 import { fetchWithTimeout, stringifyQuery } from '../request';
 
@@ -8,7 +9,7 @@ describe('request', () => {
   describe('fetchWithTimeout()', () => {
     beforeEach(() => {
       // mock fetch takes 20 ms to resolve, and rejects if aborted before then
-      jest.spyOn(global, 'fetch').mockImplementation(
+      vi.spyOn(global, 'fetch').mockImplementation(
         (_url, { signal }) =>
           new Promise((resolve, reject) => {
             const id = setTimeout(() => resolve('success'), 20);
@@ -21,7 +22,7 @@ describe('request', () => {
     });
 
     afterEach(() => {
-      jest.restoreAllMocks();
+      vi.restoreAllMocks();
     });
 
     it('resolves with request response if request is fast enough', async () => {

@@ -1,4 +1,6 @@
-import { createJestMockInstance } from '@tupaia/utils';
+import { describe, it, expect } from 'vitest';
+import { createMockInstance } from '@tupaia/test-utils';
+import { IndicatorApi } from '../../../IndicatorApi';
 import { AnalyticArithmeticBuilder } from '../../../Builder/AnalyticArithmeticBuilder/AnalyticArithmeticBuilder';
 import type { DbRecord } from '../../../types';
 import { createAggregator } from '../stubs';
@@ -6,7 +8,7 @@ import { AGGREGATOR_ANALYTICS } from './AnalyticArithmeticBuilder.fixtures';
 
 export const testBuildAnalytics = () => {
   const aggregator = createAggregator(AGGREGATOR_ANALYTICS);
-  const mockApi = createJestMockInstance('@tupaia/indicators', 'IndicatorApi', {
+  const mockApi = createMockInstance(IndicatorApi, {
     getAggregator: () => aggregator,
     buildAnalyticsForBuilders: () => [],
   });
@@ -44,7 +46,7 @@ export const testBuildAnalytics = () => {
       const builder = new AnalyticArithmeticBuilder(mockApi, indicator);
       const expected = valuesToAnalytics(expectedValues);
 
-      return expect(builder.buildAnalytics(fetchOptions)).resolves.toIncludeSameMembers(expected);
+      await expect(builder.buildAnalytics(fetchOptions)).resolves.to.have.deep.members(expected);
     });
   });
 
@@ -63,30 +65,27 @@ export const testBuildAnalytics = () => {
       [
         'complex expression - comparisons',
         '((Two + One) / (Five)) > ((One + One) / (Three))',
-        // eslint-disable-next-line no-constant-condition
         [(2 + 1) / 5 > (1 + 1) / 3 ? 1 : 0],
       ],
       [
         'complex expression - boolean operators',
         '(Three < Two) or ((Two > One) and not (Two > Five))',
-        // eslint-disable-next-line no-constant-condition
         [3 < 2 || (2 > 1 && !(2 > 5)) ? 1 : 0],
       ],
       [
         'complex expression - boolean operators',
         '(Three < 4 / 2) or ((Two > 1) and not (Two > (2 + 3)))',
-        // eslint-disable-next-line no-constant-condition, yoda
         [3 < 4 / 2 || (2 > 1 && !(2 > 2 + 3)) ? 1 : 0],
       ],
     ];
 
-    it.each(testData)('%s', (_, formula, expectedValues) => {
+    it.each(testData)('%s', async (_, formula, expectedValues) => {
       const config = { formula, aggregation: 'RAW' };
       const indicator = { code: 'TestAnalytics', builder: 'arithmetic', config };
       const builder = new AnalyticArithmeticBuilder(mockApi, indicator);
       const expected = valuesToAnalytics(expectedValues);
 
-      return expect(builder.buildAnalytics(fetchOptions)).resolves.toIncludeSameMembers(expected);
+      await expect(builder.buildAnalytics(fetchOptions)).resolves.to.have.deep.members(expected);
     });
   });
 
@@ -171,7 +170,7 @@ export const testBuildAnalytics = () => {
       ],
     ];
 
-    it.each(testData)('%s', (_, config, expectedDimensions) => {
+    it.each(testData)('%s', async (_, config, expectedDimensions) => {
       const indicator = {
         code: 'TestAnalytics',
         builder: 'arithmetic',
@@ -185,7 +184,7 @@ export const testBuildAnalytics = () => {
         value,
       }));
 
-      return expect(builder.buildAnalytics(fetchOptions)).resolves.toIncludeSameMembers(expected);
+      await expect(builder.buildAnalytics(fetchOptions)).resolves.to.have.deep.members(expected);
     });
   });
 };

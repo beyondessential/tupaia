@@ -1,9 +1,10 @@
+import { describe, it, beforeEach, expect, vi } from 'vitest';
 import { NextFunction } from 'express';
 import { EntityDescendantsRoute } from '../routes';
 
-const getDescendantsOfEntity = jest.fn().mockResolvedValue([]);
-const fetchResources = jest.fn().mockResolvedValue([]);
-const findById = jest.fn();
+const getDescendantsOfEntity = vi.fn().mockResolvedValue([]);
+const fetchResources = vi.fn().mockResolvedValue([]);
+const findById = vi.fn();
 
 const makeMockRequest = (overwrites: any) => ({
   query: { filter: {} },
@@ -22,8 +23,8 @@ const makeMockRequest = (overwrites: any) => ({
   ...overwrites,
 });
 
-const mockResponse: any = { json: jest.fn(), status: jest.fn() };
-const mockNext: NextFunction = jest.fn();
+const mockResponse: any = { json: vi.fn(), status: vi.fn() };
+const mockNext: NextFunction = vi.fn();
 
 class TestableEntityDescendantsRoute extends EntityDescendantsRoute {
   public constructor(params: any) {
@@ -34,7 +35,7 @@ class TestableEntityDescendantsRoute extends EntityDescendantsRoute {
 }
 
 describe('EntityDescendantsRoute', () => {
-  beforeEach(() => jest.clearAllMocks());
+  beforeEach(() => vi.clearAllMocks());
 
   it('resolves parentId → code via the DB (not the admin-panel-scoped central endpoint) and filters to children', async () => {
     findById.mockResolvedValue({ id: 'parent-id', code: 'PARENT_CODE' });

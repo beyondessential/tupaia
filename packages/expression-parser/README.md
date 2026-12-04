@@ -1,13 +1,15 @@
 # @tupaia/expression-parser
 
-This package exposes a wrapper around the [Math.js](https://mathjs.org) package, used for evaluating expressions.
+This package exposes a wrapper around the [Math.js](https://mathjs.org) package, used for evaluating
+expressions.
 
 Read more about Math.js: https://mathjs.org/docs/expressions/syntax.html
 
 ## Usage
 
-> [!TIP]
-> Creating a new `ExpressionParser` instance is relatively expensive (15–40 ms), so we suggest using a singleton pattern where possible.
+> [!TIP]\
+> Creating a new `ExpressionParser` instance is relatively expensive (15–40 ms), so we suggest using
+> a singleton pattern where possible.
 
 Evaluating an arithmetic expression:
 
@@ -40,5 +42,6 @@ expressionParser.evaluate('a > 2');  // returns false
 
 ## Limitations
 
-> [!WARNING]
-> Variable names cannot start with a number because the Math.js parser will parse it as implicit multiplication. For example, `5abc` ≡ `5 * abc`.
+> [!WARNING]\
+> Variable names cannot start with a number because the Math.js parser will parse it as implicit
+> multiplication. For example, `5abc` ≡ `5 * abc`.

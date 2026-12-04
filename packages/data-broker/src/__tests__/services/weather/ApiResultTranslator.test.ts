@@ -1,3 +1,4 @@
+import { describe, it, expect } from 'vitest';
 import { ApiResultTranslator } from '../../../services/weather/ApiResultTranslator';
 import type { EntityRecord } from '../../../types';
 

@@ -1,5 +1,4 @@
-// eslint-disable-next-line import/no-extraneous-dependencies
-import MockDate from 'mockdate';
+import { describe, it, expect, beforeAll, afterAll, vi } from 'vitest';
 import { constructAccessToken } from '@tupaia/auth';
 import {
   findOrCreateDummyRecord,
@@ -39,7 +38,7 @@ describe('socialFeed', () => {
   let authHeader: string;
 
   beforeAll(async () => {
-    MockDate.set(CURRENT_DATE_STUB);
+    vi.setSystemTime(CURRENT_DATE_STUB);
     const models = getTestModels() as TestModelRegistry;
 
     const insertedCountries = await Promise.all(
@@ -85,20 +84,20 @@ describe('socialFeed', () => {
   });
 
   afterAll(async () => {
-    MockDate.reset();
+    vi.useRealTimers();
     revokeAccess();
     await clearTestData(getTestDatabase());
   });
 
   describe('/socialFeed', () => {
-    it('it returns 500 if no auth header provided', async () => {
+    it('returns 500 if no auth header provided', async () => {
       const response = await app.get('socialFeed');
 
       expect(response.statusCode).toBe(500);
       expect(response.body.error).toMatch(/.*Authorization header required.*/);
     });
 
-    it('it returns the social feed with the leaderboard', async () => {
+    it('returns the social feed with the leaderboard', async () => {
       const response = await app.get('socialFeed', {
         headers: {
           Authorization: authHeader,
@@ -115,7 +114,7 @@ describe('socialFeed', () => {
       expect(filterItemFields(items)).toEqual(expectedItems);
     });
 
-    it('it filters by countryId', async () => {
+    it('filters by countryId', async () => {
       const response = await app.get('socialFeed', {
         headers: {
           Authorization: authHeader,
@@ -135,7 +134,7 @@ describe('socialFeed', () => {
       expect(filterItemFields(items)).toEqual(expectedItems);
     });
 
-    it('it filters by earliestCreationDate', async () => {
+    it('filters by earliestCreationDate', async () => {
       const earliestCreationDate = '2020-01-02';
       const response = await app.get('socialFeed', {
         headers: {
@@ -156,7 +155,7 @@ describe('socialFeed', () => {
       expect(filterItemFields(items)).toEqual(expectedItems);
     });
 
-    it('it can paginate', async () => {
+    it('can paginate', async () => {
       const firstPageResponse = await app.get('socialFeed', {
         headers: {
           Authorization: authHeader,

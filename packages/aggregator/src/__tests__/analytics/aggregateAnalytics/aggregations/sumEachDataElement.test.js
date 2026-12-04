@@ -1,3 +1,4 @@
+import { describe, expect, it } from 'vitest';
 import { sumEachDataElement } from '../../../../analytics/aggregateAnalytics/aggregations';
 
 describe('sumEachDataElement()', () => {
@@ -12,7 +13,7 @@ describe('sumEachDataElement()', () => {
       { dataElement: 'element2', organisationUnit: 'org1', period: '20200101', value: 10 },
       { dataElement: 'element1', organisationUnit: 'org3', period: '20200103', value: 3 },
     ];
-    expect(sumEachDataElement(testAnalytics)).toIncludeSameMembers([
+    expect(sumEachDataElement(testAnalytics)).to.have.deep.members([
       { dataElement: 'element1', value: 6 },
       { dataElement: 'element2', value: 10 },
     ]);
@@ -33,7 +34,7 @@ describe('sumEachDataElement()', () => {
       { dataElement: '__proto__', value: 4 },
       { dataElement: '__proto__', value: 5 },
     ];
-    expect(sumEachDataElement(testAnalytics)).toIncludeSameMembers([
+    expect(sumEachDataElement(testAnalytics)).to.have.deep.members([
       { dataElement: 'constructor', value: 3 },
       { dataElement: 'toString', value: 3 },
       { dataElement: '__proto__', value: 9 },

@@ -54,12 +54,14 @@ const Description = styled(Typography)`
   color: ${({ theme }) => theme.palette.text.secondary};
   margin-block: 1rem;
   margin-inline: auto;
-  max-width: 70ch;
+  max-inline-size: 70ch;
   text-align: center;
+  white-space: pre-line;
 `;
 
 const ExportDescription = styled(Typography)`
   margin-bottom: 0.3rem;
+  white-space: pre-line;
   word-break: break-word;
 `;
 

@@ -1,5 +1,4 @@
 import { get } from 'es-toolkit/compat';
-// eslint-disable-next-line no-unused-vars
 import { Moment } from 'moment'; // Used in jsdoc
 
 import { utcMoment } from '../datetime';
@@ -84,12 +83,12 @@ const createFieldToNumericPeriodType = fieldName =>
 const LENGTH_TO_NUMERIC_PERIOD_TYPE = createFieldToNumericPeriodType('length');
 
 const createAccessor = field => periodType => get(PERIOD_TYPE_CONFIG, [periodType, field]);
-export const periodTypeToFormat = createAccessor('format');
+const periodTypeToFormat = createAccessor('format');
 const periodTypeToLength = createAccessor('length');
 const periodTypeToGranularity = createAccessor('granularityOrder');
 const periodTypeToDisplayFormat = createAccessor('displayFormat');
 const toMomentShorthand = createAccessor('momentShorthand');
-export const periodTypeToMomentUnit = createAccessor('momentUnit');
+const periodTypeToMomentUnit = createAccessor('momentUnit');
 
 export const periodToType = (period = '') => {
   if (typeof period !== 'string') {

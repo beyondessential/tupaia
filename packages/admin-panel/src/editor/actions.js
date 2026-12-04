@@ -215,7 +215,6 @@ export const saveEdits =
           payload: editedFields,
         });
       } else {
-        // eslint-disable-next-line
         const request = isNew ? 'post' : 'put';
         await api[request](endpoint, null, editedFields);
       }

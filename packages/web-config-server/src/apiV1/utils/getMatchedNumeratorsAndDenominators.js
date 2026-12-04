@@ -17,7 +17,7 @@ export const getMatchedNumeratorsAndDenominators = (
   const storeResultByKey = (resultsObject, result) => {
     const existingResult = resultsObject[getResultKey(result)];
     if (!existingResult) {
-      resultsObject[getResultKey(result)] = { ...result }; // eslint-disable-line no-param-reassign
+      resultsObject[getResultKey(result)] = { ...result };
     } else {
       existingResult.value += result.value;
     }

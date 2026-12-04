@@ -20,7 +20,6 @@ const formatString = (value, config) => replaceValues(config.format, { value });
 
 const valueToGroup = (value, config) => {
   const { groups, defaultValue } = config;
-  // eslint-disable-next-line no-restricted-syntax
   for (const [groupName, groupCondition] of Object.entries(groups)) {
     if (checkValueSatisfiesCondition(value, groupCondition)) return groupName;
   }
@@ -34,7 +33,7 @@ const performSingleAnalyticOperation = (analytics, config, models) => {
   const filterValueMap = Object.fromEntries(filterKeys.map(key => [key, config[key]]));
   const filteredAnalytics = analytics.filter(analytic => some([analytic], filterValueMap));
   if (filteredAnalytics.length > 1) {
-    throw new Error(`Too many results passed to checkConditions (calculateOperationForAnalytics)`);
+    throw new Error('Too many results passed to checkConditions (calculateOperationForAnalytics)');
   } else if (filteredAnalytics.length === 0) {
     return NO_DATA_AVAILABLE;
   }
@@ -138,7 +137,7 @@ const performArithmeticOperation = async (analytics, arithmeticConfig, models) =
   const { operator, operands: operandConfigs, filter } = arithmeticConfig;
 
   if (!operandConfigs || operandConfigs.length < 2) {
-    throw new Error(`Must have 2 or more operands`);
+    throw new Error('Must have 2 or more operands');
   }
 
   const operands = await Promise.all(

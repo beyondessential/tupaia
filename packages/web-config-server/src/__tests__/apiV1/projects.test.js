@@ -1,3 +1,4 @@
+import { describe, it, expect, vi } from 'vitest';
 import { buildProjectsDataForFrontend } from '../../apiV1/projects';
 
 const TONGA = {
@@ -66,13 +67,13 @@ const createMockReq = ({ userJson = { userId: 'user1' } } = {}) => ({
     allows: (countryCode, permissionGroup) =>
       !!ACCESS_POLICY_BY_COUNTRY[countryCode]?.includes(permissionGroup),
   },
-  userHasAccess: jest.fn(),
+  userHasAccess: vi.fn(),
   models: {
     entity: {
-      find: jest.fn(async ({ id: ids }) => ENTITIES.filter(entity => ids.includes(entity.id))),
+      find: vi.fn(async ({ id: ids }) => ENTITIES.filter(entity => ids.includes(entity.id))),
     },
     accessRequest: {
-      find: jest.fn(async ({ user_id: userId, project_id: projectIds, approved }) =>
+      find: vi.fn(async ({ user_id: userId, project_id: projectIds, approved }) =>
         ACCESS_REQUESTS.filter(
           accessRequest =>
             accessRequest.user_id === userId &&
@@ -137,12 +138,14 @@ describe('buildProjectsDataForFrontend()', () => {
   it('computes access flags and home entity per project', async () => {
     const req = createMockReq();
     const projects = await buildProjectsDataForFrontend(allProjects, req);
-    expect(projects.map(({ code, hasAccess, hasPendingAccess, homeEntityCode }) => ({
-      code,
-      hasAccess,
-      hasPendingAccess,
-      homeEntityCode,
-    }))).toStrictEqual([
+    expect(
+      projects.map(({ code, hasAccess, hasPendingAccess, homeEntityCode }) => ({
+        code,
+        hasAccess,
+        hasPendingAccess,
+        homeEntityCode,
+      })),
+    ).toStrictEqual([
       // Access to Tonga via 'Admin'; single accessible entity becomes home entity
       { code: 'accessible', hasAccess: true, hasPendingAccess: false, homeEntityCode: 'TO' },
       // No access, but an unprocessed access request exists

@@ -7,6 +7,7 @@ export {
   getAdminPanelAllowedPermissionGroupIdsByCountryIds,
 } from './getAdminPanelAllowedCountries';
 export { getArrayQueryParameter } from './getArrayQueryParameter';
+export { getDeDuplicatedFileName } from './getDeDuplicatedFileName';
 export {
   hasAccessToEntityForVisualisation,
   hasVizBuilderAccessToEntity,

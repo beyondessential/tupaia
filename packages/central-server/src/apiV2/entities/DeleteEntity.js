@@ -15,7 +15,7 @@ export class DeleteEntity extends BESAdminDeleteHandler {
     });
     if (surveyResponsesForEntity.length > 0) {
       throw new Error(
-        `There are still survey responses for this entity, please clean them up before deleting this entity`,
+        'There are still survey responses for this entity, please clean them up before deleting this entity',
       );
     }
 

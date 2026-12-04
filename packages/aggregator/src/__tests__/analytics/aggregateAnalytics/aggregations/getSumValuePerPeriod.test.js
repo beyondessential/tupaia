@@ -1,3 +1,4 @@
+import { describe, expect, it } from 'vitest';
 import { PERIOD_TYPES } from '@tupaia/tsutils';
 import { getSumValuePerPeriod } from '../../../../analytics/aggregateAnalytics/aggregations';
 
@@ -16,7 +17,7 @@ describe('getSumValuePerPeriod()', () => {
       { dataElement: 'element1', organisationUnit: 'org2', period: '20200110', value: 8 },
       { dataElement: 'element2', organisationUnit: 'org1', period: '20200120', value: 16 },
     ];
-    expect(getSumValuePerPeriod(testAnalytics, {}, MONTH)).toIncludeSameMembers([
+    expect(getSumValuePerPeriod(testAnalytics, {}, MONTH)).to.have.deep.members([
       { dataElement: 'element1', organisationUnit: 'org1', period: '202001', value: 3 },
       { dataElement: 'element1', organisationUnit: 'org1', period: '202002', value: 4 },
       { dataElement: 'element1', organisationUnit: 'org2', period: '202001', value: 8 },
@@ -30,7 +31,7 @@ describe('getSumValuePerPeriod()', () => {
       { dataElement: 'element1', organisationUnit: 'org1', period: '20201231', value: 2 },
       { dataElement: 'element1', organisationUnit: 'org1', period: '20210601', value: 4 },
     ];
-    expect(getSumValuePerPeriod(testAnalytics, {}, YEAR)).toIncludeSameMembers([
+    expect(getSumValuePerPeriod(testAnalytics, {}, YEAR)).to.have.deep.members([
       { dataElement: 'element1', organisationUnit: 'org1', period: '2020', value: 3 },
       { dataElement: 'element1', organisationUnit: 'org1', period: '2021', value: 4 },
     ]);

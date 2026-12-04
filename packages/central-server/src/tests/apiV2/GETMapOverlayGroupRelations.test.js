@@ -1,10 +1,8 @@
-import chai from 'chai';
+import { describe, it, beforeAll, afterEach, expect } from 'vitest';
 
 import { addBaselineTestCountries, buildAndInsertProjectsAndHierarchies } from '@tupaia/database';
 import { BES_ADMIN_PERMISSION_GROUP, TUPAIA_ADMIN_PANEL_PERMISSION_GROUP } from '../../permissions';
 import { TestableApp, setupMapOverlayTestData } from '../testUtilities';
-
-const { expect } = chai;
 
 describe('Permissions checker for GETMapOverlayGroupRelations', async () => {
   const DEFAULT_POLICY = {
@@ -26,7 +24,7 @@ describe('Permissions checker for GETMapOverlayGroupRelations', async () => {
   let projectLevelMapOverlayGroupRelation1;
   let filterString;
 
-  before(async () => {
+  beforeAll(async () => {
     // Still create these existing entities just in case test database for some reasons do not have these records.
     await addBaselineTestCountries(models);
 
@@ -73,7 +71,7 @@ describe('Permissions checker for GETMapOverlayGroupRelations', async () => {
       const policy = {
         DL: ['Public'],
       };
-      app.grantAccess(policy);
+      await app.grantAccess(policy);
       const { body: result } = await app.get(
         `mapOverlayGroupRelations/${nationalMapOverlayGroupRelation1.id}`,
       );
@@ -85,7 +83,7 @@ describe('Permissions checker for GETMapOverlayGroupRelations', async () => {
       const policy = {
         DL: ['Public'],
       };
-      app.grantAccess(policy);
+      await app.grantAccess(policy);
       const { body: result } = await app.get(
         `mapOverlayGroupRelations/${projectLevelMapOverlayGroupRelation1.id}`,
       );
@@ -95,7 +93,7 @@ describe('Permissions checker for GETMapOverlayGroupRelations', async () => {
   });
 
   describe('GET /mapOverlayGroupRelations', async () => {
-    before(() => {
+    beforeAll(() => {
       const mapOverlayGroupRelationIds = [
         nationalMapOverlayGroupRelation1.id,
         nationalMapOverlayGroupRelation2.id,
@@ -115,7 +113,7 @@ describe('Permissions checker for GETMapOverlayGroupRelations', async () => {
         /* LA: ['Admin'], */
         TO: ['Admin'],
       };
-      app.grantAccess(policy);
+      await app.grantAccess(policy);
       const { body: results } = await app.get(`mapOverlayGroupRelations?${filterString}`);
 
       expect(results.map(r => r.id)).to.deep.equal([
@@ -125,7 +123,7 @@ describe('Permissions checker for GETMapOverlayGroupRelations', async () => {
     });
 
     it('Sufficient permissions: Should return the full list of map overlay group relations if we have BES admin access', async () => {
-      app.grantAccess(BES_ADMIN_POLICY);
+      await app.grantAccess(BES_ADMIN_POLICY);
       const { body: results } = await app.get(`mapOverlayGroupRelations?${filterString}`);
 
       expect(results.map(r => r.id)).to.deep.equal([
@@ -139,7 +137,7 @@ describe('Permissions checker for GETMapOverlayGroupRelations', async () => {
       const policy = {
         DL: ['Public'],
       };
-      app.grantAccess(policy);
+      await app.grantAccess(policy);
       const { body: results } = await app.get(`mapOverlayGroupRelations?${filterString}`);
 
       expect(results).to.be.empty;

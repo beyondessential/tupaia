@@ -1,3 +1,5 @@
+import { describe, it, beforeEach, expect, vi } from 'vitest';
+import type { MockedFunction } from 'vitest';
 import { SyncFact } from '@tupaia/constants';
 
 import { REQUIRED_DATA_VERSION } from '../../constants';
@@ -9,17 +11,17 @@ import {
 import { getSyncTick } from '../../sync/getSyncTick';
 import { DatatrakWebModelRegistry } from '../../types';
 
-jest.mock('../../sync/getSyncTick', () => ({
-  getSyncTick: jest.fn(),
+vi.mock('../../sync/getSyncTick', () => ({
+  getSyncTick: vi.fn(),
 }));
 
-const mockGetSyncTick = getSyncTick as jest.MockedFunction<typeof getSyncTick>;
+const mockGetSyncTick = getSyncTick as MockedFunction<typeof getSyncTick>;
 
 const createModels = (initialFacts: Record<string, string> = {}) => {
   const store = new Map<string, string>(Object.entries(initialFacts));
   const localSystemFact = {
-    get: jest.fn(async (key: string) => store.get(key) ?? null),
-    set: jest.fn(async (key: string, value: string) => {
+    get: vi.fn(async (key: string) => store.get(key) ?? null),
+    set: vi.fn(async (key: string, value: string) => {
       store.set(key, value);
     }),
   };
@@ -28,7 +30,7 @@ const createModels = (initialFacts: Record<string, string> = {}) => {
 
 describe('dataVersion', () => {
   beforeEach(() => {
-    jest.clearAllMocks();
+    vi.clearAllMocks();
   });
 
   describe('getStoredDataVersion', () => {

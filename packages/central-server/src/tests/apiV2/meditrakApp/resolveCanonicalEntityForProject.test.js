@@ -1,4 +1,4 @@
-import { expect } from 'chai';
+import { describe, it, beforeAll, afterEach, expect } from 'vitest';
 import { buildAndInsertProjectsAndHierarchies, generateId } from '@tupaia/database';
 import {
   createCachedEntityResolver,
@@ -29,7 +29,7 @@ describe('resolveCanonicalEntityForProject', () => {
   let projectA;
   let projectB;
 
-  before(async () => {
+  beforeAll(async () => {
     await resetTestData();
     const created = await buildAndInsertProjectsAndHierarchies(models, [
       { code: 'mc_resolve_project_a', name: 'mc resolve A', entities: [] },

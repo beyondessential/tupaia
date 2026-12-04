@@ -1,10 +1,11 @@
+import { describe, it, expect, vi, type Mock } from 'vitest';
 import { translateElementKeysInEventAnalytics } from '@tupaia/dhis-api';
 import type { DhisEventAnalytics } from '../../../../services/dhis/types';
 import { createApiProxyStub, createApiStub } from './DhisCodeToIdTranslator.stubs';
 
-jest.mock('@tupaia/dhis-api');
+vi.mock('@tupaia/dhis-api');
 
-const mockTranslateElementKeysInEventAnalytics = translateElementKeysInEventAnalytics as jest.Mock;
+const mockTranslateElementKeysInEventAnalytics = translateElementKeysInEventAnalytics as Mock;
 mockTranslateElementKeysInEventAnalytics.mockImplementation((a: DhisEventAnalytics) => a);
 
 const api = createApiStub();
@@ -17,7 +18,7 @@ describe('DhisCodeToIdTranslator', () => {
         dataElementCodes: ['EL1', 'EL2'],
         organisationUnitCodes: ['ORG1'],
       });
-      expect(api.getAnalytics).toHaveBeenCalledOnceWith({
+      expect(api.getAnalytics).toHaveBeenCalledExactlyOnceWith({
         dataElementIds: ['dhisId_el1', 'dhisId_el2'],
         organisationUnitIds: ['dhisId_ou1'],
         inputIdScheme: 'uid',
@@ -30,7 +31,7 @@ describe('DhisCodeToIdTranslator', () => {
         dataElementCodes: ['EL1', 'EL2'],
         organisationUnitCodes: ['ORG1', 'ORG2'], // org2 not present in mapping table, so doesn't have dhis id
       });
-      expect(api.getAnalytics).toHaveBeenCalledOnceWith({
+      expect(api.getAnalytics).toHaveBeenCalledExactlyOnceWith({
         dataElementCodes: ['EL1', 'EL2'],
         organisationUnitCodes: ['ORG1', 'ORG2'],
       });
@@ -41,7 +42,7 @@ describe('DhisCodeToIdTranslator', () => {
         dataElementCodes: ['EL1', 'EL3'], // EL3 does not have dhis id
         organisationUnitCodes: ['ORG1'],
       });
-      expect(api.getAnalytics).toHaveBeenCalledOnceWith({
+      expect(api.getAnalytics).toHaveBeenCalledExactlyOnceWith({
         dataElementCodes: ['EL1', 'EL3'],
         organisationUnitCodes: ['ORG1'],
       });
@@ -55,7 +56,7 @@ describe('DhisCodeToIdTranslator', () => {
         organisationUnitCodes: ['ORG1'],
         programCode: 'G1',
       });
-      expect(api.getEventAnalytics).toHaveBeenCalledOnceWith({
+      expect(api.getEventAnalytics).toHaveBeenCalledExactlyOnceWith({
         dataElementIdScheme: 'id',
         dataElementIds: ['dhisId_el1', 'dhisId_el2'],
         organisationUnitIds: ['dhisId_ou1'],
@@ -70,7 +71,7 @@ describe('DhisCodeToIdTranslator', () => {
         organisationUnitCodes: ['ORG1', 'ORG2'], // org2 not present in mapping table, so doesn't have dhis id
         programCode: 'G1',
       });
-      expect(api.getEventAnalytics).toHaveBeenCalledOnceWith({
+      expect(api.getEventAnalytics).toHaveBeenCalledExactlyOnceWith({
         dataElementIdScheme: 'id',
         dataElementIds: ['dhisId_el1', 'dhisId_el2'],
         organisationUnitCodes: ['ORG1', 'ORG2'],
@@ -84,7 +85,7 @@ describe('DhisCodeToIdTranslator', () => {
         organisationUnitCodes: ['ORG1'],
         programCode: 'G1',
       });
-      expect(translateElementKeysInEventAnalytics).toHaveBeenCalledOnceWith(
+      expect(translateElementKeysInEventAnalytics).toHaveBeenCalledExactlyOnceWith(
         api.getEventAnalytics({}),
         { dhisId_el1: 'EL1', dhisId_el2: 'EL2' },
       );
@@ -107,7 +108,7 @@ describe('DhisCodeToIdTranslator', () => {
         organisationUnitCodes: ['SOME_PARENT_ORG_UNIT'],
         programCode: 'G1',
       });
-      expect(api.getEventAnalytics).toHaveBeenCalledOnceWith({
+      expect(api.getEventAnalytics).toHaveBeenCalledExactlyOnceWith({
         dataElementIdScheme: 'id',
         dataElementIds: ['dhisId_el1', 'dhisId_el2'],
         organisationUnitCodes: ['SOME_PARENT_ORG_UNIT'],

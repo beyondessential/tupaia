@@ -1,3 +1,4 @@
+import { type MockInstance, vi } from 'vitest';
 import { Authenticator } from '@tupaia/auth';
 
 const PUBLIC_PERMISSION_GROUP = 'Public';
@@ -7,9 +8,9 @@ export const grantAccessToCountries = (countries: string[]) => {
   return grantAccess(policy);
 };
 
-let getAccessPolicyForUserMock: jest.SpyInstance;
+let getAccessPolicyForUserMock: MockInstance;
 export const grantAccess = (policy: Record<string, string[]>) => {
-  getAccessPolicyForUserMock = jest
+  getAccessPolicyForUserMock = vi
     .spyOn(Authenticator.prototype, 'getAccessPolicyForUser')
     .mockImplementation(async () => policy);
 };

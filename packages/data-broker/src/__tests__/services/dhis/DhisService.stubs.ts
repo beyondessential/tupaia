@@ -1,6 +1,7 @@
+import { vi } from 'vitest';
+import { createMockInstance } from '@tupaia/test-utils';
 import { createModelsStub as baseCreateModelsStub } from '@tupaia/database';
-import type { DhisApi } from '@tupaia/dhis-api';
-import { createJestMockInstance } from '@tupaia/utils';
+import { DhisApi } from '@tupaia/dhis-api';
 import * as GetDhisApi from '../../../services/dhis/getDhisApi';
 import type { DhisAnalytics, DhisEventAnalytics } from '../../../services/dhis/types';
 import type { Analytic, DataBrokerModelRegistry, Event } from '../../../types';
@@ -35,11 +36,11 @@ export const createMockDhisApi = ({
   getEventAnalyticsStub = async () => defaultAnalytics,
   serverName = SERVER_NAME,
 }: MockDhisApiData = {}): DhisApi => {
-  return createJestMockInstance('@tupaia/dhis-api', 'DhisApi', {
-    getAnalytics: jest.fn().mockResolvedValue(getAnalyticsResponse),
-    getEvents: jest.fn().mockResolvedValue(getEventsResponse),
-    getEventAnalytics: jest.fn(getEventAnalyticsStub),
-    fetchDataElements: jest
+  return createMockInstance(DhisApi, {
+    getAnalytics: vi.fn().mockResolvedValue(getAnalyticsResponse),
+    getEvents: vi.fn().mockResolvedValue(getEventsResponse),
+    getEventAnalytics: vi.fn(getEventAnalyticsStub),
+    fetchDataElements: vi
       .fn()
       .mockImplementation(async (codes: (keyof typeof DHIS_RESPONSE_DATA_ELEMENTS)[]) =>
         codes.map(
@@ -47,16 +48,16 @@ export const createMockDhisApi = ({
           {},
         ),
       ),
-    getResourceTypes: jest.fn().mockReturnValue({ DATA_ELEMENT: 'dataElement' }),
+    getResourceTypes: vi.fn().mockReturnValue({ DATA_ELEMENT: 'dataElement' }),
     serverName,
   });
 };
 
 export const stubGetDhisApi = (mockDhisApi: DhisApi) => {
   // Mock return value of all getDhisApi functions to return this mock api
-  jest.spyOn(GetDhisApi, 'getApiForDataSource').mockResolvedValue(mockDhisApi);
-  jest.spyOn(GetDhisApi, 'getApisForDataSources').mockResolvedValue([mockDhisApi]);
-  jest.spyOn(GetDhisApi, 'getApiFromServerName').mockResolvedValue(mockDhisApi);
+  vi.spyOn(GetDhisApi, 'getApiForDataSource').mockResolvedValue(mockDhisApi);
+  vi.spyOn(GetDhisApi, 'getApisForDataSources').mockResolvedValue([mockDhisApi]);
+  vi.spyOn(GetDhisApi, 'getApiFromServerName').mockResolvedValue(mockDhisApi);
 };
 
 export const createModelsStub = (): DataBrokerModelRegistry => {

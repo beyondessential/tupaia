@@ -1,3 +1,4 @@
+import { describe, it, expect, beforeAll, beforeEach, vi } from 'vitest';
 import {
   getTestModels,
   findOrCreateDummyRecord,
@@ -168,8 +169,8 @@ describe('Sync Lookup data', () => {
     await models.syncSession.delete({});
     await models.syncQueuedDevice.delete({});
 
-    jest.resetModules();
-    jest.clearAllMocks();
+    vi.resetModules();
+    vi.clearAllMocks();
   });
 
   it('Snapshots project linked records when it is a newly selected project', async () => {
@@ -375,7 +376,7 @@ describe('Sync Lookup data', () => {
     const expectedTock = CURRENT_SYNC_TICK + 4; // + 4 because tickTocked twice
     const originalTickTockImplementation = centralSyncManager.tickTockGlobalClock;
 
-    const spy = jest
+    const spy = vi
       .spyOn(centralSyncManager, 'tickTockGlobalClock')
       .mockImplementationOnce(originalTickTockImplementation)
       .mockImplementationOnce(async () => ({

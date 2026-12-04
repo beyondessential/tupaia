@@ -1,15 +1,17 @@
+import { describe, it, expect, vi } from 'vitest';
+import type { MockedFunction } from 'vitest';
 import { SYNC_SESSION_DIRECTION } from '../constants';
 import { findSyncSnapshotRecords } from '../utils/findSyncSnapshotRecords';
 import { updateSnapshotRecords } from '../utils/manageSnapshotTable';
 import { scopeIncomingEntitiesToProject } from '../utils/scopeIncomingEntitiesToProject';
 
-jest.mock('../utils/findSyncSnapshotRecords');
-jest.mock('../utils/manageSnapshotTable');
+vi.mock('../utils/findSyncSnapshotRecords');
+vi.mock('../utils/manageSnapshotTable');
 
-const mockFindSyncSnapshotRecords = findSyncSnapshotRecords as jest.MockedFunction<
+const mockFindSyncSnapshotRecords = findSyncSnapshotRecords as MockedFunction<
   typeof findSyncSnapshotRecords
 >;
-const mockUpdateSnapshotRecords = updateSnapshotRecords as jest.MockedFunction<
+const mockUpdateSnapshotRecords = updateSnapshotRecords as MockedFunction<
   typeof updateSnapshotRecords
 >;
 
@@ -26,8 +28,8 @@ const buildModels = (
   existingEntities: { id: string; project_id: string | null }[],
   surveys: { id: string; project_id: string }[],
 ) => {
-  const entityModel = { find: jest.fn().mockResolvedValue(existingEntities) };
-  const surveyModel = { find: jest.fn().mockResolvedValue(surveys) };
+  const entityModel = { find: vi.fn().mockResolvedValue(existingEntities) };
+  const surveyModel = { find: vi.fn().mockResolvedValue(surveys) };
   return {
     entityModel,
     surveyModel,

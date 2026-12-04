@@ -116,7 +116,6 @@ export class DataBroker {
     const codesFound = dataSources.map(ds => ds.code);
     const codesNotFound = codesRequested.filter(c => !codesFound.includes(c));
     if (codesNotFound.length > 0) {
-      // eslint-disable-next-line no-console
       console.warn(`Could not find the following ${typeDescription}: ${codesNotFound}`);
     }
 

@@ -1,3 +1,4 @@
+import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import { constructAccessToken } from '@tupaia/auth';
 import { clearTestData, getTestDatabase } from '@tupaia/database';
 import type { TestableServer } from '@tupaia/server-boilerplate';
@@ -58,7 +59,7 @@ describe('me/changePassword', () => {
       expect(response.body.error).toMatch(/.*Authorization header required/);
     });
 
-    it('it invokes changeUserPassword() on the CentralApi', async () => {
+    it('invokes changeUserPassword() on the CentralApi', async () => {
       const newPassword = 'pass';
       const response = await app.post('me/changePassword', {
         headers: {
@@ -74,7 +75,7 @@ describe('me/changePassword', () => {
       expect(response.body).toEqual({ message: mockResponseMsg, newPassword });
     });
 
-    it('it supports older meditrak-app password params', async () => {
+    it('supports older meditrak-app password params', async () => {
       const newPassword = 'pass';
       const response = await app.post('me/changePassword', {
         headers: {

@@ -1,6 +1,7 @@
-import { expect } from 'chai';
+import { describe, it, expect } from 'vitest';
 
-import { UnprocessableContentError, randomEmail } from '@tupaia/utils';
+import { randomEmail } from '@tupaia/test-utils';
+import { UnprocessableContentError } from '@tupaia/utils';
 
 import { createUser } from '../../dataAccessors';
 import { getModels } from '../testUtilities/database/getModels';
@@ -23,8 +24,9 @@ describe('createUser', () => {
   it('throws an UnprocessableContentError if the permission group does not exist', async () => {
     const userFields = { ...buildUserFields(), permissionGroupName: 'Nonexistent Group' };
 
-    await expect(createUser(models, userFields)).to.be.rejectedWith(
-      UnprocessableContentError,
+    const promise = createUser(models, userFields);
+    await expect(promise).rejects.toBeInstanceOf(UnprocessableContentError);
+    await expect(promise).rejects.toThrow(
       'No permission group found with name ‘Nonexistent Group’',
     );
     expect(await models.user.findOne({ email: userFields.emailAddress })).to.equal(null);
@@ -33,10 +35,9 @@ describe('createUser', () => {
   it('throws an UnprocessableContentError if the country does not exist', async () => {
     const userFields = { ...buildUserFields(), countryName: 'Nonexistent Land' };
 
-    await expect(createUser(models, userFields)).to.be.rejectedWith(
-      UnprocessableContentError,
-      'No country found with name ‘Nonexistent Land’',
-    );
+    const promise = createUser(models, userFields);
+    await expect(promise).rejects.toBeInstanceOf(UnprocessableContentError);
+    await expect(promise).rejects.toThrow('No country found with name ‘Nonexistent Land’');
     expect(await models.user.findOne({ email: userFields.emailAddress })).to.equal(null);
   });
 });

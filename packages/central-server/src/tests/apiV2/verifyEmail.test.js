@@ -1,12 +1,10 @@
-import chai from 'chai';
+import { describe, it, expect } from 'vitest';
 
 import { encryptPassword } from '@tupaia/auth';
-import { randomEmail } from '@tupaia/utils';
+import { randomEmail } from '@tupaia/test-utils';
 
 import { configureEnv } from '../../configureEnv';
 import { getAuthorizationHeader, TestableApp } from '../testUtilities';
-
-const { expect } = chai;
 
 configureEnv();
 describe('Verify Email', () => {
@@ -67,7 +65,7 @@ describe('Verify Email', () => {
   };
 
   describe('Create Login and test email verification', () => {
-    it('Should not be able to login without first verifying email ', async () => {
+    it('Should not be able to login without first verifying email', async () => {
       const emailAddress = randomEmail();
       const userId = await createUser(emailAddress);
 
@@ -98,7 +96,7 @@ describe('Verify Email', () => {
       expect(await assertUserStatus(userId)).to.equal(VERIFIED);
     });
 
-    it('Existing users should be able to login with unverified status ', async () => {
+    it('Existing users should be able to login with unverified status', async () => {
       const emailAddress = randomEmail();
       const userId = await createUser(emailAddress);
 

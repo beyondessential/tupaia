@@ -1,9 +1,7 @@
-import chai from 'chai';
+import { describe, it, beforeAll, afterAll, expect } from 'vitest';
 
 import { findOrCreateDummyRecord } from '@tupaia/database';
 import { TEST_USER_EMAIL, TestableApp } from '../testUtilities';
-
-const { expect } = chai;
 
 describe('Access Requests', () => {
   const app = new TestableApp();
@@ -34,11 +32,11 @@ describe('Access Requests', () => {
     });
   };
 
-  before(async () => {
+  beforeAll(async () => {
     await app.grantFullAccess(); // We're not testing permissions here
   });
 
-  after(() => {
+  afterAll(() => {
     app.revokeAccess();
   });
 

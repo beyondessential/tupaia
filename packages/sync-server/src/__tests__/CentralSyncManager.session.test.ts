@@ -1,3 +1,4 @@
+import { describe, it, expect, beforeAll, beforeEach, vi } from 'vitest';
 import { cloneDeep } from 'es-toolkit/compat';
 
 import { clearTestData, getTestModels } from '@tupaia/database';
@@ -35,8 +36,8 @@ describe('CentralSyncManager.session', () => {
     await models.syncSession.delete({});
     await models.syncQueuedDevice.delete({});
 
-    jest.resetModules();
-    jest.clearAllMocks();
+    vi.resetModules();
+    vi.clearAllMocks();
   });
 
   describe('startSession', () => {
@@ -79,7 +80,7 @@ describe('CentralSyncManager.session', () => {
         // Do nothing and ensure we error out when the client starts polling
       };
 
-      const spyMarkAsStartedAt = jest
+      const spyMarkAsStartedAt = vi
         .spyOn(models.syncSession, 'markAsStartedAt')
         .mockImplementation(fakeMarkAsStartedAt);
 
@@ -110,15 +111,15 @@ describe('CentralSyncManager.session', () => {
           dataValuesAtStartTime = cloneDeep(await models.syncSession.findById(sessionId)); // Save dataValues immediately after marking session as started
           return result;
         };
-        jest
-          .spyOn(models.syncSession, 'markAsStartedAt')
-          .mockImplementation(fakeSessionMarkAsStartedAt as any);
+        vi.spyOn(models.syncSession, 'markAsStartedAt').mockImplementation(
+          fakeSessionMarkAsStartedAt as any,
+        );
         return originalPrepareSession(sessionId);
       };
 
-      jest
-        .spyOn(centralSyncManager, 'prepareSession')
-        .mockImplementation(fakeCentralSyncManagerPrepareSession);
+      vi.spyOn(centralSyncManager, 'prepareSession').mockImplementation(
+        fakeCentralSyncManagerPrepareSession,
+      );
 
       const { sessionId } = await centralSyncManager.startSession();
 
@@ -139,8 +140,8 @@ describe('CentralSyncManager.session', () => {
       await models.syncSession.delete({});
       await models.syncQueuedDevice.delete({});
 
-      jest.resetModules();
-      jest.clearAllMocks();
+      vi.resetModules();
+      vi.clearAllMocks();
     });
 
     it('allows connecting to an existing session', async () => {
@@ -212,8 +213,8 @@ describe('CentralSyncManager.session', () => {
       await models.syncSession.delete({});
       await models.syncQueuedDevice.delete({});
 
-      jest.resetModules();
-      jest.clearAllMocks();
+      vi.resetModules();
+      vi.clearAllMocks();
     });
 
     it('set completedAt when ending an existing session', async () => {

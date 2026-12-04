@@ -1,3 +1,4 @@
+import { describe, it, expect } from 'vitest';
 import { adjustOptionsToAggregationList } from '../../../../analytics/aggregateAnalytics/adjustOptionsToAggregationList';
 
 const getOffsetMonthsAgg = offset => ({

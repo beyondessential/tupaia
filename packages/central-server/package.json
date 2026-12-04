@@ -14,17 +14,20 @@
   "scripts": {
     "build": "rimraf dist && tsc",
     "build-dev": "yarn run build",
-    "lint": "yarn package:lint",
-    "lint:fix": "yarn lint --fix",
+    "lint": "yarn run package:lint",
+    "lint:fix": "yarn run lint --fix",
     "scheduled-task": "node -r ts-node/register/transpile-only ./scripts/scheduledTask.js",
     "start": "node dist",
     "start-dev": "yarn package:start:backend-start-dev 9999 -i",
     "start-verbose": "LOG_LEVEL=debug yarn start-dev",
     "setup-test": "yarn workspace @tupaia/database setup-test-database",
-    "test": "yarn workspace @tupaia/database check-test-database-exists && NODE_ENV=test mocha",
-    "test:coverage": "cross-env NODE_ENV=test c8 mocha",
+    "test": "yarn run package:test:withdb",
+    "test:coverage": "yarn test --coverage",
     "create-meditrak-sync-view": "node dist/createMeditrakSyncView.js"
   },
+  "browserslist": [
+    "node 26"
+  ],
   "dependencies": {
     "@tupaia/access-policy": "workspace:*",
     "@tupaia/auth": "workspace:*",
@@ -45,7 +48,7 @@
     "case": "^1.6.3",
     "compare-versions": "^6.1.0",
     "cors": "^2.8.5",
-    "es-toolkit": "^1.46.0",
+    "es-toolkit": "^1.53.2",
     "express": "^4.22.3",
     "format-link-header": "^2.1.0",
     "moment": "^2.24.0",
@@ -61,19 +64,11 @@
     "xlsx": "file:../../vendor/xlsx-0.20.3.tgz"
   },
   "devDependencies": {
-    "c8": "^12.0.0",
-    "chai": "^4.1.2",
-    "chai-as-promised": "^7.1.1",
-    "chai-subset": "^1.6.0",
+    "@tupaia/test-utils": "workspace:*",
     "chance": "^1.1.13",
-    "cross-env": "^7.0.2",
-    "deep-equal-in-any-order": "^1.0.21",
-    "mocha": "^12.0.3",
     "rimraf": "^6.1.4",
-    "sinon": "^9.0.2",
-    "sinon-chai": "^3.3.0",
-    "sinon-test": "^3.0.0",
-    "supertest": "^3.1.0",
-    "typescript": "~6.0.3"
+    "typescript": "~6.0.3",
+    "vite": "^8.3.8",
+    "vitest": "^5.1.1"
   }
 }

@@ -47,7 +47,7 @@ const convertConditionToText = (condition: PresentationOptionCondition['conditio
       return convertNumberRangeToText(condition);
     }
 
-    return `${values.join(' or ')}`;
+    return values.join(' or ');
   }
   return condition;
 };

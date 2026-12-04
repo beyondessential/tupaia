@@ -1,4 +1,4 @@
-import chai from 'chai';
+import { it, beforeAll, afterEach, expect } from 'vitest';
 import {
   buildAndInsertSurveys,
   findOrCreateDummyRecord,
@@ -6,8 +6,6 @@ import {
 } from '@tupaia/database';
 import { TUPAIA_ADMIN_PANEL_PERMISSION_GROUP } from '../../../../permissions';
 import { expectPermissionError, TestableApp } from '../../../testUtilities';
-
-const { expect } = chai;
 
 const DEFAULT_POLICY = {
   DL: ['Admin'],
@@ -35,7 +33,7 @@ export const testPermissions = async () => {
       .attach('surveyResponses', `${TEST_DATA_FOLDER}/surveyResponses/${filename}`);
   };
 
-  before(async () => {
+  beforeAll(async () => {
     const adminPermissionGroup = await findOrCreateDummyRecord(models.permissionGroup, {
       name: 'Admin',
     });

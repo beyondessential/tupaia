@@ -1,9 +1,8 @@
-import chai from 'chai';
+import { describe, it, afterEach, expect } from 'vitest';
 import { clearTestData, generateId } from '@tupaia/database';
 import { getModels, upsertEntity } from '../testUtilities';
 import { MeditrakSyncRecordUpdater } from '../../database/meditrakSyncQueue/MeditrakSyncRecordUpdater';
 
-const { expect } = chai;
 
 /**
  * Post entity-hierarchy epic a code can have multiple entity rows (one per project), but

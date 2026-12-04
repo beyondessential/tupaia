@@ -1,3 +1,4 @@
+import { describe, it, expect, beforeAll, beforeEach, vi } from 'vitest';
 import { clearTestData, getTestModels, findOrCreateDummyRecord } from '@tupaia/database';
 import { SYNC_SESSION_DIRECTION, type SyncSnapshotAttributes } from '@tupaia/sync';
 import { SyncFact } from '@tupaia/constants';
@@ -21,8 +22,8 @@ describe('CentralSyncManager.push', () => {
     await models.syncSession.delete({});
     await models.syncQueuedDevice.delete({});
 
-    jest.resetModules();
-    jest.clearAllMocks();
+    vi.resetModules();
+    vi.clearAllMocks();
   });
 
   it('inserts incoming changes into snapshots', async () => {
@@ -36,13 +37,15 @@ describe('CentralSyncManager.push', () => {
       first_name: 'User',
       last_name: 'Account 2',
     });
-    const changes = await Promise.all([userAccount1, userAccount2].map(async (r: any) => ({
-      direction: SYNC_SESSION_DIRECTION.OUTGOING,
-      isDeleted: !!r.deletedAt,
-      recordType: 'user_account',
-      recordId: r.id,
-      data: await r.getData(),
-    }))) as SyncSnapshotAttributes[];
+    const changes = (await Promise.all(
+      [userAccount1, userAccount2].map(async (r: any) => ({
+        direction: SYNC_SESSION_DIRECTION.OUTGOING,
+        isDeleted: !!r.deletedAt,
+        recordType: 'user_account',
+        recordId: r.id,
+        data: await r.getData(),
+      })),
+    )) as SyncSnapshotAttributes[];
 
     const centralSyncManager = new CentralSyncManager(models);
 

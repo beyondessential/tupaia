@@ -1,4 +1,4 @@
-import { expect } from 'chai';
+import { describe, it, expect } from 'vitest';
 import { isEntityUnchanged } from '../../../../apiV2/import/importEntities/isEntityUnchanged';
 
 // The stored state shape produced by loadExistingEntities.

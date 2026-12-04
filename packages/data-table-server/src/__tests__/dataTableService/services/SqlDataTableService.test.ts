@@ -1,3 +1,4 @@
+import { describe, it, expect } from 'vitest';
 import type { DataTableServerModelRegistry } from '../../../types';
 import { DataTableServiceBuilder } from '../../../dataTableService';
 
@@ -6,12 +7,12 @@ const externalDatabaseConnection = {
   executeSql: async (sql: string, params: Record<string, unknown>) => [{ sql, params }],
 };
 
-const modelsStub = ({
+const modelsStub = {
   externalDatabaseConnection: {
     findOne: ({ code }: { code: string }) =>
       code === externalDatabaseConnection.code ? externalDatabaseConnection : undefined,
   },
-} as unknown) as DataTableServerModelRegistry;
+} as unknown as DataTableServerModelRegistry;
 
 describe('SqlDataTableService', () => {
   describe('config validation', () => {

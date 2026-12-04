@@ -1,11 +1,11 @@
 import path from 'path';
-import xlsx from 'xlsx';
 import { respond, UploadError } from '@tupaia/utils';
 import {
   assertAdminPanelAccess,
   assertAnyPermissions,
   assertBESAdminAccess,
 } from '../../../permissions';
+import xlsx from '../../../utilities/xlsx';
 import { createDataElements } from './createDataElements';
 
 const extractDataElementFromSheets = filePath => {

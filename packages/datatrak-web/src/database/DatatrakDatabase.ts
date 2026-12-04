@@ -10,7 +10,7 @@ import { getConnectionConfig } from './getConnectionConfig';
  */
 export class DatatrakDatabase extends BaseDatabase {
   constructor(transactingConnection?: Knex.Transaction) {
-    super(transactingConnection, undefined, ClientPgLite, getConnectionConfig);
+    super(transactingConnection, { client: ClientPgLite, getConnectionConfig });
   }
 
   /**

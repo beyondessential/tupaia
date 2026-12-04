@@ -1,3 +1,4 @@
+import { describe, it, beforeAll, afterAll, expect } from 'vitest';
 /**
  * Integration tests for the TUP-3067 MediTrak compatibility layer on
  * POST /v1/changes — exercises the canonical-id translation flow with a real
@@ -9,7 +10,6 @@
  * against a real meditrak-app build.
  */
 
-import { expect } from 'chai';
 import {
   generateId,
   generateValueOfType,
@@ -44,7 +44,7 @@ describe('TUP-3067 MediTrak compat: POST /v1/changes', async () => {
   let survey;
   let userId;
 
-  before(async () => {
+  beforeAll(async () => {
     await resetTestData();
     await app.grantAccess({ [COUNTRY_CODE]: ['TEST_PERMISSION_GROUP'] });
 
@@ -83,7 +83,7 @@ describe('TUP-3067 MediTrak compat: POST /v1/changes', async () => {
     userId = user.id;
   });
 
-  after(async () => {
+  afterAll(async () => {
     // Restore the sinon stub *first*. If cleanup later throws, leaking the
     // stub onto the prototype breaks every subsequent test file's
     // grantAccess with "already wrapped".

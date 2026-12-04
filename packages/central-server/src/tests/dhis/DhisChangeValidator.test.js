@@ -1,4 +1,4 @@
-import chai from 'chai';
+import { describe, it, beforeAll, expect } from 'vitest';
 import {
   buildAndInsertSurvey,
   buildAndInsertSurveyResponses,
@@ -8,8 +8,6 @@ import {
 import { getModels } from '../testUtilities';
 import { DhisChangeValidator } from '../../dhis/DhisChangeValidator';
 
-const { expect } = chai;
-
 const models = getModels();
 describe('DhisChangeValidator', async () => {
   const ChangeValidator = new DhisChangeValidator(models);
@@ -17,7 +15,7 @@ describe('DhisChangeValidator', async () => {
   let answers;
   let surveyResponse;
 
-  before(async () => {
+  beforeAll(async () => {
     const user = await findOrCreateDummyRecord(models.user, { email: 'test_user@email.com' });
     const { entity: tongaEntity } = await findOrCreateDummyCountryEntity(models, { code: 'TO' });
     const adminPermissionGroup = await findOrCreateDummyRecord(models.permissionGroup, {

@@ -1,3 +1,4 @@
+import { describe, it, expect } from 'vitest';
 import { Aggregator } from '@tupaia/aggregator';
 import { ReportServerAggregator } from '../../../aggregator';
 import { buildOutput } from '../../../reportBuilder/output';
@@ -491,7 +492,7 @@ describe('matrix', () => {
       );
     });
 
-    it('throws error if rowField not provided ', async () => {
+    it('throws error if rowField not provided', async () => {
       const output = buildOutput(
         {
           type: 'matrix',

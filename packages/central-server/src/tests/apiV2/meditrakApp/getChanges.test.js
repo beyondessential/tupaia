@@ -1,6 +1,7 @@
-import chai from 'chai';
+import { describe, it, beforeAll, afterAll, expect } from 'vitest';
 
-import { oneSecondSleep, randomIntBetween } from '@tupaia/utils';
+import { randomIntBetween } from '@tupaia/test-utils';
+import { sleep } from '@tupaia/utils';
 import { generateId } from '@tupaia/database';
 import { MeditrakSyncQueue, createPermissionsBasedMeditrakSyncQueue } from '../../../database';
 import {
@@ -15,14 +16,12 @@ import {
   upsertProject,
 } from '../../testUtilities';
 
-const { expect } = chai;
-
 describe('GET /changes/*', async () => {
   const app = new TestableApp();
   const { models } = app;
   const meditrakSyncQueue = new MeditrakSyncQueue(models);
 
-  before(async () => {
+  beforeAll(async () => {
     await app.grantFullAccess();
 
     // Set up real sync queue for testing the /changes endpoint
@@ -31,7 +30,7 @@ describe('GET /changes/*', async () => {
     meditrakSyncQueue.listenForChanges();
   });
 
-  after(() => {
+  afterAll(() => {
     meditrakSyncQueue.stopListeningForChanges();
     app.revokeAccess();
   });
@@ -53,12 +52,12 @@ describe('GET /changes/*', async () => {
       const since = Date.now();
       const numberOfQuestionsToAdd = randomIntBetween(1, 20);
       const newQuestions = [];
-      await oneSecondSleep();
+      await sleep(1000);
       for (let i = 0; i < numberOfQuestionsToAdd; i++) {
         newQuestions[i] = await upsertQuestion();
       }
       // Wait one second for the triggers to have properly added the changes to the queue
-      await oneSecondSleep();
+      await sleep(1000);
       // Wait for the triggers to have properly added the changes to the queue
       await models.database.waitForAllChangeHandlers();
       const response = await app.get(`changes/count?since=${since}`);
@@ -73,9 +72,9 @@ describe('GET /changes/*', async () => {
       // overlap due to ids not being very fine grained
 
       // Add some questions
-      await oneSecondSleep();
+      await sleep(1000);
       const timestampBeforeFirstUpdate = Date.now();
-      await oneSecondSleep();
+      await sleep(1000);
       const numberOfQuestionsToAddInFirstUpdate = randomIntBetween(1, 20);
       const newQuestionsInFirstUpdate = [];
       for (let i = 0; i < numberOfQuestionsToAddInFirstUpdate; i++) {
@@ -83,13 +82,13 @@ describe('GET /changes/*', async () => {
       }
 
       // Add some more questions
-      await oneSecondSleep();
+      await sleep(1000);
 
       // Wait for the triggers to have properly added the changes to the queue
       await models.database.waitForAllChangeHandlers();
 
       const timestampBeforeSecondUpdate = Date.now();
-      await oneSecondSleep();
+      await sleep(1000);
       const numberOfQuestionsToAddInSecondUpdate = randomIntBetween(1, 20);
       const newQuestionsInSecondUpdate = [];
       for (let i = 0; i < numberOfQuestionsToAddInSecondUpdate; i++) {
@@ -97,13 +96,13 @@ describe('GET /changes/*', async () => {
       }
 
       // Delete some of the questions added in the first update
-      await oneSecondSleep();
+      await sleep(1000);
 
       // Wait for the triggers to have properly added the changes to the queue
       await models.database.waitForAllChangeHandlers();
 
       const timestampBeforeFirstDelete = Date.now();
-      await oneSecondSleep();
+      await sleep(1000);
       const numberOfQuestionsToDeleteFromFirstUpdate = randomIntBetween(
         1,
         numberOfQuestionsToAddInFirstUpdate,
@@ -113,13 +112,13 @@ describe('GET /changes/*', async () => {
       }
 
       // Delete some of the questions added in the second update
-      await oneSecondSleep();
+      await sleep(1000);
 
       // Wait for the triggers to have properly added the changes to the queue
       await models.database.waitForAllChangeHandlers();
 
       const timestampBeforeSecondDelete = Date.now();
-      await oneSecondSleep();
+      await sleep(1000);
       const numberOfQuestionsToDeleteFromSecondUpdate = randomIntBetween(
         1,
         numberOfQuestionsToAddInSecondUpdate,
@@ -129,7 +128,7 @@ describe('GET /changes/*', async () => {
       }
 
       // Wait for the triggers to have properly added the changes to the queue
-      await oneSecondSleep();
+      await sleep(1000);
       await models.database.waitForAllChangeHandlers();
 
       // If syncing from before the first update, should only need to sync the number of records that
@@ -166,13 +165,13 @@ describe('GET /changes/*', async () => {
     it('should return the correct number of changes based on appVersion', async function () {
       const since = Date.now();
       // Wait one second for the triggers to have properly added the changes to the queue
-      await oneSecondSleep();
+      await sleep(1000);
 
       await upsertQuestion({}); // version 0.0.1
       await upsertSurveyGroup(); // version 1.6.69
       await upsertEntity(); // version 1.7.102
 
-      await oneSecondSleep();
+      await sleep(1000);
       // Wait for the triggers to have properly added the changes to the queue
       await models.database.waitForAllChangeHandlers();
       let response = await app.get(`changes/count?since=${since}&appVersion=0.0.1`);
@@ -201,7 +200,7 @@ describe('GET /changes/*', async () => {
     it('should return the correct format for entity config in survey_screen_component based on legacy appVersion', async function () {
       const since = Date.now();
       // Wait one second for the triggers to have properly added the changes to the queue
-      await oneSecondSleep();
+      await sleep(1000);
       const questionId = generateId();
       await upsertQuestion({ id: questionId, type: 'Entity' });
       const { id: countryId } = await upsertCountry({ code: 'DL' });
@@ -213,7 +212,7 @@ describe('GET /changes/*', async () => {
         screen_id: screen.id,
       });
 
-      await oneSecondSleep();
+      await sleep(1000);
       // Wait for the triggers to have properly added the changes to the queue
       await models.database.waitForAllChangeHandlers();
       const responseForLegacyVersion = await app.get(`changes?since=${since}&appVersion=1.12.124`);
@@ -234,7 +233,7 @@ describe('GET /changes/*', async () => {
     it('should return the non-legacy format for entity config in survey_screen_component based on compatible appVersion', async function () {
       const since = Date.now();
       // Wait one second for the triggers to have properly added the changes to the queue
-      await oneSecondSleep();
+      await sleep(1000);
       const questionId = generateId();
       await upsertQuestion({ id: questionId, type: 'Entity' });
       const { id: countryId } = await models.country.findOne({ code: 'DL' });
@@ -246,7 +245,7 @@ describe('GET /changes/*', async () => {
         screen_id: screen.id,
       });
 
-      await oneSecondSleep();
+      await sleep(1000);
       // Wait for the triggers to have properly added the changes to the queue
       await models.database.waitForAllChangeHandlers();
       const responseForLegacyVersion = await app.get(`changes?since=${since}&appVersion=1.13.129`);

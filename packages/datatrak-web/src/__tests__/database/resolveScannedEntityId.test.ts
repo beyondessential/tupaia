@@ -1,3 +1,4 @@
+import { describe, it, expect, vi } from 'vitest';
 import { QueryConjunctions } from '@tupaia/tsmodels';
 import { resolveScannedEntityId } from '../../database';
 import type { DatatrakWebModelRegistry } from '../../types';
@@ -12,9 +13,9 @@ const buildModels = ({
   sibling: { code: string } | null;
   localCopy: { id: string } | null;
 }) => {
-  const findOne = jest.fn().mockResolvedValue(sibling);
-  const findOneByCodeInProject = jest.fn().mockResolvedValue(localCopy);
-  const projectFindOne = jest.fn().mockResolvedValue({ id: PROJECT_ID });
+  const findOne = vi.fn().mockResolvedValue(sibling);
+  const findOneByCodeInProject = vi.fn().mockResolvedValue(localCopy);
+  const projectFindOne = vi.fn().mockResolvedValue({ id: PROJECT_ID });
 
   const models = {
     entity: { findOne, findOneByCodeInProject },

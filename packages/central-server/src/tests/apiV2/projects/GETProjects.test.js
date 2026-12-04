@@ -1,12 +1,10 @@
-import chai from 'chai';
+import { describe, it, beforeAll, afterAll, afterEach, expect } from 'vitest';
 import { findOrCreateDummyRecord, generateId } from '@tupaia/database';
 import { TestableApp } from '../../testUtilities';
 import {
   BES_ADMIN_PERMISSION_GROUP,
   TUPAIA_ADMIN_PANEL_PERMISSION_GROUP,
 } from '../../../permissions';
-
-const { expect } = chai;
 
 const getFilterString = filter => `filter=${JSON.stringify(filter)}`;
 // remove test data after the test is finished
@@ -98,7 +96,7 @@ describe('Permissions checker for GETProjects', async () => {
   let projects;
   let filterString;
 
-  before(async () => {
+  beforeAll(async () => {
     await findOrCreateDummyRecord(models.permissionGroup, {
       name: TUPAIA_ADMIN_PANEL_PERMISSION_GROUP,
     });
@@ -131,7 +129,7 @@ describe('Permissions checker for GETProjects', async () => {
     app.revokeAccess();
   });
 
-  after(async () => {
+  afterAll(async () => {
     await Promise.all(PROJECT_CODES.map(({ code }) => removeTestData(models, code)));
   });
 

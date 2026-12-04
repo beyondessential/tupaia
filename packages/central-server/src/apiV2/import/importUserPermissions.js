@@ -1,4 +1,3 @@
-import xlsx from 'xlsx';
 import {
   respond,
   ImportValidationError,
@@ -7,6 +6,7 @@ import {
   constructRecordExistsWithCode,
   constructRecordExistsWithField,
 } from '@tupaia/utils';
+import xlsx from '../../utilities/xlsx';
 import { assertAnyPermissions, assertBESAdminAccess } from '../../permissions';
 import { assertUserEntityPermissionUpsertPermissions } from '../userEntityPermissions/assertUserEntityPermissionPermissions';
 
@@ -105,6 +105,6 @@ export async function importUserPermissions(req, res) {
 
   await models.wrapInTransaction(async transactingModels => {
     await create(req, transactingModels, items);
-    respond(res, { message: `Imported User Permissions` });
+    respond(res, { message: 'Imported User Permissions' });
   });
 }

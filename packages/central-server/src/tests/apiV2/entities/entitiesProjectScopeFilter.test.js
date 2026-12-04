@@ -1,4 +1,4 @@
-import { expect } from 'chai';
+import { describe, it, beforeAll, afterEach, expect } from 'vitest';
 import { buildAndInsertProjectsAndHierarchies } from '@tupaia/database';
 import { TestableApp, resetTestData } from '../../testUtilities';
 import {
@@ -46,7 +46,7 @@ describe('Entities tab project-scope filter (TUP-3180)', () => {
   const { models } = app;
   let project;
 
-  before(async () => {
+  beforeAll(async () => {
     await resetTestData();
     await buildAndInsertProjectsAndHierarchies(models, [
       {

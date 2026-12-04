@@ -1,5 +1,3 @@
-/* eslint-disable camelcase */
-
 import {
   buildSingleColumnTableCells,
   build2DTableCells,

@@ -1,22 +1,19 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import xlsx from 'xlsx';
-import chai from 'chai';
-import sinon from 'sinon';
+import { describe, it, beforeAll, afterAll, afterEach, expect, vi } from 'vitest';
 import {
   findOrCreateDummyRecord,
   addBaselineTestCountries,
   buildAndInsertProjectsAndHierarchies,
 } from '@tupaia/database';
+import xlsx from '../../../../utilities/xlsx';
 import {
   TUPAIA_ADMIN_PANEL_PERMISSION_GROUP,
   BES_ADMIN_PERMISSION_GROUP,
 } from '../../../../permissions';
 import * as UpdateCountryEntities from '../../../../apiV2/import/importEntities/updateCountryEntities';
 import { expectPermissionError, TestableApp } from '../../../testUtilities';
-
-const { expect } = chai;
 
 const DEFAULT_POLICY = {
   DL: ['Public'],
@@ -65,7 +62,7 @@ describe('importEntities(): POST import/entities', () => {
   const app = new TestableApp();
   const { models } = app;
 
-  before(async () => {
+  beforeAll(async () => {
     await findOrCreateDummyRecord(models.entity, {
       code: 'World',
       name: 'World',
@@ -104,14 +101,14 @@ describe('importEntities(): POST import/entities', () => {
       });
     };
 
-    before(() => {
+    beforeAll(() => {
       // Stub the body of the import to isolate permissions logic from the
       // entity-creation work that runs in a transaction.
-      sinon.stub(UpdateCountryEntities, 'updateCountryEntities').resolves({ code: 'DL' });
+      vi.spyOn(UpdateCountryEntities, 'updateCountryEntities').mockResolvedValue({ code: 'DL' });
     });
 
-    after(() => {
-      UpdateCountryEntities.updateCountryEntities.restore();
+    afterAll(() => {
+      UpdateCountryEntities.updateCountryEntities.mockRestore();
     });
 
     afterEach(() => {
@@ -139,12 +136,12 @@ describe('importEntities(): POST import/entities', () => {
   });
 
   describe('Project context validation (TUP-3061)', async () => {
-    before(() => {
-      sinon.stub(UpdateCountryEntities, 'updateCountryEntities').resolves({ code: 'DL' });
+    beforeAll(() => {
+      vi.spyOn(UpdateCountryEntities, 'updateCountryEntities').mockResolvedValue({ code: 'DL' });
     });
 
-    after(() => {
-      UpdateCountryEntities.updateCountryEntities.restore();
+    afterAll(() => {
+      UpdateCountryEntities.updateCountryEntities.mockRestore();
     });
 
     afterEach(() => {
@@ -232,11 +229,11 @@ describe('importEntities(): POST import/entities', () => {
         });
     };
 
-    before(async () => {
+    beforeAll(async () => {
       await app.grantAccess(BES_ADMIN_POLICY);
     });
 
-    after(() => {
+    afterAll(() => {
       app.revokeAccess();
     });
 
@@ -347,11 +344,11 @@ describe('importEntities(): POST import/entities', () => {
         });
     };
 
-    before(async () => {
+    beforeAll(async () => {
       await app.grantAccess(BES_ADMIN_POLICY);
     });
 
-    after(() => {
+    afterAll(() => {
       app.revokeAccess();
     });
 
@@ -403,11 +400,11 @@ describe('importEntities(): POST import/entities', () => {
         });
     };
 
-    before(async () => {
+    beforeAll(async () => {
       await app.grantAccess(BES_ADMIN_POLICY);
     });
 
-    after(() => {
+    afterAll(() => {
       app.revokeAccess();
     });
 
@@ -450,11 +447,11 @@ describe('importEntities(): POST import/entities', () => {
         });
     };
 
-    before(async () => {
+    beforeAll(async () => {
       await app.grantAccess(BES_ADMIN_POLICY);
     });
 
-    after(async () => {
+    afterAll(async () => {
       // Clean up so the "create" assertion holds on repeat runs against the real DB.
       await models.entity.delete({ code: 'KI_skip_test' });
       app.revokeAccess();
@@ -510,7 +507,7 @@ describe('importEntities(): POST import/entities', () => {
       return row;
     };
 
-    before(async () => {
+    beforeAll(async () => {
       await app.grantAccess(BES_ADMIN_POLICY);
       // Two projects sharing country KI. Only project B has the village, so the
       // import into A must create A's own copy and leave B's copy untouched.
@@ -543,7 +540,7 @@ describe('importEntities(): POST import/entities', () => {
       await models.entity.updateById(bVillage.id, { attributes: { source: 'B' } });
     });
 
-    after(async () => {
+    afterAll(async () => {
       await models.entity.delete({ code: VILLAGE });
       app.revokeAccess();
     });

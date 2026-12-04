@@ -12,7 +12,6 @@ export class SyncableChangeEnqueuer extends ChangeHandler {
     super(models, 'syncable-change-enqueuer');
 
     const stripDataFromChange = (change: Change) => {
-      // eslint-disable-next-line @typescript-eslint/naming-convention
       const { old_record, new_record, ...restOfRecord } = change;
       return [{ ...restOfRecord }];
     };
@@ -32,7 +31,7 @@ export class SyncableChangeEnqueuer extends ChangeHandler {
 
   private async refreshPermissionsBasedView(database: TupaiaDatabase) {
     await database.executeSql(
-      `REFRESH MATERIALIZED VIEW CONCURRENTLY permissions_based_meditrak_sync_queue;`,
+      'REFRESH MATERIALIZED VIEW CONCURRENTLY permissions_based_meditrak_sync_queue;',
     );
   }
 

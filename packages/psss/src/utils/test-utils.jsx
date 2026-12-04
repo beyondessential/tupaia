@@ -1,9 +1,10 @@
 import React from 'react';
-import '@testing-library/jest-dom';
-import { render } from '@testing-library/react';
+import { render } from '@tupaia/test-utils/browser';
 import { AppProviders } from '../AppProviders';
 import { store } from '../store/store';
 
-const customRender = ui => render(<AppProviders store={store}>{ui}</AppProviders>);
+const Providers = ({ children }) => <AppProviders store={store}>{children}</AppProviders>;
+
+const customRender = ui => render(ui, { wrapper: Providers });
 
 export { customRender as render };

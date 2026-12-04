@@ -1,4 +1,3 @@
-/* eslint-disable camelcase */
 import { TupaiaAdminCreateHandler } from '../CreateHandler';
 import { uploadImage } from '../utilities';
 

@@ -1,12 +1,9 @@
-import chai from 'chai';
-import sinon from 'sinon';
+import { describe, it, beforeAll, afterAll, afterEach, expect, vi } from 'vitest';
 
 import { generateId, findOrCreateDummyRecord } from '@tupaia/database';
 import { BES_ADMIN_PERMISSION_GROUP } from '../../../permissions';
 import { TestableApp } from '../../testUtilities';
 import * as UploadImage from '../../../apiV2/utilities/uploadImage';
-
-const { expect } = chai;
 
 const rollbackRecords = async (models, projectCode, projectName) => {
   const permissionGroup = await models.permissionGroup.findOne({ name: `${projectName} Admin` });
@@ -57,7 +54,7 @@ describe('Creating a project', async () => {
   const { models } = app;
   let BESDataAdminPermissionGroup;
 
-  before(async () => {
+  beforeAll(async () => {
     await models.country.delete({ code: 'DL' });
     await models.mapOverlay.delete({ code: '126' });
     await findOrCreateDummyRecord(models.entity, { code: 'World' });
@@ -74,7 +71,9 @@ describe('Creating a project', async () => {
     BESDataAdminPermissionGroup = await findOrCreateDummyRecord(models.permissionGroup, {
       name: 'BES Data Admin',
     });
-    uploadImageStub = sinon.stub(UploadImage, 'uploadImage').resolves(EXAMPLE_UPLOADED_IMAGE_URL);
+    uploadImageStub = vi
+      .spyOn(UploadImage, 'uploadImage')
+      .mockResolvedValue(EXAMPLE_UPLOADED_IMAGE_URL);
   });
 
   afterEach(async () => {
@@ -82,8 +81,8 @@ describe('Creating a project', async () => {
     app.revokeAccess();
   });
 
-  after(() => {
-    uploadImageStub.restore();
+  afterAll(() => {
+    uploadImageStub.mockRestore();
   });
 
   describe('POST /projects', async () => {

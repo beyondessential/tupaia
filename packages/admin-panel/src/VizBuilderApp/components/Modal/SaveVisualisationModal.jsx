@@ -19,7 +19,6 @@ const Heading = styled(Typography).attrs({
 
 export const SaveVisualisationModal = ({ isOpen, onClose }) => {
   const [status, setStatus] = useState(MODAL_STATUS.INITIAL);
-  // eslint-disable-next-line no-unused-vars
   const [_, { setVisualisationValue }] = useVizConfigContext();
   const { visualisation } = useVisualisationContext();
 
@@ -111,7 +110,7 @@ export const SaveVisualisationModal = ({ isOpen, onClose }) => {
         <Typography>
           {visualisation.id
             ? 'The previous version of this visualisation will be overwritten'
-            : `Visualisation will be created`}
+            : 'Visualisation will be created'}
         </Typography>
       </ModalCenteredContent>
     </Modal>
