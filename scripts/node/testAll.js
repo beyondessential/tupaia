@@ -72,7 +72,7 @@ class TestAllScript extends Script {
       this.exec(`yarn workspace @tupaia/${packageName} test`, {
         printOutput: !this.args.silent,
       });
-    } catch (error) {
+    } catch  {
       passesTests = false;
     }
 

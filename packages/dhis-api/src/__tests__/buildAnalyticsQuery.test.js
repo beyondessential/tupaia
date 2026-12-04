@@ -11,7 +11,7 @@ const assertArrayHasDimensionWithMembers = (array, dimensionKey, members) => {
   const results = dimensions.some(dimension => {
     try {
       assertDhisDimensionHasMembers(dimension, members);
-    } catch (error) {
+    } catch  {
       return false;
     }
 

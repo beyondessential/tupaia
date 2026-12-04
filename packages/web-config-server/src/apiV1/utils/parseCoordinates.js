@@ -4,7 +4,7 @@ export const parseCoordinates = coordinateString => {
 
   try {
     return JSON.parse(coordinateString);
-  } catch (e) {
+  } catch  {
     return [];
   }
 };

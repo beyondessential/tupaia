@@ -5,9 +5,8 @@
  * @typedef {import('@tupaia/types').VerifiedEmail} VerifiedEmail
  */
 
-import { encryptPassword, sha256EncryptPassword as sha256, verifyPassword } from '@tupaia/auth';
+import { encryptPassword, verifyPassword } from '@tupaia/auth';
 import { sendEmail } from '@tupaia/server-utils';
-import { PrimaryPlatform } from '@tupaia/types';
 import { requireEnv } from '@tupaia/utils';
 import winston from '../../log';
 

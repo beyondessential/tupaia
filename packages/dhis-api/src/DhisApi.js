@@ -78,7 +78,7 @@ export class DhisApi {
     }
     try {
       return response[type].length > 0 ? response[type][0] : null;
-    } catch (err) {
+    } catch  {
       return null;
     }
   }

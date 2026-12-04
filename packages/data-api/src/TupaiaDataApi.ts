@@ -262,7 +262,7 @@ export class TupaiaDataApi {
         const optionObject = optionsObjectValidator.validateSync(JSON.parse(option));
         const { value, label } = optionObject;
         optionsMetadata[sanitizeMetadataValue(value, type)] = label || value;
-      } catch (error) {
+      } catch  {
         // Exception is thrown when option is a plain string
         optionsMetadata[sanitizeMetadataValue(option, type)] = option;
       }

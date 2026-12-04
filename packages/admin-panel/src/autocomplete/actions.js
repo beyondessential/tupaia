@@ -51,7 +51,7 @@ export const changeSearchTerm =
         reduxId,
         fetchId,
       });
-    } catch (error) {
+    } catch  {
       dispatch({
         type: AUTOCOMPLETE_SEARCH_FAILURE,
         reduxId,

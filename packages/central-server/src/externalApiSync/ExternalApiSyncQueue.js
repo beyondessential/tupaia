@@ -78,7 +78,7 @@ export class ExternalApiSyncQueue {
     try {
       const changeDetails = await this.detailGenerator.generateDetails(validUpdates);
       return this.persistToSyncQueue(validUpdates, changeDetails);
-    } catch (e) {
+    } catch  {
       // Something went wrong with generating change details, possibly because the entity hierarchy
       // cache is still being built as the result of an entity change. Put this batch of changes
       // back on the queue to attempt processing again

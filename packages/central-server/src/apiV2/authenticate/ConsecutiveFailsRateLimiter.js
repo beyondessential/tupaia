@@ -76,7 +76,7 @@ export class ConsecutiveFailsRateLimiter {
     try {
       // Add a failed attempt to the rate limiter. Gets stored in the login_attempts table
       await this.postgresRateLimiter.consume(this.getUsernameKey(req));
-    } catch (rlRejected) {
+    } catch  {
       // node-rate-limiter is designed to reject the promise when saving failed attempts
       // We swallow the error here and let the original error bubble up
     }

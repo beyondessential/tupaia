@@ -124,7 +124,7 @@ export const WeeklyReportTable = React.memo(
 
         await saveReport(reportData);
         setTableStatus(TABLE_STATUSES.STATIC);
-      } catch (e) {
+      } catch  {
         setTableStatus(TABLE_STATUSES.ERROR);
       }
     };
@@ -143,7 +143,7 @@ export const WeeklyReportTable = React.memo(
       try {
         await deleteReport();
         setTableStatus(TABLE_STATUSES.STATIC);
-      } catch (e) {
+      } catch  {
         setTableStatus(TABLE_STATUSES.ERROR);
       }
     };

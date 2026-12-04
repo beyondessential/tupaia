@@ -22,7 +22,7 @@ export const submit =
       const { authentication } = getState();
       const { currentUserId } = authentication;
       database.updateUser({ id: currentUserId, isRequestedAccountDeletion: true });
-    } catch (error) {
+    } catch  {
       dispatch(deleteAccountError());
       return;
     }

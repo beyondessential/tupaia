@@ -19,7 +19,7 @@ export const DeleteAlertModal = ({ isOpen, onClose, alertId }) => {
     setStatus(STATUS.LOADING);
     try {
       await deleteAlert();
-    } catch (e) {
+    } catch  {
       setStatus(STATUS.ERROR);
       return;
     }

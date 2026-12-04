@@ -69,7 +69,7 @@ export class Route<
             try {
               // Send error to client
               this.res.write(StreamMessage.end({ error: streamError.message }));
-            } catch (writeError) {
+            } catch  {
               // Stream already closed, ignore
             }
           }

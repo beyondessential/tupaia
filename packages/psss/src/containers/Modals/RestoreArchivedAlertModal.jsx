@@ -20,7 +20,7 @@ export const RestoreArchivedAlertModal = ({ isOpen, onClose, alertId }) => {
     setStatus(STATUS.LOADING);
     try {
       await restoreArchivedAlert();
-    } catch (e) {
+    } catch  {
       setStatus(STATUS.ERROR);
       return;
     }

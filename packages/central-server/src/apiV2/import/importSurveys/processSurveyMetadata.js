@@ -25,7 +25,7 @@ export const validateSurveyMetadataRow = async (rows, rowIndex, constructFieldEr
 
   try {
     await validateMetadataRowIsUnique(rows);
-  } catch (error) {
+  } catch  {
     const excelRowNumber = rowIndex + 2; // +2 to make up for header and 0 index
     throw new ImportValidationError('Only one row can be of SurveyMetadata type', excelRowNumber);
   }

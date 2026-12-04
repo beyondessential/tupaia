@@ -169,7 +169,7 @@ export const constructQuestionValidators = models => ({
                       if (JSON.parse(option).value === answer) {
                         return true;
                       }
-                    } catch (error) {
+                    } catch  {
                       return false;
                     }
                     return false;

@@ -5,7 +5,7 @@ export const configureDotEnv = (envFiles: string[]) => {
     try {
       require.resolve(file);
       return true;
-    } catch (error) {
+    } catch  {
       return false;
     }
   });

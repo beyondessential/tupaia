@@ -5,7 +5,7 @@ export const villagesServicedByFacility = async ({ entity }, aggregator, dhisApi
     const options = await dhisApi.getOptionSetOptions({ code });
     const returnData = Object.values(options).map(option => ({ value: option }));
     return { data: returnData };
-  } catch (error) {
+  } catch  {
     return { data: [] };
   }
 };

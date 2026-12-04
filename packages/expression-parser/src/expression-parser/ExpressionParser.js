@@ -68,7 +68,7 @@ export class ExpressionParser {
       // see https://mathjs.org/docs/reference/functions/help.html
       this.math.help(name);
       return true;
-    } catch (e) {
+    } catch  {
       return false;
     }
   }

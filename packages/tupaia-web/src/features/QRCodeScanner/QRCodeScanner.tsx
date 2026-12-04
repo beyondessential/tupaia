@@ -98,7 +98,7 @@ export const QRCodeScanner = ({ onCloseEntitySearch }: { onCloseEntitySearch: ()
       entityCode = entity.code;
       // reset error message
       setErrorMessage(null);
-    } catch (e) {
+    } catch  {
       setErrorMessage('Error fetching entity details. Please refresh the page and try again.');
       return;
     }

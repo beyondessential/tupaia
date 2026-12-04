@@ -41,7 +41,7 @@ export const SaveVisualisationModal = ({ isOpen, onClose }) => {
     try {
       const response = await saveVisualisation();
       setVisualisationValue('id', response.id);
-    } catch (e) {
+    } catch  {
       setStatus(MODAL_STATUS.ERROR);
       return;
     }

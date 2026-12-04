@@ -55,7 +55,6 @@
  *} AggregatedQuestions
  */
 
-import { AccessPolicy } from '@tupaia/access-policy';
 import { SyncDirections } from '@tupaia/constants';
 import { ensure } from '@tupaia/tsutils';
 import { QuestionType } from '@tupaia/types';

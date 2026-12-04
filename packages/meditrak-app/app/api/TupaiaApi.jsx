@@ -62,7 +62,7 @@ export class TupaiaApi {
     try {
       AsyncStorage.setItem(ACCESS_TOKEN_KEY, this.accessToken);
       AsyncStorage.setItem(REFRESH_TOKEN_KEY, this.refreshToken);
-    } catch (error) {
+    } catch  {
       // Silently ignore any async storage errors
     }
   }
@@ -72,7 +72,7 @@ export class TupaiaApi {
       const accessToken = (await AsyncStorage.getItem(ACCESS_TOKEN_KEY)) || this.accessToken;
       const refreshToken = (await AsyncStorage.getItem(REFRESH_TOKEN_KEY)) || this.refreshToken;
       if (accessToken && refreshToken) this.setAuthTokens(accessToken, refreshToken);
-    } catch (error) {
+    } catch  {
       // Silently ignore any async storage errors
     } finally {
       this.tokenPromise = null;
@@ -107,7 +107,7 @@ export class TupaiaApi {
         Config.CLIENT_BASIC_AUTH_HEADER,
         false,
       );
-    } catch (error) {
+    } catch  {
       return; // Silently swallow network errors etc, they will be picked up by the outer request
     }
     if (!response.accessToken) {

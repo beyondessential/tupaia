@@ -17,7 +17,7 @@ const getUserFromBearerAuth = async (models, authHeader) => {
   try {
     const { userId } = getTokenClaimsFromBearerAuth(authHeader);
     return models.user.findById(userId);
-  } catch (e) {
+  } catch  {
     return null;
   }
 };
