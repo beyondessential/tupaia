@@ -7,6 +7,7 @@ export {
   handleWith,
   forwardRequest,
   emailAfterTimeout,
+  trustProxies,
 } from './utils';
 export {
   ApiBuilder as MicroServiceApiBuilder,

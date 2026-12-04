@@ -43,6 +43,7 @@
     "cors": "^2.8.5",
     "es-toolkit": "^1.53.2",
     "express": "^4.22.3",
+    "express-rate-limit": "^8.7.5",
     "moment": "^2.24.0",
     "moment-timezone": "^0.5.45",
     "morgan": "^1.12.1",

@@ -8,6 +8,7 @@ import morgan from 'morgan';
 
 import { Authenticator } from '@tupaia/auth';
 import { ModelRegistry, TupaiaDatabase } from '@tupaia/database';
+import { trustProxies } from '@tupaia/server-boilerplate';
 import { getRoutesForApiV1 } from './apiV1';
 import { bindUserSessions } from './authSession';
 import { configureEnv } from './configureEnv';
@@ -21,6 +22,9 @@ export async function createApp() {
   const app = express();
 
   app.server = http.createServer(app);
+
+  // Needed for rate limiting
+  trustProxies(app);
 
   /**
    * Access logs

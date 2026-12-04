@@ -35,6 +35,9 @@ const authenticateUsingMethod = async (req, res, authenticationMethod) => {
       res,
     );
   } catch (error) {
+    // Only rejected credentials are a 401. Anything else (e.g. a database failure) is a server
+    // error, which also keeps it from counting towards the failed login rate limit.
+    if (error.statusCode !== 401) throw error;
     respondWithError(res, error.message);
   }
 };
