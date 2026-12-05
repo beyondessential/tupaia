@@ -15,6 +15,8 @@ const StyledLink = styled(Link)`
 
 let pendingRegistration: ServiceWorkerRegistration | null = null;
 let notifyComponent: (() => void) | null = null;
+/** Guards against reloading twice, as both activation signals can fire */
+let reloadScheduled = false;
 
 export function setUpdateReady(registration: ServiceWorkerRegistration) {
   pendingRegistration = registration;
@@ -31,9 +33,10 @@ export const UpdateNotification = () => {
       setUpdateAvailable(true);
     }
 
+    // Keep pendingRegistration: the waiting worker outlives this component, and clearing it on
+    // unmount hid the banner after a remount until the next periodic update check.
     return () => {
       notifyComponent = null;
-      pendingRegistration = null;
     };
   }, []);
 
@@ -54,16 +57,22 @@ export const UpdateNotification = () => {
       return;
     }
 
-    // Following the workbox-window recipe: register controllerchange listener
-    // *before* messaging the worker, so it's guaranteed to be in place.
-    navigator.serviceWorker.addEventListener('controllerchange', () => {
+    // Reload only once the new worker is in control. `controllerchange` is the usual signal, but
+    // it's unreliable in iOS standalone PWAs, so also watch the waiting worker reach 'activated'.
+    // There is deliberately no timed fallback: reloading before activation is served by the OLD
+    // worker, which re-serves the old cached bundle, so the app silently stays out of date.
+    // Listeners go on before messaging the worker so neither signal can be missed.
+    const reloadOnce = () => {
+      if (reloadScheduled) return;
+      reloadScheduled = true;
       window.location.reload();
+    };
+    navigator.serviceWorker.addEventListener('controllerchange', reloadOnce);
+    waiting.addEventListener('statechange', () => {
+      if (waiting.state === 'activated') reloadOnce();
     });
 
     waiting.postMessage({ type: 'SKIP_WAITING' });
-
-    // Fallback: if controllerchange never fires, reload after 3 seconds
-    setTimeout(() => window.location.reload(), 3000);
   };
 
   return (
